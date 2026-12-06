@@ -372,4 +372,4 @@ $$
 
 **Common tricks:** split off the last term · factor out a common bracket · use the sequence's own definition (Fibonacci/harmonic) · add-and-subtract to make the IH appear (divisibility) · case split (stamps).
 
-**Links:** [[Week 6]] (inductively defined sets — this week proves things about them) · [[Week 1 & 2 – Propositional Logic]] ($\to$, $\forall$)
+**Links:** [[Swansea/Swansea Computer Science/CS-117 Modelling Computer Systems/Week 6 - Inductive Data/Week 6]] (inductively defined sets — this week proves things about them) · [[Swansea/Swansea Computer Science/CS-117 Modelling Computer Systems/Week 1 - Propositional Logic/Week 1 & 2 – Propositional Logic]] ($\to$, $\forall$)

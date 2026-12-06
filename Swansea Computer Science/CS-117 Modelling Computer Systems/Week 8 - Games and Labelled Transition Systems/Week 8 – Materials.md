@@ -14,11 +14,11 @@ quiz-due: 2026-11-20
 > Lectures focus on **Two Player Games**; Labelled Transition Systems only if there's time. Next week's problem sheet and quiz cover **Two Player Games only**.
 
 ## Lectures
-- [ ] **13 – Two Player Games of No Chance** → [[13 - Two Player Games of No Chance.pdf|slides (PDF)]] · [Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12234186) · [video](https://canvas.swansea.ac.uk/courses/68208/files/12234189)
-- [ ] **14 – Labelled Transition Systems** → [[14 - Labelled Transition Systems.pdf|slides (PDF)]] · [Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12234187) · [video (Modelling Processes)](https://canvas.swansea.ac.uk/courses/68208/files/12234193)
+- [ ] **13 – Two Player Games of No Chance** → [[Swansea/Swansea Computer Science/CS-117 Modelling Computer Systems/Week 8 - Games and Labelled Transition Systems/13 - Two Player Games of No Chance.pdf|slides (PDF)]] · [Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12234186) · [video](https://canvas.swansea.ac.uk/courses/68208/files/12234189)
+- [ ] **14 – Labelled Transition Systems** → [[Swansea/Swansea Computer Science/CS-117 Modelling Computer Systems/Week 8 - Games and Labelled Transition Systems/14 - Labelled Transition Systems.pdf|slides (PDF)]] · [Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12234187) · [video (Modelling Processes)](https://canvas.swansea.ac.uk/courses/68208/files/12234193)
 
 ## Problem Sheet 13
-[[Problem-Sheet-13.pdf]] ([Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12234196)) — attempt:
+[[Swansea/Swansea Computer Science/CS-117 Modelling Computer Systems/Problem Sheets/Week 8/Problem-Sheet-13.pdf]] ([Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12234196)) — attempt:
 - [ ] Problems 1–3
 - [ ] Problems 8–11
 - [ ] Problems 13–15

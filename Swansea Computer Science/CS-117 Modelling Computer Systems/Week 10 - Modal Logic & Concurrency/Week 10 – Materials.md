@@ -39,7 +39,7 @@ added: 2026-11-24
 
 ## Related
 - Previous week: [[CS-117 Modelling Computer Systems/Week 9 - Labelled Transition Systems and Bisimulation/Week 9 – Materials|Week 9 – LTS & Bisimulation]]
-- [[CS-117 Coursework (Group)|Group coursework]] – due **Fri 27 Nov, 14:00**
+- [[Swansea/Swansea Computer Science/CS-117 Modelling Computer Systems/Coursework/CS-117 Coursework (Group)|Group coursework]] – due **Fri 27 Nov, 14:00**
 
 ## My notes
 
