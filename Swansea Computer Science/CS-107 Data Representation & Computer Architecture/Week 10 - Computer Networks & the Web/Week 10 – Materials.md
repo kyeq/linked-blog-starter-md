@@ -16,8 +16,8 @@ added: 2026-11-24
 	- save as `Lecture 30 - Exam Prep & Revision.pdf`
 
 ## Lab
-- [ ] **Worksheet 10: Computer networks and the web** – 🔒 unlocks **Mon 30 Nov, 09:00** → [Canvas file](https://canvas.swansea.ac.uk/courses/68187/files/11968881)
-	- save as `Worksheet 10 - Computer Networks & the Web.pdf` once it unlocks
+- [ ] **Worksheet 10: Computer networks and the web** – ✅ unlocked Mon 30 Nov (confirmed 1 Dec) → [Canvas file](https://canvas.swansea.ac.uk/courses/68187/files/11968881)
+	- save as `Worksheet 10 - Computer Networks & the Web.pdf`
 - Solutions – 🔒 unlock **Thu 10 Dec, 09:00** → [Canvas file](https://canvas.swansea.ac.uk/courses/68187/files/11968981)
 
 ## Extra materials (Canvas pages)
@@ -26,7 +26,7 @@ added: 2026-11-24
 ## Related
 - Previous week: [[CS-107 Data Representation & Computer Architecture/Week 9 - Searching & Sorting/Week 9 – Materials|Week 9 – Searching & Sorting]]
 
-> [!warning] Coursework 2 due soon
+> [!success] Coursework 2 submitted (3 Dec)
 > [[CS-107 Data Representation & Computer Architecture/Coursework/Coursework 2 – Getting it Running & Everyday Use|Coursework 2 – Getting it Running & Everyday Use]] · due **Thu 3 Dec, 14:00** (one-attempt Canvas quiz).
 
 ## My notes

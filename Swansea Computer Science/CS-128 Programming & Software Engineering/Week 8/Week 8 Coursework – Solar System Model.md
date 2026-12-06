@@ -17,6 +17,8 @@ canvas: https://canvas.swansea.ac.uk/courses/68227/assignments/677344
 
 > [!danger] Development log is compulsory
 > No dev log = **0 for the whole coursework**. Keep a dated/timed list (e.g. `19/11/2026 - 18.30 - created level 1, submitted to Autograder`) in the block comment at the top of `SolarSystem`. Write entries as you go and submit to Autograder regularly so the timestamps line up.
+> 
+> **Lecturer warning (1 Dec):** he can see *all* your Autograder submissions, so a log that suddenly appears at the end isn't credible — add entries as you go, not at the end.
 
 ## Rules to remember
 - [ ] Canvas and Autograder submissions must be **identical** (otherwise 0).

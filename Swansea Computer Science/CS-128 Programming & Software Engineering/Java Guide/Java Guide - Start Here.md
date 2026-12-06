@@ -194,3 +194,4 @@ Everything from the CS-128 notes on Canvas (Chapters 0–15), one note per page.
 ## Chapter 15 - Software Engineering and UML
 - [[15.1 Introduction]]
 - [[15.2 UML]]
+- [[15.3 Agile Software Development]]

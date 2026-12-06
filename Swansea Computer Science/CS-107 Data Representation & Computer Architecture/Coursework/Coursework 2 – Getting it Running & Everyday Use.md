@@ -27,7 +27,7 @@ canvas: https://canvas.swansea.ac.uk/courses/68187/assignments/680250
 
 ## Plan
 - [ ] Revise the topics above (Worksheet 8 is good practice)
-- [ ] Do the quiz in one sitting, check every answer, then submit before **Thu 3 Dec, 14:00**
+- [x] Do the quiz in one sitting, check every answer, then submit before **Thu 3 Dec, 14:00** ✅ submitted 3 Dec – marked on Canvas (score not released yet, checked 6 Dec)
 
 ## My notes
 

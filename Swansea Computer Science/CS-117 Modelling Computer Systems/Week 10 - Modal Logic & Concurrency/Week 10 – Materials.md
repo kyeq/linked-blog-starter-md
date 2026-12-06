@@ -19,8 +19,23 @@ added: 2026-11-24
 - [ ] Problem-Sheet-16.pdf ([Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12283553))
 - [ ] Problem-Sheet-17.pdf ([Canvas](https://canvas.swansea.ac.uk/courses/68208/files/12283554))
 
-## Quiz
-- No Week 10 quiz on Canvas yet.
+## Quizzes (Week 10/11)
+> [!warning] Two quizzes – ✅ **open now** (unlocked Mon 30 Nov) · due **Fri 11 Dec, 17:00**
+> Added to Canvas 26–27 Nov (spotted 30 Nov).
+
+- [ ] **Week 10/11 Quiz – Modal Logic** → [Canvas](https://canvas.swansea.ac.uk/courses/68208/assignments/698337)
+- [ ] **Week 10/11 Quiz – Concurrency** → [Canvas](https://canvas.swansea.ac.uk/courses/68208/assignments/698392)
+
+## In-class quizzes (practice, Microsoft Forms)
+> [!info] Posted by Eike on 2 Dec – links are in the Canvas announcements
+- Modal logic → [announcement](https://canvas.swansea.ac.uk/courses/68208/announcements/660780)
+	- [ ] States satisfying modal formulas
+	- [ ] Modal Depth
+	- [ ] Distinguishing Formulas I
+	- [ ] Distinguishing Formulas II
+- Concurrency → [announcement](https://canvas.swansea.ac.uk/courses/68208/announcements/660794)
+	- [ ] Synchronization Sorts
+	- [ ] Dining Philosophers
 
 ## Related
 - Previous week: [[CS-117 Modelling Computer Systems/Week 9 - Labelled Transition Systems and Bisimulation/Week 9 – Materials|Week 9 – LTS & Bisimulation]]
