@@ -12,7 +12,7 @@ tags: [CS107, CS107/week9, panopto, algorithms, searching, sorting, big-o, revis
 > [!summary] In one minute
 > **Algorithm** (from **al-Khwarizmi**) = a sequence of steps that solves a problem. We work on **homogeneous, indexed arrays** (0-based, length = last index + 1). **Searching:** **sequential search** checks every element, **O(n)**. Stopping early on **sorted** data or using a **sentinel** simplifies it but is **still O(n) in the worst case**. **Binary search** needs **sorted** data and **halves** the search space each step, **O(log n)**. **Sorting (all O(n²)):** **selection sort** (find the smallest, **swap** it to the front), **bubble sort** (swap **adjacent pairs** so values "bubble" into place), **insertion sort** (grow a **sorted sub-array** by inserting each item into its **gap**; great for **nearly sorted** data and for keeping arrays sorted). A **swap needs a temp variable**. Sorting by a "neutral" key (student number, name) can carry **hidden bias**.
 
-**Prev:** [[L24 Errors, Complexity & Computability (Panopto)]] · **Next:** [[L27 Recursion & Quicksort (Panopto)]] · **Transcript:** [[transcripts/Lecture 25 26|Lecture 25+26 transcript]]
+**Prev:** [[L24 Errors, Complexity & Computability (Panopto)]] · **Next:** [[L27 Mergesort & Quicksort (Panopto)]] · **Transcript:** [[transcripts/Lecture 25 26|Lecture 25+26 transcript]]
 
 ---
 

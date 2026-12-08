@@ -1,0 +1,2456 @@
+1
+00:00:00,000 --> 00:00:07,600
+ so last week we wrapped up our discussion on propositional logic and i had promised to
+
+2
+00:00:07,600 --> 00:00:14,620
+ maybe give a bit of a wrap-up of that and some cultural remarks since we have a new topic this
+
+3
+00:00:14,620 --> 00:00:20,400
+ week i think i prefer to first go through all the material we should go through this week and then
+
+4
+00:00:20,400 --> 00:00:28,380
+ maybe if we have time give my generic cultural remarks on logic um so yeah let's start with the
+
+5
+00:00:28,380 --> 00:00:35,180
+ with a new topic so for the coming two weeks we're going to discuss sets functions and relations and
+
+6
+00:00:35,180 --> 00:00:42,300
+ some very basic properties of sets functions and relations and that's going to be quite essential
+
+7
+00:00:42,300 --> 00:00:50,620
+ for modeling data and processes acting on data and we're going to start with sets and do a little bit
+
+8
+00:00:50,620 --> 00:00:59,020
+ of functions this week um it's mainly going to be i think over the next two weeks uh a lot of
+
+9
+00:00:59,660 --> 00:01:06,220
+ hopefully relatively easy definitions nonetheless you have to understand these definitions and get
+
+10
+00:01:06,220 --> 00:01:11,580
+ intuition for these definitions um especially when you're seeing them for the first time
+
+11
+00:01:13,420 --> 00:01:19,580
+ oh i also forgot to mention uh i did say i would normally discuss uh the quiz
+
+12
+00:01:21,260 --> 00:01:28,140
+ of the last week and the wednesday lecture i think the last week's quiz i looked at the results there was
+
+13
+00:01:28,140 --> 00:01:33,020
+ nothing that stood out when there were lots of people uh got a question wrong or anything i think
+
+14
+00:01:33,020 --> 00:01:35,260
+ those were easy calculations so i'll skip that as well
+
+15
+00:01:37,820 --> 00:01:43,260
+ so we'll go right into the discussion of set hopefully you've seen the lecture video on this
+
+16
+00:01:43,900 --> 00:01:46,860
+ so you've hopefully already seen all of the definitions
+
+17
+00:01:48,700 --> 00:01:55,100
+ so for us a set there's just going to be any collection of objects that we can think about or
+
+18
+00:01:55,100 --> 00:02:03,180
+ also a collection of objects that exist in the world um this is so what we're doing is sometimes called
+
+19
+00:02:03,180 --> 00:02:08,460
+ naive set theory it's quite naive because we're somehow saying it's a collection of objects and we're
+
+20
+00:02:08,460 --> 00:02:13,820
+ not thinking too hard about how to formalize this and we'll only reason quite informally about sets
+
+21
+00:02:14,780 --> 00:02:18,540
+ so we'll say anything you can think of right any collection of objects is a set
+
+22
+00:02:21,020 --> 00:02:28,780
+ a set of a collection of objects for example a set of students enrolled in a module such as cs 170 or cs 117
+
+23
+00:02:29,820 --> 00:02:36,700
+ the set of beaches on the gau peninsula the set of programs in a particular computer library the set
+
+24
+00:02:36,700 --> 00:02:43,020
+ of prime numbers what have you the objects that are in the set are called its elements or members
+
+25
+00:02:44,220 --> 00:02:50,860
+ i will sometimes also call them points it's not such a standard name but if you hear me say point i mean
+
+26
+00:02:50,860 --> 00:02:52,140
+ the element or member of a set
+
+27
+00:02:54,300 --> 00:03:01,020
+ and the useful definition is that the number of objects in the set will be with cardinality and
+
+28
+00:03:01,020 --> 00:03:07,500
+ will not divide these bars around the set the cardinality can be finite or infinite
+
+29
+00:03:09,340 --> 00:03:15,580
+ in computing in some sense you could maybe think you only have to ever deal with finite sets because
+
+30
+00:03:15,580 --> 00:03:20,460
+ everything is somehow entirely finite but for modeling computing systems it's often very useful
+
+31
+00:03:20,860 --> 00:03:25,820
+ to consider systems that are potentially infinite because they are much easier to deal with than
+
+32
+00:03:25,820 --> 00:03:32,460
+ finite so they will also deal with infinite sets i should maybe also make the cultural remark at this
+
+33
+00:03:32,460 --> 00:03:37,500
+ point that you might be aware of right so one of the reasons why people have introduced sets is to be
+
+34
+00:03:37,500 --> 00:03:43,580
+ able to reason about different kinds of infinity and you could say well sets allowing to say this type of
+
+35
+00:03:43,580 --> 00:03:48,620
+ infinity is larger than this type of infinity for us the cardinality is primarily going to be interesting for
+
+36
+00:03:48,620 --> 00:03:54,940
+ finite sets it's just a finite number and then the cardinality could be infinite and we're not going to
+
+37
+00:03:54,940 --> 00:03:57,580
+ concern ourselves with what kind of infinity are we talking about
+
+38
+00:03:58,700 --> 00:04:04,060
+ okay so how do we once we so now we've said it's just a collection of objects how do we
+
+39
+00:04:04,860 --> 00:04:12,460
+ specify a set well if the set is a small finite set it's quite feasible to specify this set by just
+
+40
+00:04:12,460 --> 00:04:18,940
+ listing all of its elements and the notation for this is you use these curly brackets you open the curly
+
+41
+00:04:18,940 --> 00:04:22,620
+ bracket you list all the elements and you close the curly bracket
+
+42
+00:04:24,700 --> 00:04:31,100
+ um i should maybe mention right now right let me not mention it right now if the set is a bit larger
+
+43
+00:04:31,100 --> 00:04:36,780
+ and it's very tedious to write out all the elements one thing you can do is you can put it's often done
+
+44
+00:04:36,780 --> 00:04:42,620
+ in practice so you can put ellipses to say well this pattern that i'm indicating here continues so here
+
+45
+00:04:42,620 --> 00:04:50,780
+ for instance if i put 135 up to 99 probably what i have in mind is i want to list all the odd numbers
+
+46
+00:04:50,780 --> 00:04:57,980
+ from one to maybe 100 or 99 that's not so clear but i want to list the set of odd numbers i'm skipping every
+
+47
+00:04:57,980 --> 00:05:06,140
+ even number right maybe abc dot dot dot z indicates i'm listing all of the letters of the english alphabet
+
+48
+00:05:07,100 --> 00:05:17,340
+ you could also specify infinite sets using some pattern and then some ellipses like two three five
+
+49
+00:05:17,340 --> 00:05:23,980
+ seven eleven thirteen seventeen dot dot dot what i probably have in mind is the set of prime numbers
+
+50
+00:05:24,700 --> 00:05:29,340
+ so maybe that's a decent definition of saying this is the set of prime numbers this infinite set
+
+51
+00:05:30,300 --> 00:05:33,340
+ of course the disadvantage of using these ellipses is that
+
+52
+00:05:35,340 --> 00:05:40,220
+ with every single example i said something what i probably have in mind is this because you cannot
+
+53
+00:05:40,220 --> 00:05:45,660
+ read my mind if you don't know especially when it's an empty set when it's an infinite set you don't know
+
+54
+00:05:45,660 --> 00:05:54,300
+ exactly uh what i'm talking about so this notation um has its limitations for being quite ambiguous
+
+55
+00:05:54,300 --> 00:05:59,580
+ that's why we're usually going to define sets that are too large to list all of the elements by set
+
+56
+00:05:59,580 --> 00:06:07,580
+ building notation and um yeah okay so later we're going to kind of sort of forbid this type of set
+
+57
+00:06:07,580 --> 00:06:14,940
+ building notation um because it's quite unsafe but for now we're going to say set building notation is
+
+58
+00:06:14,940 --> 00:06:21,100
+ we take the set of all x that have property p and maybe it's more warning this is in general not a safe
+
+59
+00:06:21,100 --> 00:06:27,420
+ thing to do if you're very creative about what kinds of objects you're allowed to talk about
+
+60
+00:06:28,540 --> 00:06:32,060
+ well we're just going to say we take the collection of all objects that have some property
+
+61
+00:06:32,060 --> 00:06:37,660
+ for example you could say we take the collection of all objects b such that b has the property of
+
+62
+00:06:37,660 --> 00:06:43,580
+ being a beach on the gala peninsula the set of all objects p that have the property of having
+
+63
+00:06:44,060 --> 00:06:50,460
+ climbed r k lash the set of all n such that n is a prime number maybe that was the set that i had in
+
+64
+00:06:50,460 --> 00:06:58,860
+ mind up here or we could define things like the set of all a such that a is a set of people who share a
+
+65
+00:06:58,860 --> 00:07:05,740
+ common grandmother right so know that this is the set of sets right the members of the set are sets
+
+66
+00:07:06,460 --> 00:07:14,300
+ and a set is a member of the set if and only if it's a set of people who share a common grandmother so
+
+67
+00:07:14,300 --> 00:07:21,980
+ that would be uh probably every single individual the singles and set containing that individual is in that
+
+68
+00:07:22,780 --> 00:07:31,900
+ set because uh you share a grandmother with yourself that's probably okay right um any uh two any set
+
+69
+00:07:31,900 --> 00:07:38,060
+ containing two siblings would be in there containing that set and uh any set containing maybe those
+
+70
+00:07:38,060 --> 00:07:43,340
+ siblings and a cousin would be in there so there's quite a few sets in there that's a set of sets
+
+71
+00:07:46,300 --> 00:07:55,100
+ some sets that we are very frequently going to use in uh in this course uh everyone's favorite set the
+
+72
+00:07:55,100 --> 00:08:00,220
+ empty set which is simply the set that contains nothing the set with no elements
+
+73
+00:08:02,380 --> 00:08:09,820
+ a set that was very relevant for propositional logic which is the set of bits or binary digits or
+
+74
+00:08:11,420 --> 00:08:14,700
+ essentially the same as a set of truth values just a set with two elements
+
+75
+00:08:15,900 --> 00:08:21,660
+ the set of natural numbers which are the integers zero one two three so the non-negative integers
+
+76
+00:08:23,260 --> 00:08:32,380
+ that's so when you see the uh the symbol n for natural numbers some authors include zero some
+
+77
+00:08:32,380 --> 00:08:37,260
+ authors do not include zero on the natural numbers i think in computer science it's more natural to
+
+78
+00:08:37,260 --> 00:08:43,420
+ include zero but there's a little bit of ambiguity not everyone agrees that zero is a natural number
+
+79
+00:08:44,620 --> 00:08:51,980
+ what everyone agrees on is the set z of integers uh which is the non-negative numbers so the natural
+
+80
+00:08:51,980 --> 00:08:56,220
+ numbers together with the negative numbers minus one minus two minus three and so on
+
+81
+00:09:01,100 --> 00:09:06,620
+ then the set of rational numbers that you certainly encounter which is the set of fractions
+
+82
+00:09:07,500 --> 00:09:17,420
+ so they have a numerator and denominator numerator and denominator are integers and in order for this
+
+83
+00:09:17,420 --> 00:09:26,300
+ to make sense the denominator must not be equal to zero so it's just all the numbers you can express as
+
+84
+00:09:26,300 --> 00:09:34,060
+ fractions and of course uh you know that no not all numbers of interest can be expressed as fractions so
+
+85
+00:09:34,060 --> 00:09:39,020
+ sometimes we will also want to reason about the set of real numbers but here on the slides it's just
+
+86
+00:09:39,020 --> 00:09:41,420
+ written as the set of all x such as x is a real number
+
+87
+00:09:42,460 --> 00:09:48,300
+ maybe not such a helpful definition but recall that real numbers are those numbers that you can write
+
+88
+00:09:48,300 --> 00:09:55,740
+ let's say as an infinite decimal expansion for instance something like 3.14159 and so on
+
+89
+00:09:57,420 --> 00:10:01,100
+ could be the start of a decimal expansion of a real number it doesn't have to repeat
+
+90
+00:10:02,220 --> 00:10:07,980
+ anything um any sequence of digits where you put a decimal point somewhere can be interpreted
+
+91
+00:10:07,980 --> 00:10:14,620
+ as a real number i'm sure you know this from secondary school and you know from secondary school that
+
+92
+00:10:14,620 --> 00:10:19,980
+ there are real numbers there are not rational numbers such as the square root of two pi things like that
+
+93
+00:10:21,980 --> 00:10:23,420
+ so this is a strictly larger set
+
+94
+00:10:27,740 --> 00:10:35,580
+ yeah small remark here right the empty set is empty it is different from say something like
+
+95
+00:10:35,580 --> 00:10:40,940
+ this set containing the empty set which is a set that has an element maybe the empty set
+
+96
+00:10:43,020 --> 00:10:48,620
+ okay so i hope all definitions up until here were extremely straightforward but are there any questions
+
+97
+00:10:48,620 --> 00:10:49,020
+ about this
+
+98
+00:10:54,060 --> 00:11:04,140
+ okay i think okay i have a timeless exercise uh to get the interaction going just practicing writing down
+
+99
+00:11:04,140 --> 00:11:13,900
+ some sets explicitly um so here's a list of four sets i actually in the in the qr code uh quiz i omitted
+
+100
+00:11:13,900 --> 00:11:19,660
+ this set because it requires very specific cultural knowledge um and it has nothing to do with sets
+
+101
+00:11:21,020 --> 00:11:25,820
+ and because okay as i mentioned i didn't make these slides i was not able to answer this question
+
+102
+00:11:25,820 --> 00:11:30,860
+ without looking it up so i don't want to i don't expect you to be able to but maybe you're in a better
+
+103
+00:11:30,860 --> 00:11:35,180
+ position than me so yeah i'd maybe give you one or two minutes to just write down these sets
+
+104
+00:11:36,540 --> 00:11:37,980
+ please scan the code and
+
+105
+00:11:42,220 --> 00:11:45,420
+ tell me what you think these sets should be when you write them out
+
+106
+00:11:51,420 --> 00:11:58,940
+ okay so hopefully identifying what the contents of these sets should be wasn't too hard
+
+107
+00:12:01,820 --> 00:12:09,260
+ and of course most of you have absolutely got these correct i just want to make a few remarks so okay
+
+108
+00:12:09,260 --> 00:12:16,380
+ what is the set of all odd integers between zero and eight exclusive that's of course the set containing
+
+109
+00:12:17,100 --> 00:12:18,860
+ one three five and seven
+
+110
+00:12:21,740 --> 00:12:24,300
+ because they have to be integers and they have to be odd they can't be even
+
+111
+00:12:26,380 --> 00:12:39,580
+ now uh some of you have uh omitted the curly braces so okay that that would be somehow you're listing the
+
+112
+00:12:39,580 --> 00:12:46,780
+ sequence one three five and seven so to define the set yeah to be a bit pedantic about this you should put the curly braces
+
+113
+00:12:46,780 --> 00:12:52,620
+ that's part of the syntax also okay you should probably put the commas as separators
+
+114
+00:12:53,580 --> 00:12:55,900
+ and not you know white space but okay
+
+115
+00:12:57,500 --> 00:13:02,620
+ so sometimes maybe you should pay attention to these small details
+
+116
+00:13:06,460 --> 00:13:09,980
+ other than that okay i think at least one person wrote x is equal to
+
+117
+00:13:10,620 --> 00:13:19,420
+ um so so uh just uh just we didn't say that the set is named x right it's the set of all x that are that
+
+118
+00:13:19,420 --> 00:13:22,860
+ have this property so the x's are kind of the objects in here
+
+119
+00:13:24,540 --> 00:13:30,220
+ so x is not the name for the set that's maybe important it's just the name for a free variable
+
+120
+00:13:30,220 --> 00:13:37,340
+ that we use to define the property okay what is the set of all even prime numbers of course if you remember
+
+121
+00:13:37,340 --> 00:13:43,260
+ a prime number is a number that has exactly two divisors and um there's one even prime number
+
+122
+00:13:43,260 --> 00:13:51,100
+ namely two no other uh no other even number can be prime because it's divisible by two then if it had
+
+123
+00:13:51,820 --> 00:13:55,020
+ if it was different from two it would have to have two and some other divisor
+
+124
+00:13:56,540 --> 00:14:02,700
+ hopefully very easy so this is a singleton set containing a single element and then for the days
+
+125
+00:14:02,700 --> 00:14:07,100
+ of the weeks not containing the letter n of course this is easy to solve you just write down all of the
+
+126
+00:14:07,100 --> 00:14:11,500
+ days of the weeks
+
+127
+00:14:20,620 --> 00:14:26,780
+ and then you delete all of them that contain the letter n so this one appears to collect contain the
+
+128
+00:14:26,780 --> 00:14:34,380
+ letter n now wednesday a lot of people somehow still mentioned wednesday also contains the letter n
+
+129
+00:14:36,620 --> 00:14:42,140
+ and then i think it's only sunday left that contains the letter n and then you get the days of the week not
+
+130
+00:14:42,140 --> 00:14:51,420
+ containing the letter n for sort of extra credit uh does who knows what the answer to this one is
+
+131
+00:14:53,580 --> 00:15:00,860
+ yes is it uh i can't hear people well is it huey how do you spell this
+
+132
+00:15:02,620 --> 00:15:09,260
+ i don't know huey i'm not sure i forgot how to spell it i'm so sorry i know that in german that for some
+
+133
+00:15:09,260 --> 00:15:14,300
+ reason called tick trick and track this is how far my knowledge
+
+134
+00:15:15,900 --> 00:15:20,940
+ reaches the english name is huey ju and louie but i forgot how to spell them i'm so sorry
+
+135
+00:15:21,500 --> 00:15:25,260
+ so maybe you learned something new today so in german the tick trick and track
+
+136
+00:15:29,180 --> 00:15:34,460
+ okay hopefully okay defining finite sets with these curly braces is easy
+
+137
+00:15:37,100 --> 00:15:43,020
+ now the next thing we want to define is membership and equality of sets
+
+138
+00:15:43,820 --> 00:15:48,060
+ so when we have a collection of elements we want to relate this collection of elements to
+
+139
+00:15:51,100 --> 00:15:56,060
+ an element an object so we introduce this notation x is an element of a
+
+140
+00:15:58,780 --> 00:16:05,180
+ or a member of a and this just means that x is one of the objects that is part of the collection
+
+141
+00:16:06,940 --> 00:16:11,900
+ and we also have x with the element symbol
+
+142
+00:16:14,220 --> 00:16:20,460
+ crossed out which is the same as saying not x and a we're saying x is not an element of a
+
+143
+00:16:23,100 --> 00:16:29,900
+ so for example if you have the set three that contains three seven and fourteen then seven is an element of it
+
+144
+00:16:32,380 --> 00:16:40,460
+ but donald duck's nephew trick is not an element of it felix is an element of the set joe felix oscar
+
+145
+00:16:41,180 --> 00:16:54,700
+ right so it's a thing that is listed as part of the set hopefully extremely straightforward
+
+146
+00:16:58,300 --> 00:17:03,660
+ using membership we can now define what the quality of sets means which is in some sense okay what's the
+
+147
+00:17:03,660 --> 00:17:09,100
+ semantics of a set of a collective object well two sets of are equal if and only if they have the same
+
+148
+00:17:09,100 --> 00:17:17,980
+ elements so a is equal to b if for any object x we have x is in a if and only if x is in b
+
+149
+00:17:20,380 --> 00:17:23,580
+ so if x is in a it must be in b if x is in b it must be in a
+
+150
+00:17:27,020 --> 00:17:32,780
+ which means right when we write down a set as a collection of objects the following things don't
+
+151
+00:17:32,780 --> 00:17:39,980
+ matter how often do we list one of these objects or in which order do we list these objects those
+
+152
+00:17:39,980 --> 00:17:47,580
+ define equal sets because sets are only defined well up to the quality by which elements they contain
+
+153
+00:17:49,820 --> 00:17:56,620
+ so somehow the order in which we list the elements when we define the set or how many times we list
+
+154
+00:17:56,620 --> 00:18:03,820
+ the elements that has no bearing on the semantics and the meaning of the set the set is just the
+
+155
+00:18:03,820 --> 00:18:11,900
+ collection of elements and the set is defined by which numbers which uh which things it contains
+
+156
+00:18:11,900 --> 00:18:15,580
+ sorry i was already reading this example so here's an example that shows this
+
+157
+00:18:16,780 --> 00:18:24,860
+ for example the set containing 3 7 and 14 is equal to the set containing 7 14 3 7 and 3
+
+158
+00:18:25,580 --> 00:18:31,340
+ because these contain the exact same elements right if you wanted to very formally check this you'd go
+
+159
+00:18:31,340 --> 00:18:37,500
+ through the set on the left you'd look at all of its elements for instance the number three here
+
+160
+00:18:38,380 --> 00:18:40,940
+ is this contained in the set on the right yes it is
+
+161
+00:18:43,340 --> 00:18:48,780
+ is the number seven contained in the set on the right yes it is is the number 14 contained in the set on
+
+162
+00:18:48,780 --> 00:18:54,460
+ the right yes it is and then you do the same thing for the set on the right right is seven contained
+
+163
+00:18:54,460 --> 00:19:01,980
+ here yes it is it's 14 contained here yes it is it's three contained in this set yes it is
+
+164
+00:19:02,780 --> 00:19:08,460
+ it's seven which we've seen already contained in this set yes it is it's three containing this set yes it is so
+
+165
+00:19:08,460 --> 00:19:13,100
+ so these are defining the same sets namely the set that contains three seven forty
+
+166
+00:19:15,340 --> 00:19:20,860
+ on the other hand if one set contains the thing that the other set doesn't contain then they're not
+
+167
+00:19:26,620 --> 00:19:29,020
+ okay another two small exercises
+
+168
+00:19:30,780 --> 00:19:37,020
+ here's a list of propositions about membership and here's a bunch of sets
+
+169
+00:19:39,740 --> 00:19:43,420
+ so there's two separate quizzes here with two separate qr codes
+
+170
+00:19:45,340 --> 00:19:51,420
+ try and scan one at a time and i'll give you a few minutes hopefully again should be a very easy exercise
+
+171
+00:19:52,300 --> 00:19:57,820
+ to figure out which of these propositions are true and which of these sets are true
+
+172
+00:19:59,660 --> 00:20:04,380
+ okay so let me go over these i think most of these weren't too difficult
+
+173
+00:20:05,500 --> 00:20:11,820
+ so again to say set membership is an extremely simple concept in order to determine if
+
+174
+00:20:12,940 --> 00:20:18,380
+ an object is contained in the set you need to know what kinds of things are in the set and then is this
+
+175
+00:20:18,380 --> 00:20:24,940
+ interesting a thing that is mentioned here in the set so i think almost everyone got the first one right
+
+176
+00:20:24,940 --> 00:20:32,220
+ two is an element of one two three because two is mentioned here in the set so
+
+177
+00:20:33,580 --> 00:20:41,100
+ maybe the answer here is true now uh not as many people got the second one right is the set containing two
+
+178
+00:20:41,100 --> 00:20:48,140
+ an element of the set containing one two and three well the answer is no because if we look at all of
+
+179
+00:20:48,140 --> 00:20:53,100
+ the things that this set contains it contains the number one that's not equal to the set that contains
+
+180
+00:20:53,100 --> 00:20:58,700
+ two it contains the number three that is not equal to the set that contains two it contains the number
+
+181
+00:20:58,700 --> 00:21:03,820
+ two and that's also different from the set that contains the number two because one is a number and
+
+182
+00:21:03,820 --> 00:21:10,620
+ one is a set containing a thing right so none of these things that are in the set are the set containing
+
+183
+00:21:11,420 --> 00:21:15,900
+ the number two so this proposition is false
+
+184
+00:21:19,180 --> 00:21:24,700
+ however of course if we consider the set that contains the set that contains one the set that
+
+185
+00:21:24,700 --> 00:21:29,980
+ contains two and the set that contains three that's very different from the set that contains one two
+
+186
+00:21:29,980 --> 00:21:35,340
+ and three right it's a set that contains set rather than a set that contains numbers then the set that
+
+187
+00:21:35,980 --> 00:21:42,380
+ contains two of course is contained in the set because you can find it here in the list
+
+188
+00:21:46,780 --> 00:21:54,620
+ so this is true now this next one was the most controversial
+
+189
+00:21:56,300 --> 00:22:05,020
+ almost a 50 50 split is the empty set contained in the empty set so again so yeah i think most of you
+
+190
+00:22:05,020 --> 00:22:13,820
+ said no yeah most of you said no so let's think about it right so this is a thing is it contained in this
+
+191
+00:22:13,820 --> 00:22:21,100
+ list well this lists nothing right so um this thing is not contained in here
+
+192
+00:22:23,020 --> 00:22:28,940
+ because there's nothing in here and this is a thing so the empty set is not showing up on this empty list
+
+193
+00:22:30,140 --> 00:22:36,540
+ so indeed most of you were right this is false the empty set is not contained in the empty set
+
+194
+00:22:39,180 --> 00:22:42,220
+ because the empty set contains nothing in particular doesn't contain the empty set
+
+195
+00:22:44,460 --> 00:22:48,380
+ what about the what about the is the empty set contained in the set that contains the empty set
+
+196
+00:22:49,100 --> 00:22:55,740
+ yes because the empty set is mentioned here in this type of set says i do contain the empty set
+
+197
+00:22:58,300 --> 00:23:05,980
+ so this is true yeah so so this is really really um not difficult just uh requires some getting used to
+
+198
+00:23:05,980 --> 00:23:12,780
+ it's always quite tautological right here's a list of things that contain a thing so it's easy
+
+199
+00:23:16,780 --> 00:23:24,700
+ uh okay next one which of the following sets are equal a b c d and e and i gave you a list of uh answers
+
+200
+00:23:25,420 --> 00:23:28,940
+ only two of which i think were sensible most of which were kind of nonsensical
+
+201
+00:23:29,420 --> 00:23:39,660
+ um and again it's almost a 50 50 split so um let's see um right how how would we approach this well you
+
+202
+00:23:39,660 --> 00:23:47,340
+ kind of sort of look at all of these sets um and uh ask yourself could these possibly be equal so
+
+203
+00:23:47,340 --> 00:23:51,580
+ you could do this for all pairs of sets i'm maybe not going to go through all pairs of sets
+
+204
+00:23:51,580 --> 00:23:57,820
+ because there's a lot some of them are obviously not equal so what for what uh what is for example the
+
+205
+00:23:57,820 --> 00:24:07,100
+ case for a and b um well do they contain the the same elements well a contains one two the set
+
+206
+00:24:07,100 --> 00:24:14,060
+ containing one two and b does not contain this so a and b can't be equal what about a and c well same
+
+207
+00:24:14,060 --> 00:24:20,620
+ thing c does not contain the set that contains one and two what about a and d
+
+208
+00:24:21,580 --> 00:24:28,220
+ well again d does not contain a set containing one and two so they can't be equal what about a and e
+
+209
+00:24:28,700 --> 00:24:35,900
+ aha so here e contains the set that contains two and one but the set that contains two and one is the
+
+210
+00:24:35,900 --> 00:24:41,900
+ same as the set that contains one and two because they have the same elements um a contains the number
+
+211
+00:24:41,900 --> 00:24:48,780
+ one e also contains the number one so everything contained a is contained in e and vice versa so a and e are equal
+
+212
+00:24:51,340 --> 00:24:59,660
+ and i think almost all of you found that and a is not equal to anything else and so e can't be equal
+
+213
+00:24:59,660 --> 00:25:07,740
+ to anything else um now what about b well b for example contains the set that contains the number two
+
+214
+00:25:07,740 --> 00:25:13,180
+ it's easy to see uh none of the other sets contain the set that contains the number two so b is not
+
+215
+00:25:13,180 --> 00:25:20,460
+ equal to anything else what about the set c well we've checked it against a and b we have to check it
+
+216
+00:25:20,460 --> 00:25:27,580
+ against d so c contains the number one and so does d and c contains the set that contains one and does d
+
+217
+00:25:27,580 --> 00:25:32,540
+ contain it well d contains the set that contains one and one but that's the same as the set that contains
+
+218
+00:25:32,540 --> 00:25:39,180
+ one um listing the one multiple times does nothing because we're just saying d contains the number the
+
+219
+00:25:39,180 --> 00:25:47,420
+ set the set that contains one and one is uh the set that contains one and nothing else so these are also
+
+220
+00:25:47,420 --> 00:25:50,620
+ equal so c and d are equal
+
+221
+00:25:55,180 --> 00:25:58,700
+ and with this we've established already because we've already looked at e versus a
+
+222
+00:26:00,220 --> 00:26:04,620
+ that these are the only equalities that hold between these sets
+
+223
+00:26:06,940 --> 00:26:09,340
+ so we have ended up comparing all sets against each other
+
+224
+00:26:12,540 --> 00:26:15,900
+ okay okay any questions about this any of these two
+
+225
+00:26:20,780 --> 00:26:25,180
+ so hopefully just an easy definition nothing complicated
+
+226
+00:26:28,780 --> 00:26:34,220
+ now we've defined equality um there's another useful relation to consider between sets
+
+227
+00:26:35,180 --> 00:26:37,740
+ which is weaker than equality which is the subset relation
+
+228
+00:26:40,060 --> 00:26:43,980
+ we said that two sets are equal if and only if they contain the same elements
+
+229
+00:26:46,780 --> 00:26:55,260
+ now a is a subset of b if and only if every element of a is an element of b and you write a subset b
+
+230
+00:26:57,580 --> 00:27:01,900
+ in this case you also say that b is a superset of a and write a superset a
+
+231
+00:27:04,460 --> 00:27:05,180
+ there's a question
+
+232
+00:27:05,900 --> 00:27:07,340
+ are equal sets subsets of each other
+
+233
+00:27:07,340 --> 00:27:09,980
+ are equal sets subsets of each other yes
+
+234
+00:27:11,100 --> 00:27:14,940
+ um yeah so here's an observation right so
+
+235
+00:27:15,900 --> 00:27:26,540
+ uh a is a subset of b if and only if x being an element of a
+
+236
+00:27:26,540 --> 00:27:31,580
+ implies a implies x is an element of b
+
+237
+00:27:31,580 --> 00:27:43,580
+ so this is logically defining what it means for x for a to be a subset of b
+
+238
+00:27:44,380 --> 00:27:54,860
+ and uh if you look at the slides on equality of sets two sets are equal if and only if uh x in a implies x in b
+
+239
+00:27:54,860 --> 00:27:59,820
+ and well so yeah basically i think the way it was stated is actually
+
+240
+00:28:00,700 --> 00:28:08,380
+ x in a if and only if x in b which is the same as saying x in a implies x in b and x in b implies x in a
+
+241
+00:28:08,380 --> 00:28:11,980
+ so indeed um maybe we can write this here
+
+242
+00:28:15,020 --> 00:28:15,980
+ small observation
+
+243
+00:28:15,980 --> 00:28:16,060
+ small observation
+
+244
+00:28:16,060 --> 00:28:23,740
+ a and b are equal if and only if a is a subset of b
+
+245
+00:28:27,500 --> 00:28:30,700
+ and b is a subset of a
+
+246
+00:28:32,460 --> 00:28:33,020
+ because then
+
+247
+00:28:34,140 --> 00:28:40,380
+ every element of a is an element of b and every element of b is an element of a that is defining set of quality
+
+248
+00:28:40,780 --> 00:28:46,140
+ right
+
+249
+00:28:48,380 --> 00:28:49,340
+ we also define
+
+250
+00:28:50,540 --> 00:28:55,180
+ uh okay the negation of the subset relation like this that's just notation
+
+251
+00:28:56,940 --> 00:28:59,420
+ and we also define proper subset
+
+252
+00:29:00,780 --> 00:29:06,380
+ so a is a proper subset of b if and only if a is a subset but a and b are not equal
+
+253
+00:29:08,940 --> 00:29:11,740
+ um yeah i should mention maybe at this point
+
+254
+00:29:11,740 --> 00:29:14,380
+ um yeah i should mention maybe at this point when we discussed logic i wasn't insisting too much
+
+255
+00:29:14,380 --> 00:29:22,780
+ uh when you look in the literature um you have to be a little bit careful about the notation again
+
+256
+00:29:22,780 --> 00:29:33,260
+ so some authors denote this a subset equal b by what we denote proper subset so this a
+
+257
+00:29:35,740 --> 00:29:40,300
+ subset b is also sometimes used to just mean subset and not proper subset
+
+258
+00:29:40,860 --> 00:29:43,100
+ and those authors also use this notation
+
+259
+00:29:47,260 --> 00:29:49,980
+ the subset equals with the equal sign
+
+260
+00:29:51,180 --> 00:29:56,060
+ and the crossed out that's an alternative notation if you come across that that means this
+
+261
+00:29:57,180 --> 00:29:59,580
+ not to be confused with the whole uh
+
+262
+00:30:00,300 --> 00:30:05,660
+ subset relation being crossed out which means it's not a subset whereas this means it's a proper subset
+
+263
+00:30:06,860 --> 00:30:14,380
+ if that confuses you don't worry about it too much just uh remember that okay notation is not always consistent
+
+264
+00:30:19,340 --> 00:30:23,820
+ i will hopefully manage to stick to this official notation that is now introduced in slides
+
+265
+00:30:27,260 --> 00:30:34,460
+ so for example all of the sets that we have seen as example sets on previous slides the empty set the
+
+266
+00:30:34,460 --> 00:30:42,380
+ booleans the integers the natural numbers the irrational numbers and the real numbers they form
+
+267
+00:30:42,380 --> 00:30:47,900
+ a chain of subsets the empty set is contained in every set because every element of the empty set
+
+268
+00:30:47,900 --> 00:30:52,220
+ is contained in every set because there are no elements in the empty set so it's very easy for
+
+269
+00:30:52,220 --> 00:31:02,220
+ everyone the empty set to have some property um every uh so binary digit zero or one is a natural number
+
+270
+00:31:02,220 --> 00:31:06,940
+ because we do include zero in the natural numbers if you add the negative numbers you get the integers
+
+271
+00:31:07,500 --> 00:31:12,060
+ if you add the fractions you get the rational numbers or rather
+
+272
+00:31:14,380 --> 00:31:19,260
+ the rational number so the integers are a special case of rational numbers where the denominator is one
+
+273
+00:31:19,260 --> 00:31:25,740
+ and of course the rational numbers are contained in the real numbers because every let's say rational number
+
+274
+00:31:25,740 --> 00:31:28,620
+ has a decimal extension
+
+275
+00:31:32,700 --> 00:31:37,820
+ some further examples the set that contains two is contained in the set that contains one two three
+
+276
+00:31:38,540 --> 00:31:42,220
+ because every element here namely the number two is an element here
+
+277
+00:31:42,540 --> 00:31:49,900
+ maybe one it's contained here of course the set that contains the numbers one two and three is not a subset
+
+278
+00:31:49,900 --> 00:31:54,700
+ of the set that contains the set containing one the set containing two and the set containing three
+
+279
+00:31:55,980 --> 00:32:03,980
+ for example because the number one yeah uh the number one is not contained in this list
+
+280
+00:32:05,260 --> 00:32:08,940
+ it is an element of one of the sets in this list but that's not
+
+281
+00:32:09,580 --> 00:32:15,580
+ what we're asking for we're asking is one of these sets equal to the number one which it isn't
+
+282
+00:32:18,060 --> 00:32:26,620
+ and similarly the set containing the set containing one and two is not a subset of the set containing
+
+283
+00:32:27,260 --> 00:32:32,860
+ the set containing one two and three while the set containing one and two is a subset of the set
+
+284
+00:32:32,860 --> 00:32:39,260
+ containing one two and three and it's not equal to any of these sets here in the set containing one and two
+
+285
+00:32:39,260 --> 00:32:44,460
+ is not equal to the set containing one two and three so there's an element of the first set that's not
+
+286
+00:32:45,260 --> 00:32:46,620
+ an element of the second set
+
+287
+00:32:48,780 --> 00:32:51,500
+ right this thing does not show up on this list
+
+288
+00:32:55,340 --> 00:32:56,940
+ is that crystal clear
+
+289
+00:33:00,380 --> 00:33:01,340
+ okay fantastic
+
+290
+00:33:05,580 --> 00:33:05,900
+ um
+
+291
+00:33:08,620 --> 00:33:08,860
+ then
+
+292
+00:33:11,100 --> 00:33:16,780
+ let's see what do we yeah let's let's at least introduce this before we have a break
+
+293
+00:33:16,780 --> 00:33:23,340
+ um so sometimes when you want to build intuition about
+
+294
+00:33:24,860 --> 00:33:31,100
+ finite or infinite sets and their relation it's useful to depict them graphically as venn diagrams
+
+295
+00:33:34,300 --> 00:33:38,380
+ so if you have a concrete finite universe of discourse
+
+296
+00:33:39,420 --> 00:33:45,980
+ which is some um which is some set in which all the sets you're going to talk about are going to live in
+
+297
+00:33:46,780 --> 00:33:53,900
+ then you can graphically represent sets such as in this example the set containing one two three
+
+298
+00:33:53,900 --> 00:34:01,580
+ four and five um by well listing all sets all elements of the universe of discourse and
+
+299
+00:34:02,460 --> 00:34:09,260
+ putting a circle around all of the points all of the elements that are in this case containing the set x
+
+300
+00:34:10,460 --> 00:34:11,100
+ and somehow
+
+301
+00:34:12,140 --> 00:34:13,580
+ labeling the circle with x
+
+302
+00:34:15,420 --> 00:34:17,740
+ similarly for something like two three four
+
+303
+00:34:20,220 --> 00:34:25,820
+ calling it y we put a circle around the elements that are at y and we put
+
+304
+00:34:28,140 --> 00:34:36,620
+ a label on that circle similarly here for the set z that contains three four five and six we put a
+
+305
+00:34:36,620 --> 00:34:38,780
+ circle around these and label it with z
+
+306
+00:34:41,580 --> 00:34:50,540
+ with these um you can easily see relations between these sets just visually so for example the circle
+
+307
+00:34:50,540 --> 00:34:57,100
+ enclosing two three and four is contained in the circle enclosing one two three four and five so you
+
+308
+00:34:57,100 --> 00:35:02,940
+ can see that there's a subset relation we can also see that this is strict because there's some point that
+
+309
+00:35:02,940 --> 00:35:08,780
+ is enclosed by uh x that's not enclosed by y and so on yeah so this can be useful
+
+310
+00:35:11,420 --> 00:35:11,660
+ um
+
+311
+00:35:13,500 --> 00:35:21,260
+ it's also useful to convince yourself of some elementary properties of the subset relation that are nonetheless
+
+312
+00:35:21,260 --> 00:35:26,860
+ important as i mentioned any set contains the empty set
+
+313
+00:35:28,540 --> 00:35:31,500
+ because every member of the empty set is a member of any set
+
+314
+00:35:34,220 --> 00:35:39,420
+ and of course if you're working in some universe of discourse then by definition everything is in that
+
+315
+00:35:40,940 --> 00:35:42,140
+ and the subset relation
+
+316
+00:35:44,380 --> 00:35:47,740
+ has some useful properties
+
+317
+00:35:48,780 --> 00:35:51,580
+ it's reflexive every set is contained itself
+
+318
+00:35:52,300 --> 00:35:59,500
+ because every member of a is a member of a you can also if you like visualize that graphically we've already mentioned
+
+319
+00:36:00,460 --> 00:36:02,540
+ uh that was a question earlier
+
+320
+00:36:03,260 --> 00:36:05,900
+ right a property called anti-symmetry
+
+321
+00:36:06,860 --> 00:36:09,900
+ if a is in b and b is in a then a equals b
+
+322
+00:36:10,460 --> 00:36:11,180
+ and in fact
+
+323
+00:36:11,900 --> 00:36:17,180
+ i also mentioned the converse is also true well that follows from reflexivity
+
+324
+00:36:21,260 --> 00:36:25,740
+ if you want to convince yourself graphically of this i guess you could you know draw some kind of circle
+
+325
+00:36:25,740 --> 00:36:26,780
+ and say hold on
+
+326
+00:36:31,580 --> 00:36:32,460
+ if this is a
+
+327
+00:36:34,380 --> 00:36:36,780
+ and it's contained in b
+
+328
+00:36:42,460 --> 00:36:43,980
+ but b is contained in a
+
+329
+00:36:45,820 --> 00:36:46,220
+ right
+
+330
+00:36:48,940 --> 00:36:55,900
+ oh then this picture must be a bit inaccurate because the small circle is equal to the large circle
+
+331
+00:36:55,900 --> 00:36:59,980
+ the only way that this can happen is that actually all of these circles are equal
+
+332
+00:37:01,980 --> 00:37:03,260
+ i cannot omit anything
+
+333
+00:37:05,740 --> 00:37:11,260
+ from b to make a i cannot omit anything from a to make b
+
+334
+00:37:13,100 --> 00:37:16,380
+ maybe something that's graphically more convincing is transitivity
+
+335
+00:37:16,940 --> 00:37:23,100
+ which also is easy to see from just the logic if a is contained in b and b is contained in c and a
+
+336
+00:37:23,100 --> 00:37:27,740
+ is contained in c so maybe i'll draw a picture for this if you have a
+
+337
+00:37:28,700 --> 00:37:33,740
+ which is contained in b and somehow everything in a must be in b
+
+338
+00:37:40,780 --> 00:37:47,340
+ and if b is contained in c then somehow everything in b must be contained in c so we put the circle for c
+
+339
+00:37:48,700 --> 00:37:54,380
+ outside the circle for b and then of course there's immediately obvious that a must be contained in c
+
+340
+00:38:01,340 --> 00:38:07,420
+ so this is a relation with a reasonably rich structure we're going to study such relations in more detail maybe later
+
+341
+00:38:09,980 --> 00:38:10,300
+ um
+
+342
+00:38:12,940 --> 00:38:14,860
+ yeah let's do the next thing uh
+
+343
+00:38:15,500 --> 00:38:21,900
+ after the break so let's have a 10 minute break now and we'll be back here at 12 sharp
+
+344
+00:38:24,700 --> 00:38:28,940
+ so one useful thing you can do with these venn diagrams is
+
+345
+00:38:31,020 --> 00:38:33,580
+ kind of intuitively convince yourself the
+
+346
+00:38:35,020 --> 00:38:37,820
+ validity or invalidity of a deduction
+
+347
+00:38:39,020 --> 00:38:41,740
+ the kinds of deductions that involve well
+
+348
+00:38:42,620 --> 00:38:44,380
+ predicates such as sum and all
+
+349
+00:38:46,300 --> 00:38:50,060
+ we'll talk about the sort of formal side of
+
+350
+00:38:51,180 --> 00:38:54,780
+ defining what these deductions mean and when they're valid or invalid
+
+351
+00:38:55,340 --> 00:38:57,740
+ in about two weeks time when we do predicate logic
+
+352
+00:38:59,020 --> 00:39:05,180
+ but in the first week's quiz some of you struggled with these types of arguments so here's a good
+
+353
+00:39:05,180 --> 00:39:11,740
+ not entirely formal but very useful heuristic for convincing yourselves whether such an argument is valid or invalid
+
+354
+00:39:13,660 --> 00:39:16,540
+ i think this was one of the first deductions on the first slides
+
+355
+00:39:18,060 --> 00:39:20,300
+ it says some animals are mammals
+
+356
+00:39:21,020 --> 00:39:22,220
+ all mammals lay eggs
+
+357
+00:39:22,940 --> 00:39:25,020
+ therefore some animals lay eggs
+
+358
+00:39:26,620 --> 00:39:31,100
+ and again we're asking is this a valid or invalid deduction so does the conclusion
+
+359
+00:39:31,100 --> 00:39:33,020
+ necessarily follow from the premises
+
+360
+00:39:33,980 --> 00:39:36,060
+ and here we can see this is a valid deduction
+
+361
+00:39:37,500 --> 00:39:49,260
+ if we think about how these premises induce constraints on the sets that we're reasoning about
+
+362
+00:39:49,260 --> 00:39:53,980
+ so we're reasoning about the sets of egg layers the sets of mammals and the set of animals
+
+363
+00:39:54,940 --> 00:39:58,220
+ and by saying some animals are mammals
+
+364
+00:40:01,340 --> 00:40:05,260
+ yeah okay maybe i'm not going to draw the picture another picture live but
+
+365
+00:40:06,060 --> 00:40:11,580
+ this means that if you have the set of mammals and the set of animals they must have some point in common
+
+366
+00:40:13,100 --> 00:40:20,460
+ right so if we forget about the egg layers then when we say all mammals lay eggs this means that
+
+367
+00:40:20,460 --> 00:40:24,860
+ that the mammals are contained in the egg layers so maybe there's a circle for the mammals be contained
+
+368
+00:40:24,860 --> 00:40:30,060
+ in the circle of the egg layers in particular this one point must be an egg layer
+
+369
+00:40:31,660 --> 00:40:36,780
+ and so we conclude some animals lay eggs which means that there is an animal which is an egg layer
+
+370
+00:40:37,340 --> 00:40:43,660
+ this conclusion is true because this one element that animals and mammals have in common must be an egg layer
+
+371
+00:40:43,660 --> 00:40:53,340
+ right there's a nice visual way of seeing this we also saw an example of of an invalid deduction
+
+372
+00:40:55,500 --> 00:41:02,460
+ some animals are mammals some mammals lay eggs therefore some animals lay eggs
+
+373
+00:41:03,340 --> 00:41:09,740
+ we said this is invalid the conclusion does not necessarily follow from the premises and here's a
+
+374
+00:41:09,740 --> 00:41:15,500
+ way that you can visualize a counter example to this a world which satisfies the premises
+
+375
+00:41:16,140 --> 00:41:21,980
+ but does not satisfy the conclusion so from what we know from the premises the first premise is that
+
+376
+00:41:21,980 --> 00:41:28,540
+ some animals are mammals just like above what we get from this is that animals and mammals must share
+
+377
+00:41:29,260 --> 00:41:34,300
+ one member there must at least be one animal which is also a mammal
+
+378
+00:41:37,260 --> 00:41:40,060
+ and then we get some mammals lay eggs
+
+379
+00:41:42,540 --> 00:41:48,140
+ which means that the set of mammals and the set of egg layers must share a common point there must
+
+380
+00:41:48,140 --> 00:41:54,860
+ be at least one mammal that's also an egg layer but and there's many ways in which this could happen
+
+381
+00:41:54,860 --> 00:42:00,540
+ but this is one particular way which this could happen which is consistent with the
+
+382
+00:42:03,180 --> 00:42:12,220
+ premises that the egg layer is a mammal that does not belong to the set of animals right we're only saying
+
+383
+00:42:12,220 --> 00:42:17,420
+ animals and mammals have a common point mammals and egg layers have a common point where there's
+
+384
+00:42:17,420 --> 00:42:23,500
+ nothing that says that these points should be the same or in any way related so they may well be different
+
+385
+00:42:23,500 --> 00:42:30,060
+ points and in particular the second point may not belong to the animals so the conclusion some animals lay eggs
+
+386
+00:42:30,060 --> 00:42:37,020
+ is false because in this picture the animals and the egg layers don't intersect but the picture satisfies the premises
+
+387
+00:42:41,340 --> 00:42:43,340
+ okay does that make sense
+
+388
+00:42:46,060 --> 00:42:46,700
+ any questions
+
+389
+00:42:49,820 --> 00:42:55,820
+ okay so then let's practice this a little bit here are two deductions
+
+390
+00:42:57,660 --> 00:43:04,780
+ the first one is all babies are illogical nobody is despised who can manage a crocodile and illogical
+
+391
+00:43:04,780 --> 00:43:07,980
+ persons are despised therefore let me write it out
+
+392
+00:43:13,180 --> 00:43:17,900
+ therefore no baby can manage a crocodile
+
+393
+00:43:21,980 --> 00:43:29,820
+ there's a second deduction all oceans are full of water no ponds are oceans therefore no ponds are full of water
+
+394
+00:43:31,820 --> 00:43:40,140
+ so what i'd like you to do is draw venn diagrams to illustrate either the validity or the invalidity of
+
+395
+00:43:40,140 --> 00:43:50,860
+ the deduction then scan that link under the qr code and just tell me whether the deductions are valid or invalid
+
+396
+00:43:56,300 --> 00:44:08,140
+ i can't easily i can't easily submit let you submit your venn diagrams but please try to draw them that's kind of the point of the exercise
+
+397
+00:44:08,140 --> 00:44:36,300
+ okay so let's compare hopefully this was again kind of an easy exercise um yeah let me nonetheless maybe uh
+
+398
+00:44:36,300 --> 00:44:48,140
+ uh just somehow for once construct this properly so uh the first one was we are uh looking at the deduction
+
+399
+00:44:48,140 --> 00:44:54,780
+ all babies are illogical nobody is despised who can manage a crocodile illogical persons are despised
+
+400
+00:44:54,780 --> 00:45:01,020
+ therefore no baby can manage a crocodile so let me first write this down all babies are
+
+401
+00:45:01,740 --> 00:45:06,860
+ illogical illogical nobody nobody who is despised
+
+402
+00:45:08,540 --> 00:45:11,660
+ can manage a crocodile
+
+403
+00:45:14,220 --> 00:45:17,820
+ illogical persons are despised
+
+404
+00:45:23,020 --> 00:45:30,700
+ therefore no baby can manage a crocodile so no baby can manage a crocodile so the way you would model
+
+405
+00:45:30,700 --> 00:45:35,500
+ this using sets of course is very similar to how you would model this using atomic propositions
+
+406
+00:45:35,500 --> 00:45:40,300
+ i did not go over this in detail when we discussed the examples but i hope i hope it's kind of clear right
+
+407
+00:45:40,300 --> 00:45:43,500
+ we're talking about that we're talking about all right we're talking about babies we're talking about
+
+408
+00:45:43,500 --> 00:45:49,500
+ illogical persons and we're talking about maybe let me color code them differently
+
+409
+00:45:55,100 --> 00:45:57,420
+ we're talking about despised people
+
+410
+00:46:02,060 --> 00:46:08,140
+ maybe let me if i highlight it everywhere right and we're talking about those who can manage a crocodile
+
+411
+00:46:13,820 --> 00:46:19,100
+ and so you know formally you would introduce some sets such as the set b
+
+412
+00:46:20,060 --> 00:46:24,060
+ of babies so it's the set of all x such that x is a baby
+
+413
+00:46:26,300 --> 00:46:31,580
+ the set of illogical people the set of all x such that x is an illogical person
+
+414
+00:46:34,060 --> 00:46:39,660
+ the set of despised people the set of all x such that x is a despised person
+
+415
+00:46:42,380 --> 00:46:54,220
+ and the set m of people who can manage a crocodile and then the premises would give us constraints
+
+416
+00:46:54,220 --> 00:46:59,340
+ that these sets must satisfy and we want to know whether under these constraints the premise
+
+417
+00:46:59,340 --> 00:47:06,860
+ that the conclusion is necessarily true so all babies being illogical of course is a subset relation
+
+418
+00:47:06,860 --> 00:47:15,420
+ if you're a baby then you're illogical so we could write this formally as b is a subset of i
+
+419
+00:47:17,820 --> 00:47:22,540
+ or we can represent geographically by somehow drawing a circle for b
+
+420
+00:47:24,860 --> 00:47:27,580
+ and then noting that this must be contained
+
+421
+00:47:29,820 --> 00:47:31,580
+ in a representation of i
+
+422
+00:47:34,140 --> 00:47:41,820
+ so that's the first one nobody who is despised can manage a crocodile so that's a maybe complicated
+
+423
+00:47:41,820 --> 00:47:49,260
+ way of saying that if you can manage a crocodile then you cannot be despised so
+
+424
+00:47:54,140 --> 00:48:02,700
+ this means that okay i think we haven't introduced the set notation for this so i won't say it so it
+
+425
+00:48:02,700 --> 00:48:10,860
+ means that if you are if you are despised so there's some set of despised people then you cannot manage
+
+426
+00:48:10,860 --> 00:48:19,020
+ a crocodile so there's the set of people who can manage a crocodile and the constraint on those two is
+
+427
+00:48:19,020 --> 00:48:27,020
+ that this set down here cannot be intersecting the set up here right so they have to be different they
+
+428
+00:48:27,020 --> 00:48:27,580
+ they cannot touch
+
+429
+00:48:29,580 --> 00:48:34,540
+ we have illogical persons are despised so this tells us something about the relation of i and d
+
+430
+00:48:34,540 --> 00:48:39,900
+ okay this i can again write in maybe more formal notation so i is a subset
+
+431
+00:48:41,740 --> 00:48:42,060
+ of d
+
+432
+00:48:48,940 --> 00:48:55,020
+ which graphically means that okay previously we drew d separately from i but actually d must be
+
+433
+00:48:55,020 --> 00:49:02,620
+ a superset of i
+
+434
+00:49:04,060 --> 00:49:07,500
+ and then again we have our constraint that m is not allowed to touch the d
+
+435
+00:49:11,260 --> 00:49:16,700
+ and we conclude from this that no baby can manage a crocodile which means that
+
+436
+00:49:17,180 --> 00:49:24,700
+ um if you're a baby you shouldn't have an intersection with what should be contained in m and that is clear
+
+437
+00:49:24,700 --> 00:49:30,620
+ because oh uh the m can't even intersect the d and the b is inside the d so
+
+438
+00:49:32,700 --> 00:49:40,700
+ um and d cannot overlap okay so hopefully uh so okay the conclusion this would be this is a valid argument
+
+439
+00:49:44,140 --> 00:49:47,740
+ it's a valid argument and we see this by staring at this picture
+
+440
+00:49:50,220 --> 00:49:58,300
+ okay okay okay any questions about this i mean okay i i went through this in quite excessive detail
+
+441
+00:49:59,260 --> 00:50:02,140
+ um but let's do the second one which
+
+442
+00:50:04,060 --> 00:50:11,100
+ was uh let me remind myself all oceans are full of water no ponds are oceans therefore no ponds are full of
+
+443
+00:50:11,100 --> 00:50:15,900
+ water okay so all oceans
+
+444
+00:50:16,700 --> 00:50:24,940
+ are full of water no ponds are oceans therefore
+
+445
+00:50:24,940 --> 00:50:39,740
+ no ponds are full of water this sounds a little bit dodgy um but let's see okay i won't maybe go into
+
+446
+00:50:39,740 --> 00:50:45,660
+ such excessive detail we could have the set of oceans yeah so let me write it anyway so x is an ocean
+
+447
+00:50:46,540 --> 00:50:52,300
+ we can have the set of ponds which is the set of all x such that x is a pond
+
+448
+00:50:53,820 --> 00:50:57,100
+ and we have the set of all things that are full of water
+
+449
+00:50:57,820 --> 00:51:03,260
+ so let's call it maybe w this is the set of all x such that x is full of water
+
+450
+00:51:05,820 --> 00:51:07,980
+ and we learn about some relations between them
+
+451
+00:51:08,860 --> 00:51:11,660
+ namely if you're an ocean then you're full of water so
+
+452
+00:51:13,020 --> 00:51:20,140
+ graphically we could say this is everything in o everything here is contained in w
+
+453
+00:51:23,420 --> 00:51:28,460
+ and then the second thing we're saying is no ponds are oceans so if we have everything in p
+
+454
+00:51:30,860 --> 00:51:39,420
+ then the constraint is that it's not allowed to overlap with o right because then we'd have a pond
+
+455
+00:51:39,420 --> 00:51:46,940
+ that would be an ocean so again we need to draw p somehow disjoint from o but there's no constraint
+
+456
+00:51:46,940 --> 00:51:57,180
+ that tells us that p can't be intersecting w so there could be a common element here between p and w
+
+457
+00:51:57,180 --> 00:52:03,420
+ maybe p could be a subset of w everything all of that would be allowed but here would be a world
+
+458
+00:52:04,940 --> 00:52:12,220
+ that is consistent with the premises but inconsistent with the conclusion
+
+459
+00:52:13,020 --> 00:52:17,740
+ yeah the conclusion is no ponds are full of water which means that ponds and things that are full of
+
+460
+00:52:17,740 --> 00:52:24,860
+ water must not intersect here there could be a world that satisfies the premises no pond is an ocean some
+
+461
+00:52:24,860 --> 00:52:31,340
+ ponds are full of water some aren't but there is a pond that's full of water so it's not the case that no ponds are full of water
+
+462
+00:52:31,340 --> 00:52:40,940
+ so of course this is an invalid deduction because we can construct worlds that satisfy the premises and violate the conclusion
+
+463
+00:52:43,340 --> 00:52:48,860
+ okay hopefully also very straightforward but any questions about this
+
+464
+00:52:52,060 --> 00:53:01,500
+ okay so hopefully again everything very easy now the final thing i want to introduce for sets are a number
+
+465
+00:53:01,500 --> 00:53:11,180
+ of useful operations on sets that you can use to build new sets from old ones so the first one is set union
+
+466
+00:53:12,460 --> 00:53:19,820
+ when you have two sets a and b you can define the union to be the set of all things that are in a
+
+467
+00:53:19,820 --> 00:53:24,700
+ together with the set of all things that are in b or more formally a union b is the set of all x
+
+468
+00:53:24,700 --> 00:53:32,540
+ so x is in a or x is in b maybe even more formally you could say it's well this is the logical
+
+469
+00:53:34,140 --> 00:53:40,460
+ input of all so x is in a or x is in b if x is in both a and b it's also in the union
+
+470
+00:53:43,100 --> 00:53:48,060
+ so here's a large number of examples i'll maybe go through one of them okay you can see the graphic
+
+471
+00:53:48,060 --> 00:53:52,380
+ depiction so everything in a is in the union everything in b is in the union everything that's
+
+472
+00:53:52,380 --> 00:53:59,580
+ both in a and b is also in the union nothing else is in the union so for example if a is the set one
+
+473
+00:53:59,580 --> 00:54:06,620
+ two three four five and b is the set two four six eight then a union b simply contains
+
+474
+00:54:07,740 --> 00:54:15,020
+ all of the things that are in a and it contains maybe let me color code this a little bit right
+
+475
+00:54:17,100 --> 00:54:22,380
+ not that it's terribly important but and it contains all of the things that are in b so it contains the
+
+476
+00:54:22,380 --> 00:54:29,580
+ six and the eight it also contains the two and the four because they're in b but it also contains them
+
+477
+00:54:29,580 --> 00:54:37,660
+ because they're already in a so a union b is just everything in a plus everything in b hopefully very
+
+478
+00:54:37,660 --> 00:54:44,460
+ straightforward just remember this is an inclusive or so everything that's both in a and b is also in the union
+
+479
+00:54:48,700 --> 00:54:55,900
+ set intersection is the same thing just with the m so the intersection of two things denoted by this cap
+
+480
+00:54:57,580 --> 00:55:04,220
+ is the set of all x that are both in a and in b so graphically if you have a and b you're in the
+
+481
+00:55:04,220 --> 00:55:06,460
+ intersection if and only if you're containing both
+
+482
+00:55:08,620 --> 00:55:17,260
+ so with this previous example where a is one two three four five and b is two four six eight
+
+483
+00:55:18,700 --> 00:55:27,340
+ the intersection would contain everything that you find in both sets so the way you could compute it
+
+484
+00:55:27,340 --> 00:55:35,020
+ is by say starting from a and asking for every element is this also contained in b right so the number one
+
+485
+00:55:35,020 --> 00:55:40,620
+ is contained in a but not in b so it's not part of the intersection the number two is contained in both
+
+486
+00:55:40,620 --> 00:55:48,940
+ so the number two is part of the intersection okay there we are number two is part of the intersection
+
+487
+00:55:49,740 --> 00:55:57,260
+ three is contained in a but not in b four is contained in a and contained in b so it's in the intersection
+
+488
+00:55:57,900 --> 00:56:02,220
+ five is contained in a but not in b so it's not in the intersection right so you just take everything
+
+489
+00:56:02,220 --> 00:56:08,540
+ that's in both sets hopefully also a very straightforward concept
+
+490
+00:56:16,060 --> 00:56:24,300
+ now with the help of these operations you can do a little bit of counting that is sometimes useful
+
+491
+00:56:24,940 --> 00:56:30,620
+ called the inclusion exclusion principle there's going to be one or two problems where you make use of this
+
+492
+00:56:30,620 --> 00:56:37,020
+ to count things so if you have finite sets a and b then the cardinality of the union
+
+493
+00:56:37,020 --> 00:56:41,260
+ is the sum of the cardinalities of the sets minus the cardinality of the intersection
+
+494
+00:56:41,980 --> 00:56:46,220
+ so what this means is if you have two collections of things and you want to count how many things
+
+495
+00:56:46,220 --> 00:56:51,900
+ you have in total and you know um how many things you have in a and how many things you have in b
+
+496
+00:56:51,900 --> 00:56:58,460
+ and how many things you have in intersection right well you count so to count how much how many elements on a union b
+
+497
+00:56:58,460 --> 00:57:06,460
+ you count everything in a you add everything in b but now everything that's in a and b you've counted twice
+
+498
+00:57:07,980 --> 00:57:14,860
+ so you need to subtract it once all right subtract the intersection once then you've counted exactly
+
+499
+00:57:14,860 --> 00:57:28,940
+ you know three sets you know three sets and four sets and n sets you get a similar
+
+500
+00:57:28,940 --> 00:57:35,340
+ inclusion exclusion principle we think about okay you add up the cardinalities of all the sets but then
+
+501
+00:57:35,340 --> 00:57:39,980
+ some of the intersection you may have counted twice maybe some of the intersections you've counted more times
+
+502
+00:57:39,980 --> 00:57:44,460
+ um and you can get nice little formulas like this
+
+503
+00:57:47,740 --> 00:57:51,100
+ any questions about this hopefully very easy
+
+504
+00:57:53,340 --> 00:57:53,660
+ okay
+
+505
+00:57:56,620 --> 00:58:02,140
+ another operation that's useful is set difference so set difference is
+
+506
+00:58:03,500 --> 00:58:09,660
+ a minus b is the set of all x that are in a and not in b
+
+507
+00:58:11,580 --> 00:58:16,780
+ so you take everything in a and kick everything out that's in b so in the picture
+
+508
+00:58:18,700 --> 00:58:23,260
+ in order to be a part of the difference you must be in a but if you're also in b then you're not
+
+509
+00:58:24,220 --> 00:58:31,420
+ right so with the with the intersection you said you also must be in b but with the difference we say
+
+510
+00:58:32,060 --> 00:58:33,980
+ you must be in a and you must not be in b
+
+511
+00:58:36,300 --> 00:58:45,260
+ so for example if a is our set one two three four five and b is our set two four six eight we can
+
+512
+00:58:45,260 --> 00:58:52,220
+ calculate a minus b very similarly to the intersection now we just have to take those elements of a that are not in b
+
+513
+00:58:52,220 --> 00:59:01,020
+ so for example the number one is in a but it's not in b so it gets put into the difference
+
+514
+00:59:02,940 --> 00:59:09,980
+ so that's fine the number two is in a but it's also in b so it gets kicked out of the difference
+
+515
+00:59:10,700 --> 00:59:15,580
+ the number three is in a it's not in b so we can put it into the difference
+
+516
+00:59:17,580 --> 00:59:23,580
+ the number five is sorry the number four is in a but it's also in b so it does not get put in difference
+
+517
+00:59:24,380 --> 00:59:28,460
+ the number five is in a it's not in b so that's the final thing we put in difference
+
+518
+00:59:31,260 --> 00:59:42,060
+ so this is exactly uh what we uh the thing that a that we didn't put in the intersection of course we put in the difference
+
+519
+00:59:47,180 --> 00:59:54,060
+ okay finally very often when we discuss sets we think of them as subsets of a larger set
+
+520
+00:59:54,060 --> 01:00:02,700
+ the larger set um maybe in some context called the universe of discourse in this case the uh set difference
+
+521
+01:00:06,540 --> 01:00:13,580
+ which we've already seen just on the last slide between the big universe of discourse and our sets
+
+522
+01:00:13,580 --> 01:00:19,020
+ that we're interested in that we're looking at um gets a special name namely the complement
+
+523
+01:00:19,740 --> 01:00:26,540
+ so uh the complement is all of the things that are not in the set i would normally not define it as
+
+524
+01:00:26,540 --> 01:00:32,540
+ it's written here um so we think of let me actually let me actually say okay i don't i don't i don't like
+
+525
+01:00:32,540 --> 01:00:39,420
+ this this is not how you usually uh define it so typically this is only something you define when
+
+526
+01:00:39,420 --> 01:00:44,540
+ you have a universe of discourse you start from the assumption that a is in u
+
+527
+01:00:48,540 --> 01:00:52,540
+ okay because okay we're introducing this in notation later and then this this notation is fine so
+
+528
+01:00:53,580 --> 01:01:02,060
+ with the constraint that a is in u uh no it's not fine um so this is not fine then uh
+
+529
+01:01:03,260 --> 01:01:10,780
+ the complement of a is all the x okay let me write it this way it's such x is in u um and x is not in a
+
+530
+01:01:15,660 --> 01:01:20,220
+ so we usually only want to take the complement if a belongs to some sets u that we already know
+
+531
+01:01:22,940 --> 01:01:27,020
+ yeah because otherwise you might be in trouble if you define it naively all things that are not in a
+
+532
+01:01:27,020 --> 01:01:33,500
+ a would be a bit weird right so uh if if you take the set of if you take the prime numbers the natural
+
+533
+01:01:33,500 --> 01:01:37,740
+ numbers and you take the complement of the prime numbers with this definition then everything that's
+
+534
+01:01:37,740 --> 01:01:44,140
+ not a prime number would include uh the nephews of donald buck and all zebras and uh all managers of
+
+535
+01:01:44,140 --> 01:01:50,940
+ crocodiles and so on that okay that was just a tangent so the notation for this is a bar
+
+536
+01:01:51,660 --> 01:01:56,780
+ um sometimes this is also used for logic mitigation this bar so you may be familiar with this
+
+537
+01:01:57,580 --> 01:02:03,980
+ pictorially okay it's everything in u that's not an a um and it's exactly the same as the set
+
+538
+01:02:03,980 --> 01:02:09,420
+ difference it's just we take the set difference between a and some fixed universe of discourse
+
+539
+01:02:11,980 --> 01:02:14,460
+ so it's just another notation for a special set difference
+
+540
+01:02:17,100 --> 01:02:25,180
+ okay um so this will be the last exercise for today let's practice using these operations a little bit
+
+541
+01:02:27,180 --> 01:02:32,300
+ so i give you a universe of discourse which is the numbers between one and ten inclusive
+
+542
+01:02:32,940 --> 01:02:39,420
+ and three sets and i'd like you to compute all of these operations on these sets
+
+543
+01:02:41,660 --> 01:02:49,980
+ and i think it's useful uh when you want to compute these operations to start with a venn diagram for
+
+544
+01:02:49,980 --> 01:02:55,900
+ these sets and you can very easily see uh what the results of these operations are going to be
+
+545
+01:02:59,820 --> 01:03:03,020
+ so yeah i'll give you a few minutes for that and then we'll compare
+
+546
+01:03:08,940 --> 01:03:15,900
+ okay maybe let me now go over this um from looking at your answers i think most of you got most of it
+
+547
+01:03:15,900 --> 01:03:22,460
+ right uh maybe up to a few small mistakes and maybe up to a little bit of confusion so that um
+
+548
+01:03:22,460 --> 01:03:30,060
+ i don't think i have any specific remarks just let me maybe go over this um maybe one general remark
+
+549
+01:03:30,060 --> 01:03:35,340
+ right when you're when you're given a problem like this there's obviously many many ways of going about
+
+550
+01:03:35,340 --> 01:03:43,500
+ it uh it might be useful to uh just look at the sets and uh think about intuitively what they mean
+
+551
+01:03:43,500 --> 01:03:49,180
+ what is the predicate that defines them um that might help you get the answer right right so a is
+
+552
+01:03:49,180 --> 01:03:59,340
+ obviously somehow uh the set of odd numbers in u so that's um an easy predicate that you can check
+
+553
+01:03:59,340 --> 01:04:08,460
+ uh a number is an a if you know if it's a new and it's odd so that's useful b is somehow well the numbers in u
+
+554
+01:04:10,140 --> 01:04:10,700
+ between
+
+555
+01:04:13,500 --> 01:04:29,180
+ three and five and five inclusive and you between five and nine inclusive so
+
+556
+01:04:30,860 --> 01:04:36,220
+ noticing these predicates i think it would be very easy just from elementary logic to compute these intersections
+
+557
+01:04:36,940 --> 01:04:42,540
+ but as i've kind of advertised uh you can also do it a bit more visually if you like
+
+558
+01:04:43,180 --> 01:04:47,740
+ obviously you don't have to by first drawing a venn diagram of all of these sets
+
+559
+01:04:50,300 --> 01:04:54,780
+ so for the venn diagram we would first draw everything in the universe of discourse which in
+
+560
+01:04:54,780 --> 01:05:05,020
+ this case is one two three four five okay that will not work out with the space so let's do it maybe this way
+
+561
+01:05:07,420 --> 01:05:15,180
+ six seven eight nine ten maybe add a little bit more space everywhere
+
+562
+01:05:19,340 --> 01:05:25,420
+ so this is our entire universe of discourse and then we can just draw in those two three sets so the easy
+
+563
+01:05:25,420 --> 01:05:33,180
+ sets to draw are b and c we could put an ellipse containing the number okay maybe i'll color code this
+
+564
+01:05:33,180 --> 01:05:37,820
+ somehow containing the numbers three four and five this would be set b
+
+565
+01:05:41,180 --> 01:05:45,900
+ we could have another one containing the numbers from five to nine
+
+566
+01:05:52,940 --> 01:05:53,980
+ that would be set c
+
+567
+01:05:57,180 --> 01:06:01,820
+ and artistically more challenging is the set of odd numbers a
+
+568
+01:06:03,580 --> 01:06:09,500
+ for which okay i'll draw it piecewise linear because if i don't draw it as a piecewise linear thing
+
+569
+01:06:09,500 --> 01:06:14,540
+ it will look horrible
+
+570
+01:06:20,700 --> 01:06:27,180
+ so this would be my visualization of the set a maybe yours looks yours looks a lot nicer
+
+571
+01:06:33,420 --> 01:06:44,460
+ and then uh we can just read off uh everything from this venn diagram so if we want to know what is a
+
+572
+01:06:44,460 --> 01:06:50,300
+ intersects b and i think the the vast majority of you got that one right well we take everything in a
+
+573
+01:06:50,300 --> 01:06:59,100
+ so everything in this pink set and everything that's also in b so in this case uh it's three and five
+
+574
+01:07:00,860 --> 01:07:04,860
+ so a cap b is just three let me
+
+575
+01:07:07,020 --> 01:07:09,660
+ the set containing the numbers three and five
+
+576
+01:07:13,020 --> 01:07:15,900
+ if we then take the union of this okay uh so
+
+577
+01:07:16,700 --> 01:07:21,020
+ this is a cap b if we take the union of this with c we're adding everything
+
+578
+01:07:21,980 --> 01:07:26,300
+ in this blue circle so we're adding six seven eight and nine
+
+579
+01:07:32,940 --> 01:07:36,940
+ so it's three five six seven eight nine
+
+580
+01:07:45,820 --> 01:07:49,260
+ maybe i'll get in trouble with my picture now i'll move this here
+
+581
+01:07:51,180 --> 01:07:54,140
+ so move this here somehow will that work well
+
+582
+01:07:57,020 --> 01:08:02,060
+ with the wonders of technology we can maybe make it work hopefully that's still readable
+
+583
+01:08:03,580 --> 01:08:11,340
+ now okay we have a cap b union c but what is a intersects b union c
+
+584
+01:08:14,060 --> 01:08:21,580
+ which is the third question can i ever get rid of this orange that's the real question not easily not
+
+585
+01:08:21,580 --> 01:08:25,100
+ easily let me make this a bit bigger again
+
+586
+01:08:30,140 --> 01:08:39,820
+ so i can manage to delete this with my sausage fingers
+
+587
+01:08:41,820 --> 01:08:47,980
+ so if we want to calculate a intersect b union c we first compute b union c that's very easy
+
+588
+01:08:48,620 --> 01:08:54,380
+ it's just everything between three and nine and then we just pick out everything that's in a so we pick
+
+589
+01:08:54,380 --> 01:09:01,260
+ out the odd numbers or in other words we pick out these things here yeah and so we can see it's three
+
+590
+01:09:01,260 --> 01:09:05,180
+ five seven and nine let me write it here
+
+591
+01:09:07,580 --> 01:09:12,460
+ three five seven and nine that just about works
+
+592
+01:09:16,380 --> 01:09:19,500
+ now if we want to calculate a union b without c
+
+593
+01:09:20,140 --> 01:09:25,580
+ we probably calculate first a union b so let me try again to delete all of the stuff that i put here
+
+594
+01:09:26,540 --> 01:09:34,140
+ not all of the stuff
+
+595
+01:09:39,340 --> 01:09:45,100
+ so we first calculate a union b is it's okay it's quite clear what this is this is all of the things in
+
+596
+01:09:45,100 --> 01:09:47,740
+ the pink sets so the odd numbers together with the number four
+
+597
+01:09:50,780 --> 01:09:52,620
+ okay let me highlight it anyway
+
+598
+01:09:56,940 --> 01:10:01,180
+ and then we kick out everything that's in c so everything that's bigger than five
+
+599
+01:10:02,780 --> 01:10:10,540
+ so the nine the seven and the five that are in c they get kicked out so we end up with one three and four
+
+600
+01:10:10,540 --> 01:10:32,300
+ and finally a union b complement intersects c so you could do this step by step you first
+
+601
+01:10:33,340 --> 01:10:40,220
+ compute the complement of a union b so maybe you select everything that's not in a or b so
+
+602
+01:10:40,220 --> 01:10:46,780
+ this is not an a or b this is not an a or b and this is not an a or b and this is not an a or b
+
+603
+01:10:48,380 --> 01:10:55,900
+ then we take the intersection with c so we are only taking the things that are also in c so in this case
+
+604
+01:10:55,900 --> 01:11:03,260
+ it's six and eight so the answer here would be six and eight
+
+605
+01:11:08,620 --> 01:11:08,940
+ okay
+
+606
+01:11:12,460 --> 01:11:13,740
+ maybe i don't need to read this
+
+607
+01:11:16,620 --> 01:11:21,420
+ okay so hopefully all of these straightforward calculations that follow the straightforward
+
+608
+01:11:21,420 --> 01:11:28,300
+ definitions maybe have to get used to the definitions a little bit um oh i should say i think some of you
+
+609
+01:11:28,300 --> 01:11:35,580
+ may have confused um union intersection uh because well these are new symbols just okay maybe as a
+
+610
+01:11:36,140 --> 01:11:42,700
+ mnemonic uh the intersection is this cap it looks like the n and intersection maybe
+
+611
+01:11:42,700 --> 01:11:52,940
+ uh so this looks a bit like an n which is the second letter of intersection and the cup for the union looks
+
+612
+01:11:52,940 --> 01:11:59,820
+ a bit like the u and the word union so maybe that's one way of remembering it but the second letter of
+
+613
+01:11:59,820 --> 01:12:07,820
+ union is the n so be careful but so think of it as intersection and union i don't know not very important
+
+614
+01:12:07,820 --> 01:12:15,900
+ okay um any quick questions about this okay then we'll continue this tomorrow thanks
+
