@@ -1,0 +1,188 @@
+1
+00:00:00,000 --> 00:00:07,220
+ A two player game of no chance is a game of pure strategy.
+
+2
+00:00:07,220 --> 00:00:12,960
+ There's no luck involved, there's no rolling of dice, there's no dealing of cards, so it's
+
+3
+00:00:12,960 --> 00:00:18,460
+ a game like chess or drafts or knots and crosses.
+
+4
+00:00:18,460 --> 00:00:25,800
+ The board is laid out, both players see exactly what the situation is, they know exactly what
+
+5
+00:00:25,800 --> 00:00:29,880
+ they can do and what their opponent can do whenever it's their turn.
+
+6
+00:00:30,000 --> 00:00:36,300
+ Now a strategy for a player is a rule which tells that player what move to make each time
+
+7
+00:00:36,300 --> 00:00:44,020
+ it's their turn, so it says if the board, if the position looks like this, then you should
+
+8
+00:00:44,020 --> 00:00:45,520
+ make this move.
+
+9
+00:00:45,520 --> 00:00:52,960
+ A winning strategy is one which guarantees you win the game, regardless of what moves your
+
+10
+00:00:52,960 --> 00:00:55,500
+ opponent might make.
+
+11
+00:00:55,500 --> 00:01:00,720
+ Now if draws are possible, then a drawing strategy is one which guarantees you will not
+
+12
+00:01:00,720 --> 00:01:05,920
+ lose the game, but not necessarily guaranteeing that you will win.
+
+13
+00:01:05,920 --> 00:01:13,640
+ A winning position is a position in the game in which you have a winning strategy.
+
+14
+00:01:13,640 --> 00:01:19,860
+ And a losing position is one in which the other player, the second player has a winning strategy.
+
+15
+00:01:19,860 --> 00:01:26,500
+ So it doesn't matter how you play, if the other player is clever enough, they will be guaranteed
+
+16
+00:01:26,500 --> 00:01:28,900
+ to beat you.
+
+17
+00:01:28,900 --> 00:01:42,980
+ In any game either one player has a winning strategy or they both have drawing strategies.
+
+18
+00:01:42,980 --> 00:01:49,120
+ The difference between winning and losing positions is as follows.
+
+19
+00:01:49,120 --> 00:01:53,660
+ If you're in a winning position, you know it's a winning position because you look and you say,
+
+20
+00:01:53,660 --> 00:01:55,340
+ "Oh, there's something I can do.
+
+21
+00:01:55,340 --> 00:02:03,060
+ There's a move I can make such that I will leave the opponent in a bad position for every
+
+22
+00:02:03,060 --> 00:02:05,340
+ move that they may make.
+
+23
+00:02:05,340 --> 00:02:13,220
+ They will leave me in a position where there's a good move I can make such that from wherever
+
+24
+00:02:13,220 --> 00:02:19,220
+ I leave the opponent, every move they might make leads to a position where I can make the
+
+25
+00:02:19,220 --> 00:02:25,260
+ move, et cetera, until ultimately I win the game."
+
+26
+00:02:25,260 --> 00:02:32,700
+ I'm happy because I can see maybe there are some moves that would be bad for me, but oh,
+
+27
+00:02:32,700 --> 00:02:39,700
+ I discovered that there is a move that I know is going to leave the opponent in a bad position.
+
+28
+00:02:39,700 --> 00:02:40,700
+ Why is it a bad position?
+
+29
+00:02:40,700 --> 00:02:41,700
+ Why is it a losing position?
+
+30
+00:02:41,700 --> 00:02:47,700
+ A losing position is one where you look and you think about all the possible moves you
+
+31
+00:02:47,700 --> 00:02:48,700
+ make.
+
+32
+00:02:48,700 --> 00:02:49,700
+ I could do this.
+
+33
+00:02:49,700 --> 00:02:50,700
+ No, that would be bad.
+
+34
+00:02:50,700 --> 00:02:51,700
+ I could do this.
+
+35
+00:02:51,700 --> 00:02:52,700
+ No.
+
+36
+00:02:52,700 --> 00:02:53,700
+ No, every move is bad.
+
+37
+00:02:53,700 --> 00:03:02,920
+ A losing position is one which for every move I might make, I will leave my opponent in a
+
+38
+00:03:02,920 --> 00:03:06,520
+ position which they're happy with because they will be able to make moves.
+
+39
+00:03:06,520 --> 00:03:13,520
+ There will be a move that they can make, leaving me in a bad position, I won which no matter move
+
+40
+00:03:13,520 --> 00:03:19,520
+ which move I make or every move I might make, there exists a move that they can make because
+
+41
+00:03:19,520 --> 00:03:27,520
+ that no matter what move I make, ultimately there is a move that they can make and win the game.
+
+42
+00:03:27,520 --> 00:03:38,520
+ And note that each of these logically is the logical negation of each other.
+
+43
+00:03:38,520 --> 00:03:43,520
+ So in summary, from a winning position, there is a move leading to a losing position.
+
+44
+00:03:43,520 --> 00:03:49,520
+ There might be lots of other moves, moves that don't lead to a losing position, but there is
+
+45
+00:03:49,520 --> 00:03:54,520
+ at least one move leading to a losing position which you leave your opponent.
+
+46
+00:03:54,520 --> 00:03:58,520
+ And what is a losing position?
+
+47
+00:03:58,520 --> 00:04:01,520
+ Every move leads to a winning position.
+

@@ -1,0 +1,1196 @@
+1
+00:00:00,000 --> 00:00:06,620
+ If we are going to model competing systems, we first have to establish exactly what we
+
+2
+00:00:06,620 --> 00:00:08,760
+ mean by a computation.
+
+3
+00:00:08,760 --> 00:00:15,100
+ So, for example, consider the way that we might calculate the greatest common divisor
+
+4
+00:00:15,100 --> 00:00:23,560
+ of two numbers x and y, let's say x is 246 and y is 174, and we want to find the greatest
+
+5
+00:00:23,560 --> 00:00:28,380
+ common divisor of these two numbers, which, by the way, is 6.
+
+6
+00:00:28,380 --> 00:00:33,260
+ 6 is the largest number, which divides evenly into both of these numbers.
+
+7
+00:00:33,260 --> 00:00:36,900
+ So that's what the greatest common divisor is.
+
+8
+00:00:36,900 --> 00:00:44,140
+ Now, a famous way of doing that is to keep subtracting the smaller of the two numbers from
+
+9
+00:00:44,140 --> 00:00:51,040
+ the larger, and you keep doing that over and over again until you find you would be subtracting
+
+10
+00:00:51,040 --> 00:00:54,760
+ a number from itself and leaving zero.
+
+11
+00:00:54,760 --> 00:00:59,640
+ Well, that number is the greatest common divisor.
+
+12
+00:00:59,640 --> 00:01:09,920
+ So, for example, starting with x equals 246 and y equals 174, we subtract the smaller one,
+
+13
+00:01:09,920 --> 00:01:13,520
+ 174, as many times as we can from the larger one, 246.
+
+14
+00:01:13,520 --> 00:01:18,400
+ We can only subtract it once and we leave a remainder of 72.
+
+15
+00:01:18,400 --> 00:01:21,040
+ So, x gets the value of 72.
+
+16
+00:01:21,040 --> 00:01:25,000
+ So, that's what x is assigned x mod y.
+
+17
+00:01:25,000 --> 00:01:30,400
+ x mod y is just the remainder upon dividing x by y.
+
+18
+00:01:30,400 --> 00:01:35,280
+ So, it's essentially subtracting y from x as many times as you can.
+
+19
+00:01:35,280 --> 00:01:44,000
+ And now that x is 72 and y is 174, we subtract x from y as many times as you can.
+
+20
+00:01:44,000 --> 00:01:47,280
+ We reassign y to be the value y mod x.
+
+21
+00:01:47,280 --> 00:01:52,160
+ So, it's essentially subtracting two copies of 72 from 174.
+
+22
+00:01:52,160 --> 00:02:01,040
+ We leave the value y equals 30 and then we reassign the value of x to be x mod y, subtracting y
+
+23
+00:02:01,040 --> 00:02:06,080
+ 30 from 72 as many times as we can, twice, leaves the value x equals 12.
+
+24
+00:02:07,040 --> 00:02:13,040
+ And then we subtract 12 as many times as we can from 30 and we leave y equals 6.
+
+25
+00:02:13,040 --> 00:02:15,760
+ x is 12, y is 6.
+
+26
+00:02:15,760 --> 00:02:22,640
+ We remove 6 as many times as we can from 12, twice, and it leaves the value x equals 0.
+
+27
+00:02:24,160 --> 00:02:29,840
+ At that point, we can declare that the greatest common divisor of the two original numbers,
+
+28
+00:02:29,840 --> 00:02:32,720
+ 246 and 174, is 6.
+
+29
+00:02:34,560 --> 00:02:39,760
+ So, if we wrote this little program on a computer and ran this,
+
+30
+00:02:40,480 --> 00:02:43,120
+ you might imagine hand turning this step by step.
+
+31
+00:02:43,760 --> 00:02:50,320
+ What is happening is the state of the computer, i.e. the values of the two variables,
+
+32
+00:02:51,040 --> 00:02:55,280
+ changes every time we execute one of the assignment statements.
+
+33
+00:02:55,280 --> 00:03:02,560
+ So, each time you execute a statement, the state of the system, i.e. the values of the variables,
+
+34
+00:03:02,560 --> 00:03:09,360
+ changes and you move from state to state by executing events, in this case, assignment statements.
+
+35
+00:03:10,080 --> 00:03:14,320
+ These events are written on the arrows going from one state to the other.
+
+36
+00:03:16,480 --> 00:03:20,880
+ This picture is known as a labeled transition system.
+
+37
+00:03:22,480 --> 00:03:26,880
+ So, there are states and there are transitions from state to state.
+
+38
+00:03:27,520 --> 00:03:33,760
+ And these transitions are labeled by actions or events which are causing the transitions.
+
+39
+00:03:36,880 --> 00:03:42,720
+ So, this is going to be our general idea of what a computation or a process is.
+
+40
+00:03:42,720 --> 00:03:48,800
+ It's a labeled transition system consisting of a set of states with transitions from one state to another
+
+41
+00:03:48,800 --> 00:03:51,840
+ state, each transition labeled by an event.
+
+42
+00:03:53,280 --> 00:03:56,880
+ Here's an example, a simple lamp process.
+
+43
+00:03:57,920 --> 00:04:02,240
+ So, we have a simple lamp with a string that we can pull to turn it on.
+
+44
+00:04:02,240 --> 00:04:05,440
+ And when it's on, we can pull the string and turn the light off again.
+
+45
+00:04:06,160 --> 00:04:08,160
+ And pull the string again, it turns it on.
+
+46
+00:04:08,160 --> 00:04:11,280
+ And we keep pulling, pull, pull, pull.
+
+47
+00:04:11,280 --> 00:04:13,760
+ We keep turning the light on and off and on and off.
+
+48
+00:04:15,680 --> 00:04:21,440
+ But there's a particular safety feature included in this particular lamp.
+
+49
+00:04:22,640 --> 00:04:28,880
+ When the lamp is on, it might be the case that a circuit breaker breaks.
+
+50
+00:04:30,480 --> 00:04:37,920
+ And if it breaks, the light goes out and the lamp is in a broken state.
+
+51
+00:04:39,200 --> 00:04:44,960
+ And in that broken state, you might try pulling the string to see if you can get the light to come on.
+
+52
+00:04:44,960 --> 00:04:45,600
+ And it doesn't.
+
+53
+00:04:45,600 --> 00:04:50,880
+ When you pull, it just makes a transition to the same broken state.
+
+54
+00:04:50,880 --> 00:04:58,080
+ It stays in the broken state no matter how many times you pull the string until you discover,
+
+55
+00:04:58,080 --> 00:04:59,520
+ ah, the circuit is broken.
+
+56
+00:05:00,080 --> 00:05:06,320
+ And you press a reset button, which takes you to the original off state.
+
+57
+00:05:06,320 --> 00:05:12,240
+ And if you try pulling the string, then you'll discover that the lamp goes to the on state.
+
+58
+00:05:12,240 --> 00:05:13,120
+ The light comes back.
+
+59
+00:05:18,400 --> 00:05:24,720
+ Formally, a label transition system, or an LTS, then is just a triple.
+
+60
+00:05:24,720 --> 00:05:26,560
+ It consists of three things, as we said.
+
+61
+00:05:27,440 --> 00:05:28,480
+ A set of states.
+
+62
+00:05:29,440 --> 00:05:31,440
+ A set of actions or events.
+
+63
+00:05:32,720 --> 00:05:34,800
+ And a transition relation.
+
+64
+00:05:34,800 --> 00:05:38,560
+ A subset of states times actions times states.
+
+65
+00:05:40,400 --> 00:05:43,920
+ Which are transitions between states, which are labeled by an action.
+
+66
+00:05:44,880 --> 00:05:51,600
+ And we'll generally write S with an arrow labeled by name to T.
+
+67
+00:05:52,960 --> 00:05:57,040
+ Instead of that, the triple S-A-T is in the set at T.
+
+68
+00:05:57,600 --> 00:06:04,160
+ Meaning that in state S, we may do the action A, and thereby evolve into the state T.
+
+69
+00:06:06,880 --> 00:06:08,640
+ So here's another very simple example.
+
+70
+00:06:08,640 --> 00:06:11,200
+ A drinks machine.
+
+71
+00:06:11,200 --> 00:06:14,400
+ A vending machine for dispensing coffee and tea.
+
+72
+00:06:14,400 --> 00:06:18,000
+ And the vending machine will only take 10p coins.
+
+73
+00:06:19,520 --> 00:06:21,760
+ And a drink costs 20p.
+
+74
+00:06:23,680 --> 00:06:30,960
+ So this simple vending machine has four states, which we've labeled V, W, X, and Y.
+
+75
+00:06:32,080 --> 00:06:36,000
+ The original state, V, is sitting there.
+
+76
+00:06:36,720 --> 00:06:38,960
+ You can't press a coffee button.
+
+77
+00:06:38,960 --> 00:06:41,280
+ There's nothing, no drinks to collect or anything.
+
+78
+00:06:41,280 --> 00:06:44,400
+ All that you can do is insert a 10p coin.
+
+79
+00:06:44,400 --> 00:06:48,960
+ You do a 10p action representing inserting a 10p coin.
+
+80
+00:06:48,960 --> 00:06:50,960
+ And that takes you to a new state, W.
+
+81
+00:06:51,920 --> 00:06:55,760
+ In that state, all you can do is insert another 10p coin.
+
+82
+00:06:56,800 --> 00:06:59,120
+ And that will take you to the state X.
+
+83
+00:06:59,120 --> 00:07:03,680
+ In the state X, suddenly new actions are possible.
+
+84
+00:07:05,440 --> 00:07:13,520
+ You can either press a coffee button, do a coffee action, or you can do a tea action.
+
+85
+00:07:14,320 --> 00:07:18,400
+ And in either case, you'll make a transition to the state Y.
+
+86
+00:07:19,840 --> 00:07:26,240
+ And in that state, all you can do is a collect action taking you to the original state.
+
+87
+00:07:26,240 --> 00:07:29,440
+ So the idea is maybe you press the coffee button.
+
+88
+00:07:31,200 --> 00:07:38,960
+ And what the machine does is it might drop a little styrofoam cup into the hopper and start filling it
+
+89
+00:07:39,520 --> 00:07:41,680
+ with a hot liquid.
+
+90
+00:07:41,680 --> 00:07:46,560
+ And then the hopper opens up and it waits for you to collect your drink.
+
+91
+00:07:46,560 --> 00:07:50,240
+ And when you collected your drink, it goes back to its original state,
+
+92
+00:07:50,960 --> 00:07:53,200
+ allowing the next person to use the machine.
+
+93
+00:07:54,880 --> 00:07:59,360
+ So this LTS, this label transition system, consists of three things.
+
+94
+00:07:59,360 --> 00:08:01,600
+ A set of states with four states in it.
+
+95
+00:08:02,720 --> 00:08:05,680
+ A set of actions with four different actions in it.
+
+96
+00:08:07,680 --> 00:08:13,600
+ And a transition relation, a set with five triples in it.
+
+97
+00:08:19,280 --> 00:08:24,320
+ Label transition systems are very convenient for solving common riddles,
+
+98
+00:08:24,960 --> 00:08:28,560
+ such as the man-wolf-goat-cabbage riddle.
+
+99
+00:08:29,200 --> 00:08:35,200
+ So a man needs to cross a river with a wolf, a goat, and a cabbage.
+
+100
+00:08:35,200 --> 00:08:40,560
+ But he only has a boat with which he can carry just one of his three possessions.
+
+101
+00:08:40,560 --> 00:08:46,160
+ And he has to transport all of them across the river, one at a time.
+
+102
+00:08:46,160 --> 00:08:52,240
+ However, if he leaves the wolf and the goat together unattended, then the wolf will eat the goat.
+
+103
+00:08:52,240 --> 00:08:56,480
+ And similarly, if he leaves the goat and the cabbage together unattended,
+
+104
+00:08:56,480 --> 00:08:58,560
+ then the goat will eat the cabbage.
+
+105
+00:08:59,280 --> 00:09:04,320
+ So the question is, how can the man get across safely with his three items?
+
+106
+00:09:06,640 --> 00:09:10,640
+ We solve this problem by modeling it with a label transition system.
+
+107
+00:09:10,640 --> 00:09:17,520
+ The state of the system will represent the current position by the left bank or the right bank of the
+
+108
+00:09:17,520 --> 00:09:20,800
+ So there are four entities, the man-wolf-goat-cabbage.
+
+109
+00:09:22,080 --> 00:09:26,960
+ And there are four possible events that can occur at any given moment in time.
+
+110
+00:09:26,960 --> 00:09:29,440
+ The man might cross the river on his own.
+
+111
+00:09:30,480 --> 00:09:33,360
+ Or he might cross the river with a wolf.
+
+112
+00:09:34,720 --> 00:09:37,040
+ Or he might cross the river with the goat.
+
+113
+00:09:38,320 --> 00:09:41,360
+ Or he might cross the river with a cabbage.
+
+114
+00:09:43,680 --> 00:09:52,320
+ So we can envisage drawing up the label transition system for modeling this real.
+
+115
+00:09:53,760 --> 00:09:55,040
+ And here it is.
+
+116
+00:09:55,040 --> 00:10:01,840
+ At the top, we have the original state where all four entities, the man-wolf-goat-cabbage,
+
+117
+00:10:01,840 --> 00:10:04,400
+ are on the left bank and there's nothing on the right bank.
+
+118
+00:10:04,720 --> 00:10:09,760
+ And from that state, there are four possible actions.
+
+119
+00:10:11,040 --> 00:10:13,440
+ M, C, G, or W.
+
+120
+00:10:13,440 --> 00:10:14,640
+ The man might cross alone.
+
+121
+00:10:15,200 --> 00:10:16,560
+ Or might cross with the cabbage.
+
+122
+00:10:17,120 --> 00:10:18,400
+ Or might cross with the goat.
+
+123
+00:10:19,200 --> 00:10:20,960
+ Or might cross with the wolf.
+
+124
+00:10:22,160 --> 00:10:24,800
+ Well, if the man were to cross on his own.
+
+125
+00:10:24,800 --> 00:10:30,400
+ If an M action occurred, we'd get to the state WGC:MI.
+
+126
+00:10:30,400 --> 00:10:34,480
+ The state where the wolf, goat, and the cabbage are on the left bank.
+
+127
+00:10:34,480 --> 00:10:35,840
+ And the man is on the right bank.
+
+128
+00:10:36,800 --> 00:10:41,680
+ Now I've colored this state red because it is a bad, dangerous state.
+
+129
+00:10:42,240 --> 00:10:46,400
+ The man has left the wolf and the goat together unattended.
+
+130
+00:10:46,400 --> 00:10:51,760
+ He's also left the goat and the cabbage together unattended.
+
+131
+00:10:52,400 --> 00:10:53,120
+ So that's bad.
+
+132
+00:10:53,120 --> 00:10:59,040
+ So that's not an action that should take place from the original state.
+
+133
+00:11:00,800 --> 00:11:04,640
+ Alternatively, perhaps a W action occurs.
+
+134
+00:11:04,640 --> 00:11:06,400
+ Perhaps a man crosses with the wolf.
+
+135
+00:11:07,200 --> 00:11:16,480
+ If that happens, then we'd be in the state CG:MW or GC:MW where the goat and the cabbage are on the left.
+
+136
+00:11:17,200 --> 00:11:19,200
+ And the man is on the right with the wolf.
+
+137
+00:11:20,000 --> 00:11:21,040
+ Now this is also red.
+
+138
+00:11:21,040 --> 00:11:27,200
+ This is also a dangerous state because the man has left the goat and the cabbage together unattended.
+
+139
+00:11:29,520 --> 00:11:33,840
+ The third thing that might happen is a C action:A man crosses with the cabbage.
+
+140
+00:11:33,840 --> 00:11:39,760
+ But that's no good because then the man would be leaving the wolf and the goat together on the left unattended.
+
+141
+00:11:41,040 --> 00:11:45,600
+ But the fourth possible action, a G action, is the man crossing with the goat.
+
+142
+00:11:46,960 --> 00:11:52,320
+ Which gets to the state where the wolf and the cabbage are on the left and the man and the goat are on the right.
+
+143
+00:11:53,600 --> 00:11:54,720
+ So that's safe enough.
+
+144
+00:11:55,600 --> 00:11:57,280
+ What can happen from that state?
+
+145
+00:11:58,160 --> 00:12:00,800
+ Well, certainly not a W action.
+
+146
+00:12:00,800 --> 00:12:04,240
+ Can't cross with the wolf because he's not with the wolf and he's not with the cabbage.
+
+147
+00:12:04,240 --> 00:12:06,160
+ So a C action can occur.
+
+148
+00:12:06,880 --> 00:12:12,560
+ So either an M action crosses on his own or a G action crosses with the goat.
+
+149
+00:12:12,560 --> 00:12:18,240
+ Doesn't make much sense to do a G action crossing with the goat because that would just take him back to the start.
+
+150
+00:12:19,840 --> 00:12:24,240
+ So the sensible thing to do would be an M action cross on his own.
+
+151
+00:12:25,280 --> 00:12:32,080
+ And you'll get to the state where he is on the left with the wolf and the cabbage and the goat is on the right.
+
+152
+00:12:33,680 --> 00:12:41,920
+ And we can continue in this way considering what actions are possible in each state and which state would you end up going to.
+
+153
+00:12:43,360 --> 00:12:50,480
+ And then looking through this, knowing that what you want to do is get from that top state where they're all on the left bank.
+
+154
+00:12:51,280 --> 00:12:58,480
+ And you want to make yourself to the bottom state where all four are on the right bank.
+
+155
+00:12:59,200 --> 00:13:05,600
+ And you want to do this by taking transitions which never take you through any danger states.
+
+156
+00:13:05,600 --> 00:13:10,000
+ It avoids what are colored red on this label transition system.
+
+157
+00:13:11,120 --> 00:13:16,640
+ And there are two ways of doing this in the shortest way.
+
+158
+00:13:16,640 --> 00:13:20,720
+ The shortest number of transitions possible is seven.
+
+159
+00:13:22,320 --> 00:13:32,720
+ And there's two possible ways, for example, by doing a G action followed by an M followed by a C followed by G followed by a W followed by them followed by G action.
+
+160
+00:13:34,080 --> 00:13:34,800
+ That would do it.
+
+161
+00:13:38,800 --> 00:13:48,880
+ Now drawing label transition systems gets very tedious very quickly when we do serious computations.
+
+162
+00:13:50,800 --> 00:13:55,440
+ There's just far too many states and far too many transitions to consider.
+
+163
+00:13:56,720 --> 00:14:06,640
+ And also we want to implement these on computers so we need some sort of language for describing processes label transition systems.
+
+164
+00:14:08,400 --> 00:14:11,360
+ So we're going to devise a very simple language.
+
+165
+00:14:13,040 --> 00:14:25,840
+ It will include variables such as off, on and broken which will always have capital letters or at least the first letter will be a capital for.
+
+166
+00:14:28,240 --> 00:14:36,000
+ Well, events or actions such as pull break and reset if we as lowercase words.
+
+167
+00:14:37,840 --> 00:14:39,200
+ And every variable.
+
+168
+00:14:40,880 --> 00:14:43,280
+ Must have a defining equation.
+
+169
+00:14:43,280 --> 00:14:45,200
+ What does that variable stand for?
+
+170
+00:14:45,200 --> 00:14:47,280
+ There'll be a preach variable X.
+
+171
+00:14:47,280 --> 00:14:50,560
+ There'll be defining equation X is defined to be E.
+
+172
+00:14:51,200 --> 00:14:57,600
+ Where E is an expression which involves variables and events and simple constructs in the language.
+
+173
+00:14:57,920 --> 00:15:00,720
+ And we have to describe what these constructs are.
+
+174
+00:15:02,000 --> 00:15:06,640
+ And every process expression including the process variables themselves.
+
+175
+00:15:07,200 --> 00:15:09,680
+ Each of those will represent a state of the process.
+
+176
+00:15:10,320 --> 00:15:15,760
+ And transitions from that state will be dictated by the expression.
+
+177
+00:15:17,200 --> 00:15:20,880
+ So we will see the whole language on the next slide.
+
+178
+00:15:20,880 --> 00:15:27,040
+ But as a foreshadowing here is the LAMP process given by defining equations.
+
+179
+00:15:27,040 --> 00:15:29,680
+ I here is the program in our programming language.
+
+180
+00:15:31,600 --> 00:15:34,160
+ We have three variables.
+
+181
+00:15:35,040 --> 00:15:36,800
+ Off, on and broken.
+
+182
+00:15:36,800 --> 00:15:40,080
+ Each variable has a defining equation.
+
+183
+00:15:40,080 --> 00:15:42,720
+ So off is defined to be pull.on.
+
+184
+00:15:42,720 --> 00:15:48,160
+ On is defined to be pull.off plus break.broken.
+
+185
+00:15:49,600 --> 00:15:54,640
+ And broken is defined to be pull.broken plus reset.off.
+
+186
+00:15:55,760 --> 00:16:03,600
+ Now reflecting on the LAMP process, we can guess what these operations are doing.
+
+187
+00:16:03,600 --> 00:16:04,480
+ These constructs.
+
+188
+00:16:04,480 --> 00:16:06,240
+ There's a dot, pull.on.
+
+189
+00:16:06,960 --> 00:16:12,240
+ In the state off, you can do a pull action and get to the state on.
+
+190
+00:16:12,240 --> 00:16:14,960
+ So that's essentially what pull.on is saying.
+
+191
+00:16:14,960 --> 00:16:17,520
+ You can do a pull action and get to the state on.
+
+192
+00:16:19,840 --> 00:16:24,240
+ Recall, in the on state, there are two things you could do.
+
+193
+00:16:24,240 --> 00:16:26,960
+ Either you could do a pull action and get to the state off.
+
+194
+00:16:28,000 --> 00:16:31,440
+ Or you could do a break action and get to the state broken.
+
+195
+00:16:31,440 --> 00:16:33,200
+ So that's what plus does.
+
+196
+00:16:33,680 --> 00:16:37,600
+ It says there's a choice of things that you can either behave like this.
+
+197
+00:16:38,320 --> 00:16:39,680
+ Or you can behave like this.
+
+198
+00:16:39,680 --> 00:16:41,520
+ You either do this or you do this.
+
+199
+00:16:42,720 --> 00:16:45,680
+ And similar for the state broken.
+
+200
+00:16:45,680 --> 00:16:47,440
+ If you recall from the state broken,
+
+201
+00:16:47,440 --> 00:16:50,960
+ you could pull the string and that would just take you back to the state broken.
+
+202
+00:16:51,680 --> 00:16:56,960
+ Or you could do a reset action, which would take you to the state off.
+
+203
+00:17:03,040 --> 00:17:10,160
+ So here is formally the constructs of the language that we've been using in that example.
+
+204
+00:17:11,440 --> 00:17:13,840
+ First of all, there's action prefix.
+
+205
+00:17:13,840 --> 00:17:17,600
+ This is the dot for any action in any process expression.
+
+206
+00:17:18,720 --> 00:17:22,480
+ The action A and process expression E, we could write A dot E.
+
+207
+00:17:24,000 --> 00:17:32,560
+ A dot E represents a state which can do an A transition and get to the state represented by E.
+
+208
+00:17:35,120 --> 00:17:40,560
+ Then we add the plus operation, which represented choice.
+
+209
+00:17:41,280 --> 00:17:44,240
+ So E plus F, you can do whatever E wants to do.
+
+210
+00:17:44,960 --> 00:17:47,440
+ Or you can do whatever F wants to do.
+
+211
+00:17:48,720 --> 00:17:54,240
+ So if you add E plus F, if E could do an A transition to get to a state E prime,
+
+212
+00:17:54,240 --> 00:17:56,800
+ then that's something that E plus F could do as well.
+
+213
+00:17:57,920 --> 00:18:03,680
+ Equally, if F can do an A transition to get to a state F prime,
+
+214
+00:18:03,680 --> 00:18:05,760
+ then that's something that E plus F could do.
+
+215
+00:18:05,760 --> 00:18:08,480
+ E plus F can do anything that E can do.
+
+216
+00:18:10,080 --> 00:18:12,560
+ Or it can do anything that F can do.
+
+217
+00:18:14,000 --> 00:18:18,480
+ We can have choices of three or four or even infinitely many things as well.
+
+218
+00:18:18,480 --> 00:18:22,880
+ We could have E1 plus E2 plus E3 plus E4 plus E5 dot dot dot.
+
+219
+00:18:22,880 --> 00:18:26,560
+ As many expressions as we want added together.
+
+220
+00:18:27,360 --> 00:18:28,880
+ What does such a thing do?
+
+221
+00:18:28,880 --> 00:18:31,440
+ It can do anything that any one of them can do.
+
+222
+00:18:31,440 --> 00:18:36,640
+ If any particular EI can do an A transition to get to E prime,
+
+223
+00:18:37,440 --> 00:18:41,840
+ then the sum of all these E's can do that action and get to E prime.
+
+224
+00:18:44,880 --> 00:18:52,080
+ Now there's one special operation, nil, just written with a zero.
+
+225
+00:18:53,840 --> 00:18:56,080
+ This is a state that has no transitions.
+
+226
+00:18:56,080 --> 00:18:58,160
+ It's a deadlocked state.
+
+227
+00:18:58,800 --> 00:19:02,080
+ There are no transitions leading out of that state.
+
+228
+00:19:02,720 --> 00:19:04,960
+ It represents deadlock.
+
+229
+00:19:06,880 --> 00:19:10,240
+ And then finally, of course, we had process definition.
+
+230
+00:19:10,240 --> 00:19:13,280
+ What is it that a variable can do?
+
+231
+00:19:13,280 --> 00:19:17,280
+ If a variable represents a state, what can that state do?
+
+232
+00:19:17,280 --> 00:19:21,600
+ Well, it can do anything that its defining equation says it can do.
+
+233
+00:19:21,600 --> 00:19:30,160
+ If X is defined to be E, and we know that E can do an A transition to get to E prime,
+
+234
+00:19:30,720 --> 00:19:33,680
+ then that's exactly something that X could do.
+
+235
+00:19:34,320 --> 00:19:37,440
+ Because X is defined to be E.
+
+236
+00:19:40,240 --> 00:19:48,480
+ Now that we have these rules for determining what any particular expression can do,
+
+237
+00:19:49,360 --> 00:19:50,480
+ we can use these rules.
+
+238
+00:19:50,480 --> 00:19:56,560
+ So this is formally how you derive a label transition system from a program.
+
+239
+00:19:56,560 --> 00:20:04,320
+ So if we have this program, X is defined to be A dot B dot nil plus C dot nil.
+
+240
+00:20:06,320 --> 00:20:11,920
+ And U is defined to be A dot B dot nil plus A dot C dot nil.
+
+241
+00:20:13,280 --> 00:20:22,160
+ We can draw the label transition system, which includes the states for X and U and a lot of other states as well.
+
+242
+00:20:22,960 --> 00:20:24,160
+ How do we do this?
+
+243
+00:20:24,160 --> 00:20:27,280
+ By using the rules on the previous slide.
+
+244
+00:20:28,880 --> 00:20:34,720
+ So we know we have states X and U, but there'll be other states as well.
+
+245
+00:20:35,280 --> 00:20:38,400
+ So what is it that for example, X can do?
+
+246
+00:20:38,400 --> 00:20:41,600
+ Well, X is defined to be A dot something.
+
+247
+00:20:42,720 --> 00:20:49,360
+ So by the action prefix rule, that A dot something can do an A transition to get to that something.
+
+248
+00:20:50,800 --> 00:20:56,880
+ But then that's something that X can do as well, X can do that A transition and get to that something.
+
+249
+00:20:56,880 --> 00:21:00,800
+ In this case, that something is B dot nil plus C dot nil.
+
+250
+00:21:02,640 --> 00:21:03,040
+ Okay?
+
+251
+00:21:06,080 --> 00:21:09,840
+ Now, what is it that U can do?
+
+252
+00:21:10,320 --> 00:21:13,840
+ Well, U is something plus something.
+
+253
+00:21:15,920 --> 00:21:18,000
+ So I can do whatever the first thing can do.
+
+254
+00:21:18,000 --> 00:21:22,720
+ Well, A dot B dot nil can do an A transition to get to the state B dot nil.
+
+255
+00:21:24,240 --> 00:21:25,840
+ So that's something that you can do.
+
+256
+00:21:25,840 --> 00:21:29,280
+ You can do an A transition to get to B dot nil.
+
+257
+00:21:32,080 --> 00:21:36,320
+ But U is defined to be that or plus A dot C dot nil.
+
+258
+00:21:36,320 --> 00:21:41,120
+ And we know that A dot C dot nil can do an A transition to get to C dot nil.
+
+259
+00:21:41,120 --> 00:21:42,560
+ So that's something you can do.
+
+260
+00:21:43,200 --> 00:21:47,280
+ You can do an A transition and get to the state C dot nil.
+
+261
+00:21:49,840 --> 00:21:55,680
+ So in our label transition system, we've drawn states for X and U.
+
+262
+00:21:56,880 --> 00:22:04,080
+ And we have two new states B dot nil plus C dot nil and B dot zero nil and one for C dot nil.
+
+263
+00:22:04,080 --> 00:22:05,200
+ So we have three new states.
+
+264
+00:22:07,200 --> 00:22:09,200
+ So we have to say what these states can do.
+
+265
+00:22:09,760 --> 00:22:13,680
+ But B dot nil obviously does a B transition to get to nil.
+
+266
+00:22:15,040 --> 00:22:20,560
+ C dot nil obviously does a C transition that gets to nil.
+
+267
+00:22:21,840 --> 00:22:27,840
+ And the state B dot nil plus C dot nil can do either what B dot nil can do.
+
+268
+00:22:27,840 --> 00:22:33,600
+ I can do a B transition to get to nil or I can do what C dot nil does.
+
+269
+00:22:33,600 --> 00:22:36,720
+ I can do a C transition to get to the state nil.
+
+270
+00:22:38,160 --> 00:22:38,800
+ And that's it.
+
+271
+00:22:40,000 --> 00:22:48,320
+ That's the whole transition system which we built up using the rules for how to generate transitions
+
+272
+00:22:48,320 --> 00:22:49,440
+ from the previous slide.
+
+273
+00:22:53,680 --> 00:23:02,720
+ If we do the same with the LAMP process, we can formally work out how to get that label transition
+
+274
+00:23:02,720 --> 00:23:04,640
+ system from the program.
+
+275
+00:23:06,880 --> 00:23:10,240
+ So we have three variables off, on, and broken.
+
+276
+00:23:10,240 --> 00:23:14,240
+ So each of those represents a state in the transition system.
+
+277
+00:23:14,240 --> 00:23:18,560
+ And how do we determine what transitions are available from each of those states?
+
+278
+00:23:19,200 --> 00:23:24,000
+ Well, pull dot on can do a pull action to get to the state on.
+
+279
+00:23:24,000 --> 00:23:25,600
+ That's the action prefix rule.
+
+280
+00:23:27,520 --> 00:23:31,200
+ But pull dot on, that's what off is defined to be.
+
+281
+00:23:31,200 --> 00:23:33,040
+ So that's exactly what off can do.
+
+282
+00:23:33,040 --> 00:23:35,760
+ Off can do a pull action and get to the state on.
+
+283
+00:23:36,880 --> 00:23:40,720
+ What about on?
+
+284
+00:23:40,720 --> 00:23:42,880
+ On is defined to be something plus something.
+
+285
+00:23:42,880 --> 00:23:46,640
+ It's defined to be pull dot off plus break dot broken.
+
+286
+00:23:46,640 --> 00:23:53,520
+ So it can do either what pull dot off can do, or it can do what break dot broken can do.
+
+287
+00:23:53,520 --> 00:23:55,520
+ But we know what pull dot off can do.
+
+288
+00:23:55,520 --> 00:23:57,440
+ It can do a pull action and get to the state off.
+
+289
+00:23:57,440 --> 00:23:59,280
+ That's the action prefix rule.
+
+290
+00:23:59,280 --> 00:24:05,440
+ So by the choice rule, the first choice rule, pull dot off plus break dot broken,
+
+291
+00:24:05,440 --> 00:24:07,440
+ can do a pull action to get to off.
+
+292
+00:24:07,440 --> 00:24:12,480
+ So that's something that the state on can do.
+
+293
+00:24:14,800 --> 00:24:18,800
+ Equally, the state on can do a break action and get to the state broken.
+
+294
+00:24:21,920 --> 00:24:25,040
+ And similarly, broken is the sum of two things.
+
+295
+00:24:25,040 --> 00:24:27,120
+ Pull dot broken plus reset dot off.
+
+296
+00:24:27,120 --> 00:24:30,640
+ So it can do anything that pull dot broken can do.
+
+297
+00:24:30,640 --> 00:24:32,960
+ Namely, it can do a pull action and get to the state broken.
+
+298
+00:24:33,760 --> 00:24:37,040
+ Or it can do anything that reset dot off can do.
+
+299
+00:24:38,560 --> 00:24:43,760
+ Which is a reset action and get to the state off.
+
