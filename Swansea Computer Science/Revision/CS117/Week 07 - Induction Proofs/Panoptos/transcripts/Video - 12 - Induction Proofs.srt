@@ -1,0 +1,532 @@
+1
+00:00:00,000 --> 00:00:09,120
+ Suppose we have a predicate pn which is making a statement about a natural number n, and we want
+
+2
+00:00:09,120 --> 00:00:15,840
+ to show that that statement is actually true for every value of n. It's true of 0, 1, 2, 3, 4, 5,
+
+3
+00:00:15,840 --> 00:00:25,520
+ 6, 7, all of the infinitely many natural numbers. How might we do that? Well, in actual fact,
+
+4
+00:00:26,640 --> 00:00:34,640
+ due to the inductive nature of natural numbers, we only have to prove two things. First of all,
+
+5
+00:00:35,600 --> 00:00:44,080
+ a base case, we proved that it's actually true for 0, the value 0, and then there's an induction step.
+
+6
+00:00:44,080 --> 00:00:51,680
+ The second thing we want to prove is that if it is assumed to be true for some value k, then it must
+
+7
+00:00:51,680 --> 00:01:00,000
+ necessarily be true for k plus 1. This is the principle of mathematical induction. It's like
+
+8
+00:01:00,000 --> 00:01:08,320
+ a string of dominoes. If we lay up infinitely many dominoes, and we set them up so that if one should
+
+9
+00:01:08,320 --> 00:01:17,600
+ fall, it will guarantee to knock over the next one, and if we should knock over the end one,
+
+10
+00:01:19,280 --> 00:01:24,800
+ then they would all fall over. As long as we guarantee two things, the end one falls over,
+
+11
+00:01:24,800 --> 00:01:30,960
+ and the second thing, whenever one domino falls over, anyone, the next one will fall over. It will knock
+
+12
+00:01:30,960 --> 00:01:38,560
+ over the next one. As long as we can guarantee those two things, that will guarantee that every domino falls
+
+13
+00:01:38,560 --> 00:01:45,760
+ over. So if we prove these two things, the base case in the induction step about a predicate Pn,
+
+14
+00:01:47,440 --> 00:01:54,240
+ then P of 0 must be true. That's the base case we've shown that. But since P of 0 is true, by the induction
+
+15
+00:01:54,240 --> 00:02:02,080
+ step, P1 must be true. But then since P1 is true, P2 must be true. And therefore P3 must be true, and P4,
+
+16
+00:02:02,080 --> 00:02:15,520
+ P5, P5, P6, etc. P is true for all n. So here's the standard first proof by induction. Suppose we were to add up
+
+17
+00:02:15,520 --> 00:02:24,560
+ the first n numbers. 1 plus 2 plus 3 plus 4 plus plus plus up to n. Say we wanted to add up the first 96
+
+18
+00:02:24,560 --> 00:02:30,800
+ numbers. 1 plus 2 plus 3 plus 4 plus plus 96. And that would take a while.
+
+19
+00:02:32,480 --> 00:02:41,760
+ But we actually can come up with a formula. The first n numbers adds up to the value of n times n
+
+20
+00:02:41,760 --> 00:02:50,960
+ plus 1 divided by 2. So the first 96 numbers adds up to 96 times 97 divided by 2. But of course,
+
+21
+00:02:50,960 --> 00:02:56,880
+ you shouldn't just take my word for that. And you shouldn't take my word that that's always the case
+
+22
+00:02:57,440 --> 00:03:07,920
+ for any n. We have to discover that it really is true. How do we do this? We prove it by induction on
+
+23
+00:03:07,920 --> 00:03:15,680
+ n. We show that for the base case it's true for n equals 0. And that's easy. If we add up the first
+
+24
+00:03:15,680 --> 00:03:25,200
+ zero natural numbers. Obviously that adds up to zero, which clearly equals 0 times 0 plus 1 divided by 2.
+
+25
+00:03:27,760 --> 00:03:33,440
+ And the second thing we have to show the induction step, we assume that if what we're trying to prove
+
+26
+00:03:33,440 --> 00:03:39,440
+ is true is true for some value k, then it must necessarily be true for k plus 1. So we're going
+
+27
+00:03:39,440 --> 00:03:47,360
+ to assume that the first k values add up to k times k plus 1 divided by 2. And we want to show under that
+
+28
+00:03:47,360 --> 00:03:58,160
+ assumption, it must be the case that the first k plus 1 values adds up to k plus 1 times k plus 2 divided by 2.
+
+29
+00:03:59,040 --> 00:04:07,040
+ That's what the formula says when n equals k plus 1. So can we show that? Well, the first k plus 1
+
+30
+00:04:07,040 --> 00:04:14,720
+ values added together includes the first k values added together, which by our inductive hypothesis, what
+
+31
+00:04:14,720 --> 00:04:21,920
+ we are assuming to be the case, those add up to k times k plus 1 divided by 2. And to those we add the
+
+32
+00:04:21,920 --> 00:04:33,200
+ value k plus 1. And then just by a little bit of simple algebra, we can turn that into k plus 1 times k
+
+33
+00:04:33,200 --> 00:04:43,920
+ plus 2 divided by 2. Exactly what we needed to do. Here's another proof by induction that involves Fibonacci
+
+34
+00:04:43,920 --> 00:04:54,160
+ numbers. If we add up the first 10 Fibonacci numbers F1 plus F2 plus F3 up to plus Fn, what we would get
+
+35
+00:04:54,160 --> 00:05:03,040
+ would be the n plus second Fibonacci number minus 1. So it's 1 less than the n plus second Fibonacci
+
+36
+00:05:03,040 --> 00:05:12,800
+ number. How do we prove that? Well, by induction on n. There's a base case when n equals 0. We want to show
+
+37
+00:05:12,800 --> 00:05:27,920
+ that the first 0 Fibonacci numbers, which obviously is 0 equals F2 minus 1. Now F2 is 1. 1 minus 1 is 0. So the
+
+38
+00:05:27,920 --> 00:05:36,000
+ base case holds. What we're claiming is true is true when n equals 0. The second thing we have to show, the
+
+39
+00:05:36,000 --> 00:05:44,720
+ induction step, that if what we're trying to prove is true versus any particular value k, then it must be
+
+40
+00:05:44,720 --> 00:05:57,760
+ true for k plus 1 as well. Well, the first k plus 1 Fibonacci numbers all adds up to the first k Fibonacci numbers plus Fk plus 1
+
+41
+00:05:58,400 --> 00:06:05,840
+ but our induction hypothesis, what we are assuming to be true is that the first k Fibonacci numbers
+
+42
+00:06:07,120 --> 00:06:19,040
+ adds up to Fk plus 2 minus 1. Now we take Fk plus 2 subtract 1 and add that k plus first Fibonacci numbers,
+
+43
+00:06:19,520 --> 00:06:30,320
+ we're rearranging the terms a little. We get Fk plus 2 plus Fk plus 1 and we subtract 1 but Fk plus 2 and Fk plus 1
+
+44
+00:06:32,000 --> 00:06:37,840
+ is just Fk plus 3. Each Fibonacci number is just the sum of the previous two. So the result ends up Fk plus 3 minus 1, which is exactly what we wanted to show that the first k plus 1 Fibonacci numbers adds up to.
+
+45
+00:06:37,840 --> 00:06:49,600
+ And we're done.
+
+46
+00:06:49,600 --> 00:07:02,400
+ Here's another version of induction that will prove to be useful to show that the predicate
+
+47
+00:07:02,400 --> 00:07:08,240
+ that P of n that says something about natural numbers ends is true for all natural numbers.
+
+48
+00:07:09,600 --> 00:07:15,760
+ Then in essence suffice it to prove just one thing. We prove that it holds for an arbitrary n
+
+49
+00:07:16,880 --> 00:07:19,920
+ under the assumption that it holds for all smaller values.
+
+50
+00:07:20,480 --> 00:07:21,200
+ Okay, right?
+
+51
+00:07:24,160 --> 00:07:32,000
+ So let's see this in practice. Suppose we have a function F of n. How are you defining this function?
+
+52
+00:07:32,000 --> 00:07:37,360
+ Well, F of n will give the value 0 if n is 0. So F of 0 will be 0.
+
+53
+00:07:38,720 --> 00:07:47,840
+ Otherwise, if n is even positive even number, then F of n will be 2 times F applied to n over 2.
+
+54
+00:07:49,920 --> 00:07:57,280
+ And if n is a positive odd number, then F of n will be defined to be F of n minus 1 plus 1.
+
+55
+00:07:58,320 --> 00:08:04,320
+ Okay, so an odd definition for a function, but
+
+56
+00:08:05,760 --> 00:08:10,720
+ probably a good function. You could write a program that will calculate the value of F of n for any
+
+57
+00:08:10,720 --> 00:08:18,160
+ input n. You could say if n is 0, then return 0. Otherwise, if n is even, then return 2 times
+
+58
+00:08:18,160 --> 00:08:25,600
+ F applied to n over 2. Otherwise, return the value F applied to n minus 1 plus 1.
+
+59
+00:08:27,760 --> 00:08:34,400
+ Now, every time you run that program on an input n, you might be surprised to discover the value that
+
+60
+00:08:34,400 --> 00:08:40,240
+ comes out is n itself. The fact is this function is the identity function. F applied to n
+
+61
+00:08:41,680 --> 00:08:51,600
+ actually equals n for every value n, right? And we can prove that by strong induction, if we're calling
+
+62
+00:08:51,600 --> 00:08:58,160
+ this. And we're going to argue that it's true for any particular value of n under the assumption that
+
+63
+00:08:58,160 --> 00:09:04,800
+ is true for all values smaller than n. And we're going to argue by cases on the structure of n.
+
+64
+00:09:04,800 --> 00:09:11,520
+ n might be 0, or it might be an even positive number, or it might be an odd positive number.
+
+65
+00:09:11,520 --> 00:09:20,960
+ So let's look at each of these three possibilities in turn. If n is 0, then F of 0 is by definition 0. So
+
+66
+00:09:21,520 --> 00:09:28,080
+ good, we're done. F of n equals n. If n is a positive even integer,
+
+67
+00:09:29,520 --> 00:09:35,760
+ then by definition F of n is 2 times F of n over 2. Now n over 2 is smaller than n,
+
+68
+00:09:36,400 --> 00:09:41,120
+ so by induction, we're assuming that F applied to n over 2 equals n over 2.
+
+69
+00:09:43,440 --> 00:09:50,400
+ So the value of F of n will be 2 times n over 2, which is n. So in this case F of n equals n again.
+
+70
+00:09:52,480 --> 00:10:03,040
+ Finally, if n is a positive odd number, then by definition F of n is F of n minus 1 plus 1. But again,
+
+71
+00:10:03,600 --> 00:10:12,240
+ n minus 1 is smaller than n. So our inductive hypothesis says that we're assuming that
+
+72
+00:10:13,120 --> 00:10:19,360
+ F of n minus 1 equals n minus 1. But what the theorem says holds for that smaller value.
+
+73
+00:10:19,360 --> 00:10:27,440
+ F of n minus 1 equals n minus 1. If we add 1 to that, the result is n. So even in this case,
+
+74
+00:10:28,160 --> 00:10:37,280
+ F of n equals n. So in every case, we've shown that F of n equals n under the assumption that F of k
+
+75
+00:10:37,280 --> 00:10:50,480
+ equals k for all smaller k. Now we can do induction over any inductively defined data type. So remember
+
+76
+00:10:51,120 --> 00:10:57,360
+ what a word is defined inductively as, in particular words over the alphabet consisting of two characters,
+
+77
+00:10:57,360 --> 00:11:06,080
+ a and b. So a word is either the empty word, epsilon, or is an a stuck on the front of a smaller word, w,
+
+78
+00:11:07,120 --> 00:11:15,120
+ or it's a character b stuck on the front of a smaller word, w. There are three forms that a word can
+
+79
+00:11:15,120 --> 00:11:22,960
+ take either an empty word, a word starting with an a, or a word starting with a b. Now we can define
+
+80
+00:11:22,960 --> 00:11:28,800
+ the length of the word inductively as the length of the empty word is zero. And the length of word
+
+81
+00:11:28,800 --> 00:11:33,440
+ which consists of an a stuck on the front of a smaller word s is just one plus the length of s.
+
+82
+00:11:34,480 --> 00:11:40,400
+ And similarly, the length of a word consisting of a character b stuck on the front of a smaller word s
+
+83
+00:11:41,200 --> 00:11:50,000
+ is just one plus the length of s. Now here is a funny theorem about words. If we take any word w,
+
+84
+00:11:51,760 --> 00:11:55,120
+ and we imagine sticking an a in front of w,
+
+85
+00:11:57,760 --> 00:12:05,120
+ or sticking a b at the end of w, when you do these two things, guaranteed we will end up with different
+
+86
+00:12:05,120 --> 00:12:18,240
+ words. A w never equals w b. That's not for any word w, right? A w is always different to w b.
+
+87
+00:12:20,240 --> 00:12:26,800
+ Not clear why that should be or that it's true. You can try any w that you can imagine
+
+88
+00:12:28,880 --> 00:12:34,960
+ and discover that every w think of, you put an a in front of it, you'll get something different than if
+
+89
+00:12:34,960 --> 00:12:43,280
+ you put a b at the end of it. So, in fact, we can prove this quite straightforwardly by induction.
+
+90
+00:12:44,000 --> 00:12:49,600
+ Again, by the induction on the structure of w, we're going to argue that it's true for w, whether
+
+91
+00:12:49,600 --> 00:12:54,320
+ it's the empty word, a word starting with an a, a word starting with a b. We're going to prove it
+
+92
+00:12:54,960 --> 00:13:00,480
+ by induction on the structure, by induction on the length of the word arguing by cases
+
+93
+00:13:00,480 --> 00:13:05,440
+ on the structure of w. So, we're going to show that a w is different from w b,
+
+94
+00:13:06,560 --> 00:13:12,720
+ whether w is epsilon, or it's an a followed by a smaller word, or it's a b followed by a smaller word.
+
+95
+00:13:13,520 --> 00:13:23,360
+ So, first case, if w is the empty word, then a w is just the word a, w b is just the word b,
+
+96
+00:13:23,360 --> 00:13:29,840
+ and obviously these words are different, a is different from b. So, what this theorem is saying
+
+97
+00:13:29,840 --> 00:13:40,800
+ is true if w is the empty word. What if the word w is now not the empty word, but it's a character a
+
+98
+00:13:40,800 --> 00:13:47,360
+ stuck in front of a smaller word s? Okay, since s is smaller, our induction hypothesis, what we're
+
+99
+00:13:47,360 --> 00:13:53,120
+ assuming is if we put an a in front of s, we will get something different from if we put a b at the end,
+
+100
+00:13:53,120 --> 00:13:59,120
+ a s is different from s b. That's our assumption, our inductive hypothesis.
+
+101
+00:14:00,560 --> 00:14:06,720
+ But since a s is different from s b, if you stick an a in front of both of these, we'll get different
+
+102
+00:14:06,720 --> 00:14:16,320
+ words. A a s is different from a s b. Okay. But if we think what is a w, we want to show that a w is
+
+103
+00:14:16,320 --> 00:14:28,960
+ different from w b. But what is a w? Well, a w is a a s. And what's w b? w b is a s b.
+
+104
+00:14:31,360 --> 00:14:43,200
+ And a a a s and a s b are different. That's what we show them as our assumption. So, in this case,
+
+105
+00:14:44,400 --> 00:14:53,440
+ a w is different from w b. Finally, the third possibility is that the word starts with a b,
+
+106
+00:14:53,440 --> 00:15:01,200
+ that the word w is the character b, followed by a shorter word s. Well, we have to show again that
+
+107
+00:15:01,200 --> 00:15:11,680
+ a w is different from w b. But what is a w? a w is a b s. Obviously, a b s is different from b s b,
+
+108
+00:15:11,680 --> 00:15:17,440
+ because b s b starts with a b, but a b s starts with an a. So, those are different words. So, a b s is
+
+109
+00:15:17,440 --> 00:15:30,320
+ different from b s b. But b s b is w b. So, even in this case, we've shown that a w is different from w b.
+
+110
+00:15:31,760 --> 00:15:38,480
+ We've shown no matter what the word w is, whether it's the empty word, or it's a word starting with an a,
+
+111
+00:15:39,440 --> 00:15:46,400
+ or it's a word starting with a b. We've shown that a w has to be different from w b. And we've shown it
+
+112
+00:15:47,200 --> 00:15:51,760
+ assuming that that is true of all words smaller than w.
+
+113
+00:15:55,680 --> 00:16:02,560
+ Let's look at an induction argument about binary trees. Remember what a binary tree is? There's two
+
+114
+00:16:03,360 --> 00:16:11,280
+ forms that a binary tree can take. Either it's just a leaf node, or it's an internal node in with two
+
+115
+00:16:11,280 --> 00:16:23,600
+ sub trees t1 and t2. So, if we take any tree, and we might count how many leaves it has. We might count
+
+116
+00:16:24,400 --> 00:16:33,520
+ how many internal nodes it has. And whatever tree you take, you'll discover that the tree has exactly one more
+
+117
+00:16:33,520 --> 00:16:44,640
+ leaf, an internal node. Right? But how can we discover that, demonstrate it, prove it, that it is true for
+
+118
+00:16:44,640 --> 00:16:51,200
+ every tree? Well, by induction. By induction on the structure of t, we'll show that it's true
+
+119
+00:16:52,320 --> 00:16:56,240
+ no matter what the tree is. The tree, same member, can either be the leaf,
+
+120
+00:16:57,520 --> 00:17:04,320
+ or it can be an internal node with two sub trees, t1 and t2. Right? We will show, in both those cases,
+
+121
+00:17:05,440 --> 00:17:11,840
+ what the theorem is stating is true. That every, that the tree has exactly one more leaf, an internal
+
+122
+00:17:11,840 --> 00:17:16,000
+ node. We're going to prove it by induction on the structure. So, we're going to assume when we're
+
+123
+00:17:16,000 --> 00:17:23,920
+ making this argument, that it's true of all smaller trees, trees that are smaller than the t that we are
+
+124
+00:17:23,920 --> 00:17:34,240
+ looking at. So, in the first case, if the tree is just a leaf, then obviously the tree has one leaf and
+
+125
+00:17:34,240 --> 00:17:42,560
+ zero internal nodes. So, in this case, yes, the tree has exactly one more leaf and internal nodes.
+
+126
+00:17:45,200 --> 00:17:53,600
+ Now, suppose it's not just a leaf, but it is actually an internal node with two subtrees, t1 and t2. Now,
+
+127
+00:17:53,600 --> 00:18:01,680
+ these subtrees are smaller than t. So, by induction, each of these subtrees must have
+
+128
+00:18:03,440 --> 00:18:13,600
+ one more leaf than internal node. So, if t1 has n1 nodes, then it will have n1 plus 1 leaves. And if t2
+
+129
+00:18:13,600 --> 00:18:27,040
+ has t2 nodes, n2 nodes, then it will have n2 plus 1 leaves. Right? So, then how many nodes does the tree
+
+130
+00:18:27,040 --> 00:18:38,640
+ itself have? The node, the tree has its main node n and then it has however many nodes t1 has and how many
+
+131
+00:18:38,640 --> 00:18:52,480
+ nodes t2 has. So, there are n1 nodes in t1 and n2 nodes in t2 and the one top node. So, n1 plus n2 plus 1 nodes
+
+132
+00:18:53,200 --> 00:19:11,840
+ in the tree t2. How many leaves? So, it has n2 plus 1 leaves in tree t2. So, one more than the number of nodes.
+
+133
+00:19:12,400 --> 00:19:24,560
+ Right? Add those together, we get n1 plus n2 plus 1 plus 1, i.e. exactly one more than the number of nodes.
+

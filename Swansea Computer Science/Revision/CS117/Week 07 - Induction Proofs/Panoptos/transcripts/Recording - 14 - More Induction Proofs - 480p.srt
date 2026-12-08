@@ -1,0 +1,1616 @@
+1
+00:00:00,000 --> 00:00:08,800
+ so last time or yesterday we started discussing induction proofs the canonical way of reasoning
+
+2
+00:00:08,800 --> 00:00:16,320
+ about inductive data and we've introduced the principle of induction in the case of the natural
+
+3
+00:00:16,320 --> 00:00:21,040
+ numbers and i've already mentioned well there's nothing super special about the natural numbers
+
+4
+00:00:21,040 --> 00:00:27,600
+ that's what we're going to see today you can employ this principle to reason similarly about
+
+5
+00:00:27,600 --> 00:00:33,840
+ all sorts of inductive data the main thing we did okay we introduced this principle which is pretty
+
+6
+00:00:33,840 --> 00:00:40,080
+ obvious if you want to prove a universal statement about natural numbers so if you want to prove that
+
+7
+00:00:40,080 --> 00:00:48,080
+ some predicate holds true for every natural number then you can do this by showing that the statement
+
+8
+00:00:48,080 --> 00:00:56,560
+ holds true for the number zero and by showing that for all numbers if it holds true for the number k
+
+9
+00:00:56,560 --> 00:01:03,280
+ then it holds true for the number k plus one and that is how you show that the statement holds true for
+
+10
+00:01:03,280 --> 00:01:13,040
+ all natural numbers now while this principle is pretty obvious applying it in any one given example might
+
+11
+00:01:13,040 --> 00:01:23,760
+ not be super obvious so the main thing we did is we went over a reasonable number of examples and showed how
+
+12
+00:01:23,760 --> 00:01:29,040
+ to prove some statements about natural numbers using induction and that's where we're going to mainly
+
+13
+00:01:29,040 --> 00:01:35,920
+ continue today first with a few examples involving numbers and then also examples involving other data
+
+14
+00:01:36,560 --> 00:01:45,120
+ data structures okay before we continue with proving things by induction any questions about what we did yesterday
+
+15
+00:01:50,480 --> 00:01:56,720
+ okay so again this lecture is going to be very similar to the previous lecture where probably
+
+16
+00:01:57,600 --> 00:02:04,640
+ it's mainly going to be me walking through a few proofs by induction and the first few are again going
+
+17
+00:02:04,640 --> 00:02:11,280
+ to be about numbers so last time we proved mainly lots of formulas lots of equalities involving numbers now this
+
+18
+00:02:11,280 --> 00:02:19,040
+ next one is also induction over the numbers but it's about a different type of object it's not directly
+
+19
+00:02:19,040 --> 00:02:25,520
+ sums of numbers or something but something that we already mentioned and you may have already convinced
+
+20
+00:02:25,520 --> 00:02:32,480
+ yourself of if you have a finite set with n elements then its power set has two to the n elements
+
+21
+00:02:32,480 --> 00:02:43,680
+ so let's try and prove this by induction on n and again i will develop this on the slides rather than
+
+22
+00:02:45,600 --> 00:02:47,120
+ just reading it off the slides
+
+23
+00:02:49,600 --> 00:02:56,320
+ okay so let's restate the theorem just what we've seen on the previous slide
+
+24
+00:03:02,800 --> 00:03:13,840
+ let a be a set we say a finite set with n elements and let me be specific so n is a natural number so here
+
+25
+00:03:15,440 --> 00:03:21,040
+ just for clarity n will be greater than or equal to zero of course we allow the case of n equals zero
+
+26
+00:03:22,480 --> 00:03:26,720
+ then the power set let me type set this nicely
+
+27
+00:03:30,000 --> 00:03:30,560
+ p of a
+
+28
+00:03:36,960 --> 00:03:43,600
+ has two to the n elements
+
+29
+00:03:50,800 --> 00:03:57,840
+ and i've mentioned a proof a few lectures ago that doesn't use induction where you can convince yourself
+
+30
+00:03:57,840 --> 00:04:11,200
+ that uh the subsets of a of any given finite set a of any set a um are in bijection and one-to-one correspondence with the functions from a to the set of booleans
+
+31
+00:04:11,200 --> 00:04:16,480
+ the two elements that have booleans because in order to build a subset of a you need to
+
+32
+00:04:18,880 --> 00:04:23,920
+ tell me for every point whether it's in the set or outside the set so for every point in a
+
+33
+00:04:23,920 --> 00:04:30,640
+ you have two possibilities either you included or you excluded every combination of possibilities gives
+
+34
+00:04:30,640 --> 00:04:37,760
+ you a different set and there are two to the n possible combinations of choices you can make so
+
+35
+00:04:37,760 --> 00:04:39,840
+ there should be two to the n subsets
+
+36
+00:04:41,760 --> 00:04:48,000
+ here's an alternative proof that uses induction that is going to boil down to the same kind of argument
+
+37
+00:04:52,720 --> 00:04:56,640
+ so here's how we might prove this by induction on n
+
+38
+00:04:59,040 --> 00:05:03,680
+ so again we're reasoning about set but the induction is happening on the number of elements
+
+39
+00:05:03,680 --> 00:05:10,000
+ in the set so this is not an induction over anything other than numbers again we have a base case and in
+
+40
+00:05:10,000 --> 00:05:18,080
+ this case the base case again is the case n equals zero let me maybe okay let me write n equals zero as we did previously
+
+41
+00:05:19,200 --> 00:05:22,160
+ so in the case n equals zero
+
+42
+00:05:26,160 --> 00:05:34,960
+ so then we say suppose a is a set with zero elements so we need to reason about all sets
+
+43
+00:05:35,520 --> 00:05:40,480
+ in the base case with zero elements but there aren't that many sets with zero elements
+
+44
+00:05:41,840 --> 00:05:46,400
+ a will have to be equal to the empty set if it has no elements
+
+45
+00:05:48,880 --> 00:05:53,200
+ and in this case we can very explicitly calculate the power set of a
+
+46
+00:05:56,160 --> 00:06:02,240
+ we say then a is the empty set and the power set of a let me just put p of a maybe we've seen this so
+
+47
+00:06:02,240 --> 00:06:09,680
+ this is the set of all subsets of the empty set what is the set of all subsets of the empty set well it
+
+48
+00:06:09,680 --> 00:06:15,040
+ always contains the empty set it also contains the set a itself but that's again the empty set
+
+49
+00:06:15,040 --> 00:06:20,880
+ and it contains everything in between that is all sets between the empty set and the empty set okay this
+
+50
+00:06:20,880 --> 00:06:22,160
+ set is just the empty set
+
+51
+00:06:26,000 --> 00:06:32,560
+ so the cardinality of p of a let me write it this way is one okay and this one i can't write easily
+
+52
+00:06:32,560 --> 00:06:34,160
+ which is two to the power of zero
+
+53
+00:06:40,080 --> 00:06:45,200
+ so we have checked that for n equals zero this works
+
+54
+00:06:50,240 --> 00:06:58,400
+ now we want to carry out the induction step so i'll always write this as n implies n plus one
+
+55
+00:07:00,080 --> 00:07:06,480
+ at least when we're talking about integers just as a shorthand for we're doing the inductive step
+
+56
+00:07:13,120 --> 00:07:20,560
+ now again we assume that the claim holds true for sets with n elements so let's say
+
+57
+00:07:22,560 --> 00:07:29,600
+ assume that the claim holds true for all sets with n elements
+
+58
+00:07:30,320 --> 00:07:35,520
+ that's what we get to claim that's what we get to assume because we are claiming something about
+
+59
+00:07:35,520 --> 00:07:42,240
+ all sets of n elements and now we need to show we need to pick an arbitrary set with n plus one
+
+60
+00:07:42,240 --> 00:07:49,280
+ elements let's do this so let a be a set some arbitrary set with n plus one elements
+
+61
+00:07:56,400 --> 00:08:02,880
+ and we want to conclude that the power set of a has two to the n plus one elements
+
+62
+00:08:06,560 --> 00:08:11,840
+ so how can we conclude this well presumably we want to somehow use
+
+63
+00:08:12,800 --> 00:08:20,800
+ our assumption our induction hypothesis that we know that the power set of an n element set
+
+64
+00:08:20,800 --> 00:08:23,360
+ has cardinality two to the power of n
+
+65
+00:08:25,840 --> 00:08:30,080
+ so one way of going about this might be to say okay how can i make
+
+66
+00:08:30,960 --> 00:08:36,880
+ how can i construct from a the only piece of data that i'm given some set with n elements
+
+67
+00:08:37,520 --> 00:08:44,160
+ so maybe a reasonable first step is to say you could pick an arbitrary element from a remove it
+
+68
+00:08:44,880 --> 00:08:49,600
+ and then you get the set with n elements and you know something about the cardinality of its power set
+
+69
+00:08:50,560 --> 00:08:55,360
+ maybe let's say this is our second step so let's introduce the second set let's call it b
+
+70
+00:08:56,800 --> 00:09:02,640
+ it's a minus x where x is an arbitrary element of a
+
+71
+00:09:07,520 --> 00:09:13,920
+ here of course we have to be careful in general we're removing something from a set we're saying
+
+72
+00:09:13,920 --> 00:09:19,840
+ there is an element in the set this we can only do when the set is non-empty yeah so
+
+73
+00:09:23,200 --> 00:09:28,960
+ you should say observe that there does exist such an x
+
+74
+00:09:34,000 --> 00:09:37,120
+ because the cardinality of a we know is n plus one
+
+75
+00:09:39,600 --> 00:09:44,640
+ so a number of the form n plus one is always strictly greater than zero it's at least one
+
+76
+00:09:45,280 --> 00:09:51,520
+ so we know that a cannot be the empty set so we are allowed to pick an element from a and remove it
+
+77
+00:09:52,240 --> 00:09:59,280
+ right so that's a subtle point but if that wasn't i mean here it's probably reasonably obvious but if
+
+78
+00:09:59,280 --> 00:10:06,560
+ that wasn't the case then our argument wouldn't work okay so then of course the cardinality of b is n
+
+79
+00:10:09,360 --> 00:10:16,240
+ because we've removed one element from an one n plus one element set so that by the induction hypothesis
+
+80
+00:10:21,200 --> 00:10:28,800
+ we write it properly so the power set of b has n plus so two to the n elements so the cardinality of
+
+81
+00:10:28,800 --> 00:10:31,280
+ the power set of b is two to the n
+
+82
+00:10:36,320 --> 00:10:42,880
+ so now i have sort of greedily constructed a situation where i can apply my induction hypothesis
+
+83
+00:10:42,880 --> 00:10:50,480
+ the next question is how can this fact that we have b which is a with one element removed that we know
+
+84
+00:10:50,480 --> 00:10:55,040
+ something about the cardinality of this power set help us compute the cardinality of a
+
+85
+00:10:56,000 --> 00:11:02,800
+ well to do this we presumably have to somehow relate the power set of a to the power set of b
+
+86
+00:11:04,880 --> 00:11:09,360
+ all right so if we can somehow say well we want the power set of a to be twice as large as the power
+
+87
+00:11:09,360 --> 00:11:18,320
+ set of b so can we somehow um relate the power set of a to the power set of b well here's the
+
+88
+00:11:20,000 --> 00:11:28,560
+ small observation right pick an arbitrary subset of a it either contains this special point x that
+
+89
+00:11:28,560 --> 00:11:34,160
+ we've removed or it doesn't if it doesn't contain the special point x we've removed then it already
+
+90
+00:11:34,160 --> 00:11:42,560
+ belongs to the power set of b if it does contain the special point x we've removed then well okay it
+
+91
+00:11:42,560 --> 00:11:49,680
+ contains x and the remaining elements that it contains corresponds to a subset of b because well b is
+
+92
+00:11:49,680 --> 00:11:56,320
+ everything every set that doesn't contain the special point x so in other words
+
+93
+00:11:59,680 --> 00:12:06,160
+ if you have an arbitrary element of the power set of a it falls in one of two classes either it belongs
+
+94
+00:12:06,160 --> 00:12:13,840
+ to the power set of b or it's a set in the power set of b plus this point x so we could write this as
+
+95
+00:12:14,560 --> 00:12:22,480
+ the power set of a is equal to the power set of a is equal to maybe let me make this a bit bigger
+
+96
+00:12:24,400 --> 00:12:31,600
+ although you can probably see it fine so the power set of a is equal to just the power set of b
+
+97
+00:12:33,120 --> 00:12:40,800
+ all the sets that do not contain the point x together with the set of all sets that do contain the point
+
+98
+00:12:40,800 --> 00:12:50,560
+ x but any such set can be obtained exactly by picking let me say what do we call the sets maybe s
+
+99
+00:12:52,000 --> 00:12:54,960
+ so picking it so picking it um okay let me write it this way
+
+100
+00:12:58,240 --> 00:12:59,920
+ picking a set s sorry
+
+101
+00:13:08,000 --> 00:13:14,000
+ picking a set s in b and adding the point x to it
+
+102
+00:13:14,640 --> 00:13:20,000
+ sorry not s in b so either a subset in b or s in the power set of b is what i want to write
+
+103
+00:13:27,200 --> 00:13:29,680
+ unfortunately this is very small for me on the screen okay
+
+104
+00:13:32,000 --> 00:13:35,120
+ so and i've just argued why this is true these two sets are equal
+
+105
+00:13:36,320 --> 00:13:39,920
+ right every set in a either belongs to this set or to this set
+
+106
+00:13:45,120 --> 00:13:46,160
+ further of course
+
+107
+00:13:50,720 --> 00:13:54,640
+ these two sets are disjoint their intersection is empty
+
+108
+00:13:57,040 --> 00:14:01,440
+ everything in the power set of b does not contain the point x everything in the second set
+
+109
+00:14:02,080 --> 00:14:04,880
+ contains the point x so nothing
+
+110
+00:14:06,480 --> 00:14:09,280
+ in the intersect nothing can be in the intersection of these two
+
+111
+00:14:09,760 --> 00:14:12,400
+ if you had something in the intersection it would be a subset of b
+
+112
+00:14:13,520 --> 00:14:15,840
+ and it would contain the point x but
+
+113
+00:14:16,720 --> 00:14:24,320
+ the sets in b are those that do not contain the point x so this is just the empty set the intersection
+
+114
+00:14:32,720 --> 00:14:34,400
+ and now it's just a computation
+
+115
+00:14:35,920 --> 00:14:38,400
+ if we know that the set is the union of two sets
+
+116
+00:14:40,160 --> 00:14:41,840
+ such in this case the power set of a
+
+117
+00:14:43,280 --> 00:14:43,680
+ sorry
+
+118
+00:14:45,680 --> 00:14:48,880
+ such in this case the power set of a being the union of these two sets
+
+119
+00:14:49,680 --> 00:14:51,920
+ then we know that the cardinality
+
+120
+00:14:53,840 --> 00:14:55,680
+ of the power set of a in this case
+
+121
+00:15:02,720 --> 00:15:06,880
+ is the sum of the cardinalities of these sets
+
+122
+00:15:11,600 --> 00:15:14,400
+ okay let me write it minus the cardinality of the intersection
+
+123
+00:15:15,680 --> 00:15:29,920
+ and now this big set let me just copy it
+
+124
+00:15:36,640 --> 00:15:36,960
+ okay
+
+125
+00:15:36,960 --> 00:15:44,320
+ and since we know that this intersection is empty and we know what these are so power set of b by induction
+
+126
+00:15:44,320 --> 00:15:46,080
+ hypothesis has two to the n elements
+
+127
+00:15:46,080 --> 00:15:53,440
+ this set is in one to one correspondence to the power set of b so this has two to the n elements
+
+128
+00:15:53,440 --> 00:16:00,080
+ and the empty set has zero elements so in total we obtain that this is two to the n plus two to the n minus zero
+
+129
+00:16:00,960 --> 00:16:07,520
+ so it's two to the n plus two to the n or two times two to the n otherwise known as two to the n plus one
+
+130
+00:16:07,520 --> 00:16:29,520
+ and so again at this point we have shown that our claim holds true for zero and assuming that our claim holds true for some number n we have shown that the claim holds true for n plus one
+
+131
+00:16:29,520 --> 00:16:41,280
+ because what we need to show is that the cardinality of the power set of the set of the set of n plus one elements is two to the n plus one in this case
+
+132
+00:16:41,280 --> 00:16:47,040
+ okay
+
+133
+00:16:47,040 --> 00:16:48,160
+ okay
+
+134
+00:16:48,160 --> 00:16:50,240
+ any questions about this
+
+135
+00:16:50,240 --> 00:16:51,040
+ what is s
+
+136
+00:16:51,040 --> 00:16:52,000
+ what is s
+
+137
+00:16:52,000 --> 00:16:53,040
+ what is s
+
+138
+00:16:53,040 --> 00:17:07,280
+ uh so yeah uh so okay this notation i'm introduced so this is a set comprehension notation it means this is the set of all s union x where s range is over the power set of b
+
+139
+00:17:08,400 --> 00:17:14,800
+ yeah so uh if you wanted to write this in a set building notation just okay this is the same thing as
+
+140
+00:17:14,800 --> 00:17:25,680
+ uh so if you uh so if you uh okay let me let me just copy this and just write it out so it's completely clear
+
+141
+00:17:25,680 --> 00:17:34,160
+ what this means we haven't quite officially introduced this notation so what this means uh in terms of our
+
+142
+00:17:34,160 --> 00:17:43,040
+ official notation is this set is the set of all and let me give it a different name l in the power set of b
+
+143
+00:17:44,800 --> 00:17:47,680
+ power set of b such that
+
+144
+00:17:51,200 --> 00:17:55,920
+ there exists an s in the power set of b
+
+145
+00:18:03,360 --> 00:18:05,120
+ such that l is equal
+
+146
+00:18:07,040 --> 00:18:09,040
+ to s union x
+
+147
+00:18:11,040 --> 00:18:11,840
+ so this would be
+
+148
+00:18:13,520 --> 00:18:18,160
+ the official definition so we're just saying we have the s that ranges over p of b and we're constructing
+
+149
+00:18:18,160 --> 00:18:20,560
+ all sets of the form s union x
+
+150
+00:18:21,680 --> 00:18:26,080
+ so and you can see why i prefer this notation over this verbose notation
+
+151
+00:18:28,800 --> 00:18:30,080
+ um yeah any other questions
+
+152
+00:18:36,080 --> 00:18:38,080
+ okay so then we'll move on
+
+153
+00:18:41,120 --> 00:18:48,480
+ now the last thing uh i will probably say about induction on numbers is that every now and then
+
+154
+00:18:51,120 --> 00:18:52,640
+ when you have a proof by induction
+
+155
+00:18:55,040 --> 00:19:04,320
+ it is more useful to use a principle that is sometimes called the principle of strong induction
+
+156
+00:19:07,040 --> 00:19:09,600
+ officially in the principle of induction
+
+157
+00:19:10,480 --> 00:19:17,520
+ we assume that a predicate or we show that a predicate uh p holds true for zero and we show that
+
+158
+00:19:17,520 --> 00:19:24,080
+ if it holds true for n then it holds true for n plus one in the formally distinct
+
+159
+00:19:24,880 --> 00:19:26,240
+ principle of strong induction
+
+160
+00:19:27,520 --> 00:19:28,560
+ we show that
+
+161
+00:19:30,720 --> 00:19:32,000
+ first of all p holds true
+
+162
+00:19:33,920 --> 00:19:35,520
+ for zero and then we show
+
+163
+00:19:36,400 --> 00:19:39,680
+ that p of n holds true
+
+164
+00:19:41,360 --> 00:19:45,440
+ provided that p of k holds true for all strictly smaller k
+
+165
+00:19:46,480 --> 00:19:49,440
+ so rather than saying we get to assume
+
+166
+00:19:50,480 --> 00:19:54,000
+ that the predicate holds true for the previous number
+
+167
+00:19:54,720 --> 00:20:00,320
+ yeah we can also assume that the predicate holds true for all previous numbers for all numbers that
+
+168
+00:20:00,320 --> 00:20:06,800
+ are strictly smaller than the number so we get to make a stronger assumption in the induction hypothesis when we
+
+169
+00:20:07,840 --> 00:20:14,400
+ use strong induction and if you think about this a little bit right i mean this principle is equally obvious
+
+170
+00:20:15,440 --> 00:20:18,480
+ because well we start by saying p of 0 is true
+
+171
+00:20:19,040 --> 00:20:26,480
+ then p of 1 must be true because p of 0 is true and p of 2 must be true because p of 0 and p of 1 are true and so on
+
+172
+00:20:26,480 --> 00:20:33,920
+ so this principle of strong induction is actually obviously true and obviously equivalent to the principle of induction
+
+173
+00:20:34,560 --> 00:20:37,360
+ so it means that whenever you do a proof by induction
+
+174
+00:20:37,680 --> 00:20:59,280
+ you get to assume that the claim holds true you get to assume that the claim holds true for the previous number but you get to assume for free that the claim holds true for all previous numbers and this can sometimes be useful and sometimes okay to highlight this you might call it the principle of strong induction
+
+175
+00:20:59,280 --> 00:21:10,320
+ so i won't blame you if you just call this the principle of induction and say okay i assume that for all smaller numbers my claim holds true and now i prove it by induction
+
+176
+00:21:10,320 --> 00:21:21,360
+ but sometimes you want to highlight that the principle of induction but sometimes you want to highlight that it's strong induction but it's the exact same thing and it's equally obvious
+
+177
+00:21:21,360 --> 00:21:25,360
+ so i think we'll look at two examples of this maybe let me actually do this one on the slides
+
+178
+00:21:25,360 --> 00:21:37,120
+ so here we're defining a function by a case distinction so on the natural numbers so for numbers greater than or equal to zero
+
+179
+00:21:39,680 --> 00:21:48,640
+ so it sends zero to zero so that's the base case and then for the inductive case we make a case distinction between even and odd numbers
+
+180
+00:21:49,520 --> 00:22:00,160
+ whenever we see an odd number we subtract one from the number evaluate the function on n minus one and add one to the result
+
+181
+00:22:01,760 --> 00:22:04,560
+ whenever we see an even number then
+
+182
+00:22:06,400 --> 00:22:14,320
+ we divide the number by two which we can do because it's even and we multiply the result by two
+
+183
+00:22:15,840 --> 00:22:21,280
+ so you could ask what does this function do can we get a closed formula for this function
+
+184
+00:22:21,840 --> 00:22:27,440
+ well and it turns out this function doesn't do anything interesting it just takes the number and spits out
+
+185
+00:22:28,800 --> 00:22:36,320
+ the same number and it just generates a lot of heat while doing this because it does a lot of computation steps
+
+186
+00:22:37,280 --> 00:22:41,520
+ to essentially just give you back the number you put in
+
+187
+00:22:43,280 --> 00:22:51,200
+ and now proving this uh by induction would be um maybe a bit difficult
+
+188
+00:22:53,440 --> 00:22:58,560
+ because of this case when the number is even so but let's walk through the argument
+
+189
+00:22:58,560 --> 00:23:04,960
+ right if n is equal to zero then okay f of zero is equal to zero by definition so that works that
+
+190
+00:23:04,960 --> 00:23:08,800
+ establishes the base case now for the inductive case we need to make a case distinction
+
+191
+00:23:10,160 --> 00:23:15,360
+ in the case where n is odd we could assume that we know that f of n minus one
+
+192
+00:23:16,000 --> 00:23:19,040
+ is equal to n minus one and then it's easy to prove by induction
+
+193
+00:23:19,840 --> 00:23:23,280
+ f of n is equal to f of n minus one plus one by definition
+
+194
+00:23:24,240 --> 00:23:28,320
+ by induction hypothesis that is equal to n minus one plus one
+
+195
+00:23:29,760 --> 00:23:30,800
+ that is equal to n
+
+196
+00:23:32,960 --> 00:23:38,240
+ so that works and that would work with our previous induction we assume the claim to n minus one and
+
+197
+00:23:38,240 --> 00:23:45,360
+ show the claim to n but now for the even case it's just useful to have this principle of strong
+
+198
+00:23:45,360 --> 00:23:52,640
+ induction because here if we want to evaluate f of n we are led to the question what is f of n divided by
+
+199
+00:23:52,640 --> 00:23:59,360
+ two now n divided by two is not n minus one but it's something much smaller so now it's useful that we get
+
+200
+00:23:59,360 --> 00:24:08,800
+ to assume yeah that we know that um f of n divided by two is also equal to n divided by two and then okay
+
+201
+00:24:08,800 --> 00:24:16,400
+ an easy calculation now shows that what we get out is n yeah so this is using strong induction specifically for
+
+202
+00:24:16,400 --> 00:24:22,800
+ this even case where we get to say assume that it's true for all strictly smaller numbers and let's prove
+
+203
+00:24:22,800 --> 00:24:31,760
+ it for n n divided by two is strictly smaller than n for a positive even number um so that by induction
+
+204
+00:24:31,760 --> 00:24:38,400
+ hypothesis by strong induction hypothesis we get to assert this equality that f of n over two is equal
+
+205
+00:24:38,400 --> 00:24:41,440
+ to n over two and then the rest is very easy
+
+206
+00:24:44,320 --> 00:24:47,280
+ okay questions about this principle or this example
+
+207
+00:24:50,640 --> 00:24:58,000
+ hopefully very straightforward so here's another little application also a very easy proof
+
+208
+00:25:02,000 --> 00:25:05,040
+ it's called here the fundamental theorem of arithmetic
+
+209
+00:25:09,280 --> 00:25:14,160
+ we're saying every integer greater than one is either prime or a product of primes
+
+210
+00:25:15,520 --> 00:25:21,040
+ i think the way that i've learned the fundamental theorem of arithmetic it also includes the claim
+
+211
+00:25:21,040 --> 00:25:25,680
+ that the prime factorization is unique but here we're only proving that there exists
+
+212
+00:25:25,680 --> 00:25:27,520
+ the prime factorization okay
+
+213
+00:25:29,680 --> 00:25:34,960
+ that's certainly an important thing to know about integers so every integer can be factored into prime
+
+214
+00:25:34,960 --> 00:25:46,960
+ numbers so let me do this on the slides
+
+215
+00:25:46,960 --> 00:25:48,240
+ so let's say every integer n and it should be strictly greater than one otherwise it is false
+
+216
+00:25:48,240 --> 00:25:58,240
+ so let's say every integer n and it should be strictly greater than one otherwise it is false
+
+217
+00:25:58,240 --> 00:26:14,160
+ so let's prove it
+
+218
+00:26:14,160 --> 00:26:14,160
+ so let's prove it
+
+219
+00:26:16,160 --> 00:26:19,040
+ and here again it will turn out okay
+
+220
+00:26:20,560 --> 00:26:28,720
+ that it's useful to use strong induction so let me okay let me first say by strong induction on n
+
+221
+00:26:32,240 --> 00:26:36,560
+ again i won't insist if you if you omit the word strong it's fine
+
+222
+00:26:39,840 --> 00:26:42,800
+ but i will highlight it that we're using strong induction usually
+
+223
+00:26:44,960 --> 00:26:50,080
+ okay so let me now write the we have a base case and the base case in this case is the case
+
+224
+00:26:51,520 --> 00:26:58,160
+ well we want to show it for all integers greater than one so that is all integers greater than
+
+225
+00:26:58,160 --> 00:27:03,040
+ or equal to two so we need to start with the case n equals two
+
+226
+00:27:05,360 --> 00:27:08,560
+ and of course the number n equals two is a prime number
+
+227
+00:27:11,200 --> 00:27:15,680
+ as we all know by definition so the base case is fine
+
+228
+00:27:18,320 --> 00:27:19,920
+ now we perform the induction step
+
+229
+00:27:23,280 --> 00:27:29,920
+ and this time right okay rather than saying assume the claim holds true for a number n
+
+230
+00:27:33,440 --> 00:27:36,720
+ and showing that it holds true for a number n plus one
+
+231
+00:27:37,520 --> 00:27:44,560
+ we will use this principle of strong induction which we get for free where we say assume that the claim
+
+232
+00:27:45,200 --> 00:27:47,520
+ holds true for all numbers
+
+233
+00:27:49,680 --> 00:27:54,720
+ let me say k which are strictly less than the number n that we're going to consider
+
+234
+00:27:55,280 --> 00:27:58,080
+ and they have and the k has to be a number
+
+235
+00:28:00,400 --> 00:28:07,280
+ that is in the scope of our our theorem so we're claiming this for numbers that are strictly greater
+
+236
+00:28:07,280 --> 00:28:14,320
+ than one so what we get to assume right is that the claim holds true for all numbers k strictly between
+
+237
+00:28:14,320 --> 00:28:24,320
+ one and n and maybe let me spell it out once here in this case so our goal is to show that the claim
+
+238
+00:28:27,360 --> 00:28:31,360
+ holds true for the number n
+
+239
+00:28:39,520 --> 00:28:47,280
+ and this okay so these two sentences that i've added here this is just generically we're proving this by
+
+240
+00:28:47,280 --> 00:28:50,240
+ strong induction it has nothing to do with our special problem yet
+
+241
+00:28:53,920 --> 00:28:57,440
+ okay so let's consider the number n
+
+242
+00:28:59,920 --> 00:29:06,000
+ there's two possibilities either n is a prime number or it is not a prime number
+
+243
+00:29:07,600 --> 00:29:13,120
+ maybe let me write this down so either n is a prime number or it isn't
+
+244
+00:29:16,160 --> 00:29:20,400
+ if n is a prime number if n is a prime number then we are done
+
+245
+00:29:22,400 --> 00:29:31,040
+ because the claim is that every number is either a prime or a product of primes if the number is a prime
+
+246
+00:29:31,680 --> 00:29:35,920
+ then it is either a prime or a product of primes so there's nothing to show
+
+247
+00:29:38,480 --> 00:29:43,360
+ so there's only one case left to consider the case where n is not a prime number
+
+248
+00:29:49,200 --> 00:29:51,200
+ and of course not being a prime number
+
+249
+00:29:52,640 --> 00:30:00,640
+ means that by definition you have two non-trivial divisors which may or may not be prime themselves
+
+250
+00:30:01,280 --> 00:30:09,680
+ right so then there exist numbers let me call them
+
+251
+00:30:12,960 --> 00:30:16,000
+ what are good numbers let me call them m and k
+
+252
+00:30:17,040 --> 00:30:21,360
+ i'm not sure if k is the best name and these numbers they have the property that they are strictly
+
+253
+00:30:21,360 --> 00:30:27,280
+ greater than one because they're non-trivial divisors they are strictly less than n
+
+254
+00:30:28,640 --> 00:30:35,040
+ and we can maybe assume that okay just okay m is less than or equal to k we don't need to assume that but
+
+255
+00:30:35,920 --> 00:30:36,960
+ let me just write it this way
+
+256
+00:30:38,640 --> 00:30:43,920
+ i could also write m comma k so the important thing is that both m and k are strictly between one and n
+
+257
+00:30:47,200 --> 00:30:52,480
+ so both of these okay let me highlight this whole thing
+
+258
+00:31:00,240 --> 00:31:05,440
+ both of these would satisfy the induction hypothesis
+
+259
+00:31:06,960 --> 00:31:12,240
+ so we know by induction hypothesis any number strictly between one and n
+
+260
+00:31:13,520 --> 00:31:16,720
+ can be written well it's either a prime or a product of primes
+
+261
+00:31:17,840 --> 00:31:20,640
+ so now we get to say by induction hypothesis
+
+262
+00:31:25,280 --> 00:31:30,000
+ m and k are either prime or a product of primes
+
+263
+00:31:36,080 --> 00:31:40,240
+ and now of course it's obvious oh sorry i have not said
+
+264
+00:31:43,760 --> 00:31:48,000
+ with n is equal to the product of m and k i forgot that part of course so
+
+265
+00:31:50,880 --> 00:31:55,440
+ i want to say m with n is a composite number and it's made up of factors m and k
+
+266
+00:31:57,040 --> 00:32:02,080
+ i forgot to write that part that's of course important so m and k are either prime or a product of primes
+
+267
+00:32:02,720 --> 00:32:10,960
+ and n is the product of two such numbers and so it's obvious that n must be a product of primes
+
+268
+00:32:15,040 --> 00:32:19,920
+ because if you multiply a product of primes with a prime you get a product of primes if you multiply two
+
+269
+00:32:19,920 --> 00:32:25,680
+ primes you get a product of primes and if you multiply two product of primes you of course get products of primes
+
+270
+00:32:26,640 --> 00:32:37,200
+ so this is a fairly easy proof
+
+271
+00:32:37,280 --> 00:32:43,040
+ but it's highlighting that here it's useful to have this principle of
+
+272
+00:32:43,040 --> 00:32:51,280
+ strong induction because of course in general m and k it will not be equal to n minus one in fact one of them will be
+
+273
+00:32:51,280 --> 00:32:55,440
+ greater than or equal to two so they will be half as big as n usually
+
+274
+00:32:59,360 --> 00:33:04,800
+ or at least one of yeah one of them will be half as big as n or less than half as big as n
+
+275
+00:33:08,160 --> 00:33:18,240
+ okay okay questions about this
+
+276
+00:33:20,240 --> 00:33:28,320
+ okay so this then concludes um the discussion of the many examples of inductions over the integers
+
+277
+00:33:29,920 --> 00:33:39,680
+ so we will proceed with discussing a few small examples and induction over other inductive data types
+
+278
+00:33:44,880 --> 00:33:49,840
+ so i said there's nothing super special about the natural numbers the natural numbers are a particular
+
+279
+00:33:49,840 --> 00:33:54,080
+ inductive data type which we could write and be an f as a natural number is either zero
+
+280
+00:33:55,280 --> 00:33:57,840
+ or a natural number is a number of the form n plus one
+
+281
+00:33:59,120 --> 00:34:03,840
+ so if we want to establish something about all natural numbers we have to establish the fact
+
+282
+00:34:04,720 --> 00:34:10,480
+ for zero and if we've established it for n we have to establish it for n plus one
+
+283
+00:34:11,440 --> 00:34:16,080
+ and that proves the fact for all natural numbers because every natural number can be built by starting
+
+284
+00:34:16,080 --> 00:34:22,720
+ from zero and adding one the finite number of times but of course the exact same argument applies to any
+
+285
+00:34:22,720 --> 00:34:30,560
+ inductive type an inductive type has some number of base cases in the natural numbers it's one it could be
+
+286
+00:34:31,360 --> 00:34:38,640
+ some arbitrary number in applications it's usually a finite number so you have to deal with a finite number of base cases
+
+287
+00:34:40,800 --> 00:34:45,440
+ it has some number typically a finite number of inductive cases
+
+288
+00:34:47,200 --> 00:34:52,560
+ in the case of natural numbers it's one in the case of words which we are looking at next it's two
+
+289
+00:34:52,720 --> 00:34:59,360
+ for example for example a word can be built from the empty word by either appending the letter a or
+
+290
+00:34:59,360 --> 00:35:06,000
+ appending the letter b finitely many times or i should say prepending in this case we're putting it at the front
+
+291
+00:35:08,080 --> 00:35:17,040
+ and of course every element of this inductively defined set or every instance of this inductively defined data type
+
+292
+00:35:17,040 --> 00:35:24,240
+ can be built by finitely many applications of these inductive rules from the base object so if you want
+
+293
+00:35:24,240 --> 00:35:33,600
+ to prove something for for example all words right you show that this predicate holds true for the empty word
+
+294
+00:35:34,960 --> 00:35:41,120
+ and if it holds true and if it holds true for some words w then it holds true and now there's a slight
+
+295
+00:35:41,120 --> 00:35:46,960
+ difference in natural numbers it holds true for the word aw and it holds true for the word bw
+
+296
+00:35:49,840 --> 00:35:54,960
+ or more generally for any inductive type you show that your predicate holds true for all of the base cases
+
+297
+00:35:56,080 --> 00:36:02,640
+ and whenever you've built something from this inductive type and it holds and the predicate holds true for
+
+298
+00:36:02,640 --> 00:36:10,080
+ that thing the predicate must hold true for anything you can build from this by one application of one of
+
+299
+00:36:10,080 --> 00:36:17,520
+ the inductive rules if you've shown this you have shown that your predicate holds true for every object of
+
+300
+00:36:17,520 --> 00:36:24,720
+ your inductively defined set because every object of your inductively defined set is either a basic object or
+
+301
+00:36:24,720 --> 00:36:30,480
+ it is constructed from a basic object by a finite number of applications of these rules and you've shown
+
+302
+00:36:30,480 --> 00:36:38,240
+ that the basic object satisfy the predicate whatever rule you apply you still if you start by satisfying
+
+303
+00:36:38,240 --> 00:36:43,440
+ the predicate you still satisfy the predicate so you can never construct an object that doesn't satisfy
+
+304
+00:36:43,440 --> 00:36:51,920
+ the predicate right so i think this is just as obvious as for the natural numbers the only difference is that
+
+305
+00:36:53,520 --> 00:36:58,560
+ you may have more than one base case you may have more than one inductive case and as we'll see in the
+
+306
+00:36:58,560 --> 00:37:06,560
+ next example the inductive case may of course involve a construction based on more than one simpler object
+
+307
+00:37:06,560 --> 00:37:13,600
+ whereas in words and numbers okay we always construct a more complicated object from exactly one simpler object
+
+308
+00:37:15,280 --> 00:37:22,000
+ okay okay so here's an example of something you might prove about words that's not very difficult
+
+309
+00:37:22,960 --> 00:37:27,520
+ i don't know if you find this surprising or unsurprising but it's maybe not completely obvious
+
+310
+00:37:31,040 --> 00:37:41,440
+ pick any word over the alphabet a b then a w is always different from w b so that does not exist a word such that
+
+311
+00:37:41,440 --> 00:37:46,880
+ putting an a at the front of the word gives you the same word as putting a b at the back of the word
+
+312
+00:37:50,160 --> 00:37:54,080
+ so let us prove this again i'll create a new slide
+
+313
+00:38:02,000 --> 00:38:12,640
+ and maybe i'll put the the b and f definition of words over the alphabet a b on top here so the word is either the empty word
+
+314
+00:38:16,640 --> 00:38:20,160
+ or it is of the form a or it is of the form a w or it is of the form b w
+
+315
+00:38:26,080 --> 00:38:32,080
+ and so the theorem is a universal statement about words for all words
+
+316
+00:38:34,000 --> 00:38:42,720
+ let me say over a w so for all words sorry a b all words and a b star
+
+317
+00:38:45,200 --> 00:38:50,640
+ we have that a w is not equal to
+
+318
+00:38:52,960 --> 00:38:53,520
+ w b
+
+319
+00:38:58,160 --> 00:39:02,160
+ and we will prove this by induction on w
+
+320
+00:39:04,080 --> 00:39:10,880
+ now sometimes okay let me say this is right so we do this by induction
+
+321
+00:39:14,240 --> 00:39:21,760
+ on w sometimes when you do induction over anything other than natural numbers any other inductive data
+
+322
+00:39:21,760 --> 00:39:27,520
+ type people like to call this structural induction or induction over the structure of w i think you'll
+
+323
+00:39:27,520 --> 00:39:33,200
+ find this um word on the slides this phrase it just means induction
+
+324
+00:39:34,800 --> 00:39:37,840
+ but induction over something that isn't a natural number
+
+325
+00:39:39,040 --> 00:39:43,840
+ but it doesn't have any additional meaning you see the word structural induction
+
+326
+00:39:46,240 --> 00:39:51,200
+ okay so now let me uh in this case write we have a base case
+
+327
+00:39:52,640 --> 00:39:54,720
+ and we have an induction step
+
+328
+00:39:57,120 --> 00:40:00,640
+ those are always the ingredients of a inductive proof and again
+
+329
+00:40:02,640 --> 00:40:06,560
+ so the base case is similar to the natural numbers that's exactly one base case
+
+330
+00:40:06,560 --> 00:40:08,320
+ the basic word is the empty word
+
+331
+00:40:09,680 --> 00:40:17,040
+ so we have to verify that a times the empty word is not equal to the empty word times b
+
+332
+00:40:18,640 --> 00:40:24,720
+ so that is probably not too challenging so we look at a times the empty word that is just a
+
+333
+00:40:25,840 --> 00:40:31,360
+ then we could look at the empty word times b that is of course just b
+
+334
+00:40:34,000 --> 00:40:39,200
+ and so a and b are by definition two different letters
+
+335
+00:40:39,920 --> 00:40:49,360
+ so a is not equal to a is not equal to a is not equal to b so a times the empty word is not equal to the empty word times b
+
+336
+00:40:49,360 --> 00:40:52,400
+ so indeed in the base case a is not equal to b so indeed so indeed in the base case
+
+337
+00:40:53,600 --> 00:40:56,320
+ are predicate holds true
+
+338
+00:40:56,320 --> 00:40:58,320
+ so indeed in the base case are predicate holds true
+
+339
+00:41:00,320 --> 00:41:01,520
+ now for the induction step
+
+340
+00:41:02,880 --> 00:41:12,480
+ so maybe okay let me go back to the integers i guess it's obvious right for the integers we were saying
+
+341
+00:41:13,120 --> 00:41:16,720
+ well assume that our predicate holds true for some integer n
+
+342
+00:41:17,440 --> 00:41:22,000
+ now we prove that it holds true for the integer n plus one we can construct from it
+
+343
+00:41:23,040 --> 00:41:24,400
+ here it's the exact same thing
+
+344
+00:41:25,840 --> 00:41:32,880
+ we can construct new words from old words so the first thing we say is we assume
+
+345
+00:41:34,880 --> 00:41:39,440
+ that the claim holds true for some word w
+
+346
+00:41:41,280 --> 00:41:44,320
+ and then we have to show that the claim holds true for all
+
+347
+00:41:45,120 --> 00:41:50,880
+ words that we can inductively construct from it in the case of numbers there was only one namely n plus
+
+348
+00:41:50,880 --> 00:41:57,760
+ one in the case of words there's two new words we can construct from this old word namely aw and bw
+
+349
+00:41:58,640 --> 00:41:59,520
+ so we have to say
+
+350
+00:42:04,880 --> 00:42:13,760
+ let me let me write it you know so our goal is to show that because now we can construct
+
+351
+00:42:14,800 --> 00:42:18,640
+ two different things
+
+352
+00:42:18,640 --> 00:42:20,480
+ two different things from w we have two things that we want to prove
+
+353
+00:42:21,040 --> 00:42:23,920
+ so we want to prove that we take if we take the word aw
+
+354
+00:42:25,040 --> 00:42:26,880
+ then this claim holds true so
+
+355
+00:42:29,040 --> 00:42:29,600
+ it could be this
+
+356
+00:42:31,040 --> 00:42:32,000
+ aaw
+
+357
+00:42:33,280 --> 00:42:39,200
+ so aw is the word we want to look at is not equal to awb
+
+358
+00:42:41,760 --> 00:42:48,240
+ so this is what if we construct the new word aw but we could also construct the new word bw
+
+359
+00:42:50,080 --> 00:42:58,160
+ and then we want that the same claim holds true so abw is not equal to bwb
+
+360
+00:43:00,400 --> 00:43:03,200
+ so i'm just
+
+361
+00:43:03,200 --> 00:43:03,920
+ so i'm just
+
+362
+00:43:03,920 --> 00:43:05,520
+ just plugged in this predicate
+
+363
+00:43:07,360 --> 00:43:11,760
+ or i've plugged into this predicate the two types of words you can generate
+
+364
+00:43:11,760 --> 00:43:14,560
+ for the two new words you can generate from the old word w
+
+365
+00:43:21,680 --> 00:43:26,080
+ okay and that was sort of the uh little bit of conceptual work there
+
+366
+00:43:28,320 --> 00:43:32,000
+ now to verify this it's just the calculation again
+
+367
+00:43:35,440 --> 00:43:42,240
+ so let's start with a aw let me keep writing it like this
+
+368
+00:43:43,440 --> 00:43:53,280
+ now here it's probably useful that we can use our induction hypothesis that aw is not equal to wb
+
+369
+00:43:54,320 --> 00:44:01,920
+ now we know this about so we know that this is true of w so we know that aw is not equal to wb
+
+370
+00:44:04,000 --> 00:44:13,120
+ so we can write a aw is not equal to awb and this is by induction hypothesis
+
+371
+00:44:16,800 --> 00:44:24,000
+ now we're applying just the induction hypothesis to w this gives us that aw is not equal to wb
+
+372
+00:44:26,400 --> 00:44:32,720
+ okay okay or maybe let me let me let me write this in two steps so aw is not equal to wb
+
+373
+00:44:34,480 --> 00:44:37,840
+ so a aw is not equal to
+
+374
+00:44:40,080 --> 00:44:40,880
+ awb
+
+375
+00:44:43,040 --> 00:44:45,520
+ which is the first thing we wanted to show
+
+376
+00:44:52,720 --> 00:44:54,880
+ okay so here we've used the induction hypothesis
+
+377
+00:44:58,480 --> 00:45:04,320
+ to prove one case but we're not done yet because we have a second case the word the new word that we
+
+378
+00:45:04,320 --> 00:45:13,360
+ could be constructing could also be bw so we want to show that abw is not equal to bwb
+
+379
+00:45:15,120 --> 00:45:20,720
+ but okay okay maybe if you now try and use the induction hypothesis it's a bit it's a bit tricky
+
+380
+00:45:23,040 --> 00:45:31,040
+ because yeah you know you can turn this bw into an aw but what do these words have you know into not
+
+381
+00:45:31,040 --> 00:45:39,920
+ equal to bw but sorry the wb you could turn into some into a word okay you know that this is not equal to b aw but
+
+382
+00:45:39,920 --> 00:45:47,520
+ how does this help you but um of course so i'm saying if you might have tunnel vision of trying to
+
+383
+00:45:47,520 --> 00:45:53,760
+ apply the induction hypothesis you might get stuck but this is actually completely obvious right so i
+
+384
+00:45:53,760 --> 00:45:59,680
+ mean if you look at this equation you have two words this word starts with the letter a this word
+
+385
+00:45:59,680 --> 00:46:04,400
+ starts with the letter b a word that starts with the letter a can obviously not be equal to the
+
+386
+00:46:04,400 --> 00:46:12,800
+ the word itself with the letter b so we don't even need to use the induction hypothesis or anything so
+
+387
+00:46:15,760 --> 00:46:25,840
+ let me just write this out the word abw starts with the letter a and the word
+
+388
+00:46:29,200 --> 00:46:45,360
+ bwb starts with the letter b so they are obviously different okay and that finishes the proof
+
+389
+00:46:50,720 --> 00:46:58,800
+ so again um proving things about arbitrary inductive data is exactly the same so the structure of an
+
+390
+00:46:58,800 --> 00:47:03,200
+ inductive proof is exactly the same as for natural numbers except that you could have more than one
+
+391
+00:47:03,200 --> 00:47:08,720
+ base case which we haven't seen here there's only one base case and you could have in the induction step
+
+392
+00:47:10,160 --> 00:47:15,920
+ more than one thing you can construct from an old thing and then you have to prove that the implication
+
+393
+00:47:16,880 --> 00:47:22,320
+ the induction hypothesis implies the predicate for the new thing you can construct holds true for all the
+
+394
+00:47:22,320 --> 00:47:24,720
+ possible objects you could construct from the old object
+
+395
+00:47:28,160 --> 00:47:36,000
+ okay questions about this type of induction or this example or any of the small calculations you made here
+
+396
+00:47:44,160 --> 00:47:49,280
+ okay so there's a second example here i think about trees which is very similar here just one thing to
+
+397
+00:47:49,280 --> 00:47:57,920
+ highlight another thing that can happen of course is that when you have an inductive definition unlike
+
+398
+00:47:57,920 --> 00:48:03,920
+ for words or for numbers for words or for numbers whenever you have an inductive
+
+399
+00:48:04,800 --> 00:48:12,080
+ clause you construct a new object from one old object for trees you for example construct a new object from two
+
+400
+00:48:12,080 --> 00:48:16,960
+ old objects but that doesn't affect the structure of inductive proof at all
+
+401
+00:48:18,880 --> 00:48:26,560
+ and i think this is also a question on the problem sheet so yeah you have plenty of opportunity to
+
+402
+00:48:26,560 --> 00:48:34,640
+ practice this principle on the problem sheets today okay any other last questions about things that were
+
+403
+00:48:34,640 --> 00:48:36,400
+ discussed in this week's book discussed in this week's lecture
+
+404
+00:48:39,360 --> 00:48:44,400
+ if that's not the case then that's all for today so thank you
+

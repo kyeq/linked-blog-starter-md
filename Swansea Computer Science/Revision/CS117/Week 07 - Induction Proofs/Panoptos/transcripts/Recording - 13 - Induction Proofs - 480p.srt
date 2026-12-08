@@ -1,0 +1,3156 @@
+1
+00:00:00,000 --> 00:00:06,780
+ so as you may be aware this week we're going to talk about proof by induction that's sort of
+
+2
+00:00:06,780 --> 00:00:13,440
+ wrapping up our discussion of inductive data and inductive types by discussing how we can reason
+
+3
+00:00:13,440 --> 00:00:21,060
+ about such objects and then from next week we'll move a bit more into applications of
+
+4
+00:00:21,060 --> 00:00:24,920
+ the techniques that we've introduced up until now so before that
+
+5
+00:00:24,920 --> 00:00:35,880
+ uh maybe two points of business well okay one is as you will all be aware uh the coursework will be
+
+6
+00:00:35,880 --> 00:00:46,060
+ released this friday um i want to just say two or three things about this um so deadline will be in
+
+7
+00:00:46,060 --> 00:00:53,020
+ two weeks i would expect that you please complete the coursework and group work um if you have any
+
+8
+00:00:53,020 --> 00:00:59,900
+ issues with group work or anything please drop me a quick email if you do not have a group there's
+
+9
+00:00:59,900 --> 00:01:07,520
+ also a discussion on canvas that i've opened yesterday i think um where i think people have
+
+10
+00:01:07,520 --> 00:01:16,340
+ already replied people who are looking for groups so you can probably find someone there either by
+
+11
+00:01:16,340 --> 00:01:23,600
+ reaching out to the people or by posting a new reply to that discussion i've also made an announcement
+
+12
+00:01:23,600 --> 00:01:32,100
+ about this um it will say on the so please do read the instructions that will come on the course worksheet
+
+13
+00:01:32,100 --> 00:01:38,500
+ they will be very similar to the instructions here it will say things like you are not allowed to use ai
+
+14
+00:01:38,500 --> 00:01:49,380
+ and it will say please submit a single pdf um also just to make the life of the mark is easier please only
+
+15
+00:01:49,380 --> 00:01:57,380
+ have one group member submit the document on canvas um on behalf of the whole group but put the names and
+
+16
+00:01:57,380 --> 00:02:04,260
+ the names and student numbers of all of the members on the document so we know who you are on canvas
+
+17
+00:02:04,260 --> 00:02:08,980
+ it will say obviously for those who don't submit that you haven't submitted but since we know who you are
+
+18
+00:02:08,980 --> 00:02:17,300
+ we will be able to map uh the grades to your student number that will be no problem um so okay apart from
+
+19
+00:02:17,300 --> 00:02:24,260
+ the logistics which i'll probably reiterate closer to the submission deadline the other thing is okay what
+
+20
+00:02:24,260 --> 00:02:29,220
+ is the content of the coursework approximately just to give you an idea you'll see it on friday but it's
+
+21
+00:02:29,860 --> 00:02:35,380
+ a small number of questions it's very similar to the problem sheets you get each week that you do in the
+
+22
+00:02:35,380 --> 00:02:42,180
+ labs um it's going to be on the topics that we've discussed up until now including today
+
+23
+00:02:43,300 --> 00:02:48,580
+ it's going to be a little application of what we've been doing involving some of the topics we've
+
+24
+00:02:48,580 --> 00:02:55,860
+ discussed it has a small number of questions and the idea is that you practice writing up the answer
+
+25
+00:02:55,860 --> 00:03:03,380
+ to those types of questions nicely and rigorously and getting some feedback on your write-up because
+
+26
+00:03:03,380 --> 00:03:09,700
+ writing these things down in such a way that people can understand it is also very useful very useful
+
+27
+00:03:09,700 --> 00:03:14,580
+ skill to have okay um any questions about the logistics of the coursework
+
+28
+00:03:19,140 --> 00:03:31,780
+ okay then second thing i want to maybe uh say two words about the quiz so this was um last week's quiz
+
+29
+00:03:33,220 --> 00:03:37,860
+ uh yeah i think most of you did really well in the quiz so i don't want to spend too much time on it
+
+30
+00:03:38,900 --> 00:03:46,260
+ i think the uh question where more people lost all the questions where more people lost marks were
+
+31
+00:03:46,260 --> 00:03:52,580
+ these last three questions on here's an inductively defined function um what does it do
+
+32
+00:03:54,820 --> 00:04:01,300
+ and i don't think i went over this whole business of inductively defined functions in too much detail in
+
+33
+00:04:01,300 --> 00:04:09,620
+ the last lecture so i maybe walk through one example again i think the the vast majority of you did really
+
+34
+00:04:09,620 --> 00:04:14,020
+ well in these questions but some of you maybe didn't quite know what to do with questions like these so
+
+35
+00:04:14,900 --> 00:04:19,620
+ i'll maybe walk you through the easiest of these questions which is maybe question number five
+
+36
+00:04:19,620 --> 00:04:24,740
+ to give one example of how you could evaluate an inductively defined function and if you know
+
+37
+00:04:24,740 --> 00:04:32,100
+ how to evaluate one inductively defined function you know how to evaluate them all um so yeah let's look
+
+38
+00:04:32,100 --> 00:04:39,940
+ at this function um i'll do it on the on the slides in a minute so we're given a function that takes a
+
+39
+00:04:39,940 --> 00:04:45,300
+ function from natural numbers to natural numbers and a list of natural numbers so we have this uh notation
+
+40
+00:04:45,300 --> 00:04:51,700
+ brackets n means list of natural numbers spits out a list of natural numbers what it does is it maps the
+
+41
+00:04:51,700 --> 00:04:59,940
+ function and the empty list to the function the list uh that uh contains the function applied to 42
+
+42
+00:04:59,940 --> 00:05:07,380
+ and it maps the function to some more complex list that has a head and the tail as a list to function
+
+43
+00:05:07,380 --> 00:05:13,620
+ applied to the head to this recur function big f recursively applied to function and the tail
+
+44
+00:05:14,660 --> 00:05:22,420
+ and the question is what happens when you uh evaluate this on input small f and list one two three where
+
+45
+00:05:22,420 --> 00:05:34,020
+ small f is f of n is equal to n plus one so maybe let me just copy this so remember that lists are defined as
+
+46
+00:05:36,180 --> 00:05:38,820
+ a list is either the empty list or it is
+
+47
+00:05:40,500 --> 00:05:46,420
+ a list consisting of some element x which is the head of the list and some tail which is again a list
+
+48
+00:05:49,700 --> 00:05:56,180
+ we are given a inductively defined function on lists and functions so it has some function small f
+
+49
+00:05:56,900 --> 00:06:01,860
+ and it takes a list and i wrote this as okay well the empty list on the empty list it just gives us the
+
+50
+00:06:01,860 --> 00:06:08,260
+ lit the function applied to 40 the list containing the function applied to 42 and on a more complex list that
+
+51
+00:06:08,260 --> 00:06:18,100
+ consists of a head and the tail and i wrote this is x cons axis it evaluates f on x and gives us as the tail
+
+52
+00:06:19,940 --> 00:06:27,300
+ big f evaluated on the tail with the same small f yeah so this is how you generally inductively define
+
+53
+00:06:27,300 --> 00:06:33,460
+ the function right so inductively defined data you have finitely many cases some of them are base cases some of
+
+54
+00:06:33,460 --> 00:06:43,300
+ them are where you construct objects from simpler objects and if you want to inductively define a function
+
+55
+00:06:43,300 --> 00:06:48,820
+ then what you do is you say what does this function do on all the basic objects in this case there's only
+
+56
+00:06:48,820 --> 00:06:55,860
+ one basic object which is the empty list and on the empty list we just output in this case a particular value
+
+57
+00:06:57,460 --> 00:07:03,380
+ and then we actually make this bigger try and make this bigger as well
+
+58
+00:07:07,140 --> 00:07:12,340
+ and then if we're given a more complex object that's constructed from a simpler object here in this case
+
+59
+00:07:13,060 --> 00:07:19,220
+ from the object axis with the help of a particular value what we need to do is we need to somehow
+
+60
+00:07:19,780 --> 00:07:26,340
+ evaluate the inductively defined function on the simpler object and define the function value in terms
+
+61
+00:07:29,060 --> 00:07:34,180
+ of this value in the simpler object in this case okay we're doing this and now we want to know
+
+62
+00:07:36,340 --> 00:07:41,220
+ what happens when we apply this function to a particular small f and the list one two three
+
+63
+00:07:44,420 --> 00:07:46,980
+ where small f of n is equal to n plus one
+
+64
+00:07:50,580 --> 00:07:55,300
+ and for this okay we just need to remember that the list one two three is just a shorthand for us
+
+65
+00:07:55,300 --> 00:08:00,580
+ for so this is just a convenient expression for this inductively defined
+
+66
+00:08:01,780 --> 00:08:08,660
+ object so it's a list that starts with one and the tail is the list two three which of course resolves to
+
+67
+00:08:08,660 --> 00:08:14,020
+ well what is the list two three it's the list that starts with two and the tail is the list containing
+
+68
+00:08:14,020 --> 00:08:21,700
+ three and the list containing three that is the list that starts with three and the tail is the empty list
+
+69
+00:08:22,340 --> 00:08:31,700
+ right so that is what this definition resolves to and once you understand that of course
+
+70
+00:08:33,220 --> 00:08:40,020
+ evaluating this function big f is pretty easy you just have to pattern match and substitute
+
+71
+00:08:40,020 --> 00:08:50,820
+ in the definition so if we want to compute so say we want to compute big f of this and one two three
+
+72
+00:08:51,620 --> 00:08:59,540
+ then let's say okay we write it out this is big f of this inductively defined list
+
+73
+00:09:03,220 --> 00:09:09,700
+ and so now it's just a matter of pattern matching right we could either fall in the pattern that we
+
+74
+00:09:09,700 --> 00:09:14,740
+ have to evaluate f on the empty list or we could fall in the pattern that we evaluate f on a list that
+
+75
+00:09:14,740 --> 00:09:19,620
+ consists of a head and a tail in this case we have a list that consists of a head and a tail
+
+76
+00:09:20,180 --> 00:09:22,100
+ so we just plug in this definition
+
+77
+00:09:24,660 --> 00:09:33,140
+ so we just plug in this definition for the head which in this case is one and the tail which in this
+
+78
+00:09:33,140 --> 00:09:42,980
+ case is this list that consists of two followed by some other list right and to evaluate this okay we
+
+79
+00:09:42,980 --> 00:09:50,180
+ would then maybe inductively evaluate the f that's the interesting part again we're not applying f to the
+
+80
+00:09:50,180 --> 00:09:54,660
+ empty list a big f to the empty list but we're again just matching with this type of pattern
+
+81
+00:09:55,380 --> 00:10:01,780
+ so we literally have to substitute this for this pattern where here the head is two
+
+82
+00:10:01,780 --> 00:10:09,540
+ and the tail is the list that has had three and the tail the empty list then again
+
+83
+00:10:12,980 --> 00:10:13,940
+ what we get what we get is
+
+84
+00:10:17,780 --> 00:10:23,460
+ that we have a list that consists of a head and a tail so we again have this pattern
+
+85
+00:10:29,140 --> 00:10:29,940
+ and finally
+
+86
+00:10:32,340 --> 00:10:38,900
+ at the very end we need to evaluate this which now falls into this pattern we are evaluating big f on
+
+87
+00:10:38,900 --> 00:10:45,860
+ small f and the empty list so this will just be the list containing small f of 42
+
+88
+00:10:48,900 --> 00:10:55,300
+ and now at this point or also within this calculation we just we could have done this
+
+89
+00:10:55,300 --> 00:10:59,620
+ we just need to evaluate the small f and the small f is just taking n and
+
+90
+00:11:01,780 --> 00:11:06,500
+ output of n plus one so we just need to add one to the arguments of f everywhere
+
+91
+00:11:07,380 --> 00:11:13,620
+ yeah it's the list containing 43 we could also write this
+
+92
+00:11:16,100 --> 00:11:20,180
+ in the more common notation this is just a list two three four forty three
+
+93
+00:11:21,700 --> 00:11:25,700
+ so the important thing is just if you see an object that's inductively defined
+
+94
+00:11:26,660 --> 00:11:32,180
+ you have to understand how it's constructed from simpler objects and then evaluating
+
+95
+00:11:34,100 --> 00:11:39,860
+ a inductively defined function on such an object is just pattern matching and substituting it's extremely
+
+96
+00:11:39,860 --> 00:11:42,900
+ simple right it's so simple that a computer can do it
+
+97
+00:11:47,540 --> 00:11:50,500
+ okay any questions about this
+
+98
+00:11:53,620 --> 00:11:59,620
+ right and of course now okay with this you can evaluate any inductively defined function on any
+
+99
+00:11:59,620 --> 00:12:03,700
+ inductive data so it's very very simple you just have to understand it once
+
+100
+00:12:07,060 --> 00:12:08,340
+ okay so let's move on to
+
+101
+00:12:09,620 --> 00:12:12,020
+ this week's topic which is proof by induction
+
+102
+00:12:12,980 --> 00:12:18,660
+ so as we've seen last week and maybe just now all sorts of data all sorts of functions that we're
+
+103
+00:12:18,660 --> 00:12:25,380
+ interested in computing can be defined inductively and so being able to reason about inductive data and
+
+104
+00:12:25,380 --> 00:12:31,140
+ inductive functions is very useful and one of the most useful techniques for this is proof by induction
+
+105
+00:12:33,060 --> 00:12:38,660
+ so we're going to look at induction on the natural numbers quite extensively
+
+106
+00:12:40,100 --> 00:12:43,700
+ but hopefully okay you've seen the slides you've seen the lecture videos
+
+107
+00:12:44,580 --> 00:12:48,580
+ and you know where this is going there's nothing really special about the natural numbers in some
+
+108
+00:12:48,580 --> 00:12:53,700
+ sense you can do proof by induction on any inductively defined data type
+
+109
+00:12:55,860 --> 00:12:59,140
+ and maybe okay induction natural numbers is something you're familiar with
+
+110
+00:13:00,020 --> 00:13:05,860
+ but remember the natural numbers are just a very special inductive data type which with one base case and
+
+111
+00:13:06,500 --> 00:13:12,980
+ one inductive case and later we're going to see the same principle applies to all sorts of inductive types
+
+112
+00:13:12,980 --> 00:13:16,980
+ and we can reason about all sorts of inductive data and functions using induction
+
+113
+00:13:18,100 --> 00:13:25,060
+ but maybe let's start with the natural numbers the idea and proof by induction is very obvious and
+
+114
+00:13:25,060 --> 00:13:32,180
+ immediately intuitively clear i think you're given some predicate over the natural numbers
+
+115
+00:13:33,380 --> 00:13:39,620
+ so it takes a natural number and splits out the truth value and you want to establish that this predicate
+
+116
+00:13:39,620 --> 00:13:45,540
+ is true for all natural numbers for us the natural numbers include zero so these are numbers zero one
+
+117
+00:13:45,540 --> 00:13:50,020
+ two three four how can you establish that such a predicate is true for all natural numbers
+
+118
+00:13:51,700 --> 00:13:59,060
+ there's many things you could try but induction is one particular thing if you prove that the predicate
+
+119
+00:13:59,060 --> 00:14:06,820
+ holds true in the base case of zero this is one thing you prove and the second thing you prove is that
+
+120
+00:14:08,180 --> 00:14:13,540
+ whenever it holds true for a number k then it also holds true for the number k plus one which is
+
+121
+00:14:13,540 --> 00:14:19,460
+ the induction step and takes care of this one inductive clause in the definition of natural numbers
+
+122
+00:14:20,660 --> 00:14:30,100
+ so if you prove a and b here it holds true in the base case and if it holds true for n then it holds
+
+123
+00:14:30,100 --> 00:14:34,500
+ true for n plus plus one or as it's written here if it holds true for k then it holds true for k plus one
+
+124
+00:14:34,500 --> 00:14:40,340
+ then you've proved the statement for all natural numbers this is what's called the principle of
+
+125
+00:14:40,340 --> 00:14:46,500
+ induction or mathematical induction because it's different from the principle of philosophical induction
+
+126
+00:14:46,500 --> 00:14:54,420
+ which is quite different but why is this true that you know these two together imply that the statement
+
+127
+00:14:54,420 --> 00:15:01,860
+ holds true for all natural numbers well it's quite obvious isn't it you have established that p of zero
+
+128
+00:15:01,860 --> 00:15:08,420
+ is true and if you establish that well if it's true for a number then it holds for the next number then
+
+129
+00:15:08,420 --> 00:15:15,300
+ well since p of zero is true p of one must be true then since p of one must be true p of two must be true
+
+130
+00:15:15,300 --> 00:15:21,300
+ and so on right so clearly once you've established these two things it's immediately intuitively obvious
+
+131
+00:15:21,300 --> 00:15:26,180
+ that the statement must hold true for all natural numbers
+
+132
+00:15:29,380 --> 00:15:32,980
+ yeah okay any questions about this principle per se
+
+133
+00:15:34,740 --> 00:15:38,740
+ i hope that's kind of something you might have seen before and something that's very straightforward and
+
+134
+00:15:38,740 --> 00:15:47,140
+ immediately intuitively obvious okay so what we'll do mainly um in these lectures today and tomorrow and
+
+135
+00:15:48,660 --> 00:15:55,140
+ what you'll get an opportunity to do is uh or in the in the labs and the problem sheets is
+
+136
+00:15:56,100 --> 00:16:02,980
+ to uh walk through a number of proofs by induction to see how proofs by induction work in practice on a few
+
+137
+00:16:02,980 --> 00:16:09,300
+ examples so what i'll do is i'll okay so these slides have quite a few proofs i'll walk you probably
+
+138
+00:16:09,300 --> 00:16:17,140
+ through all of these proofs in quite some detail um so that you have a good basis for doing this yourself
+
+139
+00:16:18,020 --> 00:16:18,660
+ problem sheets
+
+140
+00:16:22,260 --> 00:16:28,420
+ okay so let's delve right into it here's the first statement we're going to prove by induction maybe the
+
+141
+00:16:28,420 --> 00:16:36,580
+ first kind of um thing that anyone proves by induction i don't know so the sum of the first natural numbers
+
+142
+00:16:37,540 --> 00:16:43,860
+ i mean yeah from let's say starting from one because adding zero is not so interesting one plus two plus
+
+143
+00:16:43,860 --> 00:16:50,900
+ three and so on up to n is equal to n times n plus one over two for all n greater than or equal to zero
+
+144
+00:16:51,620 --> 00:16:59,060
+ we might as well include the zero okay so let's try and prove this by induction and okay i won't
+
+145
+00:17:00,580 --> 00:17:08,660
+ in general read off the slides i think that's a bit annoying uh i'll i'll prefer to develop this
+
+146
+00:17:09,220 --> 00:17:16,820
+ live so we can see how it works so i'll restate the theorem and then i'll i'll write down the proof
+
+147
+00:17:16,820 --> 00:17:22,660
+ that's hopefully a bit more useful so the theorem is for all n
+
+148
+00:17:24,420 --> 00:17:25,300
+ copy my symbol
+
+149
+00:17:28,500 --> 00:17:34,580
+ greater than or equal to zero for all natural numbers we have this equation
+
+150
+00:17:37,380 --> 00:17:46,980
+ one plus two plus dot dot dot plus n is equal to n times n plus one over two
+
+151
+00:17:49,140 --> 00:17:52,900
+ so just what we've seen on the previous slide that's the statement we want to prove
+
+152
+00:17:53,460 --> 00:17:59,860
+ it's saying some predicate holds true for all natural numbers so let's prove it
+
+153
+00:18:07,220 --> 00:18:14,020
+ and we're going to prove this by induction on n so a good start would be to say prove it by induction on n
+
+154
+00:18:15,380 --> 00:18:21,860
+ to prove it by induction on n we have to establish a base case and an induction step
+
+155
+00:18:23,060 --> 00:18:26,740
+ so i might write n equals zero as the base case
+
+156
+00:18:28,900 --> 00:18:36,260
+ so what do we do in the case n equals zero well we just check right let me maybe write some words we have
+
+157
+00:18:37,060 --> 00:18:42,900
+ so what happens when we plug in zero in this equation do we get a true equation so
+
+158
+00:18:44,020 --> 00:18:48,020
+ if we instantiate the above with n equals zero right then we are summing
+
+159
+00:18:49,940 --> 00:18:51,940
+ the numbers from one up to zero
+
+160
+00:18:53,860 --> 00:18:57,060
+ and we want this to be we just write it equal to
+
+161
+00:18:59,780 --> 00:19:00,660
+ zero times
+
+162
+00:19:03,220 --> 00:19:06,820
+ sorry zero plus one over two
+
+163
+00:19:07,060 --> 00:19:10,020
+ it's pretty clear that the right hand side here is zero
+
+164
+00:19:10,020 --> 00:19:18,660
+ so we would like something like this and now the only thing that's maybe a tiny bit unclear is
+
+165
+00:19:18,660 --> 00:19:23,620
+ what is the sum from one and so on up to zero that might look a bit funny
+
+166
+00:19:25,540 --> 00:19:29,300
+ so i hope it's clear this is zero because we're multiplying by zero here
+
+167
+00:19:30,020 --> 00:19:37,060
+ but so so this uh what is this we're starting to sum at one we're ending the sum at zero this is uh
+
+168
+00:19:38,260 --> 00:19:44,660
+ just a notation for the empty sum right when you start counting at one and you stop counting at zero
+
+169
+00:19:44,660 --> 00:19:49,700
+ you haven't counted any numbers because the place at which you have to stop counting comes before the
+
+170
+00:19:49,700 --> 00:19:56,980
+ place where you have to start counting we could have started at n equals one but okay this is so this is the
+
+171
+00:19:56,980 --> 00:20:01,140
+ empty sum and this is just a short term for the empty sum
+
+172
+00:20:03,540 --> 00:20:06,740
+ and the empty sum is equal to zero
+
+173
+00:20:08,500 --> 00:20:09,940
+ you could say by convention
+
+174
+00:20:11,380 --> 00:20:16,900
+ well it's a good convention the empty sum should be equal to zero because the empty sum should give
+
+175
+00:20:16,900 --> 00:20:21,940
+ you the thing that when you add it to something doesn't change it because when you add the empty sum to
+
+176
+00:20:21,940 --> 00:20:29,620
+ something that shouldn't change the thing so if the empty sum should receive a value it should be zero and
+
+177
+00:20:29,620 --> 00:20:35,060
+ when you think about it that makes perfect sense so the only thing in the base case here is we have this
+
+178
+00:20:35,060 --> 00:20:43,540
+ convention the empty sum should be zero and so this is true for zero if you if you don't like the empty
+
+179
+00:20:43,540 --> 00:20:47,700
+ sum you could start at n equals one you could start at n equals one and then okay it would also work out
+
+180
+00:20:49,060 --> 00:20:54,260
+ but we don't need to start at n equals one it also works with n equals zero okay
+
+181
+00:20:56,100 --> 00:20:58,420
+ okay before i move on questions about the base case
+
+182
+00:21:01,140 --> 00:21:05,300
+ in some sense it's almost true by convention okay so the interesting case is the induction step
+
+183
+00:21:06,820 --> 00:21:22,340
+ and i'll maybe write the induction step as in short as well n implies n equals one
+
+184
+00:21:29,060 --> 00:21:34,340
+ so now we get to assume that the statement holds true for some number n
+
+185
+00:21:36,500 --> 00:21:40,340
+ so let's say assume that we have and let me just copy it
+
+186
+00:21:42,260 --> 00:21:47,380
+ one plus two plus and so on plus n is equal to n times n plus one over two
+
+187
+00:21:51,860 --> 00:21:57,940
+ and in this case we might anticipate that this is just a little calculation that we have to perform
+
+188
+00:21:58,500 --> 00:22:06,180
+ so to do this what i'll do maybe the first thing you should do to go about this is
+
+189
+00:22:06,180 --> 00:22:13,860
+ write down what you want to prove so you want to establish a similar equality as here but now for
+
+190
+00:22:13,860 --> 00:22:21,700
+ n plus one yeah so we want to show if this is true for n then this is true for n plus one so let's just
+
+191
+00:22:21,700 --> 00:22:27,460
+ write this equality where n is replaced by n plus one so i'll first write the left hand side which is easy
+
+192
+00:22:27,460 --> 00:22:35,700
+ so this is one plus two plus two plus and so on plus let me write it plus one in brackets and this is supposed to be equal to something
+
+193
+00:22:39,700 --> 00:22:46,580
+ and it's supposed to be equal to this right hand side
+
+194
+00:22:46,580 --> 00:22:56,180
+ and now um so okay i'm not sure if this is useful but um this is the original right hand side and now
+
+195
+00:22:56,180 --> 00:23:00,020
+ let's substitute n plus one for n so n becomes n plus one
+
+196
+00:23:04,900 --> 00:23:11,140
+ and n plus one becomes n plus one plus one or n plus two yeah so this is the right hand side of the
+
+197
+00:23:12,420 --> 00:23:15,300
+ equality that we want to prove and so the idea is
+
+198
+00:23:15,860 --> 00:23:21,940
+ we want to perform some calculation right we want to start with this left hand side
+
+199
+00:23:23,540 --> 00:23:28,900
+ do something do some calculation and add up with this right hand side
+
+200
+00:23:32,580 --> 00:23:37,540
+ and in general it might be useful so it might so i think i would always recommend if you're starting
+
+201
+00:23:37,540 --> 00:23:42,820
+ out to write down both sides and then it might be useful sometimes to go in either direction to sort
+
+202
+00:23:42,820 --> 00:23:48,660
+ of do a bi-directional search you can go from here and see what you can compute from this and maybe you
+
+203
+00:23:48,660 --> 00:23:52,980
+ can go backwards from here that might be helpful sometimes i think in this case it's straightforward
+
+204
+00:23:52,980 --> 00:23:58,820
+ enough that we can just start from here and see um how we can turn this into this
+
+205
+00:24:00,980 --> 00:24:06,340
+ so obviously okay what can we do with this what we probably want to do is somehow use our induction
+
+206
+00:24:06,340 --> 00:24:11,860
+ hypothesis so we have one equality that we can use that we get to assume
+
+207
+00:24:13,220 --> 00:24:19,300
+ namely we know that if we sum up all the numbers up to n then we get n times n plus one over two so
+
+208
+00:24:19,300 --> 00:24:24,340
+ how can we use this in here well of course when we sum up all the numbers up to n plus one
+
+209
+00:24:25,620 --> 00:24:29,700
+ we are particularly summing up the numbers up to n and then we're adding n plus one to it
+
+210
+00:24:30,340 --> 00:24:36,740
+ so it might be useful to find this blue expression within our big expression here so
+
+211
+00:24:39,140 --> 00:24:45,380
+ i'm looking at now the numbers the sum of all the numbers up to n plus one that's of course equal to
+
+212
+00:24:46,100 --> 00:24:49,460
+ the sum of all the numbers up to n plus n plus one
+
+213
+00:24:53,140 --> 00:24:59,780
+ and so here we are finding and so here we are finding the sum of all the numbers up to n and so we get to
+
+214
+00:24:59,780 --> 00:25:10,180
+ use our induction hypothesis and replace this by our n times n plus one over two so let me maybe copy this
+
+215
+00:25:10,900 --> 00:25:18,260
+ and then edit it so i will now replace the sum of the numbers from one to n by
+
+216
+00:25:21,700 --> 00:25:25,140
+ n times n times n plus one over two
+
+217
+00:25:29,860 --> 00:25:31,300
+ okay i should put an equality
+
+218
+00:25:36,100 --> 00:25:40,340
+ somehow fix the size of it a bit so this is using
+
+219
+00:25:43,860 --> 00:25:54,660
+ our induction hypothesis
+
+220
+00:25:54,660 --> 00:25:59,540
+ and from here perhaps
+
+221
+00:26:02,180 --> 00:26:07,540
+ this was the one case step where we use the induction now it's probably just a little bit of
+
+222
+00:26:07,540 --> 00:26:12,740
+ relatively straightforward algebraic manipulation that we can get this to the form that we want
+
+223
+00:26:14,500 --> 00:26:16,500
+ so let's continue
+
+224
+00:26:19,140 --> 00:26:21,300
+ so in order to simplify this
+
+225
+00:26:22,100 --> 00:26:25,380
+ we probably want to bring this to the same denominator
+
+226
+00:26:26,100 --> 00:26:29,700
+ right so we're adding n times n plus one over two to n plus one so
+
+227
+00:26:29,700 --> 00:26:37,140
+ so one useful thing to do is probably to bring them both to the denominator two so we
+
+228
+00:26:37,700 --> 00:26:43,300
+ multiply a two and divide by a two so that we can compare them and then we might as well
+
+229
+00:26:45,060 --> 00:26:45,700
+ write them
+
+230
+00:26:45,700 --> 00:26:48,820
+ write them under one denominator
+
+231
+00:26:51,860 --> 00:26:56,420
+ so we have a numerator of n times n plus one plus two n plus one over two
+
+232
+00:26:59,940 --> 00:27:01,380
+ hope everyone is happy with that
+
+233
+00:27:03,380 --> 00:27:06,020
+ and then maybe we can observe
+
+234
+00:27:09,060 --> 00:27:14,020
+ that here we have two terms both contain the factor n plus one
+
+235
+00:27:16,260 --> 00:27:19,540
+ so we can pull out the factor n plus one
+
+236
+00:27:21,140 --> 00:27:26,820
+ right okay okay let me maybe I mean okay no maybe not
+
+237
+00:27:29,540 --> 00:27:33,540
+ so we can pull out the factor n plus one yeah and when we do this
+
+238
+00:27:35,380 --> 00:27:45,220
+ yeah of course you get n plus one times maybe I'll highlight it right n
+
+239
+00:27:47,060 --> 00:27:51,060
+ on the one side and times two on the other side
+
+240
+00:27:56,500 --> 00:28:02,340
+ so indeed the second to last line is equal to the last line just by pulling out the n plus one
+
+241
+00:28:06,500 --> 00:28:12,340
+ okay okay let me say this point this finishes the proof
+
+242
+00:28:15,700 --> 00:28:20,180
+ because we've shown the predicate holds true for n equals zero
+
+243
+00:28:21,220 --> 00:28:26,020
+ and we've shown that if we assume it holds true for some n greater than or equal to zero
+
+244
+00:28:26,020 --> 00:28:29,540
+ maybe I should put this here as well so assume that we have this
+
+245
+00:28:31,620 --> 00:28:34,340
+ for some n greater than or equal to zero
+
+246
+00:28:38,660 --> 00:28:40,100
+ then we've shown that
+
+247
+00:28:41,940 --> 00:28:47,860
+ the same equality holds true for n plus one so we've proved the result by induction on n
+
+248
+00:28:49,540 --> 00:28:49,860
+ okay
+
+249
+00:28:51,380 --> 00:28:55,860
+ any questions about this conceptually or about the calculation or anything
+
+250
+00:28:56,820 --> 00:29:15,300
+ how do you think the assumption so you're asking about this step or
+
+251
+00:29:15,300 --> 00:29:20,180
+ the one above the assume that we have yeah all right okay okay that yeah that's very important
+
+252
+00:29:21,220 --> 00:29:30,580
+ um why do we make this assumption is your question yes yeah so this is what we want to prove for all n
+
+253
+00:29:31,940 --> 00:29:40,180
+ this is the predicate so let me maybe write this um so if you want to say very formally this is our
+
+254
+00:29:40,180 --> 00:29:47,860
+ predicate p of n p of n says one plus two plus ellipses plus n is equal to n times n plus one over two
+
+255
+00:29:50,180 --> 00:29:51,460
+ so and we're using
+
+256
+00:29:53,700 --> 00:29:59,940
+ proof by induction we want to literally use the this scheme so we want to prove p of zero is true
+
+257
+00:30:01,060 --> 00:30:08,180
+ and we want to show that if p of k is true then p of k plus one is true well i say if p of n is true then
+
+258
+00:30:08,820 --> 00:30:14,020
+ p of n plus one is true so this is our proof by induction so this shows
+
+259
+00:30:14,900 --> 00:30:20,980
+ p of zero is true so this is the n equals zero step we're just evaluating the predicate of zero we find out
+
+260
+00:30:20,980 --> 00:30:34,020
+ it's true and this is the inductive step so here we are so this whole part is where we are showing
+
+261
+00:30:35,940 --> 00:30:36,740
+ the statement
+
+262
+00:30:39,460 --> 00:30:45,380
+ let me write it maybe here very formally right so here we are showing formally the statement that for all n
+
+263
+00:30:48,580 --> 00:30:49,620
+ if p of n
+
+264
+00:30:54,500 --> 00:30:56,740
+ then p of n plus one
+
+265
+00:30:59,380 --> 00:31:04,180
+ this was what i was sort of trying to indicate also with the shorthand n implies n plus one what i
+
+266
+00:31:04,180 --> 00:31:09,620
+ really mean p of n implies p of n plus one so this is what we're showing but this this whole thing is
+
+267
+00:31:09,620 --> 00:31:16,180
+ showing this implication so how do you show this implication you're showing this implication well it's
+
+268
+00:31:16,180 --> 00:31:20,580
+ a universal statement for all natural numbers so we pick some natural number so
+
+269
+00:31:22,500 --> 00:31:25,460
+ might be running out of color so we pick some natural number
+
+270
+00:31:28,660 --> 00:31:29,380
+ we assume
+
+271
+00:31:30,980 --> 00:31:36,500
+ that p of n holds true so to show an implication you assume that the premise holds true and you
+
+272
+00:31:37,620 --> 00:31:42,980
+ derive the conclusion we assume that the premise holds true so this is where we get the assume that
+
+273
+00:31:42,980 --> 00:31:49,460
+ here we assume that p of n holds true p of n says that this sum is equal to this so that's where the
+
+274
+00:31:49,460 --> 00:31:56,980
+ assumption comes in this is the premise in this implication that we're trying to show and assuming the premise
+
+275
+00:31:59,140 --> 00:32:04,820
+ we derive the conclusion that the same predict holds true for p of n plus one
+
+276
+00:32:06,020 --> 00:32:12,020
+ so that's why so that's why so we get to assume this because it's the premise and an implication
+
+277
+00:32:12,980 --> 00:32:14,180
+ does that make sense thank you
+
+278
+00:32:14,180 --> 00:32:27,220
+ why does why does n plus n times n plus 1 and 2 plus n plus 1 become n times n
+
+279
+00:32:28,260 --> 00:32:35,060
+ n plus 1 why does it turn into the second part i think because if you're adding n plus 1 to the top
+
+280
+00:32:35,060 --> 00:32:53,460
+ um sorry it's really hard to verbalize 2 over brackets n plus 1 why have we got the first part of the second fraction
+
+281
+00:32:54,420 --> 00:33:00,820
+ um so i'm not sure if i entirely followed you there at the end which equation
+
+282
+00:33:00,820 --> 00:33:09,620
+ so the first equation why does it equal the second equation uh so is it why does i mean
+
+283
+00:33:09,620 --> 00:33:13,300
+ uh so the first fraction so the induction hypothesis yeah
+
+284
+00:33:15,460 --> 00:33:23,540
+ yeah is it this one so why does this part equal this part yeah yeah okay yeah um let's do an intermediate step yeah
+
+285
+00:33:24,020 --> 00:33:34,180
+ so sorry let me move this a bit down yeah so what we've done here let me copy this
+
+286
+00:33:39,780 --> 00:33:48,660
+ so what i want to do here is i want to bring them on the same denominator so this is this has a one half
+
+287
+00:33:50,980 --> 00:33:57,700
+ in here in here yeah so this part is divided by two and here of course we're dividing by one and in order to
+
+288
+00:33:57,700 --> 00:34:03,220
+ make some progress i want to bring them to the same denominator so what we can do is we can
+
+289
+00:34:06,260 --> 00:34:10,020
+ write the one as two halves let's say we want to be very formal about it
+
+290
+00:34:11,540 --> 00:34:22,900
+ and then well we can pull the n plus one up so okay maybe i'll leave this as an equation yeah so we're
+
+291
+00:34:22,900 --> 00:34:30,340
+ just writing n plus one as two times n plus one divided by two okay and then of course we can also
+
+292
+00:34:30,340 --> 00:34:36,420
+ then we can just add the to add these fractions we add the numerators and they have the same denominator
+
+293
+00:34:36,420 --> 00:34:42,340
+ and that's how we get to the next step thank you okay any other questions
+
+294
+00:34:47,060 --> 00:34:50,020
+ okay so that was our first example
+
+295
+00:34:53,940 --> 00:35:02,820
+ then let's do another one okay i'll skip this um here's the next proof by induction yeah now we we
+
+296
+00:35:03,380 --> 00:35:12,580
+ have uh determined what is the uh value of the sum of the first n numbers what if we sum up all of the
+
+297
+00:35:12,580 --> 00:35:17,700
+ squares can we get a similarly nice formula well it turns out we can if you sum up the
+
+298
+00:35:19,220 --> 00:35:26,580
+ first n squares then you get n times n plus one times two n plus one over six why not so
+
+299
+00:35:30,660 --> 00:35:35,380
+ so again prove this by induction it's going to be conceptually very similar to the previous one
+
+300
+00:35:36,260 --> 00:35:38,340
+ just involve a bit of a different calculation
+
+301
+00:35:40,260 --> 00:35:47,940
+ so let me write again we have for all n we are allowing zero so n greater than or equal to zero
+
+302
+00:35:50,100 --> 00:35:51,220
+ the following equation
+
+303
+00:35:55,220 --> 00:35:56,100
+ let's make it a little bit bigger
+
+304
+00:36:00,340 --> 00:36:09,780
+ one squared plus let's say two squared plus dot dot dot this n squared is equal to
+
+305
+00:36:11,620 --> 00:36:21,940
+ something a bit more complicated than before n times n plus one n plus one times two n plus one
+
+306
+00:36:21,940 --> 00:36:26,420
+ one over six
+
+307
+00:36:35,620 --> 00:36:36,500
+ okay let's prove it
+
+308
+00:36:36,500 --> 00:36:49,940
+ and we're going to prove it believe it or not by induction on n
+
+309
+00:36:49,940 --> 00:36:56,180
+ to prove it by induction on n we're going to prove it for n equals zero
+
+310
+00:36:56,820 --> 00:37:01,700
+ and again we're going to show if it holds true for n then it holds true for n plus one
+
+311
+00:37:04,740 --> 00:37:06,740
+ so let's look at the case n equals zero
+
+312
+00:37:08,100 --> 00:37:13,540
+ and maybe the first time we saw this this required some explanation the second time
+
+313
+00:37:14,580 --> 00:37:20,820
+ we see it won't require much explanation so what is the first sum or the left hand side of the equation
+
+314
+00:37:21,700 --> 00:37:27,460
+ well it's one square plus two square and so on all the way up to zero square
+
+315
+00:37:30,420 --> 00:37:37,380
+ this is again the empty sum because we're summing some function of n from one to zero so by convention
+
+316
+00:37:37,380 --> 00:37:43,140
+ this is just a notation for the empty sum and by convention the empty sum sums up to zero
+
+317
+00:37:44,660 --> 00:37:51,060
+ so nothing spectacular is happening here and similarly if we look at the right hand side and just
+
+318
+00:37:51,060 --> 00:37:58,500
+ substitute zero for n this is just zero times n plus one and two times so n i mean n is zero i should say
+
+319
+00:37:58,500 --> 00:38:08,340
+ zero plus one times two times zero plus one divided by six that of course is also zero because we're multiplying some numbers by zero
+
+320
+00:38:11,380 --> 00:38:16,100
+ so again the induction base case in this case it's very simple
+
+321
+00:38:19,460 --> 00:38:26,820
+ and the interesting part is presumably the induction step let me again abbreviate it here by saying
+
+322
+00:38:28,900 --> 00:38:33,940
+ n implies n plus one could also write induction step or something
+
+323
+00:38:37,700 --> 00:38:40,900
+ and again okay let me
+
+324
+00:38:43,940 --> 00:38:51,380
+ sort of reiterate this for the induction step we're assuming that this in this case equality
+
+325
+00:38:51,380 --> 00:38:57,460
+ the predicate which in this case is an equality holds true for some n greater than or equal to zero
+
+326
+00:38:58,820 --> 00:39:03,780
+ and based on this assumption we're proving that the predicate holds true for n plus one
+
+327
+00:39:05,540 --> 00:39:08,580
+ so we start by saying assume
+
+328
+00:39:11,220 --> 00:39:15,060
+ that we have this predicate and i'll just copy it we have this equation
+
+329
+00:39:21,220 --> 00:39:21,780
+ for some
+
+330
+00:39:24,180 --> 00:39:26,180
+ n greater than or equal to zero
+
+331
+00:39:31,380 --> 00:39:34,900
+ what we have to show is that the same equation holds true for n plus one
+
+332
+00:39:35,540 --> 00:39:50,580
+ okay so again okay if you like we can even you know maybe let me write this once we could even
+
+333
+00:39:52,100 --> 00:39:58,820
+ to make sure we know what we're trying to prove we could even write down what we want to show right so
+
+334
+00:39:58,820 --> 00:40:03,780
+ based on this assumption that we are allowed to make because this is the inductive step we want
+
+335
+00:40:03,780 --> 00:40:11,940
+ to show that the same equation holds true for n plus one so let's just substitute n plus one for the n in here
+
+336
+00:40:15,140 --> 00:40:17,620
+ so here i'll replace this n by n plus one
+
+337
+00:40:20,260 --> 00:40:23,060
+ and i'll replace all of these n's by n plus one so here
+
+338
+00:40:24,500 --> 00:40:30,100
+ it starts with n plus one then we have n plus one plus one this is n plus two and then here we have two
+
+339
+00:40:30,100 --> 00:40:38,420
+ n plus one plus one we could also simplify this by distributing the two so it's two n plus two plus
+
+340
+00:40:38,420 --> 00:40:44,980
+ one or in other words two n plus three here we might have to be careful that we don't write you know
+
+341
+00:40:45,940 --> 00:40:49,940
+ two n plus two that's two n plus two that's two n plus three because the plus one of course also gets
+
+342
+00:40:49,940 --> 00:41:01,220
+ multiplied by two okay so this is what we want to show and again maybe here we can employ a proof
+
+343
+00:41:01,220 --> 00:41:05,460
+ similar to the previous one where we're sort of following the path of least resistance
+
+344
+00:41:07,220 --> 00:41:15,380
+ just manipulating these expressions a little bit based on our assumptions and maybe we can we can prove
+
+345
+00:41:15,380 --> 00:41:22,580
+ it so let me say well indeed this is true and we'll do a calculation that confirms it
+
+346
+00:41:24,420 --> 00:41:27,780
+ so let me just copy this so on the one hand we have
+
+347
+00:41:30,340 --> 00:41:38,340
+ this left hand side which is the sum of all of the numbers well of all of the squares of all of the
+
+348
+00:41:38,340 --> 00:41:48,340
+ numbers from one up to n plus one and on the other side we have this fraction n plus one
+
+349
+00:41:50,740 --> 00:41:58,900
+ times n plus two times two n plus three over six and again it might maybe be useful to bear in mind
+
+350
+00:41:58,900 --> 00:42:02,820
+ that we have both sides and maybe we want to do some bi-directional search at some point
+
+351
+00:42:04,260 --> 00:42:07,460
+ we want to do some calculation to confirm that they're equal
+
+352
+00:42:10,740 --> 00:42:16,340
+ and what worked really well previously was to use that we have this assumption that we get to make in
+
+353
+00:42:16,340 --> 00:42:24,420
+ the inductive step that we already know that the sum of the first n squares is equal to this expression
+
+354
+00:42:27,060 --> 00:42:32,500
+ so we can maybe do a similar thing here where we first look at well so if we sum up the first n
+
+355
+00:42:32,500 --> 00:42:37,540
+ plus one squares then of course in particular we're summing up the first n squares
+
+356
+00:42:41,140 --> 00:42:44,820
+ so let me just write this
+
+357
+00:42:51,860 --> 00:42:55,700
+ and here we have the sum of the first n squares and then we're just adding n plus one square
+
+358
+00:42:58,580 --> 00:42:59,780
+ and this allows us
+
+359
+00:43:04,260 --> 00:43:09,940
+ to simplify this to simplify this quite a bit because we can again use our assumption we know
+
+360
+00:43:09,940 --> 00:43:22,260
+ that the sum of the first n squares is equal to this so let's just substitute it
+
+361
+00:43:26,020 --> 00:43:31,060
+ so i'll take the sum of the sum of the first n squares and i'll substitute it by this fraction
+
+362
+00:43:33,300 --> 00:43:38,820
+ which is n times n plus one times two n plus one over six
+
+363
+00:43:48,180 --> 00:43:48,900
+ and now again
+
+364
+00:43:52,020 --> 00:44:00,100
+ we have just two terms and presumably we can work out the result by just some finite algebraic manipulation
+
+365
+00:44:02,260 --> 00:44:11,060
+ again it might be useful to bring both of these terms that we're summing up on the same denominator
+
+366
+00:44:11,060 --> 00:44:12,980
+ so same thing that we did before
+
+367
+00:44:15,940 --> 00:44:21,380
+ well i said well we had something divided by two and we want to bring it to the same denominators let
+
+368
+00:44:21,380 --> 00:44:24,580
+ me do the exact same thing here so let me say
+
+369
+00:44:26,340 --> 00:44:33,460
+ maybe just do it in two steps right so first we write the number one is six divided by six then yeah okay
+
+370
+00:44:33,460 --> 00:44:38,580
+ so n plus one squared can be written as six n plus one squared over six
+
+371
+00:44:39,940 --> 00:44:46,180
+ maybe now let me immediately say okay we can bring this to the same denominator we've seen this on the previous slide
+
+372
+00:44:48,340 --> 00:44:52,420
+ so we can just put this all in the same fraction
+
+373
+00:44:54,980 --> 00:44:58,500
+ and now maybe we have to do a little bit more algebraic manipulation
+
+374
+00:44:59,860 --> 00:45:02,820
+ well okay we can see again maybe something that's useful
+
+375
+00:45:06,820 --> 00:45:12,420
+ just like in the previous case there's a factor of n plus one that both of them
+
+376
+00:45:13,220 --> 00:45:15,140
+ both of the terms that we're summing up share
+
+377
+00:45:16,020 --> 00:45:22,020
+ so we can pull out this factor of n plus one but unlike in the previous case we might not be
+
+378
+00:45:22,020 --> 00:45:28,340
+ done immediately so let me copy this and pull out the factor of n plus one
+
+379
+00:45:29,860 --> 00:45:58,660
+ it's a bit hard to see for me okay uh and we have to remove it from here so here we have to
+
+380
+00:45:58,660 --> 00:46:03,700
+ move it from here so here we have an n plus one squared we'll divide it by n plus one so we end up with a
+
+381
+00:46:03,700 --> 00:46:05,460
+ n plus one so
+
+382
+00:46:08,180 --> 00:46:08,980
+ it's getting a bit
+
+383
+00:46:12,420 --> 00:46:14,020
+ maybe i have to make this a bit smaller
+
+384
+00:46:20,660 --> 00:46:24,180
+ so i've just pulled out the factor of n plus one yeah
+
+385
+00:46:26,100 --> 00:46:31,780
+ and then maybe okay and then maybe okay we can simplify the expression in here a little bit
+
+386
+00:46:33,620 --> 00:46:39,380
+ just turn this into some polynomial in n whatever it's going to be
+
+387
+00:46:40,980 --> 00:46:45,700
+ i'll almost certainly have to make some space so we need probably one more step here
+
+388
+00:46:49,700 --> 00:46:57,540
+ written it a little bit big okay so let us just simplify okay maybe okay let me make this a bit smaller
+
+389
+00:46:58,900 --> 00:47:05,620
+ first okay and then okay this is not going very well but okay let us just take this let's not get
+
+390
+00:47:05,620 --> 00:47:14,580
+ distracted by the formatting is used and let's just simplify this expression and on the inside so
+
+391
+00:47:15,220 --> 00:47:22,260
+ um i'll just distribute first maybe the six okay so the six here we can distribute here to make it six n plus
+
+392
+00:47:22,980 --> 00:47:24,740
+ six okay
+
+393
+00:47:28,420 --> 00:47:33,620
+ and then we can distribute the n here to make it two n squared plus n yeah so i'm just
+
+394
+00:47:38,580 --> 00:47:39,780
+ multiplying this out
+
+395
+00:47:43,700 --> 00:47:47,140
+ and then we have n plus six n so this is seven n
+
+396
+00:47:47,140 --> 00:47:55,140
+ so we're just doing a little bit of basic algebra
+
+397
+00:48:01,300 --> 00:48:08,740
+ and now i think it is useful as i mentioned okay let me let me make this a bit smaller
+
+398
+00:48:10,580 --> 00:48:15,780
+ apologies for the distraction now it might be useful as i mentioned once we've arrived here
+
+399
+00:48:16,980 --> 00:48:19,140
+ we want to show that this is equal to this
+
+400
+00:48:21,620 --> 00:48:28,820
+ it might be easier to go from right to left so to speak so we want to show that these two things are
+
+401
+00:48:28,820 --> 00:48:36,500
+ equal well these two expressions look very similar they both have a denominator of six
+
+402
+00:48:37,540 --> 00:48:45,380
+ and they have an n plus one here what we need to confirm for in order to check that they're equal
+
+403
+00:48:46,580 --> 00:48:53,700
+ is that this two n squared plus seven n plus six is equal to n plus two times two n plus three
+
+404
+00:48:54,500 --> 00:48:59,300
+ and maybe it's easier to start here with the n plus two times two n plus three
+
+405
+00:48:59,860 --> 00:49:04,260
+ and check what that is equal to yeah by just multiplying it out in a similar way
+
+406
+00:49:06,980 --> 00:49:11,940
+ and check that this is really equal to two n squared plus seven n plus six so let's just do this
+
+407
+00:49:16,500 --> 00:49:21,540
+ so let me say i mean i've written here okay just to be clear right i've written here this equality
+
+408
+00:49:21,540 --> 00:49:26,180
+ already but i haven't confirmed yet that they're equal that's what we're doing now right i have
+
+409
+00:49:27,060 --> 00:49:33,300
+ maybe i should not write this equal symbol here but i want this to be true okay so to confirm that they're
+
+410
+00:49:33,300 --> 00:49:38,660
+ equal we just need to confirm that the orange things are equal and it's easier to start from
+
+411
+00:49:38,660 --> 00:49:43,460
+ the right hand side because then we're just multiplying out so i'm looking at the right hand side now
+
+412
+00:49:43,460 --> 00:49:49,060
+ which is n plus two times two n plus three and we're just going to multiply this out so this is
+
+413
+00:49:49,060 --> 00:50:02,180
+ let me say n times two n plus three plus two times two n plus three so this is two n squared plus three n
+
+414
+00:50:02,900 --> 00:50:17,460
+ plus four n plus three sorry plus six that's important so that's two n squared plus seven n plus six
+
+415
+00:50:17,460 --> 00:50:38,020
+ so indeed this term that we have here is equal to this term that we have here just by a little calculation
+
+416
+00:50:39,380 --> 00:50:43,300
+ and so indeed we are justified in saying
+
+417
+00:50:47,380 --> 00:50:48,420
+ these two things are equal
+
+418
+00:50:51,860 --> 00:50:59,140
+ and so we have it so we have the sum from of all the squares from one to n plus one is equal to
+
+419
+00:51:00,020 --> 00:51:04,660
+ n plus one times n plus two times two n plus three so we've shown under the assumption that the predicate
+
+420
+00:51:04,660 --> 00:51:12,740
+ holds true for some number n the predicate holds true for n plus one and since it certainly holds true for
+
+421
+00:51:12,740 --> 00:51:17,060
+ zero we have proved by induction that this holds true
+
+422
+00:51:19,940 --> 00:51:25,300
+ okay um any questions about this conceptually or regarding the calculation
+
+423
+00:51:33,140 --> 00:51:38,340
+ okay so this was very similar to the previous example right conceptually exactly the same thing
+
+424
+00:51:38,340 --> 00:51:45,060
+ they just had a slightly more messy calculation and maybe one take away message is that yeah sometimes when
+
+425
+00:51:45,060 --> 00:51:53,620
+ you are faced with a problem like this yeah previously uh we could just sort of go from left to right
+
+426
+00:51:53,620 --> 00:51:59,860
+ sometimes it's useful to go from right to left to establish inequalities okay i think this is a good
+
+427
+00:51:59,860 --> 00:52:04,020
+ point to have our 10 minute break so we should be back
+
+428
+00:52:06,340 --> 00:52:20,020
+ so for the second half of the lecture what we're going to do is well more of the same i'll walk through more
+
+429
+00:52:20,660 --> 00:52:27,380
+ induction proofs and maybe we'll manage to finish all of the statements on natural numbers and get to
+
+430
+00:52:27,380 --> 00:52:34,820
+ other inductive data types let me just ask did any questions about any of what we've done so far arise during the break
+
+431
+00:52:35,860 --> 00:52:36,980
+ that you'd like to discuss
+
+432
+00:52:40,980 --> 00:52:46,020
+ otherwise i'll just move on and we'll see more examples of things you can prove by induction
+
+433
+00:52:48,420 --> 00:52:56,420
+ so here's something that isn't about sums namely six to the power of n plus four is divisible by 10
+
+434
+00:52:57,860 --> 00:53:05,380
+ for every positive integer so for every n strictly greater than zero okay here's
+
+435
+00:53:05,380 --> 00:53:11,780
+ a bit different from the inductions we looked at before it does not start at zero it starts at n equals
+
+436
+00:53:11,780 --> 00:53:16,740
+ one okay let me just first copy it and then say more about this right so the theorem is
+
+437
+00:53:24,660 --> 00:53:33,140
+ for all for all for n strictly greater than zero we have that the integer six to the power of n plus 4
+
+438
+00:53:34,340 --> 00:53:44,260
+ is divisible by 10 why not right why why wouldn't you care about this so six to the n plus 4 is divisible
+
+439
+00:53:45,540 --> 00:53:59,300
+ five that's not divisible by 10 so the first value of n for which this could be true
+
+440
+00:53:59,940 --> 00:54:07,300
+ is 1 and 6 to the power of 1 plus 4 is equal to 10 so maybe we have some reason to believe that it might be true
+
+441
+00:54:08,740 --> 00:54:15,140
+ but better than reason to believe is a mathematical proof that it's true
+
+442
+00:54:15,140 --> 00:54:20,100
+ and in this case we can prove it by induction on n
+
+443
+00:54:20,100 --> 00:54:34,740
+ and of course in this case we're trying to establish that the theorem holds true for all n greater than or equal to 1 so of course we're not going to start
+
+444
+00:54:35,620 --> 00:54:41,460
+ okay let me put actually some lines here we're not going to start with n equals 0
+
+445
+00:54:41,460 --> 00:54:45,060
+ because it would be false for n equals 0 we're going to start our induction at n equals 1
+
+446
+00:54:47,620 --> 00:54:53,300
+ and then we'll prove the theorem for all n greater than or equal to 1
+
+447
+00:54:54,740 --> 00:54:59,460
+ okay for n equals 1 it's a direct calculation we just
+
+448
+00:55:00,500 --> 00:55:04,180
+ look at the expression that we want to be divisible by 10 which is in this case
+
+449
+00:55:04,180 --> 00:55:05,940
+ 6 to the power of n plus 4
+
+450
+00:55:07,620 --> 00:55:10,980
+ if n equals 1 and it's 6 to the power of 1 plus 4
+
+451
+00:55:11,780 --> 00:55:16,260
+ which of course is 6 plus 4 which of course is 10
+
+452
+00:55:18,580 --> 00:55:20,820
+ and as we might be able to verify
+
+453
+00:55:24,740 --> 00:55:25,940
+ this is divisible
+
+454
+00:55:26,900 --> 00:55:27,460
+ by 10.
+
+455
+00:55:28,580 --> 00:55:33,140
+ so the base case as it's very often the case is pretty straightforward
+
+456
+00:55:35,940 --> 00:55:38,260
+ and the interesting thing is now the induction step
+
+457
+00:55:40,740 --> 00:55:43,380
+ let me maybe for a change write something like induction step
+
+458
+00:55:44,740 --> 00:55:47,300
+ has many ways of organizing these types of proofs
+
+459
+00:55:52,820 --> 00:55:58,340
+ so again you know for the induction we make the assumption that the predicate holds true for some
+
+460
+00:55:58,340 --> 00:55:58,820
+ integer
+
+461
+00:55:59,380 --> 00:56:04,180
+ in this case for some integer strictly greater than zero because that's the integers that we're talking about
+
+462
+00:56:04,180 --> 00:56:06,820
+ and we prove that it holds true for the next integer
+
+463
+00:56:07,940 --> 00:56:13,460
+ so we get to make the assumption that 6 to the n
+
+464
+00:56:14,660 --> 00:56:16,340
+ 6 to the n plus 4
+
+465
+00:56:22,100 --> 00:56:24,980
+ is divisible by 10
+
+466
+00:56:26,260 --> 00:56:28,500
+ for some n greater than zero
+
+467
+00:56:29,700 --> 00:56:32,580
+ so we're picking some n strictly greater than zero this time
+
+468
+00:56:32,580 --> 00:56:35,460
+ with 6 to the n plus 4 is divisible by 10
+
+469
+00:56:36,100 --> 00:56:39,140
+ and our goal is to show that 6 to the n plus 1
+
+470
+00:56:40,580 --> 00:56:42,900
+ plus 4 is divisible by 10.
+
+471
+00:56:42,900 --> 00:56:44,740
+ let me maybe write this right so
+
+472
+00:56:44,740 --> 00:56:45,860
+ our goal is
+
+473
+00:56:47,060 --> 00:56:47,540
+ our goal
+
+474
+00:56:48,900 --> 00:56:50,500
+ is to show that
+
+475
+00:56:53,300 --> 00:56:56,660
+ 6 to the n plus 1 plus 4
+
+476
+00:57:03,300 --> 00:57:05,380
+ is divisible by 10
+
+477
+00:57:05,380 --> 00:57:12,900
+ and for this we presumably also have to do a bit of a calculation that allows us to somehow
+
+478
+00:57:15,540 --> 00:57:20,420
+ use our assumption about 6 to the n plus 4 about which we know something
+
+479
+00:57:27,700 --> 00:57:29,860
+ let me generically write something like we have
+
+480
+00:57:31,460 --> 00:57:33,380
+ what do we have well we're looking at 6 to the
+
+481
+00:57:33,380 --> 00:57:34,500
+ let me make this bigger
+
+482
+00:57:36,340 --> 00:57:37,060
+ we're looking at
+
+483
+00:57:38,820 --> 00:57:41,540
+ can i make this bigger okay we're looking at 6 to the n plus 1
+
+484
+00:57:44,660 --> 00:57:51,220
+ plus 4 how can we connect this to 6 to the n plus 4
+
+485
+00:57:51,220 --> 00:57:57,220
+ well okay of course this is by definition 6 times 6 to the n plus 4
+
+486
+00:58:00,180 --> 00:58:03,220
+ now how can we get a 6 to the n plus 4 out of this
+
+487
+00:58:03,860 --> 00:58:10,420
+ well of course 6 times 6 to the n is 5 times 6 to the n plus 6 to the n
+
+488
+00:58:11,380 --> 00:58:18,900
+ and then we get so we could write this as this is 5 times 6 to the n plus 6 to the n
+
+489
+00:58:20,500 --> 00:58:22,500
+ and then we get our 6 to the n plus 4
+
+490
+00:58:25,060 --> 00:58:28,580
+ about which we know something so this is always
+
+491
+00:58:29,140 --> 00:58:31,620
+ somehow something you need to do
+
+492
+00:58:32,500 --> 00:58:38,340
+ when we perform induction right we know something about 6 to the n plus 4 so we somehow have to
+
+493
+00:58:38,340 --> 00:58:43,140
+ find a way of relating the object that we are talking about to the object
+
+494
+00:58:43,700 --> 00:58:49,380
+ about what we know something in this case 6 to the n plus 4 so we know that 6 to the n plus 4 is divisible by 10
+
+495
+00:58:50,740 --> 00:58:56,820
+ from this we know that 6 to the n plus 1 plus 4 is just 6 to the n plus 4 which is divisible by 10
+
+496
+00:58:59,620 --> 00:59:08,980
+ it's just 5 to the n plus 4 is divisible by 10. it's just 5 times 6 to the n plus 6 to the n plus 4. so from this it follows
+
+497
+00:59:11,860 --> 00:59:17,220
+ we know that the thing we know that the thing we know that the thing we are interested in 6 to the n plus 1 plus 4
+
+498
+00:59:21,620 --> 00:59:23,220
+ that this is divisible by 10
+
+499
+00:59:28,740 --> 00:59:29,780
+ if and only if
+
+500
+00:59:35,940 --> 00:59:38,820
+ if and only if we know that this part 5 times 6 to the n
+
+501
+00:59:45,460 --> 00:59:48,900
+ is divisible by 10
+
+502
+00:59:56,340 --> 00:59:58,660
+ this is where we're using the induction hypothesis
+
+503
+00:59:58,660 --> 01:00:06,500
+ this is by induction hypothesis
+
+504
+01:00:06,500 --> 01:00:12,900
+ because we already know that the green part that i've highlighted is divisible by 10 so if we want
+
+505
+01:00:12,900 --> 01:00:17,140
+ the whole thing to be divisible by 10 then just the pink part needs to be divisible by 10.
+
+506
+01:00:19,220 --> 01:00:26,980
+ now is 5 times 6 to the n divisible by 10 now it's important right here we are claiming that this
+
+507
+01:00:26,980 --> 01:00:32,020
+ holds true for n greater than 0 and so we're making the assumption for n strictly greater than 0.
+
+508
+01:00:34,580 --> 01:00:36,820
+ so what can we say about 5 times 6 to the n
+
+509
+01:00:41,940 --> 01:00:59,620
+ well 5 times 6 to the n this is equal to maybe okay 5 times 6 times 6 to the n minus 1 okay 5 times 6 is
+
+510
+01:00:59,620 --> 01:01:06,260
+ 30 or if you like you could also write it as you know 10 times 3 times 6 to the n minus 1
+
+511
+01:01:10,340 --> 01:01:17,140
+ and so there's a factor of 10 and so there's a factor of 10 in there
+
+512
+01:01:17,140 --> 01:01:22,500
+ so let me write this five okay I can copy it from here 5 times 6 to the n
+
+513
+01:01:26,340 --> 01:01:35,540
+ is indeed divisible by 10. I should point out again what's important in this calculation
+
+514
+01:01:37,620 --> 01:01:45,140
+ yeah I'm allowed to write 6 to the n as 6 times 6 to the n minus 1 because
+
+515
+01:01:46,100 --> 01:01:50,020
+ n is strictly greater than 0 so maybe I'll say note that
+
+516
+01:01:52,180 --> 01:01:53,940
+ well let me say n minus 1
+
+517
+01:01:56,500 --> 01:02:05,220
+ is greater than or equal to 0 because that was our assumption so that 6 to the n minus 1 is indeed an
+
+518
+01:02:05,220 --> 01:02:08,820
+ integer yeah otherwise this argument would not work
+
+519
+01:02:15,860 --> 01:02:20,580
+ okay and then this would prove the claim because we've shown that
+
+520
+01:02:21,860 --> 01:02:25,460
+ the number we're interested in is divisible by 10
+
+521
+01:02:27,140 --> 01:02:34,020
+ if it only if this number is divisible by 10 but this number is divisible by 10 because it can be written
+
+522
+01:02:34,020 --> 01:02:40,900
+ as 10 times some integer and again this is an integer because n is strictly greater than 0
+
+523
+01:02:42,500 --> 01:02:55,300
+ okay and so this would already finish the proof we've established the base case and we've shown by induction but if we assume it for some n greater than 0 then it holds true for n plus 1
+
+524
+01:02:58,180 --> 01:03:11,860
+ okay okay okay so we'll do some more equal to 0 then we'll do some more equalities
+
+525
+01:03:11,860 --> 01:03:13,700
+ okay hopefully reasonably straightforward
+
+526
+01:03:13,700 --> 01:03:19,540
+ so we'll do some more equalities I think there's two more equalities about numbers and then we're talking about other types of objects
+
+527
+01:03:19,540 --> 01:03:33,860
+ so there's two numbers that were introduced in last week's material but I didn't go over too much
+
+528
+01:03:35,620 --> 01:03:39,780
+ one sequence of numbers is the sequence of Fibonacci numbers
+
+529
+01:03:40,020 --> 01:03:46,340
+ so the Fibonacci numbers the definition is here so okay for us
+
+530
+01:03:48,100 --> 01:03:53,060
+ they start at zero Fibonacci number is zero the first Fibonacci number is one
+
+531
+01:03:53,940 --> 01:03:56,100
+ and then you get the
+
+532
+01:03:56,740 --> 01:04:04,580
+ let's say nth Fibonacci number by adding up the previous two Fibonacci numbers when n is greater than or equal to two
+
+533
+01:04:06,500 --> 01:04:14,580
+ so the sequence starts by zero and one those are the base cases and then the next Fibonacci number
+
+534
+01:04:15,220 --> 01:04:20,900
+ depends not just on the previous Fibonacci number but on the two previous Fibonacci numbers and you get them
+
+535
+01:04:21,300 --> 01:04:25,620
+ you get the next Fibonacci number by just summing up the two previous Fibonacci numbers so
+
+536
+01:04:26,180 --> 01:04:29,620
+ zero plus one is one one plus one is two
+
+537
+01:04:30,740 --> 01:04:41,700
+ then we're doing two plus one which is three then we're doing three plus two which is five and we're doing five plus three which is eight
+
+538
+01:04:44,020 --> 01:04:49,700
+ then we're doing eight plus five which is 13 and so on
+
+539
+01:04:51,780 --> 01:04:53,940
+ so this is how the sequence is generated
+
+540
+01:04:58,340 --> 01:05:00,900
+ and here's a little fact about Fibonacci numbers
+
+541
+01:05:01,860 --> 01:05:10,340
+ when you sum up the Fibonacci numbers from one to n you could ask can you find an expression
+
+542
+01:05:11,300 --> 01:05:18,740
+ for this much like we did for the sum of squares or you know the sum of just the integers
+
+543
+01:05:20,020 --> 01:05:28,420
+ and it turns out this is just essentially almost a Fibonacci number it's the n plus second Fibonacci number minus one
+
+544
+01:05:30,740 --> 01:05:33,540
+ so that's your formula for the sum of the Fibonacci numbers
+
+545
+01:05:36,020 --> 01:05:39,460
+ so how do we prove this let me first copy it
+
+546
+01:05:41,940 --> 01:05:42,980
+ so here's a theorem
+
+547
+01:05:47,140 --> 01:05:50,260
+ let me also copy the definition of the Fibonacci numbers
+
+548
+01:05:51,780 --> 01:05:55,460
+ so that we have it so we're saying that F0 is zero
+
+549
+01:05:58,580 --> 01:06:03,060
+ we're saying that F1 is one
+
+550
+01:06:04,100 --> 01:06:09,780
+ let me put a comma
+
+551
+01:06:11,860 --> 01:06:12,900
+ and we're saying that
+
+552
+01:06:14,260 --> 01:06:18,420
+ let's say Fn plus two it's a bit different than it's written on the slide
+
+553
+01:06:18,420 --> 01:06:28,180
+ so that's just the definition from the previous slide so we have it available
+
+554
+01:06:29,540 --> 01:06:31,700
+ and so the theorem is we want to know
+
+555
+01:06:34,100 --> 01:06:36,740
+ what is the sum of the first n Fibonacci numbers
+
+556
+01:06:38,500 --> 01:06:41,540
+ so for all n greater than or equal to zero
+
+557
+01:06:47,780 --> 01:06:50,580
+ we have that if we sum up
+
+558
+01:06:54,260 --> 01:06:56,740
+ we could start at F1 we could start at F0
+
+559
+01:06:59,780 --> 01:07:04,020
+ I think on the slide it starts at F1 maybe but F0 is zero anyway so it doesn't matter too much
+
+560
+01:07:06,900 --> 01:07:12,980
+ so this is the sum of F0 to Fn and it's Fn plus 2 minus 1
+
+561
+01:07:24,500 --> 01:07:28,980
+ so we claim that this is true so we can try to prove it
+
+562
+01:07:34,340 --> 01:07:36,580
+ maybe one way of proving it is to prove it
+
+563
+01:07:36,900 --> 01:07:39,060
+ by induction on n
+
+564
+01:07:40,980 --> 01:07:42,660
+ so maybe the first thing we say is
+
+565
+01:07:43,780 --> 01:07:45,300
+ we're proving it by induction on n
+
+566
+01:07:48,260 --> 01:07:54,020
+ so again we have a base case this time we're claiming it's for all n greater than or equal to zero
+
+567
+01:07:54,020 --> 01:07:58,180
+ so the base case again is the familiar n equals zero
+
+568
+01:07:58,820 --> 01:07:59,540
+ none of that
+
+569
+01:08:01,060 --> 01:08:02,500
+ modern n equals one
+
+570
+01:08:02,500 --> 01:08:04,820
+ n equals one clutch that we've seen before
+
+571
+01:08:05,620 --> 01:08:10,900
+ so good old n equals zero and in this case again it's probably pretty easy
+
+572
+01:08:11,940 --> 01:08:17,140
+ so on the left hand side we have the sum of all the Fibonacci numbers
+
+573
+01:08:17,140 --> 01:08:25,140
+ F0 up to Fn and this time F0 on the slide I think it's written F1 that would again give you the empty sum
+
+574
+01:08:25,140 --> 01:08:28,900
+ this time okay I decided to start from F0 so you get a non-empty sum
+
+575
+01:08:30,180 --> 01:08:38,340
+ so this is just so this is just F0 which by definition is zero
+
+576
+01:08:40,340 --> 01:08:41,780
+ and what is the right hand side
+
+577
+01:08:42,500 --> 01:08:45,060
+ when you put an equals anyway so that's F2
+
+578
+01:08:45,940 --> 01:08:46,740
+ minus one
+
+579
+01:08:49,620 --> 01:08:50,900
+ F2 of course
+
+580
+01:08:52,580 --> 01:08:56,180
+ as we can see it's F0 plus F1 that is one
+
+581
+01:08:56,980 --> 01:08:59,780
+ so yeah this is okay
+
+582
+01:09:01,620 --> 01:09:07,700
+ so F2 is one so F2 minus one is one minus one
+
+583
+01:09:09,220 --> 01:09:10,340
+ which is also zero
+
+584
+01:09:12,820 --> 01:09:16,500
+ so indeed in the case n equals zero this equation holds true
+
+585
+01:09:18,820 --> 01:09:21,940
+ so now we're interested in the implication
+
+586
+01:09:23,620 --> 01:09:25,140
+ if the equation holds true for n
+
+587
+01:09:27,860 --> 01:09:38,100
+ can we show that it holds true for n plus one
+
+588
+01:09:42,020 --> 01:09:43,780
+ and we'll start as always by saying
+
+589
+01:09:45,860 --> 01:09:50,500
+ assume that this equation that we want to prove
+
+590
+01:09:53,060 --> 01:09:54,020
+ okay let me put that
+
+591
+01:09:57,300 --> 01:10:01,540
+ assume that this equation that we want to prove
+
+592
+01:10:06,500 --> 01:10:11,860
+ holds true for some n and in this case again greater than or
+
+593
+01:10:11,860 --> 01:10:12,500
+ equal to zero
+
+594
+01:10:16,340 --> 01:10:19,380
+ then we want to show that the same equation holds true for n plus one
+
+595
+01:10:22,500 --> 01:10:25,940
+ and maybe okay I won't spell out the
+
+596
+01:10:25,940 --> 01:10:28,580
+ we want to show that this equation holds true for n plus one
+
+597
+01:10:29,140 --> 01:10:30,180
+ we'll just show it now
+
+598
+01:10:35,060 --> 01:10:41,060
+ okay I'll do the usual thing of maybe highlighting this is the assumption that we have so if we ever
+
+599
+01:10:41,060 --> 01:10:47,380
+ encounter encounter a sum of the first n plus one Fibonacci numbers from zero to n
+
+600
+01:10:47,940 --> 01:10:56,260
+ then we get to substitute it by this and we are interested in evaluating
+
+601
+01:11:00,820 --> 01:11:07,300
+ the sum of the sum of the sum of Fibonacci numbers from Fibonacci numbers from the Fibonacci numbers from the Fibonacci numbers from 0 all the way up to Fibonacci numbers from 0 all the way up to Fibonacci numbers from 0 all the way up to n plus 1
+
+602
+01:11:07,300 --> 01:11:10,820
+ I guess sorry sorry n plus 1 yes
+
+603
+01:11:10,820 --> 01:11:22,420
+ and I'm guessing the first step is pretty obvious we can find in there the sum up to Fn and then we are adding the Fn plus 1
+
+604
+01:11:23,300 --> 01:11:27,060
+ okay let me make this a bit bigger
+
+605
+01:11:28,740 --> 01:11:33,700
+ and again here we are allowed to use our induction hypothesis because we are seeing the sum
+
+606
+01:11:35,860 --> 01:11:37,620
+ so we can take this
+
+607
+01:11:40,100 --> 01:11:41,380
+ let me delete this part
+
+608
+01:11:44,500 --> 01:11:46,660
+ take the sum from F0 to Fn
+
+609
+01:11:48,180 --> 01:11:51,940
+ and replace it by its defining equation which is Fn plus 2
+
+610
+01:11:52,900 --> 01:11:59,940
+ minus 1 not the defining equation sorry but the equation that we have from the induction hypothesis
+
+611
+01:12:04,900 --> 01:12:06,420
+ sorry let me put an equals here
+
+612
+01:12:12,180 --> 01:12:14,980
+ so we are just again using the induction hypothesis
+
+613
+01:12:16,180 --> 01:12:20,580
+ we like we can point this out by saying here we are using the induction hypothesis
+
+614
+01:12:22,900 --> 01:12:30,020
+ and I was getting ahead of myself a little bit with the defining equation part
+
+615
+01:12:31,540 --> 01:12:39,460
+ okay maybe now what we want this to be equal to right in the end is this right hand side for
+
+616
+01:12:40,260 --> 01:12:45,620
+ n plus 1 so we want this eventually to be equal to Fn plus 3 minus 1
+
+617
+01:12:49,380 --> 01:12:50,820
+ after some calculation
+
+618
+01:12:56,180 --> 01:13:00,020
+ and how could we achieve such a feat well
+
+619
+01:13:01,860 --> 01:13:04,740
+ here we are summing up Fn plus 2 and Fn plus 1
+
+620
+01:13:06,420 --> 01:13:14,420
+ so if we look at the defining equation of the Fibonacci numbers when you add up two successive Fibonacci numbers
+
+621
+01:13:15,140 --> 01:13:20,260
+ you get the next Fibonacci numbers so this is actually okay maybe if we like we can write one more step
+
+622
+01:13:25,780 --> 01:13:29,380
+ say we can pull we can put the minus 1 over here
+
+623
+01:13:30,660 --> 01:13:36,500
+ and then hopefully it's clear just by the defining equation of the Fibonacci sequence
+
+624
+01:13:37,860 --> 01:13:41,940
+ Fn plus 3 is equal to Fn plus 2 plus Fn plus 1 so
+
+625
+01:13:44,900 --> 01:13:49,300
+ just by definition of the Fibonacci numbers we get the next Fibonacci number here and this is
+
+626
+01:13:49,300 --> 01:13:56,340
+ in this case Fn plus 3 and so this turned out to be a relatively easy calculation
+
+627
+01:13:58,980 --> 01:14:08,820
+ because we have this nice inductive definition of the sequence and we are done yeah so this is the entire proof
+
+628
+01:14:11,860 --> 01:14:12,900
+ any questions about this
+
+629
+01:14:17,940 --> 01:14:21,780
+ potentially even the most straightforward proof by induction we've seen so far
+
+630
+01:14:22,980 --> 01:14:29,220
+ and I think we have one more fact about numbers that I'll prove this time about the harmonic numbers
+
+631
+01:14:29,220 --> 01:14:38,660
+ so the harmonic numbers they are the sum of the reciprocals of the integers so by definition
+
+632
+01:14:40,020 --> 01:14:44,820
+ H0 is 0 and Hn is Hn minus 1 plus 1 over N
+
+633
+01:14:45,940 --> 01:14:48,500
+ so we could also say
+
+634
+01:14:54,900 --> 01:14:59,700
+ Hn is equal to 1 plus
+
+635
+01:15:02,420 --> 01:15:08,660
+ 1 half and so on all the way up to 1 over N
+
+636
+01:15:14,900 --> 01:15:18,340
+ but when N equals 0 this 1 over N is a bit dubious but
+
+637
+01:15:19,300 --> 01:15:25,220
+ then the sum is just 0 it's just the empty sum so this is what the harmonic numbers are
+
+638
+01:15:28,500 --> 01:15:29,460
+ and we have this
+
+639
+01:15:32,340 --> 01:15:34,340
+ so we could ask the same question right okay
+
+640
+01:15:35,140 --> 01:15:40,820
+ we've seen what happens when we sum up the first N numbers we've seen what happens when we sum up the
+
+641
+01:15:40,820 --> 01:15:46,820
+ squares of the first N numbers we've seen what happens when we sum up the first N Fibonacci numbers
+
+642
+01:15:46,820 --> 01:15:50,740
+ why not ask what happens when we sum up the first N harmonic numbers
+
+643
+01:15:52,260 --> 01:15:57,940
+ and we get that the sum of the first N harmonic numbers is N plus 1 times Hn minus N
+
+644
+01:15:58,500 --> 01:16:03,780
+ 1 times Hn minus 2 times Hn minus 1 times Hn minus 2 times Hn minus 1 times Hn minus 1 times Hn minus 1
+
+645
+01:16:03,780 --> 01:16:13,060
+ so what this equality might remind you of is if you've done a little bit of calculus right you might
+
+646
+01:16:13,620 --> 01:16:19,460
+ know if you don't then you can ignore this but you might know about the natural logarithm which is
+
+647
+01:16:21,220 --> 01:16:30,020
+ the integral well the anti-derivative of 1 over x let me just write it as the indefinite integral
+
+648
+01:16:34,260 --> 01:16:39,300
+ and the harmonic numbers are kind of the sum of something very similar it's just a discrete time
+
+649
+01:16:39,300 --> 01:16:50,500
+ version version or the discrete version of the logarithm and you may know that the anti-derivative of the logarithm
+
+650
+01:16:54,500 --> 01:16:58,900
+ is something like x times
+
+651
+01:17:02,740 --> 01:17:04,100
+ ln x minus x
+
+652
+01:17:07,140 --> 01:17:10,980
+ so here harmonic numbers are kind of what you get when you replace
+
+653
+01:17:12,420 --> 01:17:15,380
+ x by N and you replace the integral by a sum
+
+654
+01:17:17,300 --> 01:17:21,860
+ and when you ask for the integral of the logarithm you get something like this and when you ask for the
+
+655
+01:17:21,860 --> 01:17:24,260
+ sum of the harmonic numbers which are like a discrete
+
+656
+01:17:25,700 --> 01:17:30,740
+ integral of the harmonic numbers you get something that looks very similar so somehow this is establishing
+
+657
+01:17:31,780 --> 01:17:36,660
+ a close analogy between harmonic numbers and logarithms but okay that's just a cultural remark
+
+658
+01:17:37,460 --> 01:17:40,740
+ for us this is just some nice equation that we might want to prove
+
+659
+01:17:43,460 --> 01:17:49,380
+ okay maybe i'll even delete this not important okay okay so let's prove this
+
+660
+01:17:50,420 --> 01:17:51,700
+ let me first state the theorem
+
+661
+01:17:57,300 --> 01:18:01,620
+ again oh and let me again maybe recall the definition of the harmonic numbers
+
+662
+01:18:02,340 --> 01:18:09,220
+ so we have h0 is equal to 0 and let me again write maybe hn plus 1
+
+663
+01:18:12,820 --> 01:18:27,700
+ it's equal to hn plus 1 over n plus 1
+
+664
+01:18:27,700 --> 01:18:38,260
+ and now we want to show that we have for all n
+
+665
+01:18:38,340 --> 01:18:42,180
+ greater than or equal to 0
+
+666
+01:18:42,180 --> 01:18:53,220
+ the following equation
+
+667
+01:18:53,220 --> 01:19:04,340
+ if we take the first and okay i think on the slides it starts at 1 so let me start at 1 again
+
+668
+01:19:05,860 --> 01:19:13,220
+ harmonic numbers and we sum them up then we get n plus 1 times hn minus n
+
+669
+01:19:16,740 --> 01:19:22,180
+ and very much like for the fibonacci numbers okay this is a statement about some recursively defined
+
+670
+01:19:22,180 --> 01:19:27,620
+ sequence or inductively defined sequence so probably the induction rule for the sequence will help us a lot
+
+671
+01:19:28,580 --> 01:19:30,180
+ as well as well improving this theorem
+
+672
+01:19:33,780 --> 01:19:39,460
+ okay so how could we prove this theorem does anyone have an idea of how we generally could do it
+
+673
+01:19:39,460 --> 01:19:47,780
+ okay so let's try induction over n
+
+674
+01:19:50,340 --> 01:19:51,940
+ okay so let's try induction over n
+
+675
+01:19:54,900 --> 01:19:57,140
+ for this we need a base case and an inductive step
+
+676
+01:20:00,100 --> 01:20:05,300
+ okay so the base case would be n equals zero because we're claiming this whole screw for all n greater than or equal to zero
+
+677
+01:20:07,140 --> 01:20:09,380
+ okay let me put some lines
+
+678
+01:20:11,860 --> 01:20:12,980
+ okay and in this case
+
+679
+01:20:14,900 --> 01:20:20,340
+ we could have started at zero to get a non-empty sum but again so we're just substituting
+
+680
+01:20:21,780 --> 01:20:29,780
+ n equals zero on the left hand side we're summing from h1 to h0 again this is an empty sum so this would be zero
+
+681
+01:20:32,660 --> 01:20:43,620
+ and then we need to evaluate the right hand side there so the right hand side is zero plus one h0 minus zero
+
+682
+01:20:44,820 --> 01:20:53,460
+ and bear in mind that h0 by definition is equal to zero so this is just reading zero minus zero so again
+
+683
+01:20:53,460 --> 01:20:59,060
+ like in all of the inductions we've seen before i think well all of the ones that involved somehow
+
+684
+01:20:59,060 --> 01:21:03,860
+ numbers sums of numbers everything is just zero in the base case
+
+685
+01:21:09,860 --> 01:21:11,300
+ then we need to do the inductive step
+
+686
+01:21:12,740 --> 01:21:15,780
+ so we need to say if the result was true
+
+687
+01:21:18,100 --> 01:21:20,500
+ for n then we show that it holds true for n plus one
+
+688
+01:21:25,140 --> 01:21:26,180
+ so let's do that
+
+689
+01:21:29,060 --> 01:21:32,100
+ so we always start with the same
+
+690
+01:21:34,420 --> 01:21:39,140
+ assumption we get to assume that the predicate holds true for some n
+
+691
+01:21:39,140 --> 01:21:46,260
+ so we assume that we have what we want to prove namely that the sum of the first n harmonic numbers
+
+692
+01:21:46,820 --> 01:21:49,300
+ is equal to n plus one times hn minus n
+
+693
+01:21:51,300 --> 01:22:06,100
+ and we get to assume this for some n greater than or equal to zero
+
+694
+01:22:06,100 --> 01:22:07,940
+ and then we do the calculation
+
+695
+01:22:09,380 --> 01:22:12,020
+ we want to show this for n plus one
+
+696
+01:22:13,780 --> 01:22:18,020
+ so let me do the same thing that i always did
+
+697
+01:22:18,740 --> 01:22:22,820
+ let's write down the left hand side of what we want to show
+
+698
+01:22:22,820 --> 01:22:24,740
+ write down the right hand side of what we want to show
+
+699
+01:22:25,780 --> 01:22:27,940
+ and see if we can make them somehow equal
+
+700
+01:22:30,100 --> 01:22:31,700
+ or show that they are equal
+
+701
+01:22:32,980 --> 01:22:40,020
+ so the left hand side of what we want to show is we want to relate the sum of the first n plus one
+
+702
+01:22:41,140 --> 01:22:44,580
+ harmonic numbers to something and that something
+
+703
+01:22:46,900 --> 01:22:48,420
+ to which we want to relate it
+
+704
+01:22:50,020 --> 01:22:50,260
+ is
+
+705
+01:22:51,940 --> 01:22:56,740
+ this expression where we substitute n plus one for n
+
+706
+01:22:57,220 --> 01:22:59,380
+ so the n plus one becomes an n plus two
+
+707
+01:23:00,180 --> 01:23:01,780
+ the n becomes an n plus one
+
+708
+01:23:03,220 --> 01:23:04,340
+ and this n becomes
+
+709
+01:23:06,500 --> 01:23:07,220
+ n plus one
+
+710
+01:23:08,580 --> 01:23:10,180
+ of course here don't forget
+
+711
+01:23:11,620 --> 01:23:13,460
+ the brackets don't write
+
+712
+01:23:15,060 --> 01:23:17,220
+ minus n plus one that's of course
+
+713
+01:23:18,340 --> 01:23:18,980
+ not correct
+
+714
+01:23:20,420 --> 01:23:21,460
+ should be minus
+
+715
+01:23:22,260 --> 01:23:24,420
+ n plus one because we're subtracting n plus one
+
+716
+01:23:26,100 --> 01:23:26,340
+ okay
+
+717
+01:23:28,100 --> 01:23:30,980
+ and again we want to go from here to here somehow
+
+718
+01:23:33,940 --> 01:23:37,220
+ and presumably a good idea as we've seen in all of these inductions
+
+719
+01:23:37,780 --> 01:23:42,100
+ is to use that we know something about the sum of the first n harmonic numbers
+
+720
+01:23:44,340 --> 01:23:45,700
+ namely that it's equal to this
+
+721
+01:23:46,500 --> 01:23:49,620
+ and so again when we're summing up the first n plus one harmonic numbers
+
+722
+01:23:52,900 --> 01:23:56,100
+ of course we can find in there the sum of the first n harmonic numbers
+
+723
+01:23:56,660 --> 01:23:57,780
+ and what we're doing to it
+
+724
+01:23:58,660 --> 01:24:00,580
+ is really we're just adding one more number
+
+725
+01:24:04,180 --> 01:24:04,580
+ and so
+
+726
+01:24:05,460 --> 01:24:09,140
+ our induction hypothesis allows us to evaluate almost all of this
+
+727
+01:24:09,700 --> 01:24:14,100
+ it allows us to evaluate this first part the sum of the first n harmonic numbers
+
+728
+01:24:15,380 --> 01:24:17,140
+ which will probably help us quite a bit
+
+729
+01:24:21,700 --> 01:24:24,500
+ so let me again do the same thing that i've been doing
+
+730
+01:24:26,500 --> 01:24:27,860
+ in every single example here
+
+731
+01:24:28,740 --> 01:24:30,500
+ we're taking now this sum
+
+732
+01:24:31,940 --> 01:24:32,900
+ h1 to hn
+
+733
+01:24:33,540 --> 01:24:37,460
+ and we're substituting in what we know it to be equal to
+
+734
+01:24:46,420 --> 01:24:49,060
+ n plus 1 times hn minus n
+
+735
+01:24:50,500 --> 01:24:53,300
+ and then we have this hn plus 1 that we're adding
+
+736
+01:24:54,580 --> 01:24:58,580
+ and now again okay so maybe let me pull this up a little bit
+
+737
+01:25:01,140 --> 01:25:01,700
+ we want
+
+738
+01:25:02,740 --> 01:25:03,300
+ this thing
+
+739
+01:25:04,180 --> 01:25:06,340
+ i want to show that this thing is equal to this thing
+
+740
+01:25:08,340 --> 01:25:10,740
+ they are not obviously equal yet
+
+741
+01:25:13,460 --> 01:25:16,740
+ so presumably we have to perform some kind of algebraic manipulation
+
+742
+01:25:17,700 --> 01:25:19,060
+ i think here it's also a good
+
+743
+01:25:20,420 --> 01:25:22,180
+ so this is a good place where
+
+744
+01:25:23,620 --> 01:25:29,460
+ you should think about where you want to get to and where you are and okay what is the difference between these
+
+745
+01:25:30,820 --> 01:25:36,660
+ i think you could start from here and go up here but maybe we'll go from left to right again
+
+746
+01:25:37,860 --> 01:25:43,220
+ the thing that you should maybe notice is here we have an expression that involves
+
+747
+01:25:43,780 --> 01:25:51,860
+ the numbers hn plus 1 and hn here we have an expression that involves only the number hn plus 1
+
+748
+01:25:52,740 --> 01:25:59,780
+ so in order to show that these two things are equal we should probably get rid of this number hn
+
+749
+01:25:59,780 --> 01:26:05,460
+ from this first expression and express everything in terms of hn plus 1 if we can
+
+750
+01:26:05,460 --> 01:26:08,180
+ then we have a better chance of showing that these two things are equal
+
+751
+01:26:10,580 --> 01:26:19,780
+ and can we express hn in terms of hn plus 1 yes we probably can because we have this equation this
+
+752
+01:26:19,780 --> 01:26:25,940
+ defining equation of the harmonic numbers that says that hn plus 1 is equal to hn plus
+
+753
+01:26:27,060 --> 01:26:33,700
+ 1 over n plus 1 or equivalently maybe let me put this here if you start from hn
+
+754
+01:26:36,020 --> 01:26:43,700
+ so if you look at this we could subtract 1 over n plus 1 from both sides
+
+755
+01:26:45,940 --> 01:26:46,820
+ so we get that
+
+756
+01:26:50,260 --> 01:26:56,260
+ hn plus 1 minus 1 over hn plus 1 is equal to hn or let me write it the other way around hn is equal to
+
+757
+01:26:57,540 --> 01:27:04,340
+ hn plus 1 minus hn plus 1 minus 1 over n plus 1 this is just
+
+758
+01:27:07,300 --> 01:27:17,060
+ using this equation and rearranging and this will help us make this term into one that only involves hn plus 1
+
+759
+01:27:17,060 --> 01:27:22,660
+ by just substituting the hn for this so that's the next thing we can do
+
+760
+01:27:24,100 --> 01:27:32,420
+ so i'll take the hn so i'll take the hn in here and i'll substitute it by hn plus 1 minus 1 over n plus 1
+
+761
+01:27:34,340 --> 01:27:39,540
+ so i'll take this hn
+
+762
+01:27:44,020 --> 01:27:54,020
+ and i substitute it by hn plus 1 minus 1 over n plus 1
+
+763
+01:27:57,460 --> 01:28:04,260
+ so now we have a term that only involves hn plus 1 so we probably have a better chance of proving that
+
+764
+01:28:04,260 --> 01:28:10,340
+ it's equal to the last thing we want to prove and now it's again a matter of bearing routine algebraic
+
+765
+01:28:10,340 --> 01:28:15,460
+ calculation let's just factor out all the things that need factoring out and see what we end up with
+
+766
+01:28:21,940 --> 01:28:25,700
+ so let me just distribute let me make it bigger first
+
+767
+01:28:26,500 --> 01:28:30,900
+ let me just distribute the n plus 1 over these two terms that's essentially the only thing
+
+768
+01:28:32,580 --> 01:28:38,420
+ that you can do here so i'll remove the brackets and i'll move the n plus 1 over to both terms
+
+769
+01:28:40,020 --> 01:28:45,620
+ yeah okay let me write it here yeah so here we can see maybe i'll simplify this immediately
+
+770
+01:28:46,580 --> 01:28:52,100
+ so here we have n plus 1 divided by n plus 1 that is 1
+
+771
+01:29:00,900 --> 01:29:08,340
+ okay okay let me let's say we write it like this right and then we can see okay by further
+
+772
+01:29:10,180 --> 01:29:18,500
+ rearranging and rearranging and collecting of terms here we have n plus 1 times h n plus 1 here we have
+
+773
+01:29:18,500 --> 01:29:26,900
+ 1 times h n plus 1 together that makes n plus 2 times h n plus 1 and here
+
+774
+01:29:30,020 --> 01:29:37,860
+ we are subtracting 1 and we are subtracting n that is the same as subtracting n plus 1
+
+775
+01:29:40,580 --> 01:29:44,820
+ right so these two things are indeed equal just by connecting terms
+
+776
+01:29:48,340 --> 01:29:51,060
+ so that finishes the proof
+
+777
+01:29:57,300 --> 01:30:03,380
+ because we've shown that this equality that we were interested in holds true for n equals 0
+
+778
+01:30:04,420 --> 01:30:13,300
+ and assuming that it holds true for some non-negative integer n we've shown that it holds true for n plus 1
+
+779
+01:30:14,100 --> 01:30:16,820
+ and therefore by induction it holds true for all integers
+
+780
+01:30:20,180 --> 01:30:22,180
+ okay any questions about this example
+
+781
+01:30:27,300 --> 01:30:33,060
+ yeah okay so i think that was also a fairly straightforward calculation maybe as a comment
+
+782
+01:30:33,060 --> 01:30:38,420
+ right i think it would also have been viable if that was your first intuition to substitute this
+
+783
+01:30:38,420 --> 01:30:44,100
+ h n plus 1 by some h n by a similar equation and substitute this one by some h n and then show that
+
+784
+01:30:44,100 --> 01:30:50,100
+ they're equal the disadvantage is you have to do two substitutions rather than one but of course
+
+785
+01:30:50,100 --> 01:31:01,060
+ there's many ways it's going to do this okay so um yeah i don't think it makes sense to start another
+
+786
+01:31:01,060 --> 01:31:09,300
+ thing let me just briefly outline what we're going to do uh tomorrow so uh okay we're going to briefly
+
+787
+01:31:09,300 --> 01:31:15,620
+ introduce this uh further auxiliary principle of strong induction and then we're going to look at some
+
+788
+01:31:15,620 --> 01:31:22,660
+ examples of induction over things other than numbers and um if we somehow have time left
+
+789
+01:31:23,620 --> 01:31:30,660
+ we can do a few more fun exercises involving induction but that's all for today thanks
+
