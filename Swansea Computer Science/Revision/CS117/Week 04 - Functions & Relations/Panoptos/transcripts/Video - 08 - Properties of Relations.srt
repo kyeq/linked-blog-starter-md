@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:08,760
+ We consider here binary relations on a set. If such a relation relates every element to
+
+2
+00:00:08,760 --> 00:00:18,540
+ itself, it is said to be reflexive. It is irreflexive if no element is related to itself.
+
+3
+00:00:18,540 --> 00:00:31,080
+ Our relation is symmetric if whenever X is related to Y, we also have that Y is related to X.
+
+4
+00:00:31,080 --> 00:00:39,240
+ It is anti-symmetric if there are no two different elements X and Y for which X is
+
+5
+00:00:39,240 --> 00:00:49,480
+ related to Y and Y is related to X. And it is transitive if whenever X is related to Y and
+
+6
+00:00:49,480 --> 00:01:03,300
+ Y is related to Z, then X will be related to Z. A partial order is a relation that is reflexive,
+
+7
+00:01:03,300 --> 00:01:14,340
+ symmetric and transitive. A partial order is a total order in which any two elements are
+
+8
+00:01:14,340 --> 00:01:26,460
+ related to each other in one way or the other. An equivalence relation is a relation that is
+
+9
+00:01:26,460 --> 00:01:40,860
+ reflexive, symmetric and transitive. Equivalence relations partition a set into equivalence
+
+10
+00:01:40,860 --> 00:01:49,660
+ classes or blocks. For example, consider the same month of birth relation which relates two people
+
+11
+00:01:49,660 --> 00:01:56,100
+ if their birthdays fall in the same month of the year. This relation partitions people into 12
+
+12
+00:01:56,100 --> 00:02:05,700
+ groups. A partition of a collection of disjoint subsets which together make up the whole set. Each element
+
+13
+00:02:05,700 --> 00:02:20,180
+ of the partition is called a block. A partition defines an equivalence relation in which two elements are
+
+14
+00:02:20,180 --> 00:02:25,740
+ related if they appear in the same block of the partition. Conversely,
+
+15
+00:02:25,740 --> 00:02:33,340
+ any equivalence relation on a set gives rise to a partition of the set, the blocks of which are called equivalence
+
+16
+00:02:33,340 --> 00:02:42,780
+ classes of their relation. One partition is a refinement of a second partition if every block of the first is a
+
+17
+00:02:42,780 --> 00:02:55,340
+ subset of some block of the second. For example, we can refine the same month of birth relation into a same month of birth and same gender relation.
+
+18
+00:02:55,340 --> 00:03:00,000
+ by splitting up people also according to their gender.
+

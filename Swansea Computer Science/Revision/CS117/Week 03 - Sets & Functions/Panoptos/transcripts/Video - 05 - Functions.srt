@@ -1,0 +1,132 @@
+1
+00:00:00,000 --> 00:00:06,300
+ A function is a mapping from one set A to another set B.
+
+2
+00:00:06,300 --> 00:00:11,240
+ It takes an element of A and produces an element of B.
+
+3
+00:00:11,240 --> 00:00:13,140
+ It's like the machine.
+
+4
+00:00:13,140 --> 00:00:18,560
+ You feed it a value and it responds by producing another value.
+
+5
+00:00:20,500 --> 00:00:24,160
+ Functions are common in mathematics.
+
+6
+00:00:24,160 --> 00:00:26,460
+ For example, the squaring function
+
+7
+00:00:26,460 --> 00:00:29,980
+ takes a real value and produces a real value.
+
+8
+00:00:29,980 --> 00:00:32,440
+ By squaring the given value.
+
+9
+00:00:32,440 --> 00:00:37,780
+ The square root function takes a non-negative real number
+
+10
+00:00:37,780 --> 00:00:40,280
+ and produces a non-negative real number.
+
+11
+00:00:40,280 --> 00:00:44,120
+ The square root of the given value.
+
+12
+00:00:44,120 --> 00:00:49,340
+ The floor function takes a real value and produces an integer.
+
+13
+00:00:49,340 --> 00:00:53,220
+ The largest integer which does not exceed the given value.
+
+14
+00:00:57,380 --> 00:00:59,960
+ Suppose we have a class of 12 students.
+
+15
+00:00:59,960 --> 00:01:04,420
+ We have each earned a particular grade for the class.
+
+16
+00:01:04,420 --> 00:01:12,260
+ We can define a function score mapping from the set class of students to the set marks of possible marks.
+
+17
+00:01:12,260 --> 00:01:18,260
+ Given any student in the class, the function score will return the grade of that student earned.
+
+18
+00:01:18,260 --> 00:01:37,720
+ Given a function mapping from a set A to a set B, A is called the domain of the function, and B is called the codomain of the function.
+
+19
+00:01:37,720 --> 00:01:47,180
+ The range of the range of the function is the subset of the codomain consisting of all the values that could possibly be produced by the function.
+
+20
+00:01:47,180 --> 00:01:51,020
+ The range of the function is the subset of the codomain consisting of all the values that could possibly be produced by the function.
+
+21
+00:01:51,020 --> 00:02:00,480
+ The typical thing that you do with functions from reals to reals is to plot their graph on the xy plane.
+
+22
+00:02:00,480 --> 00:02:09,480
+ To do this, you put a dot at each xy point defined by the function in the sense that, given the value of x, the function returns a value of y.
+
+23
+00:02:09,480 --> 00:02:15,520
+ These points together depict the function as a curve.
+
+24
+00:02:15,520 --> 00:02:22,940
+ More generally, the graph of any function is the set of all such input output pairs defined by the function.
+
+25
+00:02:22,940 --> 00:02:30,940
+ For example, the graph of the score function is the set of all student grade pairs given by the score function.
+
+26
+00:02:30,940 --> 00:02:45,400
+ two functions are equal if their domains, their codomains, and their graphs are all equal.
+
+27
+00:02:45,400 --> 00:02:58,400
+ If a function F maps elements of a set A to elements of a set B, and the function G maps elements of the set B to elements of a set C,
+
+28
+00:02:58,400 --> 00:03:05,860
+ then you could apply the function F to an element of a, and then apply the function G to the value provided by the function F.
+
+29
+00:03:05,860 --> 00:03:13,860
+ This is called function composition and provides a function from the set A to the set C.
+
+30
+00:03:13,860 --> 00:03:22,360
+ Note that we write G composed with F to mean the function which applies F before applying G.
+
+31
+00:03:22,360 --> 00:03:27,820
+ G composed with F applied to a value X is G of F of X.
+
+32
+00:03:27,820 --> 00:03:38,660
+ If a function maps from a set to the same set, then we can repeatedly apply the function over and over again.
+
+33
+00:03:38,660 --> 00:03:43,020
+ We can use exponentiation to denote this.
+

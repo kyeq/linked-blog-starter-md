@@ -1,0 +1,1840 @@
+1
+00:00:00,000 --> 00:00:05,060
+ So, I believe this is where we left off with our discussion on sets.
+
+2
+00:00:05,060 --> 00:00:08,540
+ Maybe just to quickly recap what we did yesterday.
+
+3
+00:00:08,540 --> 00:00:12,060
+ We introduced the notion of a set, which is for us just a collection of objects.
+
+4
+00:00:12,060 --> 00:00:18,380
+ We said there's various ways of defining sets, for instance, by, like in this example, listing
+
+5
+00:00:18,380 --> 00:00:19,780
+ all of the elements.
+
+6
+00:00:19,780 --> 00:00:23,300
+ If it's a small finite set, that's quite feasible.
+
+7
+00:00:23,300 --> 00:00:30,760
+ Even if it's a finite set of moderate size, such as maybe something that we've seen here,
+
+8
+00:00:30,760 --> 00:00:36,760
+ numbers from 1 to 99, maybe from any odd ones, it's probably quite tedious to list all the
+
+9
+00:00:36,760 --> 00:00:43,300
+ elements explicitly, so typically, well, maybe sometimes in an ad hoc way you can indicate
+
+10
+00:00:43,300 --> 00:00:48,000
+ what you mean by ellipses and say, well, this pattern that I've indicated will continue,
+
+11
+00:00:48,000 --> 00:00:55,460
+ but the main way we're going to define those sets is by what is sometimes called a comprehension.
+
+12
+00:00:55,460 --> 00:01:01,300
+ We're going to say a set is usually specified by saying it's the set of all X that have
+
+13
+00:01:01,300 --> 00:01:06,180
+ some property, and we've seen many examples of this.
+
+14
+00:01:06,180 --> 00:01:09,180
+ Then we've talked about, okay, membership and equality of sets.
+
+15
+00:01:09,180 --> 00:01:11,760
+ Two sets are equal if and only if there's any elements.
+
+16
+00:01:11,760 --> 00:01:17,320
+ We've talked about the subset relation, where one set is a subset of another if and only if
+
+17
+00:01:17,320 --> 00:01:22,820
+ every element of the first set is an element of the second set, and we introduced this visual
+
+18
+00:01:22,820 --> 00:01:27,780
+ way of reasoning about sets via Venn diagrams, which is sometimes very useful to build intuition,
+
+19
+00:01:27,780 --> 00:01:36,540
+ and we had a few exercises about this in applying this to simple deductions.
+
+20
+00:01:36,540 --> 00:01:42,640
+ Then we introduced a number of set operations, namely union, where the union of two sets is the
+
+21
+00:01:42,640 --> 00:01:45,920
+ set of all things that are in either set.
+
+22
+00:01:45,920 --> 00:01:51,420
+ set intersection, where the union or the intersection of two sets is the set of all things that are
+
+23
+00:01:51,420 --> 00:01:56,380
+ in both sets, and set difference, where the set difference between A and B is everything
+
+24
+00:01:56,380 --> 00:01:58,380
+ that's in A but not in B.
+
+25
+00:01:58,380 --> 00:02:03,420
+ And we had this very special type of set difference when we have a set that we think of as a subset
+
+26
+00:02:03,420 --> 00:02:09,440
+ of some universe of discourse, then the complement of the set is the set difference between the
+
+27
+00:02:09,440 --> 00:02:11,380
+ universe of discourse and this.
+
+28
+00:02:11,380 --> 00:02:13,840
+ I forgot to mention here, maybe I should do this.
+
+29
+00:02:13,840 --> 00:02:21,840
+ So this notation with the bar, it is fairly common I think in computer science and logic.
+
+30
+00:02:21,840 --> 00:02:26,060
+ If you look in the more mathematical literature, maybe this is sometimes avoided because it clashes
+
+31
+00:02:26,060 --> 00:02:33,060
+ with another common operation on sets called the closure, which we're not going to discuss.
+
+32
+00:02:33,060 --> 00:02:44,560
+ And that literature is very common to see, to put something like AC for the complement, it's just notation, just if you see this, it means the same thing.
+
+33
+00:02:44,560 --> 00:02:47,020
+ And sometimes A bar means something different.
+
+34
+00:02:47,020 --> 00:02:48,020
+ And sometimes A bar means something different.
+
+35
+00:02:48,020 --> 00:02:52,020
+ So whenever you look in the literature, you make sure you understand what the symbols mean,
+
+36
+00:02:52,020 --> 00:02:57,020
+ because the same symbol may be used for different things, or different symbols may be used for the same thing.
+
+37
+00:02:57,020 --> 00:03:02,020
+ When we were discussing propositional logic, I wasn't insisting on this too much, but it also applies to propositional logic.
+
+38
+00:03:02,020 --> 00:03:05,480
+ Okay, so the notation is not always very consistent between authors.
+
+39
+00:03:05,480 --> 00:03:17,480
+ Okay, so we concluded with this little exercise, and I hope now, and maybe after a little bit of practice in the problem sheets, you'll have no problem with these set operations.
+
+40
+00:03:17,480 --> 00:03:28,480
+ Now, I will introduce a few more things that you can do with sets that are also kind of operations on sets before we move on to functions.
+
+41
+00:03:28,480 --> 00:03:37,480
+ So one very important construction on sets is the power set, which just takes a set and produces the set of all of its subsets.
+
+42
+00:03:37,480 --> 00:03:42,480
+ So that's another way in which you can start from a set and get lots of other sets.
+
+43
+00:03:42,480 --> 00:03:49,480
+ Again, the power set of A is the set of all sets X that are contained in A.
+
+44
+00:03:49,480 --> 00:03:59,480
+ In particular, the empty set will always be in the power set of A, because every set contains the empty set.
+
+45
+00:03:59,480 --> 00:04:07,480
+ Because set containment is: one set is contained in another set if all elements of the first set are contained in the second set.
+
+46
+00:04:07,480 --> 00:04:13,480
+ The empty set has no elements, so every element of the empty set is contained in every other set.
+
+47
+00:04:13,480 --> 00:04:25,480
+ Similarly, the set itself is always an element of the power set, because every set is a subset of itself.
+
+48
+00:04:25,480 --> 00:04:30,480
+ As someone has also asked me to introduce the subset relation, as we've pointed out.
+
+49
+00:04:30,480 --> 00:04:36,480
+ Again, the subset relation means every element of the first set is an element of the second set.
+
+50
+00:04:36,480 --> 00:04:43,480
+ So, of course, every element of A is an element of A, and A is a subset of itself.
+
+51
+00:04:43,480 --> 00:04:53,480
+ So, for example, the power set of the set that just contains two points, 0 and 1, the booleans, it will contain the empty set.
+
+52
+00:04:53,480 --> 00:04:57,480
+ It will contain the set itself, and then it will contain more subsets in between.
+
+53
+00:04:57,480 --> 00:05:00,480
+ In this case, there's only the singles and subsets.
+
+54
+00:05:00,480 --> 00:05:07,480
+ So, there's the set containing 0, the set containing 1, and then we have the empty set and the set containing 0 and 1.
+
+55
+00:05:07,480 --> 00:05:17,480
+ If we look at a larger set, the power set, as you can see, grows quite fast.
+
+56
+00:05:17,480 --> 00:05:27,480
+ So, if we take the set Joel, Felix, Oscar, Amanda, this set contains the power set of this set, contains the empty set.
+
+57
+00:05:27,480 --> 00:05:32,480
+ It contains the whole set, Joel, Felix, Oscar, Amanda.
+
+58
+00:05:32,480 --> 00:05:36,480
+ It contains the four singleton sets.
+
+59
+00:05:36,480 --> 00:05:38,480
+ Maybe I can somehow color-code this a bit.
+
+60
+00:05:38,480 --> 00:05:42,480
+ So, the four sets that contain only one element.
+
+61
+00:05:42,480 --> 00:05:54,480
+ It contains all the sets that contain two elements, and you can count them, there's six of them.
+
+62
+00:05:54,480 --> 00:05:57,480
+ Maybe that's part of some kind of pattern or something.
+
+63
+00:05:57,480 --> 00:06:07,480
+ And it contains all of the sets that contain three elements, all of the subsets with three elements.
+
+64
+00:06:07,480 --> 00:06:19,480
+ So, if we list them all, there's also four of them.
+
+65
+00:06:19,480 --> 00:06:24,480
+ An important special case is the power set of the empty set.
+
+66
+00:06:24,480 --> 00:06:33,480
+ So, we said the power set of a set must always contain the set itself and the empty set.
+
+67
+00:06:33,480 --> 00:06:36,480
+ For the empty set, those two are the same thing.
+
+68
+00:06:36,480 --> 00:06:41,480
+ So, the power set of the empty set is kind of the smallest possible power set, as you can imagine.
+
+69
+00:06:41,480 --> 00:06:43,480
+ And it contains only one thing.
+
+70
+00:06:43,480 --> 00:06:46,480
+ It contains the empty set and it contains the set itself.
+
+71
+00:06:46,480 --> 00:06:48,480
+ Those two are even the same thing.
+
+72
+00:06:48,480 --> 00:06:51,480
+ So, it's just the set containing the empty set.
+
+73
+00:06:51,480 --> 00:07:00,480
+ And when you have a set that contains something, such as the set containing a or the set containing
+
+74
+00:07:00,480 --> 00:07:07,480
+ the empty set, you get a set with two elements, namely the empty set and the set containing a.
+
+75
+00:07:07,480 --> 00:07:14,480
+ is the power set of the set containing a or the power set of the set containing a.
+
+76
+00:07:14,480 --> 00:07:20,480
+ Maybe at this point, the cultural remark is that, you know, you may know that mathematicians
+
+77
+00:07:20,480 --> 00:07:24,480
+ base all of mathematics on set theory.
+
+78
+00:07:24,480 --> 00:07:29,480
+ This is one way in which you can define numbers through set theory.
+
+79
+00:07:29,480 --> 00:07:33,480
+ You start with the empty set and say that's the number zero.
+
+80
+00:07:33,480 --> 00:07:39,480
+ And then the sets that contains the empty set, that will be the number one.
+
+81
+00:07:39,480 --> 00:07:45,480
+ And the sets that contains the empty set and the set containing the empty set, that will
+
+82
+00:07:45,480 --> 00:07:47,480
+ be the number two and so on.
+
+83
+00:07:47,480 --> 00:07:56,480
+ So, that way you can start counting just with sets.
+
+84
+00:07:56,480 --> 00:08:04,480
+ Now, from these examples, you may have observed one counting pattern associated with power sets,
+
+85
+00:08:04,480 --> 00:08:12,480
+ which is that if you have a set with n elements, then the power set has two to the n elements.
+
+86
+00:08:12,480 --> 00:08:22,480
+ So, this was true of all of the examples and hopefully also easy to see when you think about it for a second.
+
+87
+00:08:22,480 --> 00:08:26,480
+ How can you construct all of the elements of the power set?
+
+88
+00:08:26,480 --> 00:08:30,480
+ Well, you need to list all possible subsets of a set.
+
+89
+00:08:30,480 --> 00:08:33,480
+ For instance, for a set Joel, Felix, Oscar, Amanda.
+
+90
+00:08:33,480 --> 00:08:36,480
+ So, a set containing Joel, Felix, Oscar and Amanda.
+
+91
+00:08:36,480 --> 00:08:44,480
+ So, if we want to build any subset of this, we have to make a decision for every element of the original set.
+
+92
+00:08:44,480 --> 00:08:49,480
+ Do we include it in the subset that we're building or do we exclude it from the subset that we're building?
+
+93
+00:08:49,480 --> 00:08:54,480
+ So, if I want to build a subset of Joel, Felix, Oscar and Amanda, then I have to decide:
+
+94
+00:08:54,480 --> 00:08:58,480
+ Do I put Joel in my subset or do I throw Joel out of my subset?
+
+95
+00:08:58,480 --> 00:09:00,480
+ Then I have to make the same decision for Felix.
+
+96
+00:09:00,480 --> 00:09:02,480
+ Then I have to make the same decision for Oscar.
+
+97
+00:09:02,480 --> 00:09:05,480
+ Then I have to make the same decision for Amanda.
+
+98
+00:09:05,480 --> 00:09:11,480
+ So, every decision, you know, gives you two possible worlds which correspond to two different subsets.
+
+99
+00:09:11,480 --> 00:09:14,480
+ Where one subset has Joel in it, the other one doesn't.
+
+100
+00:09:14,480 --> 00:09:17,480
+ And then you make the same decision for all of the others.
+
+101
+00:09:17,480 --> 00:09:23,480
+ And you get this tree, obviously, that's branching with a factor of two.
+
+102
+00:09:23,480 --> 00:09:31,480
+ So, at the end you get two to the n possibilities of selecting a subset.
+
+103
+00:09:31,480 --> 00:09:36,480
+ So, that's where that is coming from.
+
+104
+00:09:36,480 --> 00:09:37,480
+ Okay.
+
+105
+00:09:37,480 --> 00:09:42,480
+ Any questions on this definition?
+
+106
+00:09:42,480 --> 00:09:43,480
+ Okay.
+
+107
+00:09:43,480 --> 00:10:04,480
+ Now, I mentioned at the beginning of the last lecture that the kind of notation, set-building notation, is actually a bit unsafe the way we've used it so far.
+
+108
+00:10:04,480 --> 00:10:06,480
+ And we'll discuss this in a minute.
+
+109
+00:10:06,480 --> 00:10:15,480
+ Typically, we don't use this unrestricted set-building notation, where we say we take the set of all things that have a certain property.
+
+110
+00:10:15,480 --> 00:10:21,480
+ Typically, when we build sets using set-building notation, we have an idea of some sets that exist.
+
+111
+00:10:21,480 --> 00:10:32,480
+ For instance, I gave you the list of the empty set, the Booleans, the natural numbers, the integers, the rational numbers, and the real numbers.
+
+112
+00:10:32,480 --> 00:10:42,480
+ And out of those, we might want to select sets like the odd numbers as a subset of the natural numbers.
+
+113
+00:10:42,480 --> 00:10:55,480
+ So, typically, we build subsets by starting from an existing set and then selecting from this existing set all of those objects that have some property P.
+
+114
+00:10:55,480 --> 00:11:01,480
+ And so, this is just a new piece of notation.
+
+115
+00:11:01,480 --> 00:11:05,480
+ So, we say B is the set of all X and A, such as X as property P.
+
+116
+00:11:05,480 --> 00:11:14,480
+ This, in our sort of unrestricted comprehension, would translate to a set of all objects X, such as X and A, and X as property P.
+
+117
+00:11:15,480 --> 00:11:25,480
+ So, this is how we will typically define new sets, and we have this notation where we just put the X and A in the front.
+
+118
+00:11:30,480 --> 00:11:47,480
+ Yeah, and the reason why this is typically how we define new sets is because this sort of unrestricted comprehension, where we say, let's take the set of all objects that have some property that is actually not safe.
+
+119
+00:11:47,480 --> 00:11:50,480
+ And what I mean by this is, there's this famous paradox.
+
+120
+00:11:50,480 --> 00:12:01,480
+ So, it's a bit fun, it's a bit disturbing, called Russell's paradox, which is a genuine paradox.
+
+121
+00:12:01,480 --> 00:12:09,480
+ I mean, we've done everything quite informally and defined what a set is quite informally and how you build new sets quite informally.
+
+122
+00:12:09,480 --> 00:12:20,480
+ In the late 19th century, people have started to make this very formal and come up with a formal language for set theory and said, well, one way of building sets is exactly what we did.
+
+123
+00:12:20,480 --> 00:12:28,480
+ If you have any property in this formal language, you can build the set of all things that have this property, or the set of all sets that have this property.
+
+124
+00:12:28,480 --> 00:12:39,480
+ And then Bertrand Russell noticed that this leads to a contradiction in your theory, which is quite bad.
+
+125
+00:12:39,480 --> 00:12:46,480
+ So, let me first show you the contradiction and maybe, okay, I won't show you this wall of text, but I'll develop it a little bit here.
+
+126
+00:12:46,480 --> 00:12:47,480
+ It's maybe nicer.
+
+127
+00:12:47,480 --> 00:12:49,480
+ So, here's Russell's paradox.
+
+128
+00:12:49,480 --> 00:12:58,480
+ It's the same thing as what's written on the slides, but I think it's easier to just develop it live a little bit.
+
+129
+00:12:58,480 --> 00:13:06,480
+ So, we've said for any kind of property we could think of, we can build a set of all things that have this property.
+
+130
+00:13:06,480 --> 00:13:12,480
+ So, we've seen properties of sets, such as a set can have an element, right?
+
+131
+00:13:12,480 --> 00:13:17,480
+ So, you can have something like, you know, some x is in a set x.
+
+132
+00:13:17,480 --> 00:13:18,480
+ That's a property of a set.
+
+133
+00:13:18,480 --> 00:13:24,480
+ For instance, you could look at, yeah, the property 3 is an element of x.
+
+134
+00:13:24,480 --> 00:13:39,480
+ So, you could build the set of all sets x, such that x contains 3.
+
+135
+00:13:39,480 --> 00:13:43,480
+ So, that's a perfectly sensible property.
+
+136
+00:13:43,480 --> 00:13:49,480
+ It's a bit, maybe a large collection, all sets that contain the number 3, but probably nothing wrong with this.
+
+137
+00:13:49,480 --> 00:13:52,480
+ But, we've also seen, right?
+
+138
+00:13:52,480 --> 00:13:55,480
+ Well, you know, there's nothing special about the number 3.
+
+139
+00:13:55,480 --> 00:13:56,480
+ It could be another set.
+
+140
+00:13:56,480 --> 00:13:58,480
+ In particular, it could be x.
+
+141
+00:13:58,480 --> 00:14:03,480
+ So, you could consider the set of all x, such that x contains x.
+
+142
+00:14:03,480 --> 00:14:05,480
+ Why not, right?
+
+143
+00:14:05,480 --> 00:14:07,480
+ That's a property of sets.
+
+144
+00:14:07,480 --> 00:14:11,480
+ And we say you can look at all the sets that have this property.
+
+145
+00:14:11,480 --> 00:14:19,480
+ Of course, that's an extremely strange property for a set to have the property that it contains itself, an element, when you really think about it.
+
+146
+00:14:19,480 --> 00:14:22,480
+ That's very, very, that must be a very, very weird set.
+
+147
+00:14:22,480 --> 00:14:25,480
+ How could you possibly build a set that contains itself?
+
+148
+00:14:25,480 --> 00:14:30,480
+ But, it might be a feature of our language that, okay, we can have this.
+
+149
+00:14:30,480 --> 00:14:37,480
+ And now it makes probably a lot of sense to say, okay, sets that contain themselves are super weird.
+
+150
+00:14:37,480 --> 00:14:42,480
+ So, you might be interested in studying the sets that don't contain themselves.
+
+151
+00:14:42,480 --> 00:14:47,480
+ And that's, okay, it's the set R that will show up in the paradox.
+
+152
+00:14:47,480 --> 00:14:59,480
+ So, the set of all sets that don't contain themselves, as far as we have discussed everything, is a perfectly sensible thing to define.
+
+153
+00:14:59,480 --> 00:15:03,480
+ It's the set of all sets that aren't super weird for an obvious reason.
+
+154
+00:15:03,480 --> 00:15:07,480
+ Now, we can ask a simple question about this object.
+
+155
+00:15:07,480 --> 00:15:13,480
+ Namely, well, is this a weird set or is this a non-weird set?
+
+156
+00:15:13,480 --> 00:15:18,480
+ So, does this set R contain itself?
+
+157
+00:15:18,480 --> 00:15:26,480
+ It's a question we could ask, so we want to know, is R an element of R?
+
+158
+00:15:26,480 --> 00:15:29,480
+ And now, let's think about it.
+
+159
+00:15:29,480 --> 00:15:31,480
+ Well, there's two possibilities, right?
+
+160
+00:15:31,480 --> 00:15:39,480
+ We could assume that R is an element of R and see what are the consequences.
+
+161
+00:15:39,480 --> 00:15:52,480
+ Well, if R is an element of R, then, you know, R is an element of the set of all X, such that X is not an element of X.
+
+162
+00:15:52,480 --> 00:16:02,480
+ So, R has this property that is not an element of itself.
+
+163
+00:16:02,480 --> 00:16:13,480
+ So, then, by definition, we have that, well, R satisfies X is not an X, right?
+
+164
+00:16:13,480 --> 00:16:14,480
+ And X in this case is R.
+
+165
+00:16:14,480 --> 00:16:23,480
+ So, R is not an R, which is just, you know, R not an R is just a shortcut, of course, for not R is contained in R.
+
+166
+00:16:23,480 --> 00:16:24,480
+ That's the definition.
+
+167
+00:16:24,480 --> 00:16:28,480
+ So, if you assume that it's true, then it's false.
+
+168
+00:16:28,480 --> 00:16:29,480
+ So, that's a contradiction.
+
+169
+00:16:29,480 --> 00:16:32,480
+ So, that's a contradiction.
+
+170
+00:16:32,480 --> 00:16:41,480
+ If you assume that R is an element of R, you conclude that it is not an element of R.
+
+171
+00:16:41,480 --> 00:16:43,480
+ A proposition can't be simultaneously true and false.
+
+172
+00:16:43,480 --> 00:16:45,480
+ So, this is a contradiction.
+
+173
+00:16:45,480 --> 00:16:49,480
+ So, we must reject the idea that R is contained in R.
+
+174
+00:16:49,480 --> 00:17:03,480
+ Well, there's the other possibility that R is not contained in R.
+
+175
+00:17:03,480 --> 00:17:13,480
+ Well, in that case, R is a set X that has the property that X is not contained in X.
+
+176
+00:17:13,480 --> 00:17:26,480
+ So, R is clearly contained, let me just write it out, right, R is clearly contained in the set of all X, such that X is not an element of X.
+
+177
+00:17:26,480 --> 00:17:30,480
+ But this set, we've given a name, this is R.
+
+178
+00:17:30,480 --> 00:17:51,480
+ So, if we start with the assumption that R is not contained in R, then we can immediately conclude that R is contained in R.
+
+179
+00:17:51,480 --> 00:18:02,480
+ And, again, R is simultaneously contained in itself and it's not contained in itself, so that's also a contradiction.
+
+180
+00:18:02,480 --> 00:18:04,480
+ And now there's only two possibilities.
+
+181
+00:18:04,480 --> 00:18:06,480
+ Either R is in R or R is not in R.
+
+182
+00:18:06,480 --> 00:18:09,480
+ Either one leads to a contradiction.
+
+183
+00:18:09,480 --> 00:18:14,480
+ So R, in other words, is contained in R if it's not contained in R.
+
+184
+00:18:14,480 --> 00:18:23,480
+ And, you know, by the law of excluded middle, one of these must be true.
+
+185
+00:18:23,480 --> 00:18:26,480
+ Both of these lead to a contradiction, so to a falsehood.
+
+186
+00:18:26,480 --> 00:18:34,480
+ So this gives us, in a formal system, a genuine proof of a false proposition.
+
+187
+00:18:34,480 --> 00:18:43,480
+ We can prove the statement false, or we can prove the statement, you know, R is an R and R is not an R, which resolves to false.
+
+188
+00:18:43,480 --> 00:18:56,480
+ And when you can prove a false thing, this is very bad for a theory, because we've seen that, you know, false implies something.
+
+189
+00:18:56,480 --> 00:19:08,480
+ Let me say something, right, sorry, that's always true.
+
+190
+00:19:08,480 --> 00:19:20,480
+ So let me say, okay, let me just put this on the slide, just to mention it, right, so we obtain a proof of a false proposition.
+
+191
+00:19:20,480 --> 00:19:22,480
+ If you assume that R exists.
+
+192
+00:19:22,480 --> 00:19:24,480
+ It's always true.
+
+193
+00:19:24,480 --> 00:19:39,480
+ So from this, it means that once you've proved something that's false, yeah, this means that we can now prove anything.
+
+194
+00:19:39,480 --> 00:19:45,480
+ So if you have a theory where you can prove something that's false, then you get a formal proof of any statement.
+
+195
+00:19:45,480 --> 00:19:47,480
+ Any statement and its negation.
+
+196
+00:19:47,480 --> 00:19:55,480
+ So your theory immediately becomes extremely boring, because every statement is true and every statement is false simultaneously.
+
+197
+00:19:55,480 --> 00:19:59,480
+ So everything is true, everything is false, nothing matters.
+
+198
+00:19:59,480 --> 00:20:05,480
+ No statement is somehow distinguished by being true upon statements that are not necessarily true.
+
+199
+00:20:05,480 --> 00:20:07,480
+ So everything completely collapses.
+
+200
+00:20:07,480 --> 00:20:08,480
+ So this is very bad.
+
+201
+00:20:08,480 --> 00:20:23,480
+ So if you somehow have a theory where you assume that something like R exists, again, it's a theory where nothing matters, because everything is true and everything is false.
+
+202
+00:20:23,480 --> 00:20:25,480
+ So you don't want this.
+
+203
+00:20:25,480 --> 00:20:29,480
+ So you want to forbid the existence of objects such as R.
+
+204
+00:20:29,480 --> 00:20:34,480
+ And the problem is precisely this unrestricted comprehension.
+
+205
+00:20:34,480 --> 00:20:37,480
+ You say, I can build a set of whole sets with some property.
+
+206
+00:20:37,480 --> 00:20:39,480
+ And then you can reason about sets.
+
+207
+00:20:39,480 --> 00:20:42,480
+ You can construct sets that contain themselves.
+
+208
+00:20:42,480 --> 00:20:44,480
+ You can reason about sets containing themselves.
+
+209
+00:20:44,480 --> 00:20:48,480
+ So you have to somehow forbid this.
+
+210
+00:20:48,480 --> 00:20:53,480
+ The kind of solution, of course, is that you want to build sets up in layers.
+
+211
+00:20:53,480 --> 00:21:00,480
+ So you build up some kind of level zero sets and then a level one set to contain a level zero set.
+
+212
+00:21:00,480 --> 00:21:02,480
+ And then you can't contain a level one set and things like that.
+
+213
+00:21:02,480 --> 00:21:06,480
+ So those would be the kinds of ways in which you can solve this.
+
+214
+00:21:06,480 --> 00:21:18,480
+ So this unrestricted comprehension is unsafe in general.
+
+215
+00:21:18,480 --> 00:21:27,480
+ So generally, that's why we want to only use the set building notation when we build subsets of a given set.
+
+216
+00:21:27,480 --> 00:21:34,480
+ Of course, when you now want to build a theory, you have to ask yourself, how do I start?
+
+217
+00:21:34,480 --> 00:21:38,480
+ How do I build sufficiently many sets out of which I can cut out the sets that I'm interested in?
+
+218
+00:21:38,480 --> 00:21:41,480
+ But that's not something that's going to concern us too much.
+
+219
+00:21:41,480 --> 00:21:42,480
+ But okay.
+
+220
+00:21:42,480 --> 00:21:45,480
+ So that was half a cultural remark, half a remark.
+
+221
+00:21:45,480 --> 00:21:46,480
+ Okay.
+
+222
+00:21:46,480 --> 00:21:51,480
+ If you can avoid it, don't use this unrestricted comprehension because you can get in trouble.
+
+223
+00:21:51,480 --> 00:21:54,480
+ But if you use restricted comprehension, right?
+
+224
+00:21:54,480 --> 00:21:59,480
+ So maybe it's from the slide.
+
+225
+00:21:59,480 --> 00:22:03,480
+ You should not ever run into problems.
+
+226
+00:22:03,480 --> 00:22:08,480
+ You should not ever be able to prove a contradiction.
+
+227
+00:22:08,480 --> 00:22:14,480
+ Of course, we'd really like to show that mathematics is somehow free of contradictions.
+
+228
+00:22:14,480 --> 00:22:18,480
+ It hasn't been going great so far, I think.
+
+229
+00:22:18,480 --> 00:22:21,480
+ So maybe as a cultural remark, okay.
+
+230
+00:22:21,480 --> 00:22:25,480
+ Here on the slide it says we will never encounter such anomalies.
+
+231
+00:22:25,480 --> 00:22:26,480
+ Who knows?
+
+232
+00:22:26,480 --> 00:22:49,480
+ So maybe look up, sorry, you may know about this, Goodell's incompleteness theorem, about the state of what we can say about whether mathematics is free of contradictions.
+
+233
+00:22:49,480 --> 00:22:53,480
+ But that's not something we can do in this module.
+
+234
+00:22:53,480 --> 00:22:56,480
+ But maybe they'll teach you about this in second or third here, who knows?
+
+235
+00:22:56,480 --> 00:22:57,480
+ Okay.
+
+236
+00:22:57,480 --> 00:23:04,480
+ After this tangent, okay, I should maybe ask, are there any questions about this?
+
+237
+00:23:04,480 --> 00:23:06,480
+ It's not a tangent.
+
+238
+00:23:06,480 --> 00:23:07,480
+ Okay.
+
+239
+00:23:07,480 --> 00:23:07,480
+ Okay.
+
+240
+00:23:07,480 --> 00:23:08,480
+ Okay.
+
+241
+00:23:08,480 --> 00:23:09,480
+ Fantastic.
+
+242
+00:23:09,480 --> 00:23:21,480
+ So then there's one last operation on sets that I'd like to introduce, which is the Cartesian product.
+
+243
+00:23:21,480 --> 00:23:31,480
+ Oh, I forgot to mention, there's also a nice, potentially nice exercise, right?
+
+244
+00:23:31,480 --> 00:23:41,480
+ I'm saying if you do set building notation only when you build subsets of things, then everything will be fine.
+
+245
+00:23:41,480 --> 00:23:50,480
+ Of course, you could ask, what if you try to build this kind of thing, but you restrict yourself to a subset of some set?
+
+246
+00:23:50,480 --> 00:23:52,480
+ Why does that not lead to a paradox?
+
+247
+00:23:52,480 --> 00:24:04,480
+ So that's a problem on the problem sheet if you want to think about this further and think about carefully why restricting the comprehension this way avoids this paradox.
+
+248
+00:24:04,480 --> 00:24:05,480
+ Okay.
+
+249
+00:24:05,480 --> 00:24:06,480
+ It's a little bit subtle, maybe.
+
+250
+00:24:06,480 --> 00:24:07,480
+ Okay.
+
+251
+00:24:07,480 --> 00:24:08,480
+ Just to highlight that.
+
+252
+00:24:08,480 --> 00:24:09,480
+ Okay.
+
+253
+00:24:09,480 --> 00:24:13,480
+ Now, two more mundane things.
+
+254
+00:24:13,480 --> 00:24:21,480
+ A very useful thing to introduce, a very useful operation in sets to introduce is the Cartesian product.
+
+255
+00:24:21,480 --> 00:24:30,480
+ To introduce the Cartesian product, we'll first introduce ordered tuples, hopefully a very straightforward concept.
+
+256
+00:24:30,480 --> 00:24:35,480
+ So we'll say an ordered pair is just a comma-separated pair of objects.
+
+257
+00:24:35,480 --> 00:24:44,480
+ The idea is this differs from a two-element set in that we want the order of the elements to matter.
+
+258
+00:24:44,480 --> 00:24:53,480
+ So, for example, you can think of ordered pairs of real numbers as points of the plane.
+
+259
+00:24:53,480 --> 00:25:04,480
+ And we define equality of pairs by saying the pair AB is equal to the pair CD if and only if A is equal to C and B is equal to D.
+
+260
+00:25:04,480 --> 00:25:17,480
+ So this means, for example, the ordered pair 5-3 is different from the ordered pair 3-5, whereas the set containing 5 and 3 is the same as the set containing 3 and 5.
+
+261
+00:25:17,480 --> 00:25:22,480
+ So there's two ways in which a pair differs from a set.
+
+262
+00:25:22,480 --> 00:25:28,480
+ One is it has only two elements and the other is the order matters.
+
+263
+00:25:28,480 --> 00:25:31,480
+ And, of course, there's nothing special about number 2.
+
+264
+00:25:31,480 --> 00:25:35,480
+ You could define triples, 4-tuples, or n-tuples.
+
+265
+00:25:35,480 --> 00:25:44,480
+ So we're always going to use this kind of notation where we say, for instance, this is x, y, z.
+
+266
+00:25:44,480 --> 00:25:48,480
+ So this would be triple.
+
+267
+00:25:48,480 --> 00:25:52,480
+ So x, y, z with these round brackets.
+
+268
+00:25:52,480 --> 00:25:58,480
+ This would always be ordered triple, not to be confused with the unordered set because the order matters.
+
+269
+00:25:58,480 --> 00:25:59,480
+ That's all there is to this.
+
+270
+00:25:59,480 --> 00:26:13,480
+ There's also a problem on the problem sheet that shows you how you can define ordered tuples in terms of sets and how you shouldn't define it.
+
+271
+00:26:13,480 --> 00:26:16,480
+ So, in principle, we could build this on the concept of set.
+
+272
+00:26:16,480 --> 00:26:19,480
+ We don't have to introduce a new atomic concept.
+
+273
+00:26:19,480 --> 00:26:26,480
+ But, okay, so once you have ordered tuples, you can build Cartesian products of sets.
+
+274
+00:26:26,480 --> 00:26:33,480
+ For example, the Cartesian product of two sets is just the set of all ordered pairs A and B,
+
+275
+00:26:33,480 --> 00:26:39,480
+ where the first element comes from the first set and the second element comes from the second set.
+
+276
+00:26:39,480 --> 00:27:05,480
+ So, for example, if we have two finite sets, let's say, of integers, one to M and one to N, then the Cartesian product could be visualized as a two-dimensional grid,
+
+277
+00:27:05,480 --> 00:27:09,480
+ which represents coordinates in some discrete space.
+
+278
+00:27:09,480 --> 00:27:20,480
+ For instance, on a screen, like pixels on a screen, you can think of, of course, as elements of this Cartesian product.
+
+279
+00:27:20,480 --> 00:27:31,480
+ It's very easy to see, just by definition, that the cardinality of the Cartesian product is the product of the cardinalities of the sets that you've built it from,
+
+280
+00:27:31,480 --> 00:27:38,480
+ because, by definition, the Cartesian product is you take all possible combinations of things of A and things of B,
+
+281
+00:27:38,480 --> 00:27:50,480
+ from which you get, in particular, I mean, that's, if you take the Cartesian product with the empty set, you get the empty set,
+
+282
+00:27:50,480 --> 00:27:58,480
+ no matter what set you start with, because you need to pair elements of your set A with an element of the empty set,
+
+283
+00:27:58,480 --> 00:28:07,480
+ there's no element of the empty set available, so, of course, you end up with the empty set again.
+
+284
+00:28:07,480 --> 00:28:10,480
+ As I mentioned, somehow, this is how mathematicians like to build numbers.
+
+285
+00:28:10,480 --> 00:28:17,480
+ You can see this kind of maybe makes sense, because the Cartesian product is a bit like multiplying numbers,
+
+286
+00:28:17,480 --> 00:28:26,480
+ and then multiplying with the empty set is like multiplying by 0, it gives you 0, and so, somehow, that works out.
+
+287
+00:28:26,480 --> 00:28:30,480
+ And, of course, again, there's nothing special about the number 2.
+
+288
+00:28:30,480 --> 00:28:35,480
+ You could do this with any number of sets.
+
+289
+00:28:35,480 --> 00:28:42,480
+ You just take the combination of all possible values, where the i-th value comes from the i-th set.
+
+290
+00:28:42,480 --> 00:28:47,480
+ That's going to be an ordered n-tuple if you have n sets.
+
+291
+00:28:47,480 --> 00:28:55,480
+ And, of course, the cardinality of this bigger product is going to be the product of the cardinalities of the constituent sets.
+
+292
+00:28:55,480 --> 00:28:59,480
+ Special notation, which probably makes a lot of sense, right?
+
+293
+00:28:59,480 --> 00:29:08,480
+ If you have a product of n sets, which is all the same set, we write A to the n for this product.
+
+294
+00:29:08,480 --> 00:29:16,480
+ So, for example, R2 is the two-dimensional plane of all the points with real coordinates.
+
+295
+00:29:16,480 --> 00:29:19,480
+ R3 you can think of as three-dimensional space.
+
+296
+00:29:19,480 --> 00:29:23,480
+ Z to the n is the set of n-tuples of integers.
+
+297
+00:29:23,480 --> 00:29:27,480
+ Hopefully very clear.
+
+298
+00:29:27,480 --> 00:29:40,480
+ Then, okay, products are very useful in computing because most of the data types that you define,
+
+299
+00:29:40,480 --> 00:29:54,480
+ so basic data that you operate on, is almost always going to be a product or co-product or a co-product of products of primitive data types.
+
+300
+00:29:54,480 --> 00:30:03,480
+ So, for example, if you already have a data type for names, which could be something like a string or some wrapper around string,
+
+301
+00:30:03,480 --> 00:30:06,480
+ you have an address, which could also be a string or some wrapper around string,
+
+302
+00:30:06,480 --> 00:30:11,480
+ and a phone number, which could be a number or maybe some wrapper around number type,
+
+303
+00:30:11,480 --> 00:30:20,480
+ then you could build an entry in an address book by putting these together, taking the Cartesian product.
+
+304
+00:30:20,480 --> 00:30:26,480
+ This is a type that you operate on that is then a record.
+
+305
+00:30:26,480 --> 00:30:31,480
+ So, these product types are usually called records in programming language or structs.
+
+306
+00:30:31,480 --> 00:30:34,480
+ You've probably encountered them or structures.
+
+307
+00:30:34,480 --> 00:30:42,480
+ The other type of type I should maybe mention that in code spacing data is the union type,
+
+308
+00:30:42,480 --> 00:30:49,480
+ which is essentially just taking the union of sets, but making sure that they are disjoint.
+
+309
+00:30:49,480 --> 00:31:01,480
+ So, let's say disjoint union, which you can formally define as, so maybe let me mention disjoint union of sets.
+
+310
+00:31:01,480 --> 00:31:10,480
+ If I give you a and b, sometimes this is written a plus b.
+
+311
+00:31:10,480 --> 00:31:28,480
+ This is something like a times zero union b times one.
+
+312
+00:31:28,480 --> 00:31:53,480
+ You can obviously generalize this to arbitrary sets, and so essentially almost any complex data type in programming is a combination of disjoint unions.
+
+313
+00:31:53,480 --> 00:31:59,480
+ It's sometimes also called unions like in C of union types and other languages you have inductive types or whatever they're called.
+
+314
+00:31:59,480 --> 00:32:05,480
+ In languages like Java, I don't think you really have that because Java isn't very good in some sense.
+
+315
+00:32:05,480 --> 00:32:08,480
+ So, of disjoint unions and products.
+
+316
+00:32:08,480 --> 00:32:17,480
+ So, with these two operations on sets, you can build essentially all of the data structures that you're interested in computing.
+
+317
+00:32:17,480 --> 00:32:32,480
+ So, again, if you want to constrain your data, you start from primitive types, you build products and disjoint unions, and then you do some kind of set comprehension to say I only allow things that have these properties.
+
+318
+00:32:32,480 --> 00:32:39,480
+ So, what we've done now on sets is enough to model anything you would encounter in computing probably.
+
+319
+00:32:39,480 --> 00:32:40,480
+ Okay.
+
+320
+00:32:40,480 --> 00:32:41,480
+ Okay.
+
+321
+00:32:41,480 --> 00:32:42,480
+ Any questions about this?
+
+322
+00:32:42,480 --> 00:32:46,480
+ Hopefully, a bunch of very straightforward definitions.
+
+323
+00:32:46,480 --> 00:32:55,480
+ Then we can move on to functions.
+
+324
+00:32:55,480 --> 00:33:02,480
+ So, we've kind of discussed how to model data for a little bit.
+
+325
+00:33:02,480 --> 00:33:09,480
+ And now we should start discussing how to model things that operate on data.
+
+326
+00:33:09,480 --> 00:33:15,480
+ And, of course, well, there's two types of things that operate on data: functions and relations.
+
+327
+00:33:15,480 --> 00:33:16,480
+ And we'll start with functions.
+
+328
+00:33:16,480 --> 00:33:22,480
+ So, a function, you may have seen this definition before.
+
+329
+00:33:22,480 --> 00:33:25,480
+ If you haven't, that's okay, too.
+
+330
+00:33:25,480 --> 00:33:26,480
+ It's associated with two sets.
+
+331
+00:33:26,480 --> 00:33:30,480
+ It's a function from a set A to a set B.
+
+332
+00:33:30,480 --> 00:33:35,480
+ We denote this by f colon A arrow B.
+
+333
+00:33:35,480 --> 00:33:48,480
+ And in order for a thing to be a function, it needs to associate a unique value f of A, which needs to be an element of B, to every value A of A.
+
+334
+00:33:48,480 --> 00:33:57,480
+ So, there is, in general, some kind of rule, some kind of assignment that associates values of A to values of B.
+
+335
+00:33:57,480 --> 00:34:01,480
+ This assignment is often written: small a maps to small b.
+
+336
+00:34:01,480 --> 00:34:17,480
+ And this assignment has to have the property that everything in A is assigned a value, and everything in A is assigned a unique value in B.
+
+337
+00:34:17,480 --> 00:34:23,480
+ Meaning that an A cannot be assigned two different values.
+
+338
+00:34:23,480 --> 00:34:26,480
+ So, you can think of a function as a machine.
+
+339
+00:34:26,480 --> 00:34:31,480
+ You feed it some input, it spits down some output.
+
+340
+00:34:31,480 --> 00:34:44,480
+ And it's a very special type of machine, in the sense that if you feed it one input, as you would expect, you only get one output.
+
+341
+00:34:44,480 --> 00:34:54,480
+ But also, maybe unlike some machines you may encounter in real life, if you keep feeding it the same input, it will always spit out the same output.
+
+342
+00:34:54,480 --> 00:34:57,480
+ So, it's completely deterministic.
+
+343
+00:34:57,480 --> 00:35:01,480
+ It will always produce the exact same answer to the exact same question.
+
+344
+00:35:01,480 --> 00:35:12,480
+ Of course, you know many examples of functions, like the squaring function from reals to reals that takes x to x^2.
+
+345
+00:35:12,480 --> 00:35:23,480
+ The square root function, which, let's say, is only defined on non-negative real numbers and spits out, let's say, a priori a non-negative real number and outputs the square root.
+
+346
+00:35:23,480 --> 00:35:33,480
+ Maybe functions from reals to integers such as the floor function that produces the largest integer below a given real.
+
+347
+00:35:33,480 --> 00:35:39,480
+ So, floor of 3.8 would be 3, floor of minus 3.8 would be minus 4.
+
+348
+00:35:39,480 --> 00:35:55,480
+ So, functions can be specified by providing some kind of rule that tells you how to compute the value of the input from the value of the output or how to obtain the value.
+
+349
+00:35:55,480 --> 00:35:59,480
+ It doesn't have to be a computable relation.
+
+350
+00:35:59,480 --> 00:36:02,480
+ So, okay, here you compute the square root.
+
+351
+00:36:02,480 --> 00:36:08,480
+ Here you compute somehow the largest integer that is below the real number.
+
+352
+00:36:08,480 --> 00:36:14,480
+ And you have to also specify, however, the domain and codomain.
+
+353
+00:36:14,480 --> 00:36:17,480
+ I think that word, okay, will show up here.
+
+354
+00:36:17,480 --> 00:36:19,480
+ I think we don't need to go over this example.
+
+355
+00:36:19,480 --> 00:36:30,480
+ So, the sets A and B, they are also called the domain and codomain of the function.
+
+356
+00:36:30,480 --> 00:36:32,480
+ They are part of the data.
+
+357
+00:36:32,480 --> 00:36:37,480
+ So, to specify a function, you always have to say what's the domain, what's the codomain.
+
+358
+00:36:37,480 --> 00:36:44,480
+ And this is not to be, so the codomain is not to be confused with the range of the function.
+
+359
+00:36:44,480 --> 00:36:51,480
+ The range of the function is the subset of the codomain that contains all the values of the function.
+
+360
+00:36:51,480 --> 00:37:00,480
+ So, for example, when we look at this squaring function, we said it takes a real number and spits out a real number.
+
+361
+00:37:00,480 --> 00:37:10,480
+ But when you, well, inspect this graph or remember what you know about squaring, it will only ever spit out non-negative real numbers.
+
+362
+00:37:10,480 --> 00:37:15,480
+ So, the codomain is the set of all real numbers.
+
+363
+00:37:15,480 --> 00:37:17,480
+ We've chosen it to be that.
+
+364
+00:37:17,480 --> 00:37:21,480
+ But the range is the set of non-negative real numbers.
+
+365
+00:37:21,480 --> 00:37:26,480
+ Maybe another example.
+
+366
+00:37:26,480 --> 00:37:29,480
+ Now, here's another way of specifying a function.
+
+367
+00:37:29,480 --> 00:37:40,480
+ If you have a finite set, you could just specify the function by listing all pairs of inputs and outputs explicitly.
+
+368
+00:37:40,480 --> 00:37:42,480
+ This gives us a mapping, right?
+
+369
+00:37:42,480 --> 00:37:49,480
+ This tells us how to associate an output with a given input.
+
+370
+00:37:49,480 --> 00:37:53,480
+ And we say maybe we have to specify a codomain and a domain.
+
+371
+00:37:53,480 --> 00:37:58,480
+ So, the domain could be the class or people in this class, which is some finite set.
+
+372
+00:37:58,480 --> 00:38:10,480
+ And it's sensible to say that the codomain is every possible achievable mark in an assignment, maybe from 0 to 100.
+
+373
+00:38:10,480 --> 00:38:25,480
+ And then again, so here, the codomain is a strictly larger set than the range of the function, because, of course, there are less than 100.1 students in this class.
+
+374
+00:38:25,480 --> 00:38:38,480
+ It cannot be that every possible mark is obtained by one student.
+
+375
+00:38:38,480 --> 00:38:39,480
+ Okay.
+
+376
+00:38:39,480 --> 00:38:40,480
+ Okay, here's another example.
+
+377
+00:38:40,480 --> 00:38:41,480
+ Why not?
+
+378
+00:38:41,480 --> 00:38:45,480
+ So, here we have a function from the set 1 to 3 to the set abc.
+
+379
+00:38:45,480 --> 00:38:50,480
+ It assigns c to 1, a to 2, and c to 3.
+
+380
+00:38:50,480 --> 00:38:52,480
+ Then the domain is the set 1 to 3.
+
+381
+00:38:52,480 --> 00:38:53,480
+ That's just part of the definition.
+
+382
+00:38:53,480 --> 00:38:55,480
+ The codomain is the set abc.
+
+383
+00:38:55,480 --> 00:38:56,480
+ That's part of the definition.
+
+384
+00:38:56,480 --> 00:39:00,480
+ And to find the range, we have to look at which values are attained.
+
+385
+00:39:00,480 --> 00:39:04,480
+ And we see that the value a is attained, for instance, for the input 2.
+
+386
+00:39:04,480 --> 00:39:06,480
+ And the value c is attained, for instance, for the input 1.
+
+387
+00:39:06,480 --> 00:39:11,480
+ But the value b is never attained, so the range is a and c.
+
+388
+00:39:11,480 --> 00:39:12,480
+ Okay.
+
+389
+00:39:12,480 --> 00:39:14,480
+ Hopefully that's very straightforward.
+
+390
+00:39:14,480 --> 00:39:24,480
+ Now, we've introduced sets, and we can also build the notion of function on the notion of set.
+
+391
+00:39:24,480 --> 00:39:36,480
+ We set a function with some assignment of inputs to outputs, or of elements of the codomain to elements of the domain.
+
+392
+00:39:36,480 --> 00:39:43,480
+ In general, we can specify a function by providing its graph.
+
+393
+00:39:43,480 --> 00:39:49,480
+ This is a completely straightforward generalization of, if you have a finite list, you can somehow specify a function by a table.
+
+394
+00:39:49,480 --> 00:39:54,480
+ Say, for this input, I produce this output.
+
+395
+00:39:54,480 --> 00:40:10,480
+ The graph is simply the set of all ordered pairs in domain times codomain, such that the second part of the pair is the function value of the first part of the pair.
+
+396
+00:40:10,480 --> 00:40:20,480
+ And since we can specify, you know, sets that are infinite and much more complicated than small finite sets, this allows us to specify any function.
+
+397
+00:40:20,480 --> 00:40:29,480
+ For example, if we have a function like f of x is x to the power of 3 minus x as a function from the reals to the reals,
+
+398
+00:40:29,480 --> 00:40:45,480
+ or for the score function that we've seen, the graph is simply, again, a finite list of students and scores.
+
+399
+00:40:45,480 --> 00:40:48,480
+ But a graph doesn't have to be infinite, right?
+
+400
+00:40:48,480 --> 00:40:54,480
+ It doesn't have to be finite, it could be infinite, so here we have an infinite graph which we can equally specify as a set.
+
+401
+00:40:54,480 --> 00:41:00,480
+ So, that is officially what a function is.
+
+402
+00:41:00,480 --> 00:41:10,480
+ It is given by a graph, and the graph has to have the property that everything in the domain is assigned exactly one value of the codomain.
+
+403
+00:41:10,480 --> 00:41:15,480
+ That gives us immediately the obvious notion of equality between functions.
+
+404
+00:41:15,480 --> 00:41:27,480
+ So, two functions are equal if and only if the domains are equal, the codomains are equal, and the graphs are equal.
+
+405
+00:41:27,480 --> 00:41:32,480
+ Okay, I think we have time to do one or two of these exercises.
+
+406
+00:41:32,480 --> 00:41:38,480
+ This is hopefully fairly straightforward.
+
+407
+00:41:38,480 --> 00:41:43,480
+ So, maybe I'll give you five minutes to do these first two.
+
+408
+00:41:43,480 --> 00:41:54,480
+ I'm just asking what is the graph of the function f, and then which of these, f1, f2, f3, f4, define a function from x to x.
+
+409
+00:41:54,480 --> 00:42:01,480
+ And then, for those that are functions, determine their graphs.
+
+410
+00:42:01,480 --> 00:42:06,480
+ Okay, this is potentially harder than I expected from the answers that I've seen.
+
+411
+00:42:06,480 --> 00:42:11,480
+ So, I probably want to go over this now, because we're running out of time.
+
+412
+00:42:11,480 --> 00:42:20,480
+ But I think it's important that you see the answer to this.
+
+413
+00:42:20,480 --> 00:42:27,480
+ So, I'll go over this exercise now, and there are more exercises on the problem sheets.
+
+414
+00:42:27,480 --> 00:42:37,480
+ And if you're still confused, then please do talk to us in the labs, or go to my office hours, which are just now from one to two.
+
+415
+00:42:37,480 --> 00:42:41,480
+ So, I'll just go over this now.
+
+416
+00:42:41,480 --> 00:42:47,480
+ So, some of you said they don't understand what the question is asking for what is the graph of the function.
+
+417
+00:42:47,480 --> 00:42:50,480
+ Okay, so let me say this again.
+
+418
+00:42:50,480 --> 00:42:52,480
+ The graph of the function is a set.
+
+419
+00:42:52,480 --> 00:43:05,480
+ So, here we have a function from a set A to a set B, where the set A is the set containing one, two, and three.
+
+420
+00:43:05,480 --> 00:43:11,480
+ And the set B is containing the elements A, B, and C.
+
+421
+00:43:11,480 --> 00:43:14,480
+ And the graph is a subset of A times B of the Cartesian product.
+
+422
+00:43:14,480 --> 00:43:17,480
+ So, this is, we've seen the definition just now.
+
+423
+00:43:17,480 --> 00:43:22,480
+ It's the set of all A and B in the Cartesian product, such that B is equal to F of A.
+
+424
+00:43:22,480 --> 00:43:33,480
+ So, very explicitly here, it's supposed to be a set of pairs, where the first thing is an element of A, so something like the number one.
+
+425
+00:43:33,480 --> 00:43:37,480
+ And the second thing is an element of B, something like the letter A, right?
+
+426
+00:43:37,480 --> 00:43:41,480
+ So, that would be the kind of thing, and it's a set.
+
+427
+00:43:41,480 --> 00:43:43,480
+ So, this would be a set of the right type.
+
+428
+00:43:43,480 --> 00:43:46,480
+ So, that's what it's asked for.
+
+429
+00:43:46,480 --> 00:43:50,480
+ It's a set of pairs, where the first pair comes from A, the second pair comes from B.
+
+430
+00:43:50,480 --> 00:43:55,480
+ Of course, this set of pairs is not the graph of this function, it's not the graph of any function.
+
+431
+00:43:55,480 --> 00:44:01,480
+ Because for a function, for something to be the graph of a function, it needs to assign to everything in A, something in B.
+
+432
+00:44:01,480 --> 00:44:06,480
+ And it needs to assign to one thing in A, only one thing in B.
+
+433
+00:44:06,480 --> 00:44:10,480
+ So, this is not the graph of a function yet, and it's certainly not the graph of this function.
+
+434
+00:44:10,480 --> 00:44:16,480
+ And in order to compute the graph of this function, we need to say, what is assigned to what?
+
+435
+00:44:16,480 --> 00:44:25,480
+ So, F assigns to one the value C, so we would have the pair one and C, it assigns to two the value A, so we'd have two and A.
+
+436
+00:44:25,480 --> 00:44:29,480
+ And assigns to three the value C, so we'd have three and C.
+
+437
+00:44:29,480 --> 00:44:37,480
+ And this set is the graph of this function.
+
+438
+00:44:37,480 --> 00:44:41,480
+ And so let me just quickly say which of these are functions.
+
+439
+00:44:41,480 --> 00:44:57,480
+ Here, F1 is a function with graph one maps to two and two maps to one, and you can see this because everything in the first set is listed in this graph, and only one thing is listed.
+
+440
+00:44:57,480 --> 00:45:04,480
+ Only one value is listed for every value in the first set.
+
+441
+00:45:04,480 --> 00:45:12,480
+ This thing, this function, this thing is not a function, because not everything in the first set is assigned something in the second set.
+
+442
+00:45:12,480 --> 00:45:18,480
+ If you were to draw something like its graph, it would assign one to one, but there's a value for two missing.
+
+443
+00:45:18,480 --> 00:45:25,480
+ So this is not a function.
+
+444
+00:45:25,480 --> 00:45:30,480
+ This here is a function, because it assigns everything in the first set, something in the second set.
+
+445
+00:45:30,480 --> 00:45:33,480
+ You can draw its graph, it's one maps to one and two maps to one.
+
+446
+00:45:33,480 --> 00:45:37,480
+ Not everything in the second set is being hit by this, but this is okay.
+
+447
+00:45:37,480 --> 00:45:42,480
+ You just need to assign to everything in the first set a unique value in the second set.
+
+448
+00:45:42,480 --> 00:45:47,480
+ And now, finally, this last one, I think, was a bit more difficult.
+
+449
+00:45:47,480 --> 00:45:49,480
+ Many people who answered did not get it right.
+
+450
+00:45:49,480 --> 00:45:50,480
+ So is this a function?
+
+451
+00:45:50,480 --> 00:45:55,480
+ Well, if it was, let's say we try to compute its graph.
+
+452
+00:45:55,480 --> 00:46:03,480
+ So this means one is assigned the value one, one is assigned the value two, and two is assigned the value one.
+
+453
+00:46:03,480 --> 00:46:13,480
+ And the problem here, of course, is that one is assigned two different values, but the function is only allowed to assign one value to an input.
+
+454
+00:46:13,480 --> 00:46:16,480
+ So if you assign more than one value, you're not a function.
+
+455
+00:46:16,480 --> 00:46:27,480
+ So this is also not a function, so not a function, whereas the other ones are functions.
+
+456
+00:46:27,480 --> 00:46:36,480
+ So just to say this again, a graph in a secondary school is something you draw on a piece of paper.
+
+457
+00:46:36,480 --> 00:46:44,480
+ Here it's really just a set of pairs, and a function is something that assigns to everything in the first set a unique value in the second set.
+
+458
+00:46:44,480 --> 00:46:53,480
+ Okay, I'm conscious that we're sort of out of time now, and I want to wrap up on time, so that's where I'll end it, and we'll continue the discussion next week.
+
+459
+00:46:53,480 --> 00:46:57,480
+ Please do come to the labs if you're confused about this, or come to my office hours and talk to us.
+
+460
+00:46:57,480 --> 00:46:59,480
+ We're happy to help, but that's all for now.
+

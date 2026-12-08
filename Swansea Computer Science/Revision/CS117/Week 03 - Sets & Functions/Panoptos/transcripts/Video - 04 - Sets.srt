@@ -1,0 +1,376 @@
+1
+00:00:00,000 --> 00:00:07,000
+ Propositional logic is about reasoning and inferring new facts from known facts.
+
+2
+00:00:07,000 --> 00:00:11,500
+ We also need to model different sorts of data in order to reason about them.
+
+3
+00:00:11,500 --> 00:00:17,080
+ The most basic data structure is a set, which is simply a collection of objects.
+
+4
+00:00:17,080 --> 00:00:20,380
+ These objects typically share a property.
+
+5
+00:00:20,380 --> 00:00:26,460
+ For example, the set of students enrolled in the module CS170, or the set of named beaches
+
+6
+00:00:26,460 --> 00:00:32,460
+ on the Tower Peninsula, or the set of programs in a particular computer library.
+
+7
+00:00:32,460 --> 00:00:38,460
+ The objects of a set are referred to as its elements or its members, and the cardinality
+
+8
+00:00:38,460 --> 00:00:46,320
+ or size of a set is the number of objects in the set.
+
+9
+00:00:46,320 --> 00:00:50,520
+ Sets are depicted by listing their elements within curly braces.
+
+10
+00:00:50,520 --> 00:00:54,220
+ Each element is listed, separated by commas.
+
+11
+00:00:54,220 --> 00:00:59,220
+ Ellipses may appear with ellipses, leaving the reader to guess at the elements from a pattern.
+
+12
+00:00:59,220 --> 00:01:05,500
+ For example, for the set of odd integers between 0 and 100, or the set of lowercase letters
+
+13
+00:01:05,500 --> 00:01:10,280
+ of the English alphabet, or for the set of prime numbers.
+
+14
+00:01:10,280 --> 00:01:17,220
+ To avoid any possibility of ambiguity, we use explicit set building notation and write the
+
+15
+00:01:17,220 --> 00:01:22,220
+ set of elements x such that x has property p.
+
+16
+00:01:22,220 --> 00:01:29,220
+ For example, the set of things b such that b is a beach on the gara peninsula, or the set
+
+17
+00:01:29,220 --> 00:01:36,220
+ of things p such that p has climbed Mount Eilish, or the set of things n such that n is a prime
+
+18
+00:01:36,220 --> 00:01:44,220
+ number, or the set of things a such that a is a set of people who share a common grandmother.
+
+19
+00:01:44,220 --> 00:01:49,220
+ There are many common sets in mathematics.
+
+20
+00:01:49,220 --> 00:01:57,220
+ The empty set, the set of binary digits or bits, the set of natural numbers, the set of integers,
+
+21
+00:01:57,220 --> 00:01:59,220
+ the set of rationals, and the set of real numbers.
+
+22
+00:01:59,220 --> 00:02:07,220
+ It's important to note that the empty set and the set containing the empty set are very different sets.
+
+23
+00:02:07,220 --> 00:02:11,220
+ The first of these, the empty set, has zero elements in it.
+
+24
+00:02:11,220 --> 00:02:14,220
+ The second of these is a set with one element in it.
+
+25
+00:02:18,220 --> 00:02:23,220
+ There is a symbol for representing membership in a set to say that x is an element or a member
+
+26
+00:02:23,220 --> 00:02:29,220
+ of the set A, or to say that x is not an element of the set A.
+
+27
+00:02:33,220 --> 00:02:37,220
+ Two sets are equal if they have the same elements.
+
+28
+00:02:37,220 --> 00:02:48,220
+ It doesn't matter in what order you list the elements, nor even how many times you list them out.
+
+29
+00:02:48,220 --> 00:02:56,220
+ One set A is a subset of another set B if each element of A is an element of B.
+
+30
+00:02:56,220 --> 00:03:07,220
+ We also say that B is a superset of B, and we also say that A is a proper subset of B if it is a subset of B but not all of B.
+
+31
+00:03:11,220 --> 00:03:15,220
+ A Venn diagram is a graphical way of depicting sets.
+
+32
+00:03:16,220 --> 00:03:21,220
+ We first draw a box which contains all possible elements, the universe of discourse.
+
+33
+00:03:22,220 --> 00:03:27,220
+ We then represent sets by encircling all of the elements in the set.
+
+34
+00:03:28,220 --> 00:03:36,220
+ It can then be easy to spot relationships between the sets, such as whether or not one set is contained within another.
+
+35
+00:03:41,220 --> 00:03:47,220
+ Using Venn diagrams, we can easily see that the empty set is contained within any set.
+
+36
+00:03:48,220 --> 00:03:52,220
+ And then any set is contained within the set representing the universe of discourse.
+
+37
+00:03:54,220 --> 00:04:02,220
+ We could also easily note that the subset relation is reflexive, meaning that any set is contained in itself.
+
+38
+00:04:03,220 --> 00:04:10,220
+ It is anti-symmetric, meaning that whenever A is contained in B and B is contained in A, then A and B must be the same.
+
+39
+00:04:11,220 --> 00:04:20,220
+ And it is transitive, meaning that if A is contained in B and B is contained in C, then A must also be contained in C.
+
+40
+00:04:24,220 --> 00:04:31,220
+ We can do a lot of modeling with sets using Venn diagrams, in particular to assess the validity of arguments.
+
+41
+00:04:32,220 --> 00:04:34,220
+ So, first consider the following argument.
+
+42
+00:04:35,220 --> 00:04:37,220
+ Some animals are mammals.
+
+43
+00:04:37,220 --> 00:04:38,220
+ All mammals lay eggs.
+
+44
+00:04:39,220 --> 00:04:41,220
+ Therefore, some animals lay eggs.
+
+45
+00:04:42,220 --> 00:04:47,220
+ We can draw a Venn diagram depicting the sets of animals, mammals and egg layers.
+
+46
+00:04:48,220 --> 00:04:56,220
+ We know from the premises that there is an object represented as a dot common to the mammals and animals.
+
+47
+00:04:57,220 --> 00:05:02,220
+ We also know that the set of mammals is contained within the set of egg layers.
+
+48
+00:05:03,220 --> 00:05:09,220
+ The dot then represents an egg-laying animal demonstrating that some animals lay eggs.
+
+49
+00:05:10,220 --> 00:05:12,220
+ Thus, the argument is valid.
+
+50
+00:05:13,220 --> 00:05:15,220
+ Next, consider the following argument.
+
+51
+00:05:16,220 --> 00:05:17,220
+ Some animals are mammals.
+
+52
+00:05:18,220 --> 00:05:19,220
+ Some mammals lay eggs.
+
+53
+00:05:20,220 --> 00:05:21,220
+ Therefore, some animals lay eggs.
+
+54
+00:05:22,220 --> 00:05:28,220
+ Again, we can draw a Venn diagram depicting the sets of animals, mammals and egg layers.
+
+55
+00:05:29,220 --> 00:05:34,220
+ We know that there is an object represented as a dot common to the mammals and animals.
+
+56
+00:05:35,220 --> 00:05:41,220
+ We also know that there is an object, again represented as a dot, common to the mammals and egg layers.
+
+57
+00:05:42,220 --> 00:05:47,220
+ So, the Venn diagram, as depicted, satisfies the premises of the argument.
+
+58
+00:05:48,220 --> 00:05:53,220
+ However, there is no intersection between the sets of animals and egg layers.
+
+59
+00:05:54,220 --> 00:05:56,220
+ So, the conclusion to the argument does not hold.
+
+60
+00:05:57,220 --> 00:06:00,220
+ So, this argument is not valid.
+
+61
+00:06:04,220 --> 00:06:07,220
+ There are many operations that we can apply to sets.
+
+62
+00:06:08,220 --> 00:06:11,220
+ If you have two sets, A and B, we can form their union.
+
+63
+00:06:12,220 --> 00:06:19,220
+ A union B is the set consisting of all the elements of A taken together with all the elements of B.
+
+64
+00:06:23,220 --> 00:06:26,220
+ We can also find the intersection of two sets.
+
+65
+00:06:27,220 --> 00:06:34,220
+ A intersect B is the set consisting of those things that are in both A and in B.
+
+66
+00:06:35,220 --> 00:06:45,220
+ If we consider how many objects there are in A union B, we could add together the number of elements in A and the number of elements in B.
+
+67
+00:06:46,220 --> 00:06:54,220
+ But this would count the elements in their intersection twice, so we have to subtract that number of things that are in the intersection.
+
+68
+00:06:58,220 --> 00:07:04,220
+ The next operation is that of set difference, where we remove the elements of one set from another.
+
+69
+00:07:05,220 --> 00:07:12,220
+ A set minus B is the set consisting of all the elements of A that are not elements of B.
+
+70
+00:07:13,220 --> 00:07:14,220
+ The complement of a set.
+
+71
+00:07:14,220 --> 00:07:27,220
+ The complement of a set is the set consisting of the objects in the universe of discourse that are not in the set.
+
+72
+00:07:28,220 --> 00:07:38,220
+ The power set of a set is the set consisting of all subsets of the set.
+
+73
+00:07:39,220 --> 00:07:44,220
+ So an object is in the power set of A if it is a subset of A.
+
+74
+00:07:45,220 --> 00:07:50,220
+ In particular, the empty set is an element of the power set of any set.
+
+75
+00:07:51,220 --> 00:07:55,220
+ And any set A is an element of the power set of A.
+
+76
+00:07:56,220 --> 00:08:03,220
+ Note that if A has N elements, then the power set of A will add two to the N elements.
+
+77
+00:08:08,220 --> 00:08:22,220
+ We typically use set building notation to define a subset of a given set, saying that B is the collection of objects in the set A such that X has property P.
+
+78
+00:08:27,220 --> 00:08:36,220
+ An ordered pair is a comma separated pair of objects referred to as coordinates written within parentheses.
+
+79
+00:08:37,220 --> 00:08:43,220
+ For example, points in the XY plane are denoted by ordered pairs.
+
+80
+00:08:44,220 --> 00:08:49,220
+ Two pairs are equal if their respective coordinates are equal.
+
+81
+00:08:51,220 --> 00:08:59,220
+ We can also have ordered triples, ordered four tuples, ordered five tuples, or ordered N tuples for any N.
+
+82
+00:09:06,220 --> 00:09:18,220
+ Given two sets A and B, the Cartesian product A times B denotes the set of all pairs with the first coordinate taken from A and the second coordinate taken from B.
+
+83
+00:09:19,220 --> 00:09:28,220
+ So for example, an M by N LCD screen can be represented by the Cartesian product of the set consisting of the numbers one through M.
+
+84
+00:09:29,220 --> 00:09:32,220
+ And the set consisting of the numbers one through N.
+
+85
+00:09:34,220 --> 00:09:41,220
+ The number of elements in the Cartesian product is the product of the number of elements of the individual set.
+
+86
+00:09:42,220 --> 00:09:54,220
+ In particular, the Cartesian product of any set with the empty set will be the empty set.
+
+87
+00:09:55,220 --> 00:09:59,220
+ We can form the Cartesian product of any number of sets.
+
+88
+00:10:00,220 --> 00:10:10,220
+ so that A1 times T2 times A3 times dot dot dot times AN represents the collection of N tuples where each coordinate is taken from the respective set.
+
+89
+00:10:11,220 --> 00:10:18,220
+ If we form the Cartesian product of set with itself any number of times, we can use an exponential notation.
+
+90
+00:10:23,220 --> 00:10:33,220
+ As an example, we let S represent all students, C represent all courses, and G represent all possible grades.
+
+91
+00:10:34,220 --> 00:10:42,220
+ Then S times C times G represents all triples where the first component is a student, the second is a course, and the third is a grade.
+
+92
+00:10:43,220 --> 00:10:54,220
+ In a university student database would be a subset of S times C times G recording the grades for all students registered in each course.
+
+93
+00:10:55,220 --> 00:11:03,220
+ As another example, an address book would be represented by a subset of names times addresses times phones.
+
+94
+00:11:04,220 --> 00:11:12,030
+ Where names, addresses, and phones are the sets of all possible names, addresses, and phone numbers.
+

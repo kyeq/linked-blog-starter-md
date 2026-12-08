@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:09,840
+ A function maps every element in its domain to a single element in its co-domain. However, it might
+
+2
+00:00:09,840 --> 00:00:16,400
+ map many different elements to the same value. If a function does not assign the same value to
+
+3
+00:00:16,400 --> 00:00:28,400
+ different inputs, we call that function one-to-one or injective. A function is said to be onto or
+
+4
+00:00:28,400 --> 00:00:38,400
+ surjective if every value in its co-domain is produced by the function, that is if its range equals its
+
+5
+00:00:38,400 --> 00:00:51,600
+ co-domain. A function is said to be bijective or a bijection if it is both one-to-one and onto. A
+
+6
+00:00:51,600 --> 00:01:00,960
+ bijection f from a to b can be inverted to produce a function f inverse from b to a. Naturally,
+
+7
+00:01:00,960 --> 00:01:06,240
+ if you take the inverse of the inverse of a function, you get back to the original function.
+
+8
+00:01:10,880 --> 00:01:17,680
+ The composition of two one-to-one functions is itself one-to-one. The composition of two
+
+9
+00:01:17,680 --> 00:01:26,880
+ onto functions is onto. And therefore, the composition of two bijective functions is a bijection.
+

@@ -103,7 +103,7 @@ Example: π ≈ 3.14159 = **+1 · 314159 · 10⁻⁵**
 - [[L04-05 Binary Arithmetic & Two's Complement]]
 - [[L07-08 Encoding & Storage; Logic Gates & Tables]]: encoding and compression in more depth
 - [[L22-23 High Level Languages; Limits of Hardware]]: IEEE 754 errors (round‑off, underflow, cancellation)
-- [[L28-29 Computer Networks; Building Web Pages]]: hex colours in CSS
+- [[L28-29 Computer Networks & the Web]]: hex colours in CSS
 
 ---
 
