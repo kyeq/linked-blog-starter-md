@@ -46,13 +46,13 @@ CS107 works roughly up through these layers over the term.
 - **The big picture:** a system has properties as a *whole*. Change one part (such as payments) and other parts are affected.
 
 ## 4. Where did computers come from?
-| Need | Development |
-|---|---|
-| **Agriculture** (~12,000 years ago) | surplus → trade → money → a need to count |
-| **Manual calculation** | **Sumerian** tablets (2700–2300 BCE) with columns for **1s, 10s, 60s, 600s, 3600s**, and the **abacus** |
-| **Trade and navigation** | the **Antikythera mechanism** (~204 BCE): 37+ bronze gears tracking the sun, moon and eclipses. Possibly the first **analogue computer** |
-| **Taxation and census** | the 1880 US census took **8 years** to process. **Herman Hollerith** made punched **census cards** (inspired by rail tickets and weaving looms) |
-| **Warfare** | **ENIAC** (WWII) computed ballistics tables at **5,000 additions/s**, but programming it took days of re‑wiring |
+| Need                                | Development                                                                                                                                     |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Agriculture** (~12,000 years ago) | surplus → trade → money → a need to count                                                                                                       |
+| **Manual calculation**              | **Sumerian** tablets (2700–2300 BCE) with columns for **1s, 10s, 60s, 600s, 3600s**, and the **abacus**                                         |
+| **Trade and navigation**            | the **Antikythera mechanism** (~204 BCE): 37+ bronze gears tracking the sun, moon and eclipses. Possibly the first **analogue computer**        |
+| **Taxation and census**             | the 1880 US census took **8 years** to process. **Herman Hollerith** made punched **census cards** (inspired by rail tickets and weaving looms) |
+| **Warfare**                         | **ENIAC** (WWII) computed ballistics tables at **5,000 additions/s**, but programming it took days of re‑wiring                                 |
 
 ## 5. Generations of hardware and software
 | Era | Hardware | Software |
