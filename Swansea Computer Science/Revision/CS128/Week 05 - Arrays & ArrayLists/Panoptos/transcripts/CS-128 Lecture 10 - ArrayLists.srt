@@ -1,0 +1,1589 @@
+1
+00:00:01,718 --> 00:00:05,218
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Good morning everyone. Welcome to the second lecture of the week.
+
+2
+00:00:05,538 --> 00:00:09,338
+So in yesterday's lecture we looked at the concept called arrays.
+
+3
+00:00:09,938 --> 00:00:12,178
+So where we had multiple pieces of data,
+
+4
+00:00:12,738 --> 00:00:20,338
+we had the example of the student database student where we had multiple variables, one variable for each student's grid.
+
+5
+00:00:21,298 --> 00:00:27,338
+We changed that so that we were using arrays to store all those multiple pieces of data together.
+
+6
+00:00:28,058 --> 00:00:36,978
+And that would allow us to work and calculate much more easily, relying on things such as dot dot length, uh,
+
+7
+00:00:37,458 --> 00:00:44,578
+the array dot length to allow us to find out how many elements that we had and to resolve particular bugs that we had with the code.
+
+8
+00:00:45,018 --> 00:00:50,218
+And it also reduced the number of times we would have to create branches and so on.
+
+9
+00:00:50,938 --> 00:00:54,778
+But there was one fundamental problem with arrays.
+
+10
+00:00:55,178 --> 00:01:02,438
+Well, it's not really a problem. It's more of just a limitation I suppose, is that when you create an array.
+
+11
+00:01:03,358 --> 00:01:08,638
+You have to know beforehand how many items that you're going to put into that array.
+
+12
+00:01:09,358 --> 00:01:18,798
+Or you could at least guess, but then you run into an issue where either your array is far too large, in which case you're wasting memory on the PC.
+
+13
+00:01:21,638 --> 00:01:31,358
+Or you run out of room in that array. And so in today's lecture, we're going to look at a slightly different data structure called array lists.
+
+14
+00:01:33,478 --> 00:01:39,518
+And I'm going to go start by going back to this analogy that we had before which is our car park.
+
+15
+00:01:40,118 --> 00:01:47,838
+And so we had this situation where we were creating a car park with five different spaces labelled 0 to 4.
+
+16
+00:01:48,638 --> 00:01:54,718
+And perhaps it the situation occurs where once we've built this car park,
+
+17
+00:01:55,678 --> 00:02:01,578
+we have five different cars that can come along and each slot one into each of these spaces.
+
+18
+00:02:03,738 --> 00:02:12,938
+Great. Fine. Works. Okay. We can we can write our cars to those different spaces, and we can read which cars in each of those different spaces and,
+
+19
+00:02:13,338 --> 00:02:16,658
+you know, perform all sorts of calculations with that. It works perfectly fine.
+
+20
+00:02:18,218 --> 00:02:22,538
+The issue is, is that let's say now we have a six car arriving.
+
+21
+00:02:23,618 --> 00:02:28,018
+The issue is, is that our array now does not accommodate the six car.
+
+22
+00:02:29,218 --> 00:02:32,898
+And it's not as simple as simply adding on another space.
+
+23
+00:02:35,498 --> 00:02:47,338
+The way that we would resolve this issue using normal arrays is that the programmatic way we would go about this is that we would create a new array.
+
+24
+00:02:48,138 --> 00:02:50,458
+Now this time it has six spaces.
+
+25
+00:02:51,978 --> 00:02:59,708
+So we have two arrays now, one with our five spaces with the original pieces of data, and now a new array with six spaces.
+
+26
+00:03:00,428 --> 00:03:04,868
+And what we would do is we would move over the original pieces of data,
+
+27
+00:03:05,188 --> 00:03:12,148
+or are five cars into these spaces in the same order as as they were in the previous car park?
+
+28
+00:03:13,108 --> 00:03:17,468
+And now the sixth car can have its own space.
+
+29
+00:03:21,588 --> 00:03:25,028
+So now all our data fits in that array in those six spaces.
+
+30
+00:03:25,588 --> 00:03:29,908
+And what we can do now is we can delete the or demolish.
+
+31
+00:03:30,588 --> 00:03:33,588
+Rather, the previous car park deletes the previous array.
+
+32
+00:03:34,428 --> 00:03:39,908
+So any time we want to grow our array, we want to increase the size of this array.
+
+33
+00:03:40,588 --> 00:03:48,308
+We have to create a new array with that extension, with that number of spaces that we need,
+
+34
+00:03:48,948 --> 00:03:54,348
+and then move all our data to the new array and delete the old array.
+
+35
+00:03:55,668 --> 00:04:00,528
+It works. We can we can do that. We could program that and it would all work okay.
+
+36
+00:04:02,128 --> 00:04:05,888
+But it is a little bit tiresome in order to do that yourself.
+
+37
+00:04:06,608 --> 00:04:12,168
+And so Java has these concepts of ArrayList that does that process for us.
+
+38
+00:04:14,488 --> 00:04:19,568
+The issue, as I've mentioned, is that we don't often know how much data they will have.
+
+39
+00:04:20,408 --> 00:04:24,928
+There are some specific examples where that is certainly the case.
+
+40
+00:04:25,288 --> 00:04:31,848
+Okay. For example, the university doesn't know how many students they will have on day one of two.
+
+41
+00:04:32,888 --> 00:04:38,768
+People can enrol later on. People can enrol later on in the term.
+
+42
+00:04:39,008 --> 00:04:45,368
+And so the number of students will grow throughout the term. Or perhaps you're reading data from a file.
+
+43
+00:04:45,808 --> 00:04:50,688
+So every line in that file is one entry in the array.
+
+44
+00:04:51,208 --> 00:04:55,728
+And so you don't know how many lines are in that file before you read it.
+
+45
+00:04:55,928 --> 00:05:04,548
+And so you don't know how big your array should be. So there are certain specific challenges with with having a fixed size array in
+
+46
+00:05:04,708 --> 00:05:07,948
+this different context that you don't know how much data that you will need.
+
+47
+00:05:08,548 --> 00:05:14,348
+And so what you might want the your to choice is if you only had arrays there is to either,
+
+48
+00:05:14,788 --> 00:05:19,348
+as I say, to make the array so big that you end up wasting memory on the PC,
+
+49
+00:05:20,428 --> 00:05:33,148
+or that you programmatically increase that the size of the array by creating a larger array, moving the data over, and then deleting the older array.
+
+50
+00:05:36,188 --> 00:05:41,788
+Yeah, as I say, growing it means making a bigger array, copying everything, and throwing the older one away.
+
+51
+00:05:43,948 --> 00:05:48,388
+The array list class ArrayList object does this for you.
+
+52
+00:05:48,588 --> 00:05:58,158
+It does this process for you. So anytime you want to add new data to it, it will perform this process of creating new arrays,
+
+53
+00:05:58,998 --> 00:06:04,838
+making making copies of the data, and then deleting the smaller versions of the arrays.
+
+54
+00:06:05,358 --> 00:06:06,718
+It does all of that for you.
+
+55
+00:06:06,958 --> 00:06:17,478
+And so in this way, from your perspective, it may look like something like this, where again, we have this car park with five different spaces.
+
+56
+00:06:18,638 --> 00:06:32,158
+Each of the cars can occupy one of those spaces. If a new car comes along and now we don't have any space for this additional car, what?
+
+57
+00:06:32,478 --> 00:06:36,838
+It seems like the array list now can add an additional space.
+
+58
+00:06:37,158 --> 00:06:43,238
+We can build one more space in our car park for that sixth car to parking grid.
+
+59
+00:06:44,278 --> 00:06:52,678
+It can also shrink the size of the array as well. We can remove spaces from it and all of the elements will adapt to that.
+
+60
+00:06:52,878 --> 00:06:56,258
+We'll see examples of that later on, but we can continue to do this.
+
+61
+00:06:56,578 --> 00:07:01,378
+You know, the more cars that we add, the the larger the array will get.
+
+62
+00:07:02,858 --> 00:07:10,058
+I wanted to make a quick note here, that this analogy of the car park increasing by one space is not particularly accurate,
+
+63
+00:07:10,738 --> 00:07:17,178
+because what is actually happening behind the scenes is that Java is taking the array that you have,
+
+64
+00:07:17,458 --> 00:07:23,298
+the size of the array that you have, double in it, double in the size, and then move in the data over.
+
+65
+00:07:23,538 --> 00:07:31,578
+So every time that you add something that reaches that limit of the original size of the array, then it's going to double that size.
+
+66
+00:07:32,058 --> 00:07:36,338
+So but it seems like to you you're just adding one space at a time.
+
+67
+00:07:36,658 --> 00:07:41,378
+So there is that difference there between the analogy and how it actually works in Java.
+
+68
+00:07:44,898 --> 00:07:50,098
+So I just wanted to reiterate what we saw yesterday in how we created and used arrays.
+
+69
+00:07:51,178 --> 00:07:56,438
+So we have this example here, um, where we're creating an array of integers.
+
+70
+00:07:57,198 --> 00:08:00,558
+So we have this int and open and close square bracket.
+
+71
+00:08:00,958 --> 00:08:06,438
+To denote we create an array of integer values. We have this variable name.
+
+72
+00:08:06,838 --> 00:08:10,838
+We call it scores here. And then we have this new int and five.
+
+73
+00:08:11,518 --> 00:08:18,318
+To say that we want to allocate some memory enough for five different integers.
+
+74
+00:08:20,158 --> 00:08:26,358
+And so then we can uh after this statement we have an empty array upon which we can create, uh,
+
+75
+00:08:26,638 --> 00:08:38,238
+add values to it by indexing using this squared notation, again providing the index upon which we either want to read or write to.
+
+76
+00:08:39,438 --> 00:08:44,038
+Yeah. So hopefully now you're all comfortable with using the raise in that way.
+
+77
+00:08:45,558 --> 00:09:08,848
+So let's now compare it to using ArrayList. So with ArrayList, the first thing that we must do is we must import this library from Java util.
+
+78
+00:09:09,288 --> 00:09:12,928
+So we have import Java utility list.
+
+79
+00:09:13,328 --> 00:09:17,008
+And once we have that we have access to this ArrayList class.
+
+80
+00:09:18,968 --> 00:09:23,688
+And so we can create a variable of type ArrayList.
+
+81
+00:09:24,488 --> 00:09:28,888
+So we have this type ArrayList here capital a capital L.
+
+82
+00:09:31,448 --> 00:09:42,488
+And with inside these two diamond operators here we're passing in a type we're passing in a type parameter.
+
+83
+00:09:43,128 --> 00:09:48,068
+So on this first line here we're creating an array list of strings Okay.
+
+84
+00:09:48,708 --> 00:09:57,588
+In the third, in the fourth line of this piece of code, we're creating an array list of integers on the fifth line and array list of doubles.
+
+85
+00:09:58,148 --> 00:10:07,748
+Okay. So whatever type that we want to put into that array list, we we pass that type parameter into these diamond operators.
+
+86
+00:10:08,748 --> 00:10:12,508
+Now there's one thing to note about these type parameters here.
+
+87
+00:10:13,188 --> 00:10:17,308
+You see that especially when we're using integers and doubles okay.
+
+88
+00:10:18,228 --> 00:10:22,068
+These are different to the types that you have been using already.
+
+89
+00:10:22,548 --> 00:10:31,948
+This lowercase int int okay. So these lowercase int lowercase b booleans lowercase doubles right.
+
+90
+00:10:32,428 --> 00:10:35,588
+All of those lowercase versions are called primitive types.
+
+91
+00:10:36,948 --> 00:10:41,788
+When we're using array lists we we don't use the primitive types.
+
+92
+00:10:42,108 --> 00:10:46,368
+We use the uppercase class versions. Okay. So that's very very important.
+
+93
+00:10:46,888 --> 00:10:55,008
+Otherwise you will get an error. So whenever you use array lists and you need to declare what type of values are going to go into
+
+94
+00:10:55,368 --> 00:11:02,848
+those ray lists with inside those diamond operators you use the uppercase full named version.
+
+95
+00:11:03,368 --> 00:11:11,048
+So not lowercase I int you use uppercase I for integer okay.
+
+96
+00:11:13,288 --> 00:11:19,968
+And then on the other side of the equality sign we have this new ArrayList.
+
+97
+00:11:20,488 --> 00:11:23,648
+So we're creating a new object of type array list.
+
+98
+00:11:24,008 --> 00:11:28,688
+And we have the diamond operator again with nothing nothing in it.
+
+99
+00:11:28,848 --> 00:11:35,368
+I'll come back to that in a second. And then the parameters that we're going to pass when we're creating an object of array list.
+
+100
+00:11:35,888 --> 00:11:41,048
+In these cases we don't need to pass any parameters. So the parentheses is empty.
+
+101
+00:11:41,448 --> 00:11:48,188
+But we have to put them there okay. And we have also these empty diamond.
+
+102
+00:11:49,268 --> 00:11:53,228
+Uh, diamond. Uh. Operators.
+
+103
+00:11:55,468 --> 00:12:04,748
+It used to be a very long time ago. Pre Java seven I believe that let's say that we were creating an array list of type string.
+
+104
+00:12:05,388 --> 00:12:11,748
+I would have to write ArrayList here and put string in the diamond operator as I already have.
+
+105
+00:12:12,308 --> 00:12:22,108
+And I would have to put string with inside the diamond operators on the right hand side of the equality sign as well of the equal sign as well.
+
+106
+00:12:23,588 --> 00:12:29,108
+After Java seven, you don't necessarily need to put it on the right hand side.
+
+107
+00:12:29,508 --> 00:12:37,708
+You could. It wouldn't make a difference. Um, so you might often see code online that doesn't like I've done it.
+
+108
+00:12:37,868 --> 00:12:41,188
+That doesn't include the, you know, the type parameter on the right hand side.
+
+109
+00:12:41,428 --> 00:12:45,958
+Java in this case can infer from the left hand side from the type that you've given it.
+
+110
+00:12:46,118 --> 00:12:49,838
+On the left hand side that it's going to create an array list of strings.
+
+111
+00:12:50,518 --> 00:12:55,478
+Okay, but you need to have it on the left. It needs to be definitely on the left hand side.
+
+112
+00:12:56,878 --> 00:13:04,598
+So yeah we import Java ArrayList. We can create a ray list of strings, integers, doubles, etc..
+
+113
+00:13:06,278 --> 00:13:10,518
+As you may have noticed, we don't need to give it a size right?
+
+114
+00:13:10,758 --> 00:13:13,198
+We don't need to declare any initial size.
+
+115
+00:13:13,838 --> 00:13:20,918
+We can start as an empty array and that will be fine because we can grow the array over over the course of the program.
+
+116
+00:13:22,758 --> 00:13:28,838
+The type of what's going to be with inside that ArrayList will go into these diamond operators.
+
+117
+00:13:29,478 --> 00:13:36,718
+And as I say, these need to be these type parameters, these class versions, not the primitive versions using lowercase.
+
+118
+00:13:37,798 --> 00:13:43,138
+And so yeah, here you can see the different correspondence between these primitive and class types.
+
+119
+00:13:43,698 --> 00:13:50,858
+So. Lowercase int, uppercase, integer, lowercase, double uppercase, double char character, etc..
+
+120
+00:13:52,418 --> 00:13:56,498
+It's basically a full name version with a uppercase character at the start.
+
+121
+00:14:00,258 --> 00:14:09,058
+Okay, so now that we have our empty array, let's say that we create an array list of string of strings.
+
+122
+00:14:09,818 --> 00:14:15,578
+Let's call it names. We can add elements into this array using a method.
+
+123
+00:14:16,098 --> 00:14:22,898
+Okay. So all of our operations with array lists instead of like we had the open and close square bracket.
+
+124
+00:14:23,618 --> 00:14:27,858
+Bracket syntax with with arrays in array list.
+
+125
+00:14:28,298 --> 00:14:31,298
+All of these are going to be methods on top of the array.
+
+126
+00:14:31,858 --> 00:14:34,898
+Okay. So we have our array list here called names.
+
+127
+00:14:36,218 --> 00:14:48,958
+And to add elements onto it we call this dot add method, passing in a argument to the method of the thing that we want to put into the array.
+
+128
+00:14:50,438 --> 00:15:00,758
+So if I call names add with the string Anna, then our array list is going to be a an array list of a single string element.
+
+129
+00:15:01,558 --> 00:15:11,678
+As you can see, it just contains the string Anna. If I call names dot add again, you can see the array list has grown by one element.
+
+130
+00:15:12,318 --> 00:15:20,078
+So now we have Anna and Ben. Okay, so you can see that every time we add it gets added onto the end of the array list.
+
+131
+00:15:21,238 --> 00:15:26,798
+What is nice about this add method is that we can also provide an optional index.
+
+132
+00:15:28,238 --> 00:15:31,598
+So in this last case we have named or add.
+
+133
+00:15:32,158 --> 00:15:39,688
+We're passing in one for the index upon which we want to insert our value of cow.
+
+134
+00:15:40,688 --> 00:15:44,528
+And you can see the effect here. So we have our ray list.
+
+135
+00:15:44,808 --> 00:15:49,528
+So now we have Anna. Then Carl gets inserted at index one.
+
+136
+00:15:50,008 --> 00:15:54,528
+And then Ben shifts over to be index two.
+
+137
+00:15:55,968 --> 00:16:03,368
+So that's much more simple than what you would have to do with arrays in order to insert elements at arbitrary points.
+
+138
+00:16:03,888 --> 00:16:08,488
+So if you want to, if you were inserting elements at arbitrary points,
+
+139
+00:16:09,088 --> 00:16:14,848
+it would be much more simple to do it with ArrayList than it would be to do it with planar arrays.
+
+140
+00:16:16,848 --> 00:16:24,368
+And I didn't mention it yesterday, but when you're printing out arrays, it's a little bit more complicated as well.
+
+141
+00:16:24,968 --> 00:16:28,528
+And actually I have a comparison between arrays and array lists later.
+
+142
+00:16:28,808 --> 00:16:31,568
+So we will have a look at how you do it with arrays.
+
+143
+00:16:32,128 --> 00:16:42,988
+But suffice it to say with array lists it is as simple as passing the ArrayList to System.out.println or any other printing method,
+
+144
+00:16:43,828 --> 00:16:47,108
+and we will get out the printed array list.
+
+145
+00:16:48,588 --> 00:16:55,868
+So there are lots of conveniences on ArrayList that makes our life as a as a programmer much, much easier.
+
+146
+00:16:59,908 --> 00:17:08,068
+Yeah, great. So that's how we add items onto the array list.
+
+147
+00:17:08,348 --> 00:17:13,588
+If we wanted to read items from it. Then we have again another method.
+
+148
+00:17:14,268 --> 00:17:20,348
+This time it's called dot get. So let's assume that our array list looks like this.
+
+149
+00:17:20,788 --> 00:17:23,748
+We have an array list of three elements and a cal.
+
+150
+00:17:24,148 --> 00:17:35,688
+And then we can call this dot get method passing in the index of the element that we want to read in from that array list.
+
+151
+00:17:35,928 --> 00:17:41,688
+So if we call names dot get with index zero it will read our first element.
+
+152
+00:17:42,408 --> 00:17:50,208
+And from that array. And perhaps we can store that into a variable um called string first or something like that.
+
+153
+00:17:53,208 --> 00:17:58,248
+Let's say that we wanted to read the last element. So we don't care how big a array is.
+
+154
+00:17:58,408 --> 00:18:01,488
+We don't know how big our array is. Array list rather.
+
+155
+00:18:02,008 --> 00:18:11,288
+And we wanted to read in the last element. Well, we could still use get in this case, but we can combine it with this method called dot size.
+
+156
+00:18:12,408 --> 00:18:20,008
+So when we were working with arrays we had access to the dot length uh parameter.
+
+157
+00:18:21,128 --> 00:18:26,248
+So dot length would tell us how many elements there are in our, in our array.
+
+158
+00:18:28,768 --> 00:18:35,498
+With array lists we have this dot size which does exactly the same thing.
+
+159
+00:18:35,738 --> 00:18:38,778
+It tells us how many elements are inside our ArrayList.
+
+160
+00:18:39,498 --> 00:18:45,538
+And so if it if we call names dot size here, it's going to say three.
+
+161
+00:18:45,898 --> 00:18:49,058
+It's going to tell us there are three elements in the in the ArrayList.
+
+162
+00:18:51,058 --> 00:18:57,658
+Of course the last index of the ArrayList is always the length of the array list minus one.
+
+163
+00:18:58,178 --> 00:19:06,178
+And so we can simply to get to the last element, we can call dot get passing in names dot size minus one,
+
+164
+00:19:06,658 --> 00:19:11,178
+which will give us the index of the last element. And then we can read that in.
+
+165
+00:19:13,098 --> 00:19:17,818
+So as you can see if we call names dot size then we get three there.
+
+166
+00:19:23,938 --> 00:19:32,158
+Yeah. And of course if you try to call dot get with an index that isn't with inside this ArrayList.
+
+167
+00:19:32,878 --> 00:19:36,398
+So in this case we have three elements. So index zero.
+
+168
+00:19:36,958 --> 00:19:43,638
+Index one and the index two. If we for example call dot get passing in three.
+
+169
+00:19:44,238 --> 00:19:48,918
+For a third index but there is no third index. Then of course Java will throw.
+
+170
+00:19:49,198 --> 00:19:55,358
+This error index out of bounds exception. So we're trying to call trying to read a.
+
+171
+00:19:55,798 --> 00:20:05,398
+Index that is outside the bounds of our ArrayList. Another convenience about well we.
+
+172
+00:20:05,678 --> 00:20:08,798
+So once we have elements with inside our.
+
+173
+00:20:09,398 --> 00:20:15,038
+ArrayList we can then update the values using a different method okay.
+
+174
+00:20:17,358 --> 00:20:21,198
+If we use this dot set method.
+
+175
+00:20:21,758 --> 00:20:30,018
+So this dot set method takes two parameters. The index upon which we want to update and the new value.
+
+176
+00:20:30,818 --> 00:20:43,138
+So I can call. So if I have my original ArrayList, Anna, Carl and Ben and I call names dot set passing in the index of one and the value of dev.
+
+177
+00:20:43,818 --> 00:20:49,698
+You can see now cal at index one has been replaced by the value dev.
+
+178
+00:20:52,178 --> 00:20:58,378
+What is nice about this nemzeti method is that when it performs that update operation,
+
+179
+00:20:59,778 --> 00:21:05,778
+it also returns the old value, which for some applications may be quite handy.
+
+180
+00:21:07,498 --> 00:21:15,098
+So you can do names dot set. Okay. In this case we're updating index zero passing in a new value of Eve.
+
+181
+00:21:15,618 --> 00:21:19,338
+So you can see that we're changing from Anna to Eve.
+
+182
+00:21:20,898 --> 00:21:30,398
+But if we then store the return of dot set into a variable, in this case we're going to call it string and old.
+
+183
+00:21:31,038 --> 00:21:35,798
+Right. And we print out old. You can see the result of that is Anna.
+
+184
+00:21:36,358 --> 00:21:46,758
+So when we call names dot set it will return the old value and update the value at that particular index.
+
+185
+00:21:47,278 --> 00:21:58,878
+So it can be quite handy in that in that sense. Of course set cannot create new indexes.
+
+186
+00:21:59,798 --> 00:22:08,278
+So if you. So you must of course create an index using add before you can update it using set.
+
+187
+00:22:12,278 --> 00:22:15,678
+With ArrayList. We can also remove elements from it.
+
+188
+00:22:17,358 --> 00:22:20,958
+So if we have our ArrayList now that is eve dev.
+
+189
+00:22:21,238 --> 00:22:24,758
+And then we can call this dot remove method.
+
+190
+00:22:26,318 --> 00:22:30,168
+Pass it Passing in the argument that is the index that we want to remove.
+
+191
+00:22:30,928 --> 00:22:37,048
+So if we pass in dot remove with index zero you can see that Eve has been removed.
+
+192
+00:22:37,568 --> 00:22:42,368
+So now we just have Dev and Ben. And so all of the all of the elements shift down.
+
+193
+00:22:42,608 --> 00:22:46,568
+So now dev is at index zero and Ben is at index one.
+
+194
+00:22:47,168 --> 00:22:52,248
+So the ArrayList is doing all of that kind of move in of data for us.
+
+195
+00:22:54,168 --> 00:22:57,608
+We can also remove by a particular value right.
+
+196
+00:22:57,928 --> 00:23:03,608
+So even if we don't know what index a value appears at, but we know that the value is in there,
+
+197
+00:23:04,568 --> 00:23:08,848
+we can pass in the value that we want to remove to the remove method.
+
+198
+00:23:09,208 --> 00:23:15,648
+So we can do names dot remove pattern in the string Ben. And you can see that Ben at index one has been removed.
+
+199
+00:23:16,888 --> 00:23:20,528
+If we want to remove everything so we just want to completely clear our list.
+
+200
+00:23:20,808 --> 00:23:25,988
+We also have this handy dot clear method. And as you might expect.
+
+201
+00:23:26,548 --> 00:23:39,868
+Then we just have an empty array list. There's one thing to watch out about with that dot remove method.
+
+202
+00:23:40,908 --> 00:23:46,348
+Especially well in particular if you're working with array lists that are contained in integers.
+
+203
+00:23:48,268 --> 00:23:58,908
+As you saw on the previous slide, if we want to remove by indexes, then we pass in that integer index upon which we want to remove.
+
+204
+00:24:00,948 --> 00:24:09,668
+So the issue is is what if we want to remove an integer value a particular integer value from our array.
+
+205
+00:24:10,828 --> 00:24:20,228
+Well if we do, if we have an array list containing 83, 95 and 76 and we do grades dot remove passing in one.
+
+206
+00:24:21,268 --> 00:24:24,848
+Java will interpret that as remove in index one.
+
+207
+00:24:25,288 --> 00:24:31,008
+And so now we have 83 and 76. As you can see that index one has been removed.
+
+208
+00:24:31,928 --> 00:24:40,448
+So 95 has been removed from the array. What if we wanted to remove the value of 83 from this array.
+
+209
+00:24:41,048 --> 00:24:48,688
+Well we might try to do it this way. We do grades dot, remove and pass in the value that we want to remove, which is 83.
+
+210
+00:24:49,528 --> 00:24:59,208
+And what would happen in this in this case is that we get an index out of bounds exception, because Java is interpreting that 83 value as an index.
+
+211
+00:24:59,808 --> 00:25:09,248
+And of course in this array of well three values then 80 an index of 83 simply doesn't exist.
+
+212
+00:25:11,728 --> 00:25:16,008
+So what if we wanted to remove the integer value of 83?
+
+213
+00:25:16,688 --> 00:25:23,778
+In that case, what we would have to do is this rather unsightly wrapping of the 83 value,
+
+214
+00:25:24,338 --> 00:25:34,018
+we have to use this uppercase integer dot value of 83 and then pass the result of that to the remove method.
+
+215
+00:25:34,658 --> 00:25:39,258
+So you can see if we do grades dot remove integer value of 83.
+
+216
+00:25:40,338 --> 00:25:44,898
+Then Java interprets that in the in the right way.
+
+217
+00:25:45,058 --> 00:25:50,658
+It interprets our intention of removing the value 83 from the array, not the index.
+
+218
+00:25:51,058 --> 00:25:59,098
+So that is something to watch out for. ArrayList also contain.
+
+219
+00:26:00,258 --> 00:26:06,898
+Well, it's interesting. I say container because the first method is contains, but it has a set of convenience functions.
+
+220
+00:26:08,978 --> 00:26:13,378
+Convenience methods to do searching, making searching a lot easier.
+
+221
+00:26:16,818 --> 00:26:23,198
+For example, let's imagine that we have this ArrayList called with Anna, Carl and Ben,
+
+222
+00:26:23,758 --> 00:26:31,358
+and we want to find out whether a particular value exists within that array is present within that array list.
+
+223
+00:26:31,638 --> 00:26:38,358
+Rather, we can call names contains passing in the value that we want to search for and names.
+
+224
+00:26:38,678 --> 00:26:45,398
+Dot contains will return a boolean value true if the value is within inside the array list, or false.
+
+225
+00:26:46,038 --> 00:26:48,198
+If it's not within, say, that array list.
+
+226
+00:26:48,718 --> 00:26:56,158
+So great we can we can search for a particular values, search for the existence of particular values by using that dot contains method.
+
+227
+00:26:58,238 --> 00:27:05,598
+If we wanted to find out the first index upon which this value occurs, we can use this dot index of method.
+
+228
+00:27:06,318 --> 00:27:16,758
+So if we call names dot index of pattern in the the value of the string, then in this case where we have Anna and Ben.
+
+229
+00:27:17,078 --> 00:27:22,178
+So Ben is at index two. Um, index of is going to return this index two.
+
+230
+00:27:22,618 --> 00:27:32,978
+It's going to return two. If the value that we're trying to get the index of doesn't exist with inside our array list,
+
+231
+00:27:33,778 --> 00:27:38,738
+then such is the case where we do names dot index of passing the value of.
+
+232
+00:27:38,898 --> 00:27:42,618
+So of course as you can see. So it does not exist within this array list.
+
+233
+00:27:43,098 --> 00:27:47,498
+So what Java does here it returns this sentinel value.
+
+234
+00:27:47,778 --> 00:27:54,218
+We call it the sentinel value. Like a marker or a placeholder to denote a specific thing.
+
+235
+00:27:54,618 --> 00:28:04,218
+So it returns a value of negative one which tells us that the value that we're looking for does not exist within this array list, that it's not found.
+
+236
+00:28:04,818 --> 00:28:15,138
+Okay. So if you if you're doing index of, maybe you want to check whether the index of is negative one and handle that specific case if it does occur.
+
+237
+00:28:18,478 --> 00:28:28,878
+And finally we have this other method called dot is empty, which simply, as the name suggests, tells us whether we have an empty ArrayList.
+
+238
+00:28:29,678 --> 00:28:35,238
+In this case, where we have three values, of course is empty is going to return false.
+
+239
+00:28:36,598 --> 00:28:48,518
+Okay. So those are a lot of convenience methods that we can use with inside of our program.
+
+240
+00:28:49,358 --> 00:28:57,918
+And we can iterate over our array list in a very similar way as we did with the arrays.
+
+241
+00:28:59,918 --> 00:29:05,958
+So the first example we have the typical for loop where we have int I is zero.
+
+242
+00:29:06,318 --> 00:29:08,878
+So we want to start with the first element of the array.
+
+243
+00:29:09,918 --> 00:29:16,088
+Next we're checking whether the index I is less than the number of elements that we have, right?
+
+244
+00:29:16,408 --> 00:29:22,768
+So when we were working with arrays. We use this dot length per parameter.
+
+245
+00:29:23,928 --> 00:29:33,008
+Here we use in the dot size method instead. And then of course we're incrementing our index at every iteration of the for loop.
+
+246
+00:29:33,888 --> 00:29:42,648
+And with inside the loop body itself. To access particular elements from that array list instead of indexing into our array.
+
+247
+00:29:43,248 --> 00:29:51,488
+Using the open and close square brackets. We instead use this dot get method, passing in the index upon which we want to get the element for.
+
+248
+00:29:53,768 --> 00:29:57,248
+We also have access to this for each or this enhanced for loop.
+
+249
+00:29:58,168 --> 00:30:01,368
+Once again. So at every we can create this.
+
+250
+00:30:02,248 --> 00:30:10,208
+Um, in this case it's a string. We can create a variable for each element of the array list.
+
+251
+00:30:10,568 --> 00:30:17,628
+And we can tell Java to read all of these elements from uh, from this particular, um, ArrayList.
+
+252
+00:30:18,428 --> 00:30:25,788
+So we have this for each, um, syntax. And then we can do something with that uh variable.
+
+253
+00:30:28,068 --> 00:30:38,788
+There is one caveat to this however. In particular with the for each is that if you try to add or remove inside a for each loop,
+
+254
+00:30:39,428 --> 00:30:44,868
+okay, Java will um, throw this concurrent modification exception.
+
+255
+00:30:45,588 --> 00:30:55,868
+Okay. So as I mentioned yesterday with arrays, the opportune time to use this for each syntax is when you're not modifying the array,
+
+256
+00:30:56,708 --> 00:31:04,828
+when you're only reading from the array. And in the case of, uh, array lists, Java is actually going to throw an exception here.
+
+257
+00:31:05,628 --> 00:31:13,368
+Uh, concurrent modification exception. When you try to modify the array during uh for each loop iteration.
+
+258
+00:31:15,408 --> 00:31:23,288
+Okay. So here we have the comparisons then of how to do certain things in arrays versus array lists.
+
+259
+00:31:23,768 --> 00:31:29,968
+So how do we create arrays. Again we have this primitive type this primitive integer.
+
+260
+00:31:31,328 --> 00:31:39,768
+And we're specifying that it's an array of integers. And we specify how big this array should be at the time of creating the array.
+
+261
+00:31:42,448 --> 00:31:47,528
+On the other side we are creating an array list. And we pass in this type parameter.
+
+262
+00:31:48,488 --> 00:31:56,648
+And we don't need to specify how big the array is going to be, because it's the size is going to be variable of the lifetime of the program.
+
+263
+00:31:58,488 --> 00:32:06,808
+If we wanted to get the size of the array, we can do this, uh, to get the size of the array we use this dot length parameter.
+
+264
+00:32:07,688 --> 00:32:12,018
+Whereas in array lists we have this dot size method.
+
+265
+00:32:12,618 --> 00:32:16,978
+You can see here on the array column. Basically we have syntax.
+
+266
+00:32:17,818 --> 00:32:24,218
+So where we have these square brackets and these dot length on the array list size everything is a method.
+
+267
+00:32:24,658 --> 00:32:31,338
+Basically if we wanted to read a value well we simply index into that array pattern in the index that we want to get the value.
+
+268
+00:32:32,018 --> 00:32:34,818
+Whereas on the ArrayList side we have this dot get method.
+
+269
+00:32:36,018 --> 00:32:45,818
+To change a value, we index into the array passing in or using this assignment operator, passing in the value that we want to change it to.
+
+270
+00:32:46,378 --> 00:32:49,458
+We have this dot set method for ArrayList.
+
+271
+00:32:51,098 --> 00:32:59,618
+I've said here that to add on to the end of the array is not possible, as I've already shown it is technically possible,
+
+272
+00:33:00,138 --> 00:33:04,258
+but it means that you have to create a new array that is slightly bigger.
+
+273
+00:33:04,658 --> 00:33:12,078
+Move the data over and delete the older array so it's not possible with inside a single array, but of course you can.
+
+274
+00:33:12,398 --> 00:33:15,118
+You can work around that by by doing that process.
+
+275
+00:33:16,958 --> 00:33:32,038
+Whereas with the array lists then you have this add and remove methods in order to remove indexes or add new elements on to onto the array array list.
+
+276
+00:33:35,838 --> 00:33:44,958
+I mentioned that with array list to print out the array list, it is simple as passing the variable name to this print line function.
+
+277
+00:33:46,878 --> 00:33:54,998
+It is more complicated to do it with arrays. Either you iterate through each element of the array and print out each element individually,
+
+278
+00:33:56,078 --> 00:34:03,998
+or you use the arrays library and you do arrays dot two string passing in the array.
+
+279
+00:34:04,598 --> 00:34:09,978
+And then you can pass the result of this to System.out.println.
+
+280
+00:34:11,578 --> 00:34:20,618
+So you can see that working with array lists comes with a lot of conveniences that you simply do not have with basic arrays.
+
+281
+00:34:21,458 --> 00:34:27,378
+So why? Oh, before we get on to that, let's have a look at a particular example then.
+
+282
+00:34:28,618 --> 00:34:37,698
+So we had an example yesterday where we were trying to find the smallest element within our insider array list,
+
+283
+00:34:37,978 --> 00:34:41,098
+or i.e. the lowest grid within the class.
+
+284
+00:34:41,378 --> 00:34:46,898
+So how would we do that with array lists? Well, first of all we would create an array list of integer values.
+
+285
+00:34:48,098 --> 00:34:57,178
+We'll call it grids here. Then we would add on our different grids for each of those students 8395, 76.
+
+286
+00:34:59,778 --> 00:35:07,468
+We can perform this operation where we create a variable of an integer called smallest.
+
+287
+00:35:08,268 --> 00:35:18,788
+And for the. Before we begin to iterate through our for loop, we can assume that the first element of this array list is the smallest.
+
+288
+00:35:19,628 --> 00:35:24,508
+And then when we start iterating our for loop, we can start from the second element.
+
+289
+00:35:24,988 --> 00:35:28,508
+At index one, we check whether our index.
+
+290
+00:35:29,188 --> 00:35:38,068
+Our increment in index is less than how many elements that we have in our array, and at each iteration we increment our index.
+
+291
+00:35:39,188 --> 00:35:42,708
+Then we can get a single element from that array list.
+
+292
+00:35:42,988 --> 00:35:48,588
+Using the get method, check whether it's smaller than what we've already seen.
+
+293
+00:35:49,348 --> 00:35:56,428
+If it is, we can update this smallest variable with the current value that we're looking at.
+
+294
+00:35:56,788 --> 00:36:04,888
+And then finally at the end, all being well, we can print out the smallest and it will actually be the smallest value.
+
+295
+00:36:08,328 --> 00:36:17,488
+So one thing to note here is that there are only syntactical differences between using arrays and ArrayList.
+
+296
+00:36:18,408 --> 00:36:23,688
+So whereas with arrays we would index in using the square brackets.
+
+297
+00:36:24,688 --> 00:36:29,648
+Then we change it to our get method instead of our dot length parameter.
+
+298
+00:36:30,568 --> 00:36:40,408
+We have this dot size method. Okay, so the algorithm to to calculate the smallest grid is exactly the same as before.
+
+299
+00:36:41,088 --> 00:36:53,408
+The only difference is the syntactical differences. So if arrays are often more clunky to work with, more basic to work with,
+
+300
+00:36:53,688 --> 00:37:03,308
+and require more of you as a programmer to implement certain features such as increase in the size of the array, why would you want to use them?
+
+301
+00:37:03,788 --> 00:37:09,148
+So I have a comparison here between when you would use arrays over ArrayList.
+
+302
+00:37:10,068 --> 00:37:17,308
+So when you know the size up front, that is a perfect opportunity to use an array and that size won't change.
+
+303
+00:37:17,788 --> 00:37:21,588
+So if you have an array where each element is a D for example.
+
+304
+00:37:21,988 --> 00:37:25,908
+So you're always going to have seven days in a week. Of course, you could build an array of seven.
+
+305
+00:37:26,308 --> 00:37:29,348
+You know that up front. And the number of days is not going to change.
+
+306
+00:37:31,508 --> 00:37:37,428
+Another example, if you have, you know, an element for one for each month you have 12 months.
+
+307
+00:37:37,748 --> 00:37:43,108
+You know, the array, the size of the array is going to be 12. So you can create that array of 12.
+
+308
+00:37:43,508 --> 00:37:48,988
+You know that's never going to change. Let's imagine that you work in your programming again.
+
+309
+00:37:49,508 --> 00:37:57,308
+For example a board game and your array a multi-dimensional array is going to be a three by three grid.
+
+310
+00:37:58,068 --> 00:38:02,568
+You know that that the size of the board is not going to change over the course of the program.
+
+311
+00:38:03,248 --> 00:38:14,768
+And so you can create that using arrays. Arrays are more efficient than typically more efficient than ArrayList.
+
+312
+00:38:15,528 --> 00:38:24,288
+So if you're if performance is a real concern for your application, then you might want to think about using arrays over array lists.
+
+313
+00:38:24,968 --> 00:38:34,128
+However, of course if you don't know how many elements there are going to be like for example, you read in from a file or if you have user input,
+
+314
+00:38:34,568 --> 00:38:41,288
+or maybe you're storing information about a, you know, a music playlist, and that's going to change over time.
+
+315
+00:38:41,768 --> 00:38:49,288
+Then you would you would perhaps use an ArrayList in those circumstances where the number of elements can grow over time.
+
+316
+00:38:51,328 --> 00:38:56,648
+Of course, if you're adding removing items over the course of the lifetime of the program,
+
+317
+00:38:57,488 --> 00:39:00,818
+then as you've seen, it's a lot easier to do that with every list.
+
+318
+00:39:01,778 --> 00:39:06,138
+It's still possible to do it with arrays, but it just demands more of you as a programmer.
+
+319
+00:39:06,778 --> 00:39:09,978
+It is simply possible, but it is really easy.
+
+320
+00:39:10,658 --> 00:39:12,018
+Much more easily with array lists.
+
+321
+00:39:13,058 --> 00:39:21,658
+And of course, if you want to use these handy features such as contains, index of, etc., of course you're going to start to reach for ArrayList.
+
+322
+00:39:24,178 --> 00:39:27,498
+Okay, great. So we have about ten minutes now.
+
+323
+00:39:28,138 --> 00:39:35,338
+So let me jump over to our IDE here and let's go through some examples together.
+
+324
+00:39:36,778 --> 00:39:42,058
+So let me create a new file here. Let's call it.
+
+325
+00:39:49,858 --> 00:40:04,438
+And we can create a main method. And what I'm going to do here, I'm going to create an ArrayList of integers.
+
+326
+00:40:09,518 --> 00:40:24,118
+Let's just call it a here. So as you notice there, when I clicked enter, IntelliJ helpfully imported the the library for me this Java util ArrayList.
+
+327
+00:40:27,278 --> 00:40:33,198
+So I have now an empty array list. Can everybody read that okay with the light?
+
+328
+00:40:33,478 --> 00:40:36,598
+Yeah. And now I can add elements onto it.
+
+329
+00:40:36,958 --> 00:40:40,678
+So I'm going to say a dot add. And I'm going to pass in 500.
+
+330
+00:40:42,038 --> 00:40:46,358
+I'm going to do it again. So I'm going to do a dot add and 500.
+
+331
+00:40:49,318 --> 00:40:54,238
+Okay. So now I have an ArrayList with two elements both with the same value.
+
+332
+00:40:55,038 --> 00:40:59,738
+Okay. And so let's see what happens if I print out.
+
+333
+00:41:05,858 --> 00:41:09,258
+So I'm going to get the first element which as you know is 500.
+
+334
+00:41:10,018 --> 00:41:13,298
+And we're going to check whether it's equal to the element.
+
+335
+00:41:14,018 --> 00:41:21,858
+The second element at index one. So the fourth 500. And I think this is going to work because IntelliJ has given me a warning here.
+
+336
+00:41:23,818 --> 00:41:30,578
+And can you see what happened there. So we're getting the first element from this array list which is 500.
+
+337
+00:41:31,458 --> 00:41:39,858
+So I would assume that the value of that would be 500. And I'm getting the second element from that array list which again is 500.
+
+338
+00:41:40,418 --> 00:41:46,178
+So I would assume what would happen is that I would compare 500 against 500.
+
+339
+00:41:47,178 --> 00:41:54,378
+I would assume, perhaps naively, that Java will tell me that that comparison is true.
+
+340
+00:41:54,828 --> 00:42:03,188
+right? 500 is equal to 500. But in this case that is false because that's not exactly how ArrayList are working under the hood.
+
+341
+00:42:03,468 --> 00:42:12,908
+I don't want to get two into the technical details, but when you're doing these kind of comparisons of values with inside this array ArrayList,
+
+342
+00:42:14,628 --> 00:42:18,428
+what you will have to use instead is another method.
+
+343
+00:42:18,828 --> 00:42:23,948
+So you're effectively chaining methods together. Okay. So you have this dot get method.
+
+344
+00:42:24,908 --> 00:42:32,228
+What we want to do after we get get in this one element we want to use dot equals
+
+345
+00:42:33,228 --> 00:42:40,548
+to check whether it actually has the same value as a different different value.
+
+346
+00:42:41,228 --> 00:42:50,268
+So instead of these double equals to do equality I'm going to use this equals passing in the value of the second element.
+
+347
+00:42:51,908 --> 00:43:03,968
+And you can see now that, well, you may be able to see that where we had the double equals for quality originally had a squiggly yellow line.
+
+348
+00:43:04,768 --> 00:43:13,128
+Of course, now that is gone. And if I run this now, you can see that you get in the results that you were looking for.
+
+349
+00:43:13,648 --> 00:43:26,528
+True. Okay. So we're checking where the the value with inside the ArrayList at index zero is equal to the value of the value in the ArrayList.
+
+350
+00:43:27,088 --> 00:43:30,688
+At index one you check in whether those two things are equal.
+
+351
+00:43:31,008 --> 00:43:35,128
+So that's something to be aware of that can that can bite you.
+
+352
+00:43:35,368 --> 00:43:46,568
+So I wanted to show that specifically let's create um let's create a very oh well let's create a different example.
+
+353
+00:43:47,128 --> 00:43:51,668
+Now just going through some of these um, some of these different methods.
+
+354
+00:43:52,668 --> 00:43:56,308
+Let's instead create an ArrayList of strings. Okay.
+
+355
+00:43:56,668 --> 00:44:03,748
+And I can call it a register. So what I'm doing here is I'm creating a register of attendance for all of the students.
+
+356
+00:44:05,788 --> 00:44:13,428
+So I have an empty register. And as students arrive as as you swipe in your cards, um, then uh,
+
+357
+00:44:14,188 --> 00:44:19,468
+your student IDs or your names could be added to the register of people that have attended the class.
+
+358
+00:44:20,068 --> 00:44:27,868
+So we can do register add. So I can pass a mirror.
+
+359
+00:44:34,228 --> 00:44:37,508
+And I can continue to do this as the students arrive in the class.
+
+360
+00:44:39,748 --> 00:44:46,708
+Okay. So once again we're using this add method to dynamically increase the size of the array list.
+
+361
+00:44:47,708 --> 00:44:50,998
+Um, adding on the elements to the end of the ArrayList,
+
+362
+00:44:51,718 --> 00:44:58,758
+and I can print out this ArrayList you just by passing in the value of the variable
+
+363
+00:44:59,518 --> 00:45:03,958
+to the print line function print line method and you can see it's nicely printed.
+
+364
+00:45:04,398 --> 00:45:08,118
+There we have our three elements Amir and Chen.
+
+365
+00:45:10,118 --> 00:45:14,638
+If we wanted to get the size of the ArrayList, well, we simply use the dot size method.
+
+366
+00:45:19,798 --> 00:45:32,278
+And we should see the value of three. Okay, we can get particular elements as we've seen using the this dot get method.
+
+367
+00:45:32,838 --> 00:45:36,238
+Providing an index. If I try to print this out.
+
+368
+00:45:43,638 --> 00:45:49,658
+We can see that the value is returned. If I then try to get an index that doesn't exist.
+
+369
+00:45:50,298 --> 00:45:53,778
+We should get this index out of bounds.
+
+370
+00:45:54,418 --> 00:45:59,378
+Index out of bounds. Exception we can see. Index nine out of bounds for length three.
+
+371
+00:45:59,978 --> 00:46:04,778
+And does it show me which line it is.
+
+372
+00:46:04,978 --> 00:46:12,818
+Yeah. At the bottom of the stack trace here at the bottom of this error we can see topic array lists Java line 15.
+
+373
+00:46:13,498 --> 00:46:18,378
+If I click that then IntelliJ should take me to that line. So that's quite handy.
+
+374
+00:46:20,698 --> 00:46:29,698
+What else should we do. We can remove elements from it. So now if I print out the array so I can print out the array.
+
+375
+00:46:29,978 --> 00:46:34,298
+And it will show me three elements. If I call dot remove.
+
+376
+00:46:40,378 --> 00:46:44,818
+Passing in either the index or the object that we want to remove.
+
+377
+00:46:45,378 --> 00:46:50,998
+So we have two options here We can either provide the index or the value that we want to remove from that.
+
+378
+00:46:51,358 --> 00:46:58,318
+I'm simply going to say zero there. Oh I still have this.
+
+379
+00:47:04,678 --> 00:47:10,918
+And there you can see when we call this remove. It also tells us what element has been removed as well.
+
+380
+00:47:11,358 --> 00:47:21,878
+Like with the set method. When I called the when we call the set method, it returns the value that was originally there but then has been updated.
+
+381
+00:47:23,398 --> 00:47:29,718
+Um, we can iterate over each element of our register using this for each loop.
+
+382
+00:47:30,878 --> 00:47:34,318
+So we can say, well, each element is of type string.
+
+383
+00:47:35,078 --> 00:47:47,738
+And so I can say string student name from the register array list And maybe I could do something with that so I could.
+
+384
+00:47:48,218 --> 00:47:51,658
+Just for the moment, I'm just going to print out that student name.
+
+385
+00:48:02,538 --> 00:48:07,778
+And you can see there then it prints out each of the individual names on different lines.
+
+386
+00:48:09,458 --> 00:48:15,298
+Okay. So that brings us to the end of our lecture today. I don't want to go into a different example here.
+
+387
+00:48:15,818 --> 00:48:28,258
+So you've seen how to work with arrays and you've seen many different, um, how to say algorithms or common, common ways to do operations with arrays.
+
+388
+00:48:28,818 --> 00:48:33,298
+And then in this lecture today you've seen how array lists work,
+
+389
+00:48:33,618 --> 00:48:43,428
+why we have array lists and and the different methods that you use to operate array lists of course,
+
+390
+00:48:43,668 --> 00:48:48,028
+the same algorithms that we saw yesterday translate to our array list here.
+
+391
+00:48:48,908 --> 00:48:55,188
+So you hopefully by now you should be comfortable with both arrays and array lists, and why you might want to use them.
+
+392
+00:48:56,188 --> 00:49:05,468
+In tomorrow's lab you will have then the opportunity to challenge yourself in applying arrays and array lists to a set of different challenges.
+
+393
+00:49:06,188 --> 00:49:14,068
+So yeah, very much recommend that that you give each stage a good goal and especially the challenge as well.
+
+394
+00:49:14,588 --> 00:49:20,508
+Because nil is a is a way I'm going to be running between two rooms.
+
+395
+00:49:21,068 --> 00:49:25,388
+Okay. So you might see me now in again as I flick between two different rooms.
+
+396
+00:49:25,948 --> 00:49:32,028
+Of course we still have the Tas, but it might be a little bit busier because there's slightly less of us and I have to run around.
+
+397
+00:49:32,828 --> 00:49:36,428
+But yeah. Thank you for today, and I'll see you tomorrow.
+

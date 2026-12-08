@@ -1,0 +1,1877 @@
+1
+00:00:00,000 --> 00:00:03,280
+[Auto-generated transcript. Edits may have been applied for clarity.]
+24 and I believe everything is working well with Panopto.
+
+2
+00:00:04,640 --> 00:00:08,120
+And therefore we can begin, um, our lecture.
+
+3
+00:00:08,600 --> 00:00:12,640
+Great. So we are talking about, um, errors, complexity and computability.
+
+4
+00:00:13,600 --> 00:00:17,880
+We're continuing the theme of managing computing in the real world.
+
+5
+00:00:18,880 --> 00:00:26,040
+Um, and um, continuing on from last time, there's a kind of related topic which is to do with errors.
+
+6
+00:00:26,320 --> 00:00:31,760
+And then we will also talk a little bit about how we might think about the difficulty of problems in, um, computing.
+
+7
+00:00:33,800 --> 00:00:35,600
+Uh, yes. So uh, spoilers.
+
+8
+00:00:36,240 --> 00:00:44,120
+But we are going to talk about transmission errors, um, and ways that we can detect and or correct for those with parity bits and check digits.
+
+9
+00:00:45,360 --> 00:00:49,000
+Um, single bit errors, no.
+
+10
+00:00:49,280 --> 00:00:53,640
+Detect errors using the parity bits and check digits. Correct errors with 2D parity checks.
+
+11
+00:00:54,280 --> 00:01:01,300
+Then we move on to complexity and computability and talk about a particular notation that often gets you the big O notation.
+
+12
+00:01:03,220 --> 00:01:08,460
+And this leads us to talking about common orders of complexity, the difficulty of achieving a particular task,
+
+13
+00:01:09,220 --> 00:01:13,220
+and the families into which they are categorised, particularly the P and NP families.
+
+14
+00:01:14,020 --> 00:01:19,220
+Finally, there's a brief touch on what makes a program unsolvable. So let us begin with error detection.
+
+15
+00:01:20,420 --> 00:01:25,900
+I hope my throat is going to hold up. It always closes.
+
+16
+00:01:26,340 --> 00:01:29,020
+I'm slightly allergic to error detection. That's not correct.
+
+17
+00:01:29,500 --> 00:01:33,860
+I've been recovering from a mild virus, and I'm definitely blaming at least one of you for making me ill.
+
+18
+00:01:36,020 --> 00:01:41,420
+Uh, right. So, um, a lot of the time in our communications using computers, we're passing around data.
+
+19
+00:01:42,380 --> 00:01:48,060
+Um, managing the control of communication is one of the major tasks for software and programs and computer systems.
+
+20
+00:01:49,180 --> 00:01:52,700
+Um, and um, although most of the errors are caused by software.
+
+21
+00:01:53,020 --> 00:01:58,430
+And we talked a bit about errors caused by software last time, there are also failures caused by hardware components.
+
+22
+00:01:59,750 --> 00:02:05,590
+These are often related to, um, when it's in a communication setting, what gets called noise,
+
+23
+00:02:06,390 --> 00:02:12,910
+extra stuff somehow intruding on the signal to major distinction in, um, information theory.
+
+24
+00:02:13,910 --> 00:02:17,390
+Um, when we're talking about communication, the signal is the thing that we want to transmit,
+
+25
+00:02:17,990 --> 00:02:22,190
+and the noise is anything that we don't want to transmit that somehow gets bundled along as well.
+
+26
+00:02:23,190 --> 00:02:31,750
+Uh, it comes from an audio processing, um, context, but the same things get applied to other kinds.
+
+27
+00:02:32,030 --> 00:02:35,310
+So you still get noise on fibre optic cables, even if it's not acoustic noise.
+
+28
+00:02:36,910 --> 00:02:40,230
+Anything that involves moving parts, of course, can also fail over time.
+
+29
+00:02:41,110 --> 00:02:49,590
+Um, things get worn down, things degrade. Um, and software errors may be extremely unlikely if the software is well designed.
+
+30
+00:02:50,230 --> 00:02:55,030
+But the more often you do things, the more likely that error is to kind of creep in and appear.
+
+31
+00:02:55,550 --> 00:03:04,130
+So, um, The. A famous example of this is the, um, the Intel Pentium floating point division error,
+
+32
+00:03:04,650 --> 00:03:09,130
+which was vanishingly unlikely to happen, but Intel sold a heck of a lot of Pentium processors.
+
+33
+00:03:09,930 --> 00:03:17,050
+And so, um, floating point division errors did occur, um, as a result of just the sheer magnitude of people doing things.
+
+34
+00:03:18,090 --> 00:03:24,530
+So how do we handle it when there are errors? Um, the first thing that we want to be able to do is detect them.
+
+35
+00:03:25,410 --> 00:03:29,610
+Um, we need to know if an error has occurred. We can't do anything about it if we don't know that it happened.
+
+36
+00:03:29,970 --> 00:03:33,490
+So we have certain things that are called error detection methods, error detection codes.
+
+37
+00:03:34,490 --> 00:03:42,850
+We can also incorporate error correcting codes into our communications as ways to help us not only identify errors, but also fix them.
+
+38
+00:03:45,690 --> 00:03:50,290
+So let's start with a very simple idea for error detection. The so-called parity bit.
+
+39
+00:03:52,530 --> 00:03:58,020
+Parity means to do with pairs. So you're going to be comparing a pair of things and check to see if they are pairs.
+
+40
+00:03:58,460 --> 00:04:06,300
+Check for their parity. Their parity. That's where that comes from. So a parity bit is an extra bit that gets associated with every eight bit byte.
+
+41
+00:04:07,500 --> 00:04:18,580
+And then that is going to be used as a way to make sure that we have either an odd number of bits, sorry ones or an even number of ones.
+
+42
+00:04:20,620 --> 00:04:23,380
+And then if some kind of error has happened, then that isn't going to match.
+
+43
+00:04:24,060 --> 00:04:30,460
+So that allows us to detect that an error has occurred between the storing and retrieving of a byte, or the sending and receiving of a byte.
+
+44
+00:04:30,700 --> 00:04:33,980
+However you want to think about it, it's only detection.
+
+45
+00:04:34,460 --> 00:04:38,340
+It's not going to let us fix it at all, but it will. Let us say, oh dear, an error has occurred.
+
+46
+00:04:39,740 --> 00:04:42,100
+So there are, of course, two different ways you could do this.
+
+47
+00:04:42,780 --> 00:04:48,900
+Odd parity requires the number of ones in your byte to be odd, and that includes the parity bit.
+
+48
+00:04:49,980 --> 00:04:54,080
+For example, suppose we have a byte with the pattern One.
+
+49
+00:04:54,280 --> 00:04:57,800
+One. Zero. Zero. That is for once and for zero.
+
+50
+00:04:58,120 --> 00:04:59,520
+So we have an even number of ones.
+
+51
+00:05:00,040 --> 00:05:08,640
+If we're using odd parity, we add an additional one in that parity bit to ensure that the overall number of one bit is odd.
+
+52
+00:05:10,560 --> 00:05:16,240
+If the pattern were instead 11001101, we would have an odd number of bits already.
+
+53
+00:05:16,720 --> 00:05:23,960
+We would have five one bits, and therefore the parity bit would be zero, because that maintains that odd number of ones.
+
+54
+00:05:25,240 --> 00:05:28,920
+And then even parity works the same way, but in reverse. The final pattern has to be even.
+
+55
+00:05:29,920 --> 00:05:33,960
+Is that a question? What if two bits of it is that?
+
+56
+00:05:34,160 --> 00:05:38,080
+Is that just really unlikely? Um, it is not really unlikely.
+
+57
+00:05:38,600 --> 00:05:41,600
+It's just much less unlikely, much less likely.
+
+58
+00:05:42,840 --> 00:05:46,400
+And indeed, we wouldn't be able to detect that using a simple parity bit scheme.
+
+59
+00:05:46,800 --> 00:05:49,840
+So there are more complicated schemes for detecting that.
+
+60
+00:05:50,200 --> 00:05:56,170
+But you're right. If we ended up with two bits flipped in the same bite, then we wouldn't be able to detect it using a parity bit.
+
+61
+00:05:59,010 --> 00:06:04,530
+There's a couple more, a couple more examples on this slide of how the parity bits work.
+
+62
+00:06:05,970 --> 00:06:12,210
+And there is also the question when would this scheme fail? We have had an example, of course, just now on when this scheme would fail.
+
+63
+00:06:12,810 --> 00:06:18,050
+If two bits are flipped in the same byte, then, um, this would fail.
+
+64
+00:06:18,930 --> 00:06:23,890
+And bit flipping, accidental bit flipping can happen for lots of different reasons.
+
+65
+00:06:24,770 --> 00:06:30,570
+Probably the, um, I don't know, the sort of the most scientifically satisfying,
+
+66
+00:06:31,370 --> 00:06:36,690
+I guess is, um, there is a suspicion that cosmic rays can cause bits to flip,
+
+67
+00:06:37,650 --> 00:06:44,570
+um, because in otherwise very controlled situations, there has been no other known explanation for why a bit could flip.
+
+68
+00:06:45,010 --> 00:06:51,250
+And so, hey, perhaps it's these very small rays that barely ever interact with matter and just pass through everything most of the time.
+
+69
+00:06:51,490 --> 00:06:54,910
+But maybe if they hit a bit on a magnetic platter. Exactly right.
+
+70
+00:06:55,150 --> 00:06:58,590
+They could flip it. Okay.
+
+71
+00:06:58,910 --> 00:07:02,470
+Can anybody think of another way in which a scheme like this might fail?
+
+72
+00:07:05,150 --> 00:07:11,590
+I. Don't really know if it would.
+
+73
+00:07:11,950 --> 00:07:17,230
+Just a general failure, but if, like, you lost half of some data.
+
+74
+00:07:18,190 --> 00:07:21,670
+So what was originally apparent to that is just a random bit.
+
+75
+00:07:22,190 --> 00:07:24,510
+Yeah. Yeah. So you might lose some of the data.
+
+76
+00:07:25,430 --> 00:07:31,870
+Um, so flipping a bit is is one problem, but you might lose some of it and then you wouldn't be able to deal with that.
+
+77
+00:07:32,350 --> 00:07:39,590
+Yeah. Not a failure in detection. You wouldn't be able to correct the error without just requesting data.
+
+78
+00:07:40,230 --> 00:07:48,110
+That's also correct. Yep. So it won't help you, uh, deal with the problem, only to, um, to identify it.
+
+79
+00:07:48,190 --> 00:07:50,840
+And indeed, requesting the data is the way that you would do it.
+
+80
+00:07:51,720 --> 00:07:59,480
+Um, we also need somehow to ensure that both parties know what parity scheme is being used.
+
+81
+00:07:59,960 --> 00:08:05,440
+So if there is some problem in communicating which parity scheme is being used, then, um,
+
+82
+00:08:05,760 --> 00:08:10,400
+we're going to have a problem with everything that doesn't have a mistake being reported as having a mistake and vice versa.
+
+83
+00:08:13,720 --> 00:08:23,000
+Okay. So a variation of the same scheme and one which will handle the two bit flipping problem is a check digit instead of just summing.
+
+84
+00:08:23,400 --> 00:08:29,440
+Instead of just counting the ones, you instead sum the individual digits of a message and store the unit digit,
+
+85
+00:08:29,800 --> 00:08:34,720
+the least significant digit with the message. So if we're communicating a number 34376.
+
+86
+00:08:36,600 --> 00:08:41,640
+The sum of those digits is uh three and four is seven out of three is ten.
+
+87
+00:08:42,160 --> 00:08:51,340
+Add seven is 17, add six is 23. Um, so we take the least significant digit, the three and store that alongside the number.
+
+88
+00:08:51,820 --> 00:09:02,060
+And we transmit 343763. And it's then known that the final number in this message is a check digit.
+
+89
+00:09:05,740 --> 00:09:06,300
+There's another example.
+
+90
+00:09:07,060 --> 00:09:17,260
+Some together the digits store the check digit the least significant digit, and use that to verify that an error, um is unlikely to have occurred.
+
+91
+00:09:17,860 --> 00:09:20,020
+Of course, we still have the same problem identified earlier.
+
+92
+00:09:20,580 --> 00:09:24,900
+There are situations in which something that's wrong could still give the same check digit,
+
+93
+00:09:25,580 --> 00:09:28,500
+because we're only doing a bit of modular arithmetic here modulo ten.
+
+94
+00:09:28,860 --> 00:09:35,460
+But um, so it's now sort of 10% as likely that we would, uh, have an error that we missed.
+
+95
+00:09:37,860 --> 00:09:46,060
+Okay. All very well for detection, but what are we going to do about correcting? So these kind of schemes don't show us how to correct an error.
+
+96
+00:09:46,340 --> 00:09:50,270
+And the way that we handle any error that is detected is simply to say, I'm sorry,
+
+97
+00:09:50,870 --> 00:09:55,430
+this byte, this frame, this packet, whatever it is, had an error in it.
+
+98
+00:09:55,710 --> 00:10:00,430
+Send me it again, please. And that kind of thing happens all the time.
+
+99
+00:10:01,070 --> 00:10:05,910
+Um, particularly we'll talk a little bit about network communication protocols next week.
+
+100
+00:10:06,910 --> 00:10:09,990
+Um, is it next week? Perhaps it's the week after next.
+
+101
+00:10:11,030 --> 00:10:13,670
+Uh, but we will talk a little bit about network communication protocols.
+
+102
+00:10:14,390 --> 00:10:19,510
+And although they tend to use slightly more advanced, um, error detection schemes,
+
+103
+00:10:20,150 --> 00:10:24,470
+the way they handle the detection of errors is to say, give me that particular packet again, please.
+
+104
+00:10:24,710 --> 00:10:25,510
+There was an error in it.
+
+105
+00:10:25,910 --> 00:10:32,510
+Unless of course, you don't care about errors and you just want as fast as possible, in which case there are other, um, protocols for that.
+
+106
+00:10:34,390 --> 00:10:42,510
+Okay. So um, error correcting codes then is a way that we can deduce an error and correct it.
+
+107
+00:10:44,390 --> 00:10:45,430
+So how are we going to do that?
+
+108
+00:10:46,510 --> 00:10:57,650
+Um, the idea is that we are going to, um, store some extra meta information about the message that enables us to locate potential errors.
+
+109
+00:10:58,730 --> 00:11:03,050
+Um, and we're going to do that by taking that same idea of adding together digits,
+
+110
+00:11:03,610 --> 00:11:08,010
+but we're going to do it, um, for more of the digits with more additions.
+
+111
+00:11:08,530 --> 00:11:15,090
+And we arrange this in a two dimensional format. This is going to look much become much more clear when we see an example on the next slide.
+
+112
+00:11:16,050 --> 00:11:19,850
+Um, it sounds extremely exciting to say that we're using a higher dimensional space.
+
+113
+00:11:20,890 --> 00:11:23,730
+Um, but but it's not quite as thrilling as it might originally seem.
+
+114
+00:11:24,450 --> 00:11:28,970
+Um, but we're going to use this to identify where an error has occurred within a message.
+
+115
+00:11:30,090 --> 00:11:33,450
+Um, and then from that, we'll be able to work out how to detect it.
+
+116
+00:11:33,850 --> 00:11:38,610
+And it's basically a sort of Sudoku esque approach.
+
+117
+00:11:40,930 --> 00:11:43,210
+So suppose let's start with a simple example.
+
+118
+00:11:43,730 --> 00:11:50,740
+Suppose we're going to transmit a four digit message and that message is one two, three, four one dimensionally.
+
+119
+00:11:51,460 --> 00:11:56,860
+It's one, two, three, four. It's just a string of digits like that. Um, imagine that we arrange the digits in a two dimensional.
+
+120
+00:11:57,580 --> 00:12:01,180
+That's the higher dimension coming in rectangular pattern with a set width.
+
+121
+00:12:02,060 --> 00:12:05,020
+We arrange them in a little square one two newline three four.
+
+122
+00:12:07,620 --> 00:12:16,340
+We then calculate parity digits by taking the sum of each row, and then each column separately, noting down the check digit as we go.
+
+123
+00:12:17,540 --> 00:12:22,020
+So you can see the check digits have been calculated there for each row and each sum.
+
+124
+00:12:22,420 --> 00:12:25,460
+They're simple enough arithmetics that I'm not going to go through it all in total,
+
+125
+00:12:26,100 --> 00:12:30,740
+only to note that we do also provide a check digit for the check row and the check column.
+
+126
+00:12:32,460 --> 00:12:40,260
+This then gives us, um, if we rearrange it into one dimensions, a message of 123347460.
+
+127
+00:12:43,940 --> 00:12:49,800
+So notice that this is now considerably longer, over twice as long as the original message.
+
+128
+00:12:52,480 --> 00:12:56,720
+Okay, so we've received this message. How are we going to reconstruct it.
+
+129
+00:12:56,840 --> 00:13:02,800
+Work out what the actual message is. Work out which is the meta information, the the error checking information.
+
+130
+00:13:03,720 --> 00:13:12,320
+And how are we going to look for those errors. Suppose we've got a message with this string of digits we can construct the grid.
+
+131
+00:13:14,280 --> 00:13:19,680
+Um, we know that the rightmost column and the bottom most row are the check digits.
+
+132
+00:13:20,440 --> 00:13:25,040
+And we can use those check digits to correlate in which position the error would be.
+
+133
+00:13:26,040 --> 00:13:34,560
+So we originally sending this message with 2D parity uh, sent off this particular string of digits.
+
+134
+00:13:35,000 --> 00:13:39,000
+And this is the string that has been received. Now of course you can see both of them here.
+
+135
+00:13:39,160 --> 00:13:43,410
+So you can see that there is an error. But how do we actually how does this scheme detect that error.
+
+136
+00:13:45,010 --> 00:13:48,130
+Arranging them in a in a grid. In a matrix.
+
+137
+00:13:49,770 --> 00:13:54,810
+We will first, uh, check each of the sums to see whether they add up.
+
+138
+00:13:55,450 --> 00:13:58,970
+Nine add two does not equal three. It actually equals 11.
+
+139
+00:13:59,370 --> 00:14:03,610
+So we should have a one in that column. So we already know there's an error there. So we'll make a note of that.
+
+140
+00:14:03,850 --> 00:14:07,210
+Highlight it in red and move on the next one three add four is seven.
+
+141
+00:14:07,650 --> 00:14:13,330
+All good. The other the column on the left nine add three is 12.
+
+142
+00:14:13,770 --> 00:14:17,410
+So we should have a two in that check digit. And we have a four instead.
+
+143
+00:14:17,890 --> 00:14:21,050
+That's an error two. Add four is six.
+
+144
+00:14:21,890 --> 00:14:24,890
+All fine there three. Add seven is zero.
+
+145
+00:14:25,170 --> 00:14:34,890
+That's fine. So we are then able to determine where the error has occurred by triangulating it using this wrong row and this wrong column.
+
+146
+00:14:38,250 --> 00:14:44,510
+Okay. So we have therefore found the error in the top left because nine plus two isn't three and nine plus three isn't four.
+
+147
+00:14:44,790 --> 00:14:54,510
+We're doing this in modular ten arithmetic. Um, so, um, how can we work out what the correction is?
+
+148
+00:14:55,070 --> 00:15:00,550
+What we need to do is work out what digit would enable these check digits to be correct.
+
+149
+00:15:03,270 --> 00:15:06,430
+So we take three away two away from the three. And we get one.
+
+150
+00:15:07,150 --> 00:15:14,150
+We take three away from the four. And we get one. That lets us be pretty confident that this digit should be corrected to one.
+
+151
+00:15:17,750 --> 00:15:21,030
+So a further question is how do we know the shape of the grid to create?
+
+152
+00:15:21,870 --> 00:15:24,350
+This wouldn't work if we arranged it in a differently shaped grid,
+
+153
+00:15:24,870 --> 00:15:30,830
+because the check digits wouldn't be neatly lining up into rows and columns anymore, so they need to be in the right shape.
+
+154
+00:15:32,470 --> 00:15:36,110
+Quick panic check of Panopto. Okay. All is good. Uh, right.
+
+155
+00:15:36,950 --> 00:15:46,680
+We need to have a fixed grid width. Um, and, uh, this means sometimes that depending on the length of the message, we might need to pad values.
+
+156
+00:15:47,320 --> 00:15:58,920
+Add additional values in. To complete the row. Most commonly, however, in real world usage, we will have fixed length bytes or other, um,
+
+157
+00:15:59,880 --> 00:16:06,000
+chunks of data that are agreed during the communication or during the information storage and retrieval.
+
+158
+00:16:07,640 --> 00:16:09,960
+Um, I guess a brief aside on each of those.
+
+159
+00:16:10,520 --> 00:16:16,680
+If we're doing communication, typically, um, communication interchanges between two, they get called hosts.
+
+160
+00:16:17,040 --> 00:16:26,480
+But two points. Um opens with what's called a handshake or some kind of agreement where the two parties in the communication agree.
+
+161
+00:16:26,960 --> 00:16:31,440
+Things like, um, this is going to be the size of the chunk of message that I'm going to send.
+
+162
+00:16:32,080 --> 00:16:38,120
+This is the error checking system that I'm going to use. If there's some encryption scheme, this is the encryption scheme and so on.
+
+163
+00:16:38,360 --> 00:16:44,140
+So all of that should be agreed between the two parties before the transmission of any data actually takes place.
+
+164
+00:16:44,940 --> 00:16:54,140
+If we're looking at information storage, um, like the way that, um, data is stored on a removable medium, like an SD card, for example,
+
+165
+00:16:54,980 --> 00:17:01,580
+there will be some metadata somewhere in the storage that says this is the way the information is stored on this particular medium.
+
+166
+00:17:03,140 --> 00:17:10,260
+And so that is where you will find the information on things like the error checking and uh, the size of the rows and columns.
+
+167
+00:17:11,020 --> 00:17:17,260
+If 2D parity checking is being used. So one example would be that we have fixed length bytes.
+
+168
+00:17:17,940 --> 00:17:25,100
+And therefore we can arrange a message like that into a matrix of um eight columns.
+
+169
+00:17:25,980 --> 00:17:32,780
+And we can do our parity checking. Also at a binary level this works as well as a binary level as well as at a decimal level.
+
+170
+00:17:34,500 --> 00:17:40,830
+So we could verify this here. Um, and you can see that this is now almost collapsed to a form of 2D parity bit checking.
+
+171
+00:17:43,470 --> 00:17:54,310
+Is it using odd or even 12345123. So it's using even basically.
+
+172
+00:17:56,670 --> 00:18:01,350
+Okay. What happens if there are two errors in the grid?
+
+173
+00:18:02,510 --> 00:18:08,030
+In fact, we cannot detect that there is always going to be a limit to the amount that we can detect.
+
+174
+00:18:08,590 --> 00:18:14,870
+And if we are doing a parity check of dimensionality n this was a two dimensional parity check.
+
+175
+00:18:15,510 --> 00:18:20,870
+Then we can only detect and correct up to n over two errors in this case one error.
+
+176
+00:18:21,870 --> 00:18:28,390
+In order to correct two errors, we would need a two. Sorry a four dimensional scheme which is possible and it can be done.
+
+177
+00:18:29,390 --> 00:18:36,470
+But of course you've spotted here this requires larger messages by a reasonably significant amount.
+
+178
+00:18:36,950 --> 00:18:45,130
+If we look back at what we had here, we can see we've added a whole extra bite as well as an extra bit against each bite.
+
+179
+00:18:45,450 --> 00:18:48,850
+So we're adding a significant amount of additional complexity to the message.
+
+180
+00:18:51,410 --> 00:18:58,570
+We also, um, are going to increase the amount of time required to handle the message, both for sending and receiving.
+
+181
+00:18:59,730 --> 00:19:04,330
+And this is a regular kind of trade off that you get in all kinds of computation.
+
+182
+00:19:04,970 --> 00:19:11,930
+We've seen this, um, better results for more resources happening in lots of different areas, in lots of different ways.
+
+183
+00:19:12,610 --> 00:19:14,930
+When it comes to communication, um,
+
+184
+00:19:15,290 --> 00:19:21,930
+the trade off is often between the speed of the communication or the amount of data that can be communicated in a certain amount of time.
+
+185
+00:19:22,130 --> 00:19:24,810
+That's typically what we mean by speed. It's also known as bandwidth.
+
+186
+00:19:26,050 --> 00:19:34,450
+Um, and the um, uh, this sort of the security of the message, the confidence we have that the message has arrived successfully.
+
+187
+00:19:35,810 --> 00:19:39,220
+This means that, um, and again, I'm throwing forward a little bit here,
+
+188
+00:19:39,500 --> 00:19:46,340
+but the two major schemes for routeing traffic across the internet and other forms of network are um,
+
+189
+00:19:47,340 --> 00:19:56,780
+uh, TCP and UDP, um, where uh, TCP and its sort of variants, um,
+
+190
+00:19:57,740 --> 00:20:04,060
+involve a lot of overhead, a lot of handshakes, a lot of making sure that everything is correct, error corrections, um, uh,
+
+191
+00:20:04,540 --> 00:20:13,580
+encryption can be added and um, you can, um, have particular numbers on the packets to make sure they're reassembled in the correct order.
+
+192
+00:20:14,980 --> 00:20:22,340
+And all of this sounds great. And you would think, well, why would I want anything else? Well, UDP exists with, um, a much lower overheads.
+
+193
+00:20:22,900 --> 00:20:30,180
+There's not the same amount of error correction. There's not the same amount of, uh, making sure that packets can be reassembled and so on.
+
+194
+00:20:30,820 --> 00:20:33,620
+It's much faster to transmit. You get the data through much more quickly.
+
+195
+00:20:34,620 --> 00:20:40,240
+You use that in situations where you want to maintain a user experience of speed, and it doesn't matter if there are little errors.
+
+196
+00:20:40,760 --> 00:20:46,880
+So if you're streaming video, you don't care if occasionally there's a tiny little artefact in one part of the screen,
+
+197
+00:20:47,480 --> 00:20:52,400
+or if you maybe get, um, a tiny little drop in quality.
+
+198
+00:20:52,880 --> 00:20:56,920
+Briefly, what you don't want is that you are constantly waiting for buffering,
+
+199
+00:20:58,280 --> 00:21:03,160
+because the video will only play when every single one of the packets has arrived in exactly the right order.
+
+200
+00:21:03,640 --> 00:21:12,360
+So typically something like video streaming will use UDP or online gaming often uses UDP, whereas something like, um, I don't know, uh,
+
+201
+00:21:13,160 --> 00:21:18,480
+encrypted email communications will use TCP because it doesn't matter if your email arrives a few milliseconds later,
+
+202
+00:21:19,080 --> 00:21:25,440
+what matters is that you've got the right data in it. And we see a similar kind of thing happening here at a much lower level.
+
+203
+00:21:25,960 --> 00:21:34,250
+But you could, um, decide based on the importance of the communication, what kind of error checking and correction you want to include.
+
+204
+00:21:35,450 --> 00:21:46,090
+Okay. So, um, that means that we have to have some idea of the scalability of the problem, as well as how likely it is that some errors will occur.
+
+205
+00:21:46,730 --> 00:21:51,610
+So we want to be able to think about the size of problems, how difficult they are, how important they are.
+
+206
+00:21:52,010 --> 00:21:59,810
+And this takes us on to the next topic, which is about complexity. Okay.
+
+207
+00:22:01,450 --> 00:22:12,010
+So um, we are now going to, um, switch our objects of study away from communications and, um,
+
+208
+00:22:12,850 --> 00:22:20,170
+sort of low level concrete hardware related matters and begin to think about algorithms as our major object of study.
+
+209
+00:22:21,450 --> 00:22:28,210
+Um, now an algorithm, I'm going to assume you basically know what I'm talking about,
+
+210
+00:22:28,530 --> 00:22:33,990
+but it's some kind of sequence of steps to complete a task, And we talk about algorithms.
+
+211
+00:22:34,550 --> 00:22:42,270
+You can think about programs. You can think about, um, more abstract algorithms like the travelling salesman problem, for example.
+
+212
+00:22:43,430 --> 00:22:47,870
+Um, but the basic idea is some way to solve a problem.
+
+213
+00:22:48,310 --> 00:22:51,510
+Searching and sorting algorithms will be the major topic of next week.
+
+214
+00:22:51,950 --> 00:22:57,830
+And you will see how these, um, meta discussions apply effectively in that context.
+
+215
+00:22:59,030 --> 00:23:02,550
+Okay, so when you're trying to solve a problem, you're writing a program.
+
+216
+00:23:03,070 --> 00:23:08,990
+You're thinking of how you're going to solve this. Um, your solution might be more or less efficient.
+
+217
+00:23:10,270 --> 00:23:18,830
+And how do we compare that more concretely? Historically speaking, this emerges in a context of exactly searching and sorting.
+
+218
+00:23:19,430 --> 00:23:24,190
+We will look at some algorithms developed for achieving those goals, which are clearly related.
+
+219
+00:23:25,350 --> 00:23:34,360
+Um, but they emerge in a context of um, uh, businesses having computational tools for managing their data.
+
+220
+00:23:35,960 --> 00:23:42,920
+Most businesses have some stock. Some collection of data on things like, um.
+
+221
+00:23:43,280 --> 00:23:45,080
+Their customers. Their clients. Their employees.
+
+222
+00:23:46,960 --> 00:23:53,360
+There are works that they have to complete, the products that they have in inventory, um, the orders that they have on file, all of those things.
+
+223
+00:23:53,840 --> 00:23:56,040
+You want to be able to get at the information effectively.
+
+224
+00:23:56,880 --> 00:24:01,480
+So that means you want to be able to search out something from within, um, some kind of collection.
+
+225
+00:24:02,800 --> 00:24:05,960
+Um, and to assist in that, you often want to sort them.
+
+226
+00:24:06,240 --> 00:24:10,480
+That also makes things easier for a human to pick out the right, um, the right entry.
+
+227
+00:24:12,560 --> 00:24:17,520
+When people began writing algorithms to achieve this, primarily during the 1960s.
+
+228
+00:24:18,480 --> 00:24:27,760
+The then came the question of which of these are better and in which situations, and that is where the theory behind complexity analysis comes from.
+
+229
+00:24:28,000 --> 00:24:34,740
+It's a very practical problem. It is. I don't want to waste computer time having a really inefficient searching algorithm.
+
+230
+00:24:35,620 --> 00:24:40,780
+If I could do it in, I don't know, half the time for half of my cases that's going to be quicker,
+
+231
+00:24:41,340 --> 00:24:48,180
+more efficient, equally, um, maybe what you care more about is the amount of storage that you have available.
+
+232
+00:24:49,260 --> 00:24:54,460
+Um, it might be the case, uh, particularly historically memory, the fast memory.
+
+233
+00:24:54,900 --> 00:24:59,820
+Very expensive. So you any solution that's going to take up loads and loads of that is going to limit your
+
+234
+00:25:00,020 --> 00:25:04,340
+ability to get through those algorithms and find your answer in the speed that you want.
+
+235
+00:25:04,900 --> 00:25:09,900
+So typically we will be looking at time complexity and space complexity as our two major metrics,
+
+236
+00:25:11,220 --> 00:25:15,980
+our measures for how effective an algorithm is, how efficient an algorithm is.
+
+237
+00:25:16,820 --> 00:25:23,660
+Okay. So the notation that gets used is called big O because we'll be talking about the order of complexity.
+
+238
+00:25:24,460 --> 00:25:28,100
+And we express that with an O which is a capital O. And so it's a big O.
+
+239
+00:25:28,780 --> 00:25:29,910
+It's a silly name, but there we are.
+
+240
+00:25:30,630 --> 00:25:43,910
+Um, so, uh, we express the complexity of algorithms in terms of, um, classes of functions, because some functions, um, no functions of the input,
+
+241
+00:25:44,430 --> 00:25:53,750
+I should say some functions grow quickly, which is to say they become harder to complete, um, faster related to the size of the input.
+
+242
+00:25:54,270 --> 00:26:06,430
+And that's what we're going to look at. Um, and although there are variations in, um, uh, different functions within the same class, um,
+
+243
+00:26:07,750 --> 00:26:13,870
+the fact that the major differences come between the classes is why we just use the classes as a way to distinguish,
+
+244
+00:26:14,430 --> 00:26:18,190
+rather than being much more precise. Uh, we'll see an example of that in a bit.
+
+245
+00:26:19,070 --> 00:26:23,390
+Um, we typically use this as well to talk about the worst case scenario.
+
+246
+00:26:24,750 --> 00:26:31,010
+Um, because we talk about, uh, we want to. We won't know necessarily what the input will be to an algorithm.
+
+247
+00:26:31,690 --> 00:26:35,970
+So if we think about what is the complexity of the worst case scenario, then that's kind of our guarantee.
+
+248
+00:26:36,530 --> 00:26:42,330
+It's the top bound. The worst thing that could happen, we can guarantee it will finish within this and it could be better.
+
+249
+00:26:43,290 --> 00:26:45,890
+We will sometimes also talk about best case and average case,
+
+250
+00:26:46,450 --> 00:26:50,490
+because there are some algorithms that really perform a lot better in those average or best cases.
+
+251
+00:26:51,050 --> 00:26:54,810
+And you can sometimes know something about your data and go, okay, all right.
+
+252
+00:26:55,250 --> 00:26:59,210
+Most of the time it's going to be this average case. Okay.
+
+253
+00:27:03,450 --> 00:27:08,130
+I basically said all of that stuff already. Yes.
+
+254
+00:27:08,770 --> 00:27:14,690
+So the idea is it's how does the algorithm scale as the size of the input, the input space increases.
+
+255
+00:27:15,610 --> 00:27:21,850
+And we'll be talking about this, um, in terms of arrays of elements of a certain size.
+
+256
+00:27:23,210 --> 00:27:29,460
+Um, this is because you can sort of collapse a lot of problems into arrays of a certain size.
+
+257
+00:27:30,740 --> 00:27:39,660
+Um, and, uh, this is a kind of a common tool in mathematics and theoretical computer science,
+
+258
+00:27:40,020 --> 00:27:46,700
+which is very close to a lot of mathematics, is you don't want to be too precise.
+
+259
+00:27:47,340 --> 00:27:54,940
+You want to find the general classes of things, and you want to therefore use just as much information as you need to be able to talk about it.
+
+260
+00:27:55,260 --> 00:28:02,100
+So, um, we might talk about arrays of elements, and therefore we think in the context of a searching or a sorting algorithm.
+
+261
+00:28:07,300 --> 00:28:10,940
+But you might be looking at some kind of graph where the um,
+
+262
+00:28:11,860 --> 00:28:18,180
+the nodes are collected somehow in terms of a graph, but you can still represent that as an array.
+
+263
+00:28:18,660 --> 00:28:22,060
+And if you can still represent it as an array and get your answer within the same class,
+
+264
+00:28:22,700 --> 00:28:26,120
+then it allows you to compare algorithms for arrays and algorithms with graphs.
+
+265
+00:28:26,960 --> 00:28:31,760
+And you don't have to worry about the precise details of of the representation of the data.
+
+266
+00:28:33,240 --> 00:28:37,760
+So we're going to be talking about in terms of an array of a certain size, an array of n elements.
+
+267
+00:28:39,160 --> 00:28:45,360
+If we have a big O of one then this is an extremely fast, um, algorithm.
+
+268
+00:28:46,000 --> 00:28:55,240
+It's also known as a constant algorithm because it isn't going to, um, uh, rely on the length of that array.
+
+269
+00:28:56,040 --> 00:29:01,800
+So if we are talking about array access, we want to pick out and um,
+
+270
+00:29:02,600 --> 00:29:09,480
+and store pick out and get a value from an array, or store a value within an array at a particular place.
+
+271
+00:29:10,360 --> 00:29:15,720
+Typically we talk about that happening in constant time or order of one.
+
+272
+00:29:16,800 --> 00:29:20,400
+Now, those of you who know more about programming and data structures may be thinking, well,
+
+273
+00:29:20,600 --> 00:29:26,130
+it depends on the way that your array is implemented and that is correct too, to a degree.
+
+274
+00:29:26,650 --> 00:29:31,690
+But typically speaking, if we're thinking in the context of an array is basically like a series of memory locations.
+
+275
+00:29:33,050 --> 00:29:36,890
+Usually our processor is going to have the ability to jump straight to one particular location.
+
+276
+00:29:38,290 --> 00:29:43,210
+Good. Now the next best is called logarithmic time.
+
+277
+00:29:43,690 --> 00:29:54,530
+And we're looking at things in the order of the second logarithm of n log two of n, or because we almost always using log two in complexity analysis.
+
+278
+00:29:55,770 --> 00:30:00,930
+Uh, we may you may see that just expressed as log n, um,
+
+279
+00:30:01,370 --> 00:30:09,370
+and a lot of algorithms work by limiting the search space or the processing space by half each time they run.
+
+280
+00:30:10,330 --> 00:30:17,050
+And we'll see an example or two of that next week. Um, and a lot of algorithms therefore fall in this category.
+
+281
+00:30:18,530 --> 00:30:23,190
+Uh, particular one is binary search. And that works if you have a list of already sorted algorithms.
+
+282
+00:30:24,230 --> 00:30:31,390
+Then you can work out where a particular location item is in that array in this amount of time,
+
+283
+00:30:31,630 --> 00:30:40,310
+because you're halving your your search every time you run it, and therefore the N is getting smaller by half every time.
+
+284
+00:30:40,830 --> 00:30:44,590
+And logarithms. You may remember the opposite of exponential exponentiation.
+
+285
+00:30:45,630 --> 00:30:48,750
+So log2 n is the opposite of n squared.
+
+286
+00:30:50,790 --> 00:30:55,470
+Okay. Um. Linear time. Still pretty good in terms of complexity.
+
+287
+00:30:56,870 --> 00:30:58,230
+You're processing each input element.
+
+288
+00:30:58,630 --> 00:31:05,670
+Once we're talking of the order of n, um, printing all of the elements in a list of n elements, that's going to take us in the order of n.
+
+289
+00:31:06,190 --> 00:31:12,790
+In other words, um, we have an array, an L array, an array of 11 elements.
+
+290
+00:31:13,990 --> 00:31:17,110
+Then we're going to print them all out. That's going to be 11 times.
+
+291
+00:31:18,630 --> 00:31:22,880
+So that's the that's the order of it. Okay.
+
+292
+00:31:23,520 --> 00:31:30,640
+Now, remember, we're talking about classes here. So, um, it could be the case that we want to print each element in the list twice.
+
+293
+00:31:31,400 --> 00:31:35,240
+Technically, we're doing something twice to each, um, element of the array.
+
+294
+00:31:35,680 --> 00:31:42,120
+And you might be thinking about order of two n. That's still linear time here.
+
+295
+00:31:42,720 --> 00:31:47,160
+It's still a straight line on a graph, even though we're doing it twice as slowly.
+
+296
+00:31:47,520 --> 00:31:56,760
+In a sense, we're doing two things. Um, it's still in the same class of functions, so it's still linear time.
+
+297
+00:31:58,600 --> 00:32:08,320
+Linear arrhythmic time is n log n, which means we're going to be applying a logarithmic algorithm like this one here n times.
+
+298
+00:32:09,000 --> 00:32:13,440
+So we're going to apply that logarithmic algorithm to every element in the array.
+
+299
+00:32:14,080 --> 00:32:21,500
+Then we're going to get order of n multiplied by order of log n which gives this order of n log n um,
+
+300
+00:32:21,740 --> 00:32:25,740
+and good sorting algorithms like quicksort have this kind of complexity.
+
+301
+00:32:26,980 --> 00:32:30,620
+Again, we'll see quicksort next week. The.
+
+302
+00:32:37,580 --> 00:32:41,260
+Order of n squared is called quadratic time.
+
+303
+00:32:42,140 --> 00:32:47,140
+And now we're getting into some of the higher orders of complexity. And these are the less desirable algorithms.
+
+304
+00:32:47,740 --> 00:32:55,820
+Typically speaking you're applying a linear algorithm n times um to every element of that array.
+
+305
+00:32:56,420 --> 00:33:02,500
+So you're, you're, you're applying n to every n which is n times n or n squared.
+
+306
+00:33:03,060 --> 00:33:07,540
+So a bad, uh, simple sorting algorithm is going to be of this class.
+
+307
+00:33:08,300 --> 00:33:15,460
+So something like I have a list of elements. And for each element I'm going to check it against every other element in the array.
+
+308
+00:33:16,100 --> 00:33:22,230
+That means if I had ten elements in the array. Each element would be checked against the other nine.
+
+309
+00:33:22,590 --> 00:33:27,310
+So we're looking at in the region of n times n checks. And therefore we're looking at n squared.
+
+310
+00:33:28,070 --> 00:33:32,790
+That's quadratic time. Um you also get um.
+
+311
+00:33:37,270 --> 00:33:44,950
+I've forgotten what the power of three is called. Cubic. There we go. Cubic time and, um, quartic time and quintic time and so on.
+
+312
+00:33:45,070 --> 00:33:52,310
+But typically when once we're over n squared or n cubed, um, it just gets called polynomial time.
+
+313
+00:33:54,230 --> 00:34:00,910
+So anything where you have n raised to the power of some constant c, we're going to call that a polynomial time algorithm.
+
+314
+00:34:03,270 --> 00:34:08,350
+And those are not great but not the worst. A lot of complex problems fall into this category.
+
+315
+00:34:11,190 --> 00:34:16,910
+Bad news when we're looking at exponential time, where we have a constant raised to the power of n,
+
+316
+00:34:17,230 --> 00:34:21,280
+and as the number of items in that array grows, this is going to grow really quickly.
+
+317
+00:34:22,160 --> 00:34:27,680
+That's exponential time. And those kinds of algorithms are tricky.
+
+318
+00:34:30,560 --> 00:34:34,520
+And one final class dimension here is factorial time.
+
+319
+00:34:35,320 --> 00:34:40,560
+Uh, where we're looking at something that's going to grow in the order of uh n factorial.
+
+320
+00:34:41,640 --> 00:34:50,680
+So this typically involves. Um, each element has to do something a number of times equivalent to the number of remaining elements in an array.
+
+321
+00:34:51,400 --> 00:34:59,040
+The travelling salesperson graph algorithm that I mentioned earlier, except last time I was less gender neutral, slapped myself on the wrist for that.
+
+322
+00:34:59,640 --> 00:35:02,960
+Uh, the travelling salesperson algorithm is a factorial time algorithm.
+
+323
+00:35:04,440 --> 00:35:09,040
+Uh, this is the one where you have to find the best route through a graph of connected nodes.
+
+324
+00:35:12,160 --> 00:35:21,130
+And there is here a little table showing you how the orders of complexity grow between values of n from 1 to 25.
+
+325
+00:35:22,220 --> 00:35:27,100
+If we think of this as an array with 25 elements, how many times are we going to need to make accesses to that array?
+
+326
+00:35:28,220 --> 00:35:34,220
+How many times are we going to need to look stuff up? If we've got a constant algorithm, it's going to stay the same.
+
+327
+00:35:34,780 --> 00:35:40,340
+Great. Um, a logarithmic algorithm is going to grow pretty slowly.
+
+328
+00:35:41,180 --> 00:35:48,860
+It's actually staying below n. Linear obviously increases with n.
+
+329
+00:35:49,220 --> 00:35:53,100
+And you can see that they they definitely begin to ramp up in complexity here.
+
+330
+00:35:53,540 --> 00:35:57,140
+And n factorial really gets big very fast.
+
+331
+00:35:58,060 --> 00:36:04,660
+We have a little graph here to demonstrate that where you can see linear remaining along the bottom.
+
+332
+00:36:05,380 --> 00:36:09,140
+Logarithmic. Sorry constant. Logarithmic linear.
+
+333
+00:36:10,540 --> 00:36:15,200
+Uh then we've got linear rhythmic um polynomial and exponential.
+
+334
+00:36:16,360 --> 00:36:29,560
+Sorry, factorial really growing very fast. Okay, so this is a kind of a whistle stop tour of complexity.
+
+335
+00:36:30,560 --> 00:36:32,720
+Big O notation and B kind of complexity classes.
+
+336
+00:36:34,000 --> 00:36:42,440
+Um, they will be covered in a lot more detail in a second year module where you will see much more, um, uh, uh,
+
+337
+00:36:43,760 --> 00:36:48,440
+much more information on each of the different classes and example algorithms and how to think about those algorithms.
+
+338
+00:36:51,720 --> 00:37:00,240
+Okay. So um, even more broadly, more generally, um, there are families of complexity,
+
+339
+00:37:01,440 --> 00:37:07,520
+and now we're talking about how complex the problem is to solve or whether it is even solvable at all.
+
+340
+00:37:08,000 --> 00:37:11,720
+And these are described with respect to their complexity class.
+
+341
+00:37:12,560 --> 00:37:16,530
+And a problem noticed by the way, we're now talking about problems rather than algorithms,
+
+342
+00:37:17,330 --> 00:37:22,170
+but problems are usually described by reference to their least complex algorithm.
+
+343
+00:37:23,770 --> 00:37:28,010
+Um, there are often lots of different ways to approach a solution, but what we really care about is the most efficient.
+
+344
+00:37:28,610 --> 00:37:33,570
+Once there is a known, most efficient algorithm, then it kind of doesn't matter that there are loads of inefficient ones.
+
+345
+00:37:36,930 --> 00:37:45,010
+Polynomial time algorithms, um, are algorithms that are any of the big O classes that don't involve exponentiation.
+
+346
+00:37:47,970 --> 00:37:51,010
+So we don't have n in that exponent.
+
+347
+00:37:51,650 --> 00:38:02,650
+And we also don't have factorials involved. So a polynomial might be I don't know three n cubed minus two n squared plus five n minus three.
+
+348
+00:38:02,970 --> 00:38:06,130
+That's a polynomial. So that's a polynomial time algorithm.
+
+349
+00:38:06,610 --> 00:38:14,710
+If it had that level of um complexity of course we would simply refer to that as a cubic algorithm because we just ignore all the rest of it.
+
+350
+00:38:17,230 --> 00:38:25,310
+Now, you may well have heard of the P and NP classes, or the P equals NP problem.
+
+351
+00:38:26,590 --> 00:38:34,430
+Um, this um uh will be mentioned a little bit more on the next slide, but I have to explain what those terms mean first.
+
+352
+00:38:35,150 --> 00:38:44,510
+So the class of NP. Know I'm going to start by explaining what I mean by solving and verifying here.
+
+353
+00:38:45,270 --> 00:38:52,190
+So if you have an algorithm that's addressing a particular problem um, then you solve that problem.
+
+354
+00:38:52,710 --> 00:38:56,910
+If you provide a correct value, an algorithm that solves a problem provides a correct value.
+
+355
+00:38:57,510 --> 00:39:02,470
+Great. That's very useful. It may also be useful, not quite as useful,
+
+356
+00:39:02,790 --> 00:39:10,070
+but also useful to be able to verify whether a given problem at a given answer is a correct answer to the problem.
+
+357
+00:39:11,070 --> 00:39:15,600
+Of course, you can verify by recalculating. So you can verify by solving.
+
+358
+00:39:16,200 --> 00:39:21,080
+But there are some problems which you can verify more easily than you can solve.
+
+359
+00:39:22,480 --> 00:39:27,360
+Uh, so this is the class of NP problems where you can, um, uh,
+
+360
+00:39:27,880 --> 00:39:34,400
+only solve them using a so-called non-deterministic processor, uh, a more complicated kind of abstract processor.
+
+361
+00:39:35,120 --> 00:39:38,840
+But you can verify a correct solution using a deterministic processor.
+
+362
+00:39:39,720 --> 00:39:48,520
+That's, uh, the kind of program that we're more commonly used to thinking of when you think about program solving problems, deterministic processes.
+
+363
+00:39:50,480 --> 00:39:56,960
+And then the class P is problems that can be both solved and verified with a deterministic processor in polynomial time.
+
+364
+00:39:57,440 --> 00:40:00,960
+And that is a much nicer class to work with.
+
+365
+00:40:03,720 --> 00:40:08,600
+The hardest problems to solve within the NP class are referred to as NP complete problems,
+
+366
+00:40:09,560 --> 00:40:16,940
+and if it were possible to prove that any of those problems could be solved in polynomial time, it would mean that all NP problems could be.
+
+367
+00:40:17,540 --> 00:40:21,940
+This is one of those strange things about the way that mathematicians talk about problems,
+
+368
+00:40:22,620 --> 00:40:31,740
+because usually when a mathematician is trying to solve a problem, what they're trying to do is reduce a problem to a known solved problem.
+
+369
+00:40:32,420 --> 00:40:37,980
+So you have something you don't quite know how to do, and you see if you can find a way to transform it until you get it to something where you know,
+
+370
+00:40:38,100 --> 00:40:42,620
+there's a solution, and then you go, okay, great, I'm done. You don't have to get all the way to the solution.
+
+371
+00:40:43,220 --> 00:40:48,540
+This is how mathematicians typically work. And theoretical computer science is very much in that area of mathematics,
+
+372
+00:40:49,140 --> 00:40:54,380
+or at least this part of it is so because of the way that the NP complete class is defined.
+
+373
+00:40:55,580 --> 00:40:59,860
+Um, if you can prove any NP complete problem can be solved in polynomial time,
+
+374
+00:41:00,180 --> 00:41:04,500
+all NP problems could be and this is referred to as the P equals NP problem.
+
+375
+00:41:05,180 --> 00:41:13,910
+It is important because it could uh, close a bunch of open questions in mathematics and enable efficient calculations.
+
+376
+00:41:15,430 --> 00:41:18,630
+Uh, for a bunch of of of tricky problems in computing.
+
+377
+00:41:23,990 --> 00:41:28,470
+Okay. My folks going to have to see through to the end without any more moistening.
+
+378
+00:41:29,510 --> 00:41:34,790
+Um, so solving the P equals NP is one of the Millennium Prize problems.
+
+379
+00:41:35,910 --> 00:41:45,700
+A, uh, a group called the Clay Mathematics Institute, um, in May 2000, um, posited 6 or 7.
+
+380
+00:41:45,990 --> 00:41:50,390
+I don't remember the exact number. A bunch of did simply say the number seven.
+
+381
+00:41:51,150 --> 00:41:58,070
+Yeah. Seven problems in mathematics and said if you if anybody can solve these, provide a proof for one of these.
+
+382
+00:41:58,950 --> 00:42:03,830
+Um, then there is $1 million cash prize available and one of them is the P equals NP problem.
+
+383
+00:42:04,870 --> 00:42:12,410
+One of the Clay Millennium Prize problems has been solved. so there are six remaining open and almost hot off the press.
+
+384
+00:42:13,050 --> 00:42:18,450
+A couple of months ago, OpenAI claims that one of their models has solved one of the other problems.
+
+385
+00:42:18,890 --> 00:42:21,770
+It's not P equals NP, but it's another one of the open Millennium Prize problems.
+
+386
+00:42:22,330 --> 00:42:29,570
+And there is a big fight going on in the mathematics community about whether, um, it's going to be possible to accept that solution or not.
+
+387
+00:42:31,170 --> 00:42:37,010
+Um, the way that they address those problems is that the prize only gets paid out after two years of it being published,
+
+388
+00:42:37,850 --> 00:42:41,250
+once it's been properly verified by a bunch of other mathematicians,
+
+389
+00:42:42,330 --> 00:42:50,530
+whether it will even be possible to verify this OpenAI proof, whether it will count as being solved by a mathematician is not yet clear.
+
+390
+00:42:50,890 --> 00:42:55,730
+OpenAI have, however, said they're not going to claim the cash prize. If it is verified, why would they bother?
+
+391
+00:42:56,770 --> 00:42:59,850
+It's worth way more than 100 than $1 million to them in publicity.
+
+392
+00:43:00,290 --> 00:43:06,980
+If they have solved one of the one of the Millennium Prizes. Okay, so if you can be the one to solve.
+
+393
+00:43:07,820 --> 00:43:10,820
+P equals NP. It is guaranteed.
+
+394
+00:43:11,940 --> 00:43:22,060
+History. Um, okay, so NP hard problems are problems which are known to be at least as hard to solve as NP problems,
+
+395
+00:43:22,620 --> 00:43:26,460
+but the solution might not even be verifiable in polynomial time.
+
+396
+00:43:27,940 --> 00:43:33,860
+So these are even trickier. We might be able to solve them, but we may not even be able to verify them.
+
+397
+00:43:34,060 --> 00:43:39,820
+We may not do that either. So there's this kind of hierarchy of of of families of complexity.
+
+398
+00:43:41,620 --> 00:43:48,220
+And it depends whether P equals NP. Exactly how that hierarchy lines up regardless.
+
+399
+00:43:48,900 --> 00:43:59,340
+NP harder. The hardest class of problems. Now the final thing to discuss is whether problems are solvable at all.
+
+400
+00:44:00,420 --> 00:44:07,480
+And um, very, very brief um, uh, discussion here of the concept of solvability.
+
+401
+00:44:10,120 --> 00:44:15,120
+Uh, I've got six minutes, so I can give a little bit more context than it's on the slides.
+
+402
+00:44:15,800 --> 00:44:23,240
+So one of the reasons that the Clay Mathematics Institute wanted to have these millennium problems in the year 2000 is that
+
+403
+00:44:23,360 --> 00:44:29,280
+they were inspired by a series of problems that were posed in the year 1900 by the German mathematician David Hilbert,
+
+404
+00:44:30,120 --> 00:44:34,400
+and he posed a series of problems 20 ish.
+
+405
+00:44:35,320 --> 00:44:39,840
+Do you know the number of Hilbert problems? No. Okay. It's about 20, maybe a little fewer than 20.
+
+406
+00:44:40,720 --> 00:44:45,920
+Um, which were related to, um, formalising the foundations of mathematics.
+
+407
+00:44:47,000 --> 00:44:56,440
+A lot of hope at the time that this new, um, school of, of work, of formal logic could be used to, um,
+
+408
+00:44:57,360 --> 00:45:03,200
+make sure that everything in mathematics was sound and that essentially that meant that
+
+409
+00:45:03,520 --> 00:45:08,410
+you could prove all true problems and you could not prove any incorrect problems.
+
+410
+00:45:08,850 --> 00:45:13,530
+So you couldn't prove something false to be correct. And everything that was correct could be proven to be correct.
+
+411
+00:45:14,610 --> 00:45:23,530
+Um, and a large blow was dealt to the mathematics community with the, um, uh, incompleteness problem.
+
+412
+00:45:24,770 --> 00:45:29,370
+Uh, or the proof of incompleteness by, um, Czech mathematician Kurt Gödel.
+
+413
+00:45:30,450 --> 00:45:33,810
+Maybe Czech, maybe Austrian, depending on how you count it. Um, certainly.
+
+414
+00:45:34,210 --> 00:45:44,130
+He was born in Bruno, in what is now Czechia. Um, and uh, so that was saying, unfortunately, there are mathematical systems which are incomplete.
+
+415
+00:45:44,930 --> 00:45:52,810
+And what that means is that, um, you cannot prove every true thing, uh, and, uh,
+
+416
+00:45:53,010 --> 00:45:59,170
+because of the particular way that he formatted his system that generalised to all of the mathematical systems that people were interested in.
+
+417
+00:45:59,330 --> 00:46:01,850
+There are very simple mathematical systems that can be proved complete,
+
+418
+00:46:02,330 --> 00:46:04,830
+but they're not as interesting because they don't represent all of our problems.
+
+419
+00:46:06,630 --> 00:46:18,110
+Um, and then a few years later, um, uh, uh, Alonzo Church and Alan Turing independently, both, um,
+
+420
+00:46:18,630 --> 00:46:26,110
+worked out proofs that that there were problems which were, um, true, but which you could definitely not prove to be true.
+
+421
+00:46:27,110 --> 00:46:28,150
+Um, and along the way.
+
+422
+00:46:28,950 --> 00:46:37,630
+Um, Alonzo Church used an invented a notation, um, called lambda calculus, which is useful in certain branches of theoretical computer science.
+
+423
+00:46:38,230 --> 00:46:42,230
+And maybe you will encounter, uh, lambda functions at some point in your lives.
+
+424
+00:46:43,150 --> 00:46:48,390
+Um, but the formulation that is much more common because it's more intuitively comprehensible.
+
+425
+00:46:49,110 --> 00:46:56,470
+It's the Turing machine. Um, and this is a theoretical model for a computer that has an infinite tape,
+
+426
+00:46:56,670 --> 00:47:00,790
+which can have symbols on it, and a read write head that can move up and down, and a,
+
+427
+00:47:01,390 --> 00:47:05,600
+um, a control unit that determines, based on whatever the read write head reads,
+
+428
+00:47:05,920 --> 00:47:10,160
+what it does in terms of moving left or right, changing a symbol, and so on.
+
+429
+00:47:11,160 --> 00:47:14,120
+So it's generally accepted that anything which is computable,
+
+430
+00:47:14,760 --> 00:47:19,080
+anything that we can calculate and receive an answer for, can be computed by a Turing machine.
+
+431
+00:47:19,680 --> 00:47:22,560
+But are the things that cannot be computed by a Turing machine.
+
+432
+00:47:23,200 --> 00:47:30,560
+If a system which can simulate the function of a Turing machine that can calculate anything a Turing machine can is referred to as Turing complete,
+
+433
+00:47:31,440 --> 00:47:33,640
+and this includes a whole bunch of programming languages,
+
+434
+00:47:34,080 --> 00:47:41,520
+but also a lot of other kinds of system that involve, um, a series of rules for transforming things.
+
+435
+00:47:42,840 --> 00:47:47,120
+And people have built Turing machines in a bunch of different games, um,
+
+436
+00:47:47,800 --> 00:47:56,080
+office software and even using sort of sticks and stones and, and, uh, objects.
+
+437
+00:47:57,640 --> 00:48:05,780
+Anybody that was in the foundation last year would have seen a bunch of this stuff with Megan in 099, I think it's called.
+
+438
+00:48:07,500 --> 00:48:13,780
+Um, okay, so if there is a problem for which a Turing machine solution cannot be proven to exist, then the problem is unsolvable.
+
+439
+00:48:14,740 --> 00:48:20,180
+And are there any? Well, yes, there is at least one. And this typically is all that mathematicians care about.
+
+440
+00:48:20,460 --> 00:48:23,980
+If there's at least one, then you can say I've found a counterexample. This thing is no good.
+
+441
+00:48:24,180 --> 00:48:27,780
+Or at least this thing is false. So this is the halting problem.
+
+442
+00:48:29,180 --> 00:48:34,940
+So suppose what we want is a program that can tell you whether another program will terminate or not.
+
+443
+00:48:35,460 --> 00:48:39,220
+And, um, it will do this without just running the program.
+
+444
+00:48:39,620 --> 00:48:46,220
+It has to do some something other than simply run the program. Can you tell whether the program will stop or go into an infinite loop?
+
+445
+00:48:48,020 --> 00:48:51,500
+Okay, so how is this unsolvable? Suppose that we have it.
+
+446
+00:48:51,660 --> 00:48:56,100
+Imagine we have that program and we call it a. It uses that solution okay.
+
+447
+00:48:58,380 --> 00:49:03,910
+We run the hypothetical approach and we print the correct result. Now let's modify it.
+
+448
+00:49:04,190 --> 00:49:08,550
+Suppose we modify our program to say if the input program halts.
+
+449
+00:49:09,230 --> 00:49:12,470
+Then go into an infinite loop if the input program doesn't halt.
+
+450
+00:49:13,230 --> 00:49:16,990
+Finish okay. So we give it some program as an input.
+
+451
+00:49:17,510 --> 00:49:21,710
+Test that program. If it's going to halt then the current program we want to keep going forever.
+
+452
+00:49:22,710 --> 00:49:27,510
+If that program will keep going forever we want this program to halt. Now we apply a to itself.
+
+453
+00:49:28,430 --> 00:49:32,270
+We give the text of A as an input to itself. What will it do?
+
+454
+00:49:34,750 --> 00:49:40,910
+It will check. It will say okay, if the if this program will halt, then we go into an infinite loop.
+
+455
+00:49:41,710 --> 00:49:44,950
+If this program won't halt. Oh, okay.
+
+456
+00:49:45,390 --> 00:49:50,230
+Something happened there. How is Panopto? Okay.
+
+457
+00:49:50,710 --> 00:49:54,750
+Run up to it. Okay. But I see I'm nearly out of time. Um, so the reverse.
+
+458
+00:49:55,190 --> 00:50:01,850
+Also, if our solution says that this program should go into an infinite loop, then it should halt.
+
+459
+00:50:02,730 --> 00:50:06,650
+And neither of these are correct. It's a paradox. If it should halt, then it shouldn't halt.
+
+460
+00:50:06,850 --> 00:50:11,490
+And if it shouldn't halt that, it should halt, and therefore there is no solution to the halting problem.
+
+461
+00:50:13,010 --> 00:50:16,690
+Our hypothetical perfect solution can't be true, and it's not solvable.
+
+462
+00:50:17,330 --> 00:50:23,170
+And because we gave no information about these programs, we didn't say this is a Java program, then you can't argue.
+
+463
+00:50:23,490 --> 00:50:27,610
+Well, okay. Your example is the case for Java programs, but not for other programs.
+
+464
+00:50:30,690 --> 00:50:34,090
+It's slightly mind bending, but think it through yourself a bit and maybe you'll get there.
+
+465
+00:50:34,810 --> 00:50:37,770
+Right. We talked about error checking. We talked about parity bits.
+
+466
+00:50:38,130 --> 00:50:44,970
+We talked about Big-O analysis and complexity, the P and NP families and the solvability of certain programs or problems.
+
+467
+00:50:45,650 --> 00:50:48,850
+And that is the end of the lecture, if you enjoyed that sort of thing.
+
+468
+00:50:49,010 --> 00:50:55,690
+There's more of that in one of the second year modules. And further modules later down the line.
+
+469
+00:50:55,850 --> 00:50:57,810
+But anyway, that's it. See you in the lab.
+

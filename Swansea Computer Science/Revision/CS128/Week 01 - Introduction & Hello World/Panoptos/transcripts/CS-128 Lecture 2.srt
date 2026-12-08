@@ -1,0 +1,2113 @@
+1
+00:00:04,720 --> 00:00:06,880
+[Auto-generated transcript. Edits may have been applied for clarity.]
+All right. So I'm going to talk relatively quickly.
+
+2
+00:00:07,200 --> 00:00:11,440
+I'm going to go through this stuff relatively quickly about some preliminaries as to what we're going to do,
+
+3
+00:00:11,600 --> 00:00:15,920
+and then we're going to get on to some actual examples that relate to the labs. And I'll talk a little bit about the labs.
+
+4
+00:00:16,440 --> 00:00:21,640
+So this is lots of rules of no mercy. It is absolutely lots of rules and no mercy.
+
+5
+00:00:22,040 --> 00:00:26,160
+You've got to be very, very careful. You've got to stick very carefully to the rules.
+
+6
+00:00:26,840 --> 00:00:29,880
+If you make mistakes and get things wrong and then stuff doesn't work okay.
+
+7
+00:00:30,240 --> 00:00:33,640
+This is an attention to detail subject. So please bear that in mind.
+
+8
+00:00:34,080 --> 00:00:38,040
+Okay. So I don't want to spend vast amounts of time on the history of computing.
+
+9
+00:00:38,600 --> 00:00:45,840
+So many of you would have done this before. But essentially if you go back before the current era and the current era is, I'd say about 60,
+
+10
+00:00:46,320 --> 00:00:53,520
+70 years old, then computer science as it was, or computational devices were essentially a novelty.
+
+11
+00:00:54,000 --> 00:00:59,910
+So you get devices. Does anyone know what the rusty looking thing is? This is.
+
+12
+00:01:00,230 --> 00:01:03,630
+Yep. That's what it was. So. That's right.
+
+13
+00:01:04,070 --> 00:01:07,070
+Yeah. That's the one. It's the Antikythera device. It's an astronomical calculator.
+
+14
+00:01:07,830 --> 00:01:09,910
+It's in the National Archaeological Museum of Athens.
+
+15
+00:01:11,150 --> 00:01:18,750
+Um, the the guy there is a guy called Jacquard, and he built a card punch driven loom in the 1700s.
+
+16
+00:01:19,950 --> 00:01:26,070
+And that is actually a picture not of a painting, but of an embroidered tapestry created by cards on his loom.
+
+17
+00:01:26,270 --> 00:01:30,630
+So it's pretty good. Then, of course, many people will know that mechanical thing over there.
+
+18
+00:01:30,830 --> 00:01:35,430
+That was, uh, Charles Babbage's attempt failed to create a mechanical computer,
+
+19
+00:01:36,110 --> 00:01:41,550
+and the two at the bottom are kind of the first ones that you could arguably say were real computers.
+
+20
+00:01:42,030 --> 00:01:45,830
+And it's debateable which one you pick, whether it's the one on the left and the one on the right.
+
+21
+00:01:46,310 --> 00:01:50,150
+For me, it's the one on the left, because the one on the right, you had to program it by sticking wires in.
+
+22
+00:01:50,750 --> 00:01:57,740
+It's not entirely driven by software, and you can see some of the wires sort of dangling if you look carefully, maybe easier if you download it.
+
+23
+00:01:57,860 --> 00:02:01,420
+So essentially this was an era in which kind of like can we do this stuff?
+
+24
+00:02:01,660 --> 00:02:05,340
+What works? What's possible nowadays, of course we know this stuff works.
+
+25
+00:02:05,700 --> 00:02:09,780
+We know this is possible. So this is engineering, right?
+
+26
+00:02:10,180 --> 00:02:15,380
+Do not be considered. Um, do not think this is anything else.
+
+27
+00:02:15,740 --> 00:02:21,260
+Okay. This is exactly what we're doing here. We are doing engineering. The fact that it's computer science is irrelevant.
+
+28
+00:02:21,900 --> 00:02:26,460
+That's just a name. So for most of you, kind of depends on what you're going to do.
+
+29
+00:02:26,580 --> 00:02:30,780
+But generally speaking that's what it is. We are building stuff like engineers.
+
+30
+00:02:31,460 --> 00:02:35,700
+So code has to do these things, has to be ready on time okay.
+
+31
+00:02:36,140 --> 00:02:44,180
+You don't need to be a big expert in the history of computing to know that this is a problem sometimes, okay, things don't end up being ready on time.
+
+32
+00:02:45,300 --> 00:02:51,300
+This is also a historically a problem, okay? Things have to cost as much as you said they were going to cost.
+
+33
+00:02:51,540 --> 00:02:56,690
+Otherwise people get upset. It's got to be something that's easily maintainable and easily changeable.
+
+34
+00:02:57,410 --> 00:03:01,850
+I've got a picture of a bridge there, but it's not like a bridge. No one expects someone to come along and say, oh, hang on, hang on.
+
+35
+00:03:02,050 --> 00:03:06,490
+I know it's been up there five years. Can you stick another lane on it, please? You know, people think about software.
+
+36
+00:03:06,970 --> 00:03:10,450
+Oh, you know, it's a software. You can change it very easily. So we have to be able to do that.
+
+37
+00:03:11,050 --> 00:03:20,410
+And of course it's got to work okay. And we have computer controlled all sorts of things on which everyone's lives depend.
+
+38
+00:03:21,130 --> 00:03:25,410
+Okay. It's really a problem that these things don't work, even if it's not your life.
+
+39
+00:03:25,610 --> 00:03:29,210
+Depending upon it, it might be, you know, your social identity, your finances.
+
+40
+00:03:30,570 --> 00:03:33,970
+If you work for a company that does something that has nothing to do with any of this stuff,
+
+41
+00:03:34,210 --> 00:03:39,930
+and you think, well, the world's not going to end if my software doesn't work. Your employer is not going to be happy if your software doesn't work.
+
+42
+00:03:40,170 --> 00:03:48,530
+Okay? So you need to be able to do this stuff properly. So it goes from being an art to I'm not going to say a science,
+
+43
+00:03:48,970 --> 00:03:52,650
+but I'm going to say to engineering, we have to worry about things like quality control.
+
+44
+00:03:53,450 --> 00:03:57,070
+We have to worry about things like standards. We have to worry about testing.
+
+45
+00:03:57,590 --> 00:04:04,950
+So some of you would have done some programming before. Okay. And it hands up how many of you thought deeply and long and hard about testing?
+
+46
+00:04:06,950 --> 00:04:10,470
+Okay. One did you do it commercially? Okay. Right.
+
+47
+00:04:10,910 --> 00:04:14,790
+So typically around about half the budget goes into testing.
+
+48
+00:04:15,390 --> 00:04:21,510
+Okay. It's not a small thing if you're building software for, say, airliners, it's 90% of the budget.
+
+49
+00:04:21,910 --> 00:04:27,070
+So this is a big deal. Software engineering this is essentially the process of how we do it.
+
+50
+00:04:27,150 --> 00:04:30,310
+It's not the details of what you write and code. It's how you manage the projects.
+
+51
+00:04:31,270 --> 00:04:37,110
+Okay. And we're also going to be thinking about how maintainable things are, how things can be developed over time.
+
+52
+00:04:37,510 --> 00:04:41,310
+Okay. It's not the case that really now it's done. It needs to be worked on.
+
+53
+00:04:41,470 --> 00:04:45,510
+It needs to be looked after. So all these things affect how we do programming.
+
+54
+00:04:47,150 --> 00:04:52,140
+So there's some good news and bad news. Okay. So essentially those of you who haven't done any before.
+
+55
+00:04:52,580 --> 00:04:58,660
+Might not know as little as you think you do. Because some of this stuff is essentially like, you know, project management stuff, common sense stuff.
+
+56
+00:04:58,860 --> 00:05:02,460
+And some of you who have done quite a lot may not know as much as you think you do.
+
+57
+00:05:02,660 --> 00:05:11,620
+Okay. So things are not quite as uneven as you might think. So what this is program module is about it's mostly about programming.
+
+58
+00:05:12,340 --> 00:05:15,820
+We're going to do a little bit on software engineering to talk about the basics of it.
+
+59
+00:05:15,900 --> 00:05:21,100
+And we're going to do some stuff on on testing and how to do testing systematically rather than thinking,
+
+60
+00:05:21,500 --> 00:05:23,380
+oh, I'll think of some data and give it a go. Okay.
+
+61
+00:05:24,140 --> 00:05:28,300
+Which is typically what testing is for people before they start getting to be a bit more professional.
+
+62
+00:05:29,820 --> 00:05:35,420
+Okay, I always leave this slide in because this is an analogy that was used when I was learning to program,
+
+63
+00:05:35,780 --> 00:05:39,180
+and I think it's very helpful personally, although I'm not going to come back to it.
+
+64
+00:05:39,500 --> 00:05:44,860
+It's like cooking essentially. Not that I'm particularly good at cooking or anything, but essentially you have data which are ingredients,
+
+65
+00:05:45,460 --> 00:05:49,970
+and you have a recipe which is a program, and you essentially apply the recipe to the ingredients and you get something.
+
+66
+00:05:50,730 --> 00:05:52,170
+And most people who can.
+
+67
+00:05:52,450 --> 00:05:56,810
+You know, they might not be great, but if they can follow their instructions, they can end up with something that looks reasonable.
+
+68
+00:05:57,370 --> 00:06:00,410
+Okay. If you get it wrong, it's usually because you haven't quite followed the instructions.
+
+69
+00:06:02,250 --> 00:06:07,930
+The tricky part for us is that it, rather than saying saying, here's a recipe, follow it.
+
+70
+00:06:08,250 --> 00:06:11,330
+Someone saying, here's a bunch of ingredients. Make a lemon cheesecake.
+
+71
+00:06:12,130 --> 00:06:16,010
+You have to work out how. Okay, now that's a bit more intimidating and scary.
+
+72
+00:06:16,450 --> 00:06:23,890
+Okay. But. It isn't necessarily if you first of all, work up to it.
+
+73
+00:06:24,330 --> 00:06:29,890
+Start with something easy. Okay. You know, toast might be easier than a lemon cheesecake, for example.
+
+74
+00:06:30,690 --> 00:06:34,170
+You start thinking about strategies like saying, well, let's divide the problem up.
+
+75
+00:06:34,410 --> 00:06:40,570
+Okay. This is a very, very common thing we do. So I picked lemon cheesecake for a deliberate reason because it's got two parts.
+
+76
+00:06:40,930 --> 00:06:45,010
+Got the top bit and the bottom bit. So that's immediately two simpler problems you have to solve.
+
+77
+00:06:46,010 --> 00:06:50,320
+And the other thing is you get to practice this and you get to experiment and you get to try things out.
+
+78
+00:06:50,520 --> 00:06:53,600
+No one's expecting you to get something complicated working first time.
+
+79
+00:06:53,960 --> 00:06:58,160
+Okay. It's about stages. It's about strategy. It's about experience and practice.
+
+80
+00:07:00,320 --> 00:07:06,760
+The other thing it is, is collaborative. Very, very few of you who go into software development will work on your own.
+
+81
+00:07:07,120 --> 00:07:11,880
+Okay. I've already said that people are going to be working extensively with APIs, but they're going to be working with other people too.
+
+82
+00:07:13,160 --> 00:07:16,080
+For you, though, it's not collaborative yet. Okay. Right.
+
+83
+00:07:16,480 --> 00:07:22,400
+So think of essentially doing this module in the next module as basically earning the right to collaboratively program,
+
+84
+00:07:22,960 --> 00:07:26,160
+just like you're earning the right to get the AI to help you write the code. Okay.
+
+85
+00:07:27,160 --> 00:07:32,160
+Um, but it does the fact that this is going to be what your career is,
+
+86
+00:07:32,520 --> 00:07:38,240
+if you have a career in software development does affect what we teach you, because you've got to be prepared for this collaborative world.
+
+87
+00:07:38,600 --> 00:07:42,160
+Okay. So you've got to produce readable code.
+
+88
+00:07:43,320 --> 00:07:44,800
+You've got to produce maintainable code.
+
+89
+00:07:46,360 --> 00:07:51,510
+So quite often people think, okay, I'm going to go into a job and someone's going to say to me, all right, you need to write an application to do X.
+
+90
+00:07:51,750 --> 00:07:56,990
+And that might happen, but more likely is you go into a job and it says, write you and these five other people,
+
+91
+00:07:57,630 --> 00:08:02,430
+you're looking after this 10 million lines of code that we started writing 30 years ago in a completely different language.
+
+92
+00:08:02,790 --> 00:08:08,310
+And we've we've ported and re-engineered and maintained and done stuff with some of its original and some of it isn't.
+
+93
+00:08:08,870 --> 00:08:10,190
+It's your job now to do that.
+
+94
+00:08:10,350 --> 00:08:16,510
+It's your job to be doing, adding the new features to make it work with the new operating systems, to fix the bugs, to do all those kind of things.
+
+95
+00:08:16,870 --> 00:08:17,430
+And at that point,
+
+96
+00:08:17,630 --> 00:08:23,670
+you're really hoping that the people who wrote all that stuff in the past did this in a way that you can look at it and work out what it does,
+
+97
+00:08:24,750 --> 00:08:27,950
+you know, in some sane, reasonable amount of time and get it right.
+
+98
+00:08:28,310 --> 00:08:33,510
+And it's your job to carry on doing that, okay? Because you need to make this stuff readable, maintainable.
+
+99
+00:08:34,270 --> 00:08:42,550
+That's the professional requirement here. So I'm going to start in a bit showing you, you know, some Java.
+
+100
+00:08:43,070 --> 00:08:45,460
+And for those of you particularly who haven't done any programming before.
+
+101
+00:08:45,660 --> 00:08:49,380
+You might think I'm never going to learn all these complicated, weird words. And you will.
+
+102
+00:08:49,740 --> 00:08:52,420
+You'll you'll learn those quite quickly, because that's not the difficult part.
+
+103
+00:08:53,140 --> 00:08:58,580
+The difficult part is how you take a problem that someone gives you and turn it actually into a solution.
+
+104
+00:08:59,060 --> 00:09:02,180
+Okay. It's not learning the actual specifics of the language.
+
+105
+00:09:02,620 --> 00:09:10,700
+So how you break things into parts, how you come up with algorithms to solve those parts of the problem, and how you do this professionally.
+
+106
+00:09:11,860 --> 00:09:17,420
+Okay. Because as I said, you're looking after the code. Probably, you know, you didn't start it.
+
+107
+00:09:17,820 --> 00:09:23,420
+You'll go on to do something else eventually. You're just essentially, you know, the custodian for a while.
+
+108
+00:09:23,740 --> 00:09:25,020
+That's quite likely to be the case.
+
+109
+00:09:26,540 --> 00:09:32,580
+So these are the things you and this will influence how I tell you to do things, and what I tell you to do and how to do it.
+
+110
+00:09:34,220 --> 00:09:35,860
+Okay. So we are going to be doing Java.
+
+111
+00:09:36,620 --> 00:09:41,420
+Um, this is the Hello World program, which I'm going to show you again in a minute because we're going to be doing it.
+
+112
+00:09:41,660 --> 00:09:46,570
+And this is the Hello World program in essentially as many programming languages as I could get on a slide.
+
+113
+00:09:47,170 --> 00:09:51,570
+There are literally hundreds or probably thousands of programming languages, many of them now obsolete,
+
+114
+00:09:52,290 --> 00:09:57,050
+many of them still in use, though, and I don't know if anyone can spot Java in here.
+
+115
+00:10:00,010 --> 00:10:03,450
+Okay, we won't overdo this because we haven't got a lot of time. It's that one.
+
+116
+00:10:03,810 --> 00:10:09,130
+Okay. Now, if you look at it, there are actually because Hello World is a very simple program.
+
+117
+00:10:09,490 --> 00:10:13,450
+It just prints Hello World on the screen. Then some simple programming languages.
+
+118
+00:10:14,050 --> 00:10:19,050
+Essentially, the program is exactly the same. So that one at the top that says Python plus Lua plus Swift.
+
+119
+00:10:19,450 --> 00:10:24,890
+You know, it's the same program in all those languages. But if you look here, you can see some common things.
+
+120
+00:10:25,330 --> 00:10:28,810
+Okay. For example, there's quite a lot of curly brackets around the place okay.
+
+121
+00:10:29,130 --> 00:10:34,650
+So braces these are being used in many programming languages including Java for grouping things.
+
+122
+00:10:34,930 --> 00:10:39,330
+And we'll get back to that in a minute. You'll see the words public and class around the place.
+
+123
+00:10:39,770 --> 00:10:46,390
+We're going to be doing that too. Okay. You can see things like public, static, void, main, or variations on that.
+
+124
+00:10:46,790 --> 00:10:51,230
+Many languages are in the same kinds of families and they're syntactically similar.
+
+125
+00:10:51,510 --> 00:10:54,990
+When I say syntactically, I mean the actual words we type are similar.
+
+126
+00:10:55,310 --> 00:11:00,870
+And once you know one, it's relatively easy to progress from another. And in fact, there's a family tree of these languages.
+
+127
+00:11:01,350 --> 00:11:05,590
+So Java can trace its way all the way back to that one over there on the right,
+
+128
+00:11:05,830 --> 00:11:10,070
+one from the bottom that says BCPL in about like 1963 or something like that.
+
+129
+00:11:10,190 --> 00:11:14,510
+So these things progressed through time. But we're doing Java, but it's very similar to many others.
+
+130
+00:11:15,150 --> 00:11:18,310
+So it has a number of reasons why we're doing it. And it has a number of properties.
+
+131
+00:11:19,430 --> 00:11:27,150
+The first is it's what's called a compiled language. So that is when you have written it, you've got two stages of things you then need to do.
+
+132
+00:11:27,670 --> 00:11:33,430
+The first stage is you need to run something called the compiler, which takes what you've written and turns it into something that's executable.
+
+133
+00:11:34,470 --> 00:11:38,950
+That's one of the first things I'm going to say to you. That's not quite true, but for now, assume it.
+
+134
+00:11:39,070 --> 00:11:41,940
+It takes the code, Turns it into something that the machine can run.
+
+135
+00:11:43,140 --> 00:11:51,940
+This means it can scan the whole program for errors and problems in one go, and it can point stuff out to you that is wrong or might be wrong.
+
+136
+00:11:52,980 --> 00:11:58,500
+Before you start to run it, rather than interpret it languages which does basically start off at the beginning,
+
+137
+00:11:59,260 --> 00:12:02,420
+translate them as they go, and when they find a problem,
+
+138
+00:12:02,940 --> 00:12:10,220
+they then go horribly wrong at that point, which may not be if you've done things not very well for years after you've actually written it.
+
+139
+00:12:10,380 --> 00:12:14,060
+Depending on how things are, you know how you're testing it.
+
+140
+00:12:14,260 --> 00:12:18,660
+So the fact that this is compiled allows us to catch more errors quicker.
+
+141
+00:12:19,260 --> 00:12:24,540
+And it also allows you when you're learning to spot things quicker as well because it tells you right.
+
+142
+00:12:24,780 --> 00:12:29,980
+This is wrong okay. It's also what's called strongly and statically typed.
+
+143
+00:12:30,580 --> 00:12:37,700
+Okay. What this means is you have to tell it what kind of things you're going to be storing in things called variables.
+
+144
+00:12:38,300 --> 00:12:43,330
+For those of you who've not done any programming, would get to what a variable is in a bit, and you can't then change it.
+
+145
+00:12:43,490 --> 00:12:47,050
+Okay. Other languages basically say, ah, no, don't worry, you don't need to tell me.
+
+146
+00:12:47,170 --> 00:12:50,450
+I'll work it out myself. Oh, you've changed it from one to another. Yeah, fine. No problem.
+
+147
+00:12:50,890 --> 00:12:58,610
+But again, this is something that tends to lead to more errors because it's making assumptions about what you mean rather than you telling it.
+
+148
+00:12:58,770 --> 00:13:03,370
+And it's saying to you, well, hang on. You said this was that, but actually you're treating it as this okay.
+
+149
+00:13:03,770 --> 00:13:08,010
+So again it helps when you're learning and it helps make the code more reliable.
+
+150
+00:13:09,370 --> 00:13:13,450
+So I've written there you can't play fast and loose. You can't. You've got to be quite specific.
+
+151
+00:13:14,970 --> 00:13:19,290
+Also it has the property that it's what's called run time checked. When its code is running.
+
+152
+00:13:19,850 --> 00:13:23,370
+It's doing internal checks to see if things are going wrong, okay.
+
+153
+00:13:23,650 --> 00:13:31,370
+And rather than just simply letting them go wrong and then something horrendous happening later, uh, then it will tell you.
+
+154
+00:13:31,650 --> 00:13:36,720
+Okay, so if you're trying to, for example, access a bit of the memory that you're not supposed to.
+
+155
+00:13:37,040 --> 00:13:40,160
+It will tell you, and it will stop. Other programming languages don't.
+
+156
+00:13:40,400 --> 00:13:47,720
+They just say fine. Okay. Probably they know what they're doing. And, um, so again, it means it's easier to spot errors quicker.
+
+157
+00:13:48,560 --> 00:13:54,080
+It's an object oriented language. And we're going to get back to that in a bit more detail really towards the end of the module.
+
+158
+00:13:55,920 --> 00:14:03,400
+Okay. So the way this basically works is that there's essentially been a progression of how programming has been done over the years.
+
+159
+00:14:03,760 --> 00:14:09,160
+Okay. It's started off with people writing the ones and zeros. Then they got into writing like what was called hexadecimal.
+
+160
+00:14:09,920 --> 00:14:11,480
+Then they get writing something called assembly language.
+
+161
+00:14:11,840 --> 00:14:20,360
+And finally they started these high level programming languages, which is Java is one of which we initially would have called procedural languages.
+
+162
+00:14:20,960 --> 00:14:24,840
+Either you tell it the procedure of things to do, okay, but there are others too.
+
+163
+00:14:25,320 --> 00:14:30,840
+Okay. So historically procedural programming was the mainstream for many, many years.
+
+164
+00:14:32,400 --> 00:14:36,230
+But there are specialists and were and still are specialist former programming.
+
+165
+00:14:36,710 --> 00:14:42,790
+And you will do some of these as you progress through. So there's logic programming where essentially you don't tell the machine what to do at all.
+
+166
+00:14:42,910 --> 00:14:45,710
+You just tell it about all the relationships between things and you ask questions.
+
+167
+00:14:46,750 --> 00:14:52,270
+Functional programming, which for those of you who've done any programming before, means you don't have any loops and you don't have any assignments.
+
+168
+00:14:52,950 --> 00:14:57,230
+You might think, how can you write code like that? But you can. Okay. And that's now becoming a bit more mainstream.
+
+169
+00:14:58,070 --> 00:15:07,710
+Okay. It's coming into languages like Java, but the main paradigm for programming at the moment is this object oriented style of programming,
+
+170
+00:15:08,510 --> 00:15:11,510
+which is the procedural things we're used to,
+
+171
+00:15:11,910 --> 00:15:15,910
+okay, which is what we're mostly going to do, plus things called objects and classes,
+
+172
+00:15:16,350 --> 00:15:20,910
+which we'll get to at the end, but which you'll do a whole load more of in the second semester.
+
+173
+00:15:21,550 --> 00:15:30,110
+Okay. When you take cases module, I'm going to say the new mainstream coming along are as to add like these functional things.
+
+174
+00:15:30,390 --> 00:15:33,860
+And I'll show you a little bit of that. There's some of it in the notes, but we're not really going to be doing that.
+
+175
+00:15:34,020 --> 00:15:35,460
+It's not going to be part of the assessment of the module.
+
+176
+00:15:35,740 --> 00:15:39,180
+I'm not really expecting it, but it's there in the notes for you to have a look at if you want to.
+
+177
+00:15:40,340 --> 00:15:46,220
+Okay. Increasingly, we're getting more and more abstract about what we do when we come to programming.
+
+178
+00:15:46,740 --> 00:15:53,380
+If you think about what's going on in your laptop in front of you. For those of you who've got one, essentially there are billions of transistors.
+
+179
+00:15:54,300 --> 00:16:00,940
+Possibly. Yeah, billions of transistors. Each of these transistors essentially a little tiny little switch,
+
+180
+00:16:01,580 --> 00:16:08,300
+which allows you to control the movement of billions of electrons from one terminal to another terminal.
+
+181
+00:16:08,660 --> 00:16:14,740
+That's how they work. All of these billions of electrons are modelled by unbelievably hideous partial differential equations.
+
+182
+00:16:15,580 --> 00:16:19,100
+No one can deal with that. So we build levels of abstraction on this.
+
+183
+00:16:19,260 --> 00:16:22,980
+We start off by saying, okay, these transistors would treat them as on off switches.
+
+184
+00:16:23,540 --> 00:16:26,100
+We collect them together to make logic gates and or.
+
+185
+00:16:26,420 --> 00:16:33,010
+And for those people who've seen this, we start building up these layers of abstraction until we get to these high level programming languages,
+
+186
+00:16:33,530 --> 00:16:36,930
+but they're becoming more abstract all the time. So I've got a, you know, an example.
+
+187
+00:16:37,450 --> 00:16:44,090
+You know, you don't tell someone to, uh, to boil water by giving them specific instructions on how to use the kettle.
+
+188
+00:16:44,650 --> 00:16:47,890
+You kind of expect them to know that. You just tell them to boil the water. Okay.
+
+189
+00:16:48,290 --> 00:16:55,330
+So we're increasingly hiding the complexity to make the programming higher level quicker and easier to write,
+
+190
+00:16:55,690 --> 00:16:59,090
+and dealing with things automatically more than we used to.
+
+191
+00:16:59,250 --> 00:17:02,290
+So again, we'll see some of that as we go. Okay.
+
+192
+00:17:02,770 --> 00:17:06,250
+Suppose you're going to learn to fly. Which of these do you want to learn to fly in.
+
+193
+00:17:06,410 --> 00:17:12,090
+First votes for the one on the for your for your for you.
+
+194
+00:17:12,250 --> 00:17:16,050
+The left. Who votes for the one on the right?
+
+195
+00:17:17,330 --> 00:17:22,090
+Yeah, I would too. It's slightly cheating to actually helicopter, but it's the simplest picture of one I could find.
+
+196
+00:17:22,410 --> 00:17:27,650
+Okay, this is essentially a reference to the software development software you're going to be using.
+
+197
+00:17:28,010 --> 00:17:31,630
+Okay. So the software that people use is like the airliner.
+
+198
+00:17:32,230 --> 00:17:37,110
+Okay. The Airbus, whatever it is. Okay. It's kind of hideously complicated, but it does loads for you.
+
+199
+00:17:38,470 --> 00:17:44,350
+Problem is, it has a bit of a learning curve. The one on the right, you have to do more, but on the other hand it's less intimidating.
+
+200
+00:17:45,070 --> 00:17:46,670
+So we're going to start off with the one on the right.
+
+201
+00:17:46,830 --> 00:17:51,190
+But we're going to move pretty quickly to the one on the left because I want you to start learning that actually,
+
+202
+00:17:51,950 --> 00:17:54,790
+most of the things that it looks like it can do, you can just ignore.
+
+203
+00:17:55,270 --> 00:18:01,990
+And there is there are instructions and guidance on canvas as to how to do the basic things you need to do.
+
+204
+00:18:02,470 --> 00:18:12,790
+In the one I would suggest you use, which is called IntelliJ. So for it to start with for the first couple of weeks and for today here things
+
+205
+00:18:13,070 --> 00:18:18,550
+we're going to look at are going to look at like the stuff on the left. But the same thing is happening in the one on the right.
+
+206
+00:18:18,790 --> 00:18:22,230
+It does more for you, but it hides some things for you.
+
+207
+00:18:22,350 --> 00:18:29,980
+In particular, it hides the fact that you have to compile your code because it just does that in the background, and I want you to be aware of that.
+
+208
+00:18:30,220 --> 00:18:35,500
+And also, I want you to know how this stuff works and have an emergency fallback position.
+
+209
+00:18:36,260 --> 00:18:45,500
+So I would suggest that you start off in the labs on Friday using the basic tools, and then as soon as you are comfortable,
+
+210
+00:18:46,060 --> 00:18:51,740
+which might be later on Friday, or it might be the following week, or it might be the week after that, you move on.
+
+211
+00:18:51,900 --> 00:18:58,860
+But don't just stick to the basic thing. Once you've got the hang of it, you want to move to something that does more stuff for you.
+
+212
+00:18:59,260 --> 00:19:03,660
+Look at the online guidance in chapter zero on canvas to do the basic things.
+
+213
+00:19:03,940 --> 00:19:10,740
+You'll find you can skip through a bunch of stuff that you had to do manually, like write the file, save the file, compile the file, run the file.
+
+214
+00:19:11,220 --> 00:19:16,420
+You just click go and do it and it does that for you. But as I said, it does hide stuff.
+
+215
+00:19:18,940 --> 00:19:22,260
+Okay. So we're going to start off with the command line and an editor.
+
+216
+00:19:22,740 --> 00:19:27,370
+And then we're going to move to what are called integrated development Environments. Okay.
+
+217
+00:19:27,770 --> 00:19:33,610
+So that's the slides. I'm going to talk a little bit about what's going to happen in the lab.
+
+218
+00:19:34,450 --> 00:19:37,570
+And then we're going to go on to do some examples.
+
+219
+00:19:38,330 --> 00:19:43,210
+Okay. So the first thing I would suggest people do if I haven't done already is read chapter zero.
+
+220
+00:19:43,890 --> 00:19:48,210
+Now the first part of chapter zero tells you which parts of chapter zero you need to read.
+
+221
+00:19:48,690 --> 00:19:52,130
+And it basically depends on whether you've got a windows PC or a mac, right?
+
+222
+00:19:52,370 --> 00:19:57,770
+That's essentially the difference because it tells you what version of Java to download, how to download it.
+
+223
+00:19:58,130 --> 00:20:02,290
+You don't need to go through all of it to start with, because some of it's like more advanced tools.
+
+224
+00:20:02,530 --> 00:20:06,330
+But it does suggest, say, write, read these bits now, read these bits later,
+
+225
+00:20:06,930 --> 00:20:11,410
+and it goes on and talks about some other things like a style, checking tools and things like that.
+
+226
+00:20:11,890 --> 00:20:17,450
+So it's important that you actually go through that and work out which version of Java to install,
+
+227
+00:20:18,010 --> 00:20:22,530
+get it installed, work out how to get stuff running, make sure it is running on your computer.
+
+228
+00:20:23,090 --> 00:20:27,040
+Okay, that is something I would do now in the lab.
+
+229
+00:20:27,520 --> 00:20:33,200
+Um, historically, a lot of people show up with their own computer and want to use their own computer in the lab, and that is absolutely fine.
+
+230
+00:20:33,720 --> 00:20:38,680
+But the lab PCs do not work the same as your own PC.
+
+231
+00:20:39,240 --> 00:20:42,280
+Okay? They don't run Java in the same way there are managed environment.
+
+232
+00:20:43,280 --> 00:20:46,240
+So I want you to read the lab, uh,
+
+233
+00:20:46,520 --> 00:20:56,320
+task start here because later on there's a link down below which tells you takes you to a page which tells you how Java works on the PCs in the lab.
+
+234
+00:20:56,640 --> 00:20:56,640
+Okay.
+
+235
+00:20:57,120 --> 00:21:02,040
+And the reason this is important is that you might be thinking, well, I am never going to use those because I'm always going to show up on my laptop.
+
+236
+00:21:02,400 --> 00:21:08,960
+But you can't because you have to do the exam using the lab PCs, so you must know how to use them.
+
+237
+00:21:09,440 --> 00:21:13,840
+You don't want to be the person going in and saying, oh, I've never used these before. Doesn't work like I'm used to.
+
+238
+00:21:14,240 --> 00:21:22,400
+No it doesn't. And I will try and remind people when I'm going around and say, look, make sure you know how to do Java on the lab PCs as well.
+
+239
+00:21:22,870 --> 00:21:27,430
+Okay. Um, you can't install anything on them. For example, you've got to use what's on it.
+
+240
+00:21:29,110 --> 00:21:32,230
+I know a lot of people will be used to using Visual Studio Code.
+
+241
+00:21:32,670 --> 00:21:36,310
+For those of you who've done programming before. Uh, that seems to be the one people like.
+
+242
+00:21:36,790 --> 00:21:43,510
+And I would say that's absolutely fine. You can use that. But, um, I there is a danger of you saying, okay, well, this is the one I'm used to.
+
+243
+00:21:43,630 --> 00:21:46,190
+This is what I'm sticking to. You don't want to do that.
+
+244
+00:21:46,430 --> 00:21:53,350
+You want to be really thinking, okay, I will try and use something different, because the main thing we are teaching you throughout the entire three,
+
+245
+00:21:53,710 --> 00:21:57,590
+four or whatever years you're going to be here, depending on which program you're doing,
+
+246
+00:21:58,070 --> 00:22:01,230
+is in the ultimately, you've got to be able to teach yourself stuff.
+
+247
+00:22:01,630 --> 00:22:05,830
+Okay. So please don't think I'll just stick with what I know. That's a mistake, right?
+
+248
+00:22:06,070 --> 00:22:12,550
+So go and look at something else. And if you don't want to do IntelliJ, there's also others like eclipse and NetBeans.
+
+249
+00:22:13,150 --> 00:22:19,150
+You various things you can choose from to write the Java programs the way you want to write them.
+
+250
+00:22:19,350 --> 00:22:24,340
+Okay. Okay. So now I'm going to do a demo and I'm going to do a demo in the basic tools on windows.
+
+251
+00:22:24,820 --> 00:22:33,460
+Okay. So I've downloaded this editor called Notepad++. And I've also downloaded and I've installed uh Java here.
+
+252
+00:22:33,740 --> 00:22:37,700
+So and I can check that by typing Java minus version. Okay.
+
+253
+00:22:38,220 --> 00:22:41,860
+So and it comes back and it does something and it says 25.0 point one.
+
+254
+00:22:42,060 --> 00:22:47,660
+Okay. So I'm running version 25 here which is one of the, you know, versions I would recommend you pick.
+
+255
+00:22:48,660 --> 00:22:53,100
+The other thing to check is whether you've got the Java compiler, which is Java, C or Java.
+
+256
+00:22:53,660 --> 00:23:00,740
+You can pronounce however you want. And again I'm going to type minus version and it's going to come back and say 25.0 point one.
+
+257
+00:23:00,900 --> 00:23:04,180
+You need both of them right. Java is for actually running stuff.
+
+258
+00:23:04,740 --> 00:23:08,580
+Java C is for compiling it. Okay. And we're going to be doing this in stages.
+
+259
+00:23:09,260 --> 00:23:16,700
+So if you follow the guidance in chapter zero you can basically download this work out how you can configure it.
+
+260
+00:23:16,820 --> 00:23:23,330
+So it can work from the command line. And there's also basic instructions and guidance on how to use the command line two.
+
+261
+00:23:24,010 --> 00:23:27,410
+You might think, well, I never want to do that. Okay. Because I'm just going to click things.
+
+262
+00:23:27,690 --> 00:23:32,410
+But actually that's not what people do. Professionally, lots of stuff is done from the command line.
+
+263
+00:23:32,570 --> 00:23:35,530
+Professionally, lots of stuff is done via scripts written the command line.
+
+264
+00:23:35,770 --> 00:23:40,850
+So knowing how to do this is kind of one of the first things you really need to start being able to learn to do.
+
+265
+00:23:42,570 --> 00:23:45,970
+Okay. So I'm going to first of all, and the other thing is I've got this editor here.
+
+266
+00:23:46,130 --> 00:23:51,050
+This is the editor I suggest downloading for windows. There's a different one for a mac okay.
+
+267
+00:23:51,810 --> 00:23:57,290
+But again they're both free. There are other alternatives out there you can get, some of which are free, some of which are not.
+
+268
+00:23:57,650 --> 00:24:01,050
+It doesn't really matter, but you do need a decent text editor.
+
+269
+00:24:01,730 --> 00:24:08,650
+Even if you're never, ever going to do this. Like this again, a decent text editor is something a computer scientist needs to have,
+
+270
+00:24:08,850 --> 00:24:12,170
+because eventually, at some point you're just going to have to edit text files. It will happen.
+
+271
+00:24:12,690 --> 00:24:19,110
+This is why I'm called Notepad++. So the first thing I'm going to do is I'm going to save the file before it actually typed anything in it.
+
+272
+00:24:19,230 --> 00:24:26,030
+And I've got doing that for a reason. And I'm going to put it on the desktop, because that's where everything else is.
+
+273
+00:24:26,190 --> 00:24:29,950
+And I'm going to call it Hello World Java.
+
+274
+00:24:30,630 --> 00:24:35,590
+Okay. And specifically I'm going to type it with a capital H and a capital W okay.
+
+275
+00:24:37,590 --> 00:24:43,670
+I'll explain why in a minute. Now once I've done the reason I've done that is because now I've essentially told the editor, ah, it's a Java file.
+
+276
+00:24:44,150 --> 00:24:47,950
+So it can start doing the syntax aware things that it knows about.
+
+277
+00:24:48,230 --> 00:24:52,390
+It knows a bit about Java and it can start colour coding things and stuff like that.
+
+278
+00:24:52,550 --> 00:24:54,190
+It makes it a little bit easier to read.
+
+279
+00:24:54,910 --> 00:25:00,830
+If I hadn't done that and I just started typing away, it wouldn't know it and it would just be all similar coloured text.
+
+280
+00:25:01,350 --> 00:25:06,310
+It wouldn't know what about what we call indenting? So telling it to start with that,
+
+281
+00:25:06,470 --> 00:25:12,870
+it's actually a Java file means as soon as I start typing it's going to understand that and I'm going to type some gibberish.
+
+282
+00:25:13,510 --> 00:25:17,220
+Public static? Nope. Public. sorry class write.
+
+283
+00:25:17,580 --> 00:25:23,860
+Just say for one reason every time I'm in lectures, then normally I can type quite fast, but when I'm lecturing I suddenly become unable to type.
+
+284
+00:25:24,180 --> 00:25:28,340
+It seems just to let you know world. Okay.
+
+285
+00:25:28,700 --> 00:25:33,980
+And then a curly bracket. I said there'd be lots of curly brackets. Okay, so this is utter gibberish at this point, right?
+
+286
+00:25:34,660 --> 00:25:38,700
+I promise I will explain what all this means by the end of the module.
+
+287
+00:25:39,180 --> 00:25:44,980
+Okay. By Christmas, you'll know what all these words mean. Okay. So let's put these in purple okay.
+
+288
+00:25:45,380 --> 00:25:52,780
+Because these are what are called reserved words in Java. Java basically has a specific understanding of the meaning of the word public and class.
+
+289
+00:25:53,300 --> 00:25:58,860
+And you can't use it for other stuff. It hasn't done it for Hello World because Hello World is what we call an identifier.
+
+290
+00:25:59,980 --> 00:26:04,540
+It's a name that we or someone has made up to represent something.
+
+291
+00:26:05,140 --> 00:26:09,420
+And notice that I've written it exactly the same as the name of the file.
+
+292
+00:26:09,780 --> 00:26:16,050
+And that is something you must do, right? Some operating systems will let you get away with different case.
+
+293
+00:26:16,570 --> 00:26:20,690
+You know, they'll say, oh well, capital H don't need a capital H for the for the name of the file, okay.
+
+294
+00:26:21,570 --> 00:26:25,450
+Others will, but it's good practice to stick to exactly the same.
+
+295
+00:26:25,770 --> 00:26:32,970
+So I'm always going to do that. So this is essentially going to be HelloWorld Java capital H capital W.
+
+296
+00:26:33,530 --> 00:26:37,650
+And we're going to write public class. Hello. For now you can think of it as the name of the program.
+
+297
+00:26:38,370 --> 00:26:40,930
+We're going to be a bit more nuanced about that later on.
+
+298
+00:26:42,130 --> 00:26:50,330
+Now start it with a capital because we start program names with capitals and any other words you pick.
+
+299
+00:26:50,610 --> 00:26:55,570
+This is made of two words. Start it with a capital two. Don't put an underscore in there.
+
+300
+00:26:55,890 --> 00:27:00,170
+For those of you who know about underscores, don't put a space in there.
+
+301
+00:27:00,370 --> 00:27:04,610
+It's got to be one word, okay. And that's Java doesn't care.
+
+302
+00:27:04,850 --> 00:27:06,050
+I could call it lemon or something.
+
+303
+00:27:06,330 --> 00:27:11,090
+I could call it whatever I want, provided I put it in a file called Lemon Java and it could be an uppercase lowercase whatever.
+
+304
+00:27:11,690 --> 00:27:20,480
+But Java programmers for decades have stuck to rules about how they choose names, so that when you look at something, you know what it is.
+
+305
+00:27:20,840 --> 00:27:24,960
+Okay. So I can look at this and I can know from this point it's the name of a program.
+
+306
+00:27:25,640 --> 00:27:29,840
+Okay. Now, you might think, well, it's only one program. Why would you need to not know what it is?
+
+307
+00:27:30,320 --> 00:27:35,600
+Later on, we're going to have more names. Okay. Right.
+
+308
+00:27:36,040 --> 00:27:40,600
+Now, the next thing it does is when I clicked onto the next line, it's automatically stepped in.
+
+309
+00:27:41,360 --> 00:27:45,840
+In this case, four spaces. Okay. It's indented the code for me okay.
+
+310
+00:27:46,200 --> 00:27:49,480
+It knows that I'm writing code. It knows I've typed a curly bracket.
+
+311
+00:27:50,040 --> 00:27:53,800
+And it knows that after a curly bracket, you should be indenting. Okay.
+
+312
+00:27:54,200 --> 00:27:57,360
+So this is a readability step. And now I'm going to type public.
+
+313
+00:27:57,760 --> 00:28:01,640
+And you can see static void main oops.
+
+314
+00:28:02,880 --> 00:28:07,200
+String args args. Okay.
+
+315
+00:28:08,080 --> 00:28:11,350
+This is again gibberish which I will explain as we go along.
+
+316
+00:28:11,630 --> 00:28:14,670
+But essentially it means this is where your program is going to start running.
+
+317
+00:28:14,950 --> 00:28:18,190
+I'm not going to explain any of this now other than, again, we've got public,
+
+318
+00:28:18,870 --> 00:28:23,350
+but we've also got two new ones, Static and Void, which are also purple, which also reserved words.
+
+319
+00:28:24,390 --> 00:28:27,710
+Then this main here. This is not the reserved word.
+
+320
+00:28:27,910 --> 00:28:30,590
+This is another one of these identifiers. It's something that someone has chosen.
+
+321
+00:28:31,190 --> 00:28:40,390
+But it was chosen very, very early in the history of programming as okay, the thing you call main is where the program starts running this thing.
+
+322
+00:28:40,590 --> 00:28:45,070
+Here string is again an identifier. We'll have a look at that. Don't worry about the square brackets.
+
+323
+00:28:45,550 --> 00:28:49,670
+And again this is another identifier something chosen right.
+
+324
+00:28:49,990 --> 00:28:54,630
+And again we've got a curly bracket okay. And again it's said right there's another curly bracket.
+
+325
+00:28:54,950 --> 00:29:01,870
+Now I'm going to indent another step. And I'm going to write System.out.println line.
+
+326
+00:29:06,990 --> 00:29:15,620
+Hello world. All right. System.out.println. Is essentially a command that says print this text to the screen.
+
+327
+00:29:16,460 --> 00:29:22,140
+Okay. And the text you're going to print to the screen is what appears in these brackets and in these quote marks here.
+
+328
+00:29:22,500 --> 00:29:29,900
+Okay. Now I've put it in double quotes and text in double quotes in Java is what we call a string.
+
+329
+00:29:30,380 --> 00:29:34,780
+A string, in programming language terms, is just a sequence of characters, a string of characters.
+
+330
+00:29:35,300 --> 00:29:40,100
+Basically, it's just called a string. Okay. And you can see the word string has already appeared here once.
+
+331
+00:29:42,020 --> 00:29:48,180
+Another name for something like this, which is basically a constant fixed value that we've typed in, is what's called a literal.
+
+332
+00:29:48,780 --> 00:29:51,780
+It is literally that value. It is literally the string of characters.
+
+333
+00:29:52,260 --> 00:29:52,940
+Hello world. Okay.
+
+334
+00:29:53,740 --> 00:30:03,420
+And we've put a semicolon on the end because most of these commands or statements they call the proper term in Java will end with a semicolon.
+
+335
+00:30:04,500 --> 00:30:08,370
+Uh, Python programmers, take note. Okay. It's Certain things you get used to.
+
+336
+00:30:08,570 --> 00:30:12,050
+Right. Okay. Now I'm going to type a closing curly bracket.
+
+337
+00:30:12,770 --> 00:30:16,690
+And it's basically worked out that okay, now it's a closing curly bracket.
+
+338
+00:30:16,970 --> 00:30:23,650
+I've got to do some indenting okay. And it's basically put this in red to say, well this one matches this one.
+
+339
+00:30:24,010 --> 00:30:27,250
+And then I can do another closing curly bracket there.
+
+340
+00:30:27,610 --> 00:30:30,370
+And that's basically the program written. Okay.
+
+341
+00:30:30,570 --> 00:30:35,930
+So this is the Hello World program, of which the only bit that's of any real interest at the moment is this bit.
+
+342
+00:30:36,370 --> 00:30:40,410
+The rest of it just treats as magic words. For now that will be explained as we progress.
+
+343
+00:30:41,130 --> 00:30:52,210
+Okay, so I've got to save this. And now you'll find on my desktop there's Hello World Dot Java okay, but I've got to compile it.
+
+344
+00:30:55,370 --> 00:30:58,970
+So I'm going to compile it by typing Java C HelloWorld dot Java.
+
+345
+00:30:59,650 --> 00:31:02,690
+Now if there's nothing wrong with it it'll just come. It'll say nothing.
+
+346
+00:31:03,090 --> 00:31:08,560
+Okay so this is the standard model of no news is good news. Okay. If there's something wrong with it, it'll say, oh, okay.
+
+347
+00:31:08,840 --> 00:31:11,880
+This is what's wrong with it. Okay. And it's fine.
+
+348
+00:31:12,200 --> 00:31:17,880
+Okay. But now if I go back here, I can see that I've now got another file called hello, world class.
+
+349
+00:31:18,400 --> 00:31:22,040
+So the compiler has looked at this. It's gone through it. It said no problem.
+
+350
+00:31:22,520 --> 00:31:25,600
+This is fine. This is a runnable program. And now I can run it.
+
+351
+00:31:26,720 --> 00:31:33,720
+Java. Hello. Now, if I type hello and I do the autocomplete key which is tab on windows, it suggests hello world class.
+
+352
+00:31:34,320 --> 00:31:37,680
+But that's not correct. We just need to type Java Hello World.
+
+353
+00:31:38,280 --> 00:31:42,800
+And at that point it runs and it says Hello world. Okay so this is the stages.
+
+354
+00:31:43,520 --> 00:31:46,800
+Okay. Now you might be thinking is this going to, you know, be a little bit tedious.
+
+355
+00:31:47,200 --> 00:31:49,640
+I've got to write these things. I've got to save them. I've got to compile them.
+
+356
+00:31:50,000 --> 00:31:53,240
+Well yeah you have, but only you only really, really have to do this for Friday.
+
+357
+00:31:53,560 --> 00:31:56,040
+Once you've got the point and the hang of this and you know what you're doing,
+
+358
+00:31:56,400 --> 00:31:59,960
+then you can say, I can move on to something a bit snazzy, which will do all this for me.
+
+359
+00:32:00,160 --> 00:32:01,320
+Okay, I still got to write here,
+
+360
+00:32:01,760 --> 00:32:06,820
+although actually the more sophisticated tool will start to be quite good at auto suggesting what you want to write anyway.
+
+361
+00:32:07,260 --> 00:32:10,860
+Okay, so and there are kind of shortcuts where you don't have to type quite so much.
+
+362
+00:32:12,940 --> 00:32:16,460
+All right. Okay. So I said that if there are mistakes it pointed them out.
+
+363
+00:32:16,660 --> 00:32:22,820
+So let's make a classic mistake and take the semicolon off. Now another mistake to make at this point is forgetting to save the code again.
+
+364
+00:32:23,100 --> 00:32:28,820
+I've changed it. I've got to save it again. And then I'm going to do up arrow, up arrow to go back to the compiler command.
+
+365
+00:32:29,460 --> 00:32:35,300
+And now it's saying hang on. Hello world dot Java colon three error semicolon expected.
+
+366
+00:32:35,820 --> 00:32:41,820
+And it's printed the line and it's pointed out. So this is here the line the error is on.
+
+367
+00:32:42,300 --> 00:32:47,100
+And this is where it thinks the error is. You think oh well this is great.
+
+368
+00:32:47,340 --> 00:32:50,860
+It's no problem. You know it's telling me exactly what's wrong with it. Well yeah this is an easy one.
+
+369
+00:32:51,300 --> 00:32:54,820
+But you will find that some errors are a bit cryptic and some errors.
+
+370
+00:32:55,260 --> 00:32:59,980
+It can actually work out immediately. And it's pointing to somewhere where it's first realised something's wrong.
+
+371
+00:33:00,220 --> 00:33:03,490
+But it might be a little bit before that, so bear that in mind. Okay.
+
+372
+00:33:03,850 --> 00:33:08,770
+It's not entirely to be relied on, particularly to start writing more complicated stuff.
+
+373
+00:33:09,170 --> 00:33:12,490
+Okay. So I'm going to put that back and I'm going to save it again.
+
+374
+00:33:13,050 --> 00:33:15,970
+All right. Okay. So that's basically what we've got here.
+
+375
+00:33:16,170 --> 00:33:26,610
+We've got um, a program with magic words at the start where you always type this stuff or you get the development tool to write it for you better.
+
+376
+00:33:27,290 --> 00:33:31,090
+You always put in here the name that you've picked for the file.
+
+377
+00:33:31,690 --> 00:33:38,290
+And between this inner bracket and this inner bracket, you write the code that does the things you want it to do.
+
+378
+00:33:38,650 --> 00:33:44,810
+Okay. And by default, it'll just do things one after another so I can put another command thing.
+
+379
+00:33:51,610 --> 00:33:56,730
+And now I can do this again. Save it. Compile it.
+
+380
+00:33:59,760 --> 00:34:03,320
+Oops. That way. And now it's printing. Two things.
+
+381
+00:34:03,840 --> 00:34:07,360
+Okay. One after the other. And of course, obviously we can write as many of these things as we want.
+
+382
+00:34:07,600 --> 00:34:12,920
+Okay. Now you'll be thinking, well, hang on, that's not hugely helpful. All I can do is one list of things that print stuff out.
+
+383
+00:34:13,160 --> 00:34:18,720
+That's not great. And you're right, it's not great. We will move on to things where you can essentially get it to make choices.
+
+384
+00:34:19,440 --> 00:34:23,040
+You can get it to. You know, like in the cooking terms, if you've got whipping cream, you do this.
+
+385
+00:34:23,200 --> 00:34:27,440
+If you've got double cream, you do that, uh, or where you have to do things over and over again,
+
+386
+00:34:28,000 --> 00:34:32,160
+you know, whip the cream until there are stiff peaks or whatever. I'm just making this stuff up.
+
+387
+00:34:32,280 --> 00:34:33,040
+I don't know if it's true or not.
+
+388
+00:34:33,600 --> 00:34:40,840
+Um, but for now, we're just going to be doing a list of things one after the other, what we call straight line or sequential programs.
+
+389
+00:34:42,680 --> 00:34:48,520
+Okay. All right. So that's the very, very basics of this.
+
+390
+00:34:48,960 --> 00:34:52,440
+Okay. We're telling it specifically what we want to do.
+
+391
+00:34:53,880 --> 00:34:57,480
+There is no mercy if you leave the semicolon off.
+
+392
+00:34:57,680 --> 00:35:01,430
+It's not going to do what you want it to do. Okay. You might think, oh, surely it can work that out.
+
+393
+00:35:01,630 --> 00:35:06,830
+And actually it could. Okay. We could write code to do that, but we don't. We used to, but now we tend not to.
+
+394
+00:35:07,190 --> 00:35:12,590
+Because we found out that it tends to make people a bit sloppy. Okay. So lots of rules and no mercy.
+
+395
+00:35:13,070 --> 00:35:16,310
+You've got to follow the rules. You've got to keep it right. Okay. Okay. So.
+
+396
+00:35:20,230 --> 00:35:23,670
+The next thing I want to tell you about is how we introduce some of our own data.
+
+397
+00:35:23,990 --> 00:35:30,550
+And let's start off with some simple data. Okay. Let's start off with this one that's already in here as well because we've seen the word string.
+
+398
+00:35:31,070 --> 00:35:34,910
+Okay. So let's do that. Um okay.
+
+399
+00:35:35,510 --> 00:35:42,110
+So I can create a variable called text or something like that.
+
+400
+00:35:42,390 --> 00:35:45,550
+Okay. And I can create it by writing a line like this.
+
+401
+00:35:46,150 --> 00:35:55,030
+This is what's called a declaration. I am declaring that there is a thing called text into which I can put strings.
+
+402
+00:35:55,710 --> 00:36:00,860
+Okay. And I can put a string into this, and I can then change it and later on put a different string into it.
+
+403
+00:36:01,180 --> 00:36:04,260
+So it's a variable in the sense that it's a changeable thing.
+
+404
+00:36:05,740 --> 00:36:09,020
+Does anyone know what a memory address is? Okay.
+
+405
+00:36:09,420 --> 00:36:11,540
+Some of you okay. Not many. Okay. You'll get to that later on.
+
+406
+00:36:11,660 --> 00:36:19,060
+But fundamentally what we're doing here is we're saying reserve me a piece of the memory of the machine in which I can store data.
+
+407
+00:36:19,660 --> 00:36:23,700
+But since the memory of the machines are actually labelled with numbers from nought,
+
+408
+00:36:24,180 --> 00:36:29,300
+something like 32 billion or whatever, and that's a bit of an inconvenient way to remember things.
+
+409
+00:36:29,820 --> 00:36:35,340
+I would like to give things meaningful names, please, so that someone reading this can understand what this means.
+
+410
+00:36:35,820 --> 00:36:39,140
+Okay. Now, text is an example of a meaningful name, but it's not that meaningful.
+
+411
+00:36:39,900 --> 00:36:45,140
+And then I can do stuff like text equals and I'm going to copy cut that.
+
+412
+00:36:50,940 --> 00:36:53,420
+And in here I'm going to put text.
+
+413
+00:36:55,050 --> 00:37:01,930
+So what I've done now is, rather than directly printing out Hello World, I've said I'm going to create a variable called text.
+
+414
+00:37:02,650 --> 00:37:07,650
+And in text I'm going to store the text of the value that I want to print out.
+
+415
+00:37:08,090 --> 00:37:16,130
+And I can do this. And it still does the same thing okay.
+
+416
+00:37:16,890 --> 00:37:25,450
+And if I wanted to, although I don't think this is a very good idea, I could then say text equals I could change it.
+
+417
+00:37:31,850 --> 00:37:33,170
+And I can print out text again.
+
+418
+00:37:35,650 --> 00:37:40,090
+You can see that this is kind of like unhelpfully pointless to do something as simple as this, but it's just an example.
+
+419
+00:37:40,650 --> 00:37:46,050
+Okay. So again, it should have the same value.
+
+420
+00:37:46,450 --> 00:37:51,010
+Okay. So we've created a something called a variable okay.
+
+421
+00:37:52,050 --> 00:37:58,360
+Where text is the name, the identifier that identifies it, just like this is the identifier of the program.
+
+422
+00:37:59,040 --> 00:38:02,600
+And we've said that it can only contain strings okay.
+
+423
+00:38:03,040 --> 00:38:07,000
+And then we've set it to a particular value and we've printed it.
+
+424
+00:38:07,080 --> 00:38:10,360
+And then we've changed the value to something else. And we printed it again.
+
+425
+00:38:10,840 --> 00:38:14,800
+So what happens if we do text equals five for example.
+
+426
+00:38:15,640 --> 00:38:18,720
+Okay. Now we haven't put the quote marks around this one.
+
+427
+00:38:19,320 --> 00:38:26,680
+We've just simply put in five. Now that's okay. Because five on its own just means that this is the string literal five.
+
+428
+00:38:27,120 --> 00:38:34,480
+Okay. As opposed to uh, this which is not the string, the integer literal five.
+
+429
+00:38:34,680 --> 00:38:37,320
+So this would just mean basically this is the text five.
+
+430
+00:38:38,160 --> 00:38:44,160
+But this one here is the actual number five, which is something we can actually do arithmetic on.
+
+431
+00:38:46,000 --> 00:38:51,660
+Well if I go and try and compile this it contains incompatible types.
+
+432
+00:38:52,340 --> 00:38:56,300
+Okay, so this is what I meant when I said it was strongly and statically typed.
+
+433
+00:38:56,700 --> 00:39:04,500
+Okay. Once we've created this thing called text and we said that it contains strings of characters, we can't then stick numbers in it.
+
+434
+00:39:04,780 --> 00:39:09,900
+Okay. Now if I put quotes around it, that's fine because now it's not a number.
+
+435
+00:39:10,500 --> 00:39:17,100
+Now it's the sequence of characters five. Okay. But it's not something we can do arithmetic on and treat as an actual number.
+
+436
+00:39:17,980 --> 00:39:21,500
+Okay. Is this okay? So suppose I did want to do that.
+
+437
+00:39:23,060 --> 00:39:27,660
+Well there's another type int for integer equals five.
+
+438
+00:39:28,540 --> 00:39:33,220
+That's fine. It's no problem. And I can oops int I got to give it a value.
+
+439
+00:39:34,860 --> 00:39:38,060
+Value. Okay. That's the name I've given it.
+
+440
+00:39:38,180 --> 00:39:45,580
+That's not a very good one. But anyway. And now I can do something like value equals value plus one okay.
+
+441
+00:39:45,820 --> 00:39:48,620
+I can change it by adding one to it. Okay. So I can do arithmetic.
+
+442
+00:39:49,690 --> 00:39:56,170
+And there's a whole load of arithmetic operators we can do, and there's a whole load of things that can simplify and shorten this.
+
+443
+00:39:56,690 --> 00:40:04,330
+I'm not getting on to those things today, but the basic idea is that you create variables and you say what type they are.
+
+444
+00:40:04,730 --> 00:40:07,050
+Okay. In this case the type string in a declaration.
+
+445
+00:40:08,010 --> 00:40:16,010
+And then you can basically assign values to them either by directly giving them a value or by giving them a value based upon some computation.
+
+446
+00:40:17,050 --> 00:40:23,610
+And that computation can include other variables as well which have data in them.
+
+447
+00:40:24,050 --> 00:40:27,170
+It could even include the one you're about to change. Now, this equals.
+
+448
+00:40:27,650 --> 00:40:33,810
+Here is a bit unhelpful for from a mathematical point of view, but you should read this rather than as equals.
+
+449
+00:40:34,210 --> 00:40:38,450
+I would read it as becomes so value becomes value plus one.
+
+450
+00:40:38,850 --> 00:40:44,130
+Is that what I would suggest. Okay. Rather than equals. All right.
+
+451
+00:40:46,410 --> 00:40:50,080
+So. How are we doing for time?
+
+452
+00:40:50,320 --> 00:40:54,640
+Okay, let's do something a little bit more complicated, okay? Because I want to show you some stuff we'll be doing tomorrow.
+
+453
+00:40:54,880 --> 00:41:07,440
+So I'm going to do a new program and I'm going to do this I'm going to do this, um, volume converter dot Java.
+
+454
+00:41:07,840 --> 00:41:15,600
+I'm not sure how far we get this okay. So we're going to do public class volume converter.
+
+455
+00:41:19,440 --> 00:41:23,080
+Static void. You can see how this is going to get a bit boring after a while.
+
+456
+00:41:23,320 --> 00:41:27,200
+Yeah. So you really want some software to do this bit for you right.
+
+457
+00:41:27,840 --> 00:41:33,440
+Okay. So after Friday think right now what I'm going to do at the top here is I'm actually going to write a comment okay.
+
+458
+00:41:33,600 --> 00:41:42,520
+Because remember one of the things about programmers is readability. And readability isn't necessarily entirely possible from the actual code itself.
+
+459
+00:41:43,240 --> 00:41:47,910
+Sometimes we need to stick in text for human readers, and there's a couple of ways we do that in Java,
+
+460
+00:41:48,550 --> 00:41:54,670
+and one way we do it is we basically start with a slash star and then with the star slash disc.
+
+461
+00:41:54,910 --> 00:41:58,030
+Basically, let's just put any text in. Uh, pretty much. Okay.
+
+462
+00:41:58,270 --> 00:42:03,910
+We'll get some specifics about that towards the end of the module and allows you to write some explanation.
+
+463
+00:42:04,870 --> 00:42:12,790
+Okay. So I'm going to say this is going to be a program to convert gallons to litres okay.
+
+464
+00:42:13,070 --> 00:42:18,790
+That's basically what this is going to be. Now lots of people will end up overdoing these comments.
+
+465
+00:42:19,310 --> 00:42:22,630
+And I've got some guidance about them and they are in the notes okay.
+
+466
+00:42:22,870 --> 00:42:26,630
+You shouldn't really be overdoing it, but we won't be getting into that today.
+
+467
+00:42:26,950 --> 00:42:35,630
+So what are we going to do? Well, ideally we want something that allows us to read in some data, but we'll do this thing one step at a time.
+
+468
+00:42:35,910 --> 00:42:44,230
+Okay. First of all we're going to say we're going to create a variable to represent the volume in gallons.
+
+469
+00:42:44,780 --> 00:42:50,020
+We want to convert. Okay. So I'm going to say let's create a variable called volume okay.
+
+470
+00:42:50,740 --> 00:42:57,020
+And I'm going to say volume in gallons. Now you might think well it's not really very helpful at this point.
+
+471
+00:42:57,260 --> 00:43:00,580
+Surely we want to be able to read this in. We want someone to be able to type it in. And yeah, we do.
+
+472
+00:43:00,940 --> 00:43:04,140
+And we're probably not quite going to get to that here.
+
+473
+00:43:04,420 --> 00:43:09,380
+But you will be doing how to do that on Friday. Okay. Now this is another way of writing comments.
+
+474
+00:43:09,980 --> 00:43:15,260
+This slash slash basically says anything from here to the end of the line is basically ignored.
+
+475
+00:43:15,700 --> 00:43:22,220
+It's just purely for the human reader. I'm going to suggest, though, that rather than write this, we would write this.
+
+476
+00:43:22,620 --> 00:43:30,300
+We should write it like this volume in gallons, because that way you don't need the comment to tell you what it means.
+
+477
+00:43:30,580 --> 00:43:36,300
+Because we've given this a meaningful name, someone can read it and they say, okay, yeah, right.
+
+478
+00:43:36,820 --> 00:43:44,610
+It's the volume in gallons rather than volume. Okay. Notice we started it with a lowercase letter And with the internal letters have been capitalised.
+
+479
+00:43:45,170 --> 00:43:52,010
+And again, that's a convention and a style when we create variables slightly different from the program, which starts with a capital.
+
+480
+00:43:52,570 --> 00:43:59,330
+Okay. And now I'm going to give it a, a value let's say five.
+
+481
+00:44:00,050 --> 00:44:07,770
+Okay. At this point I'm going to introduce a bit of a simplification because I've written these things in two separate steps.
+
+482
+00:44:08,130 --> 00:44:13,050
+But actually you can combine them. Okay. I can just write volume in gallons equals five.
+
+483
+00:44:13,730 --> 00:44:21,130
+Okay. We can combine the declaration with what initial value you set it to.
+
+484
+00:44:21,570 --> 00:44:23,210
+Okay. So we can skip one of the lines.
+
+485
+00:44:24,530 --> 00:44:29,810
+Be careful about this because now the problem is that every time sometimes then people will say okay well I want to add it.
+
+486
+00:44:29,930 --> 00:44:35,850
+I want to add one to it. And what you have to do to add one to it is you need to type in volume in.
+
+487
+00:44:36,490 --> 00:44:39,490
+Um, yeah. I told you I couldn't type uh equals.
+
+488
+00:44:43,720 --> 00:44:52,440
+Plus one semi-colon. Lots of people will put the INT on the front there, but actually you only do it the first time when you create the thing.
+
+489
+00:44:52,640 --> 00:44:57,680
+When you tell Java I want an integer, I want it to convert volumes in gallons. And by the way, I want it to start off with a value five.
+
+490
+00:44:58,280 --> 00:45:01,320
+Once you start messing with it afterwards, then you don't do that, okay?
+
+491
+00:45:01,680 --> 00:45:06,760
+And the reason I didn't immediately show you this is to basically make that clear that this is a common mistake to make.
+
+492
+00:45:07,800 --> 00:45:11,480
+Okay. So I can now write.
+
+493
+00:45:16,080 --> 00:45:40,060
+And I can write something like this. Um. Okay.
+
+494
+00:45:40,340 --> 00:45:44,300
+So I've done a number of things here. Okay.
+
+495
+00:45:45,260 --> 00:45:48,300
+First of all I've used this operator plus. Okay.
+
+496
+00:45:49,020 --> 00:45:53,340
+And you'll notice that I use this operator plus over here to add numbers together.
+
+497
+00:45:55,260 --> 00:45:59,380
+But you also use it for joining things together and treating them as strings.
+
+498
+00:45:59,900 --> 00:46:02,980
+So Java is happy with the idea. Okay.
+
+499
+00:46:03,420 --> 00:46:07,060
+What I need to do here is I need to take this sequence of characters here,
+
+500
+00:46:07,620 --> 00:46:13,380
+and I need to stick this on the front of it, and I need to stick the result of this calculation on the end of it.
+
+501
+00:46:13,660 --> 00:46:19,660
+So plus it's got two uses. You use it for addition and you use it for joining strings together okay.
+
+502
+00:46:20,060 --> 00:46:22,500
+And connecting them. Okay. So this is what's called overloading. Okay.
+
+503
+00:46:22,700 --> 00:46:26,860
+But you know essentially I'm only introducing this because this is going to be a common
+
+504
+00:46:27,140 --> 00:46:31,780
+thing you're going to be doing to start with joining strings creating strings from data.
+
+505
+00:46:32,180 --> 00:46:39,130
+Okay. So immediately we've done something a bit more complicated than before in that if we can manage to somehow read in this five from the user,
+
+506
+00:46:39,770 --> 00:46:45,570
+we're going to get it to print out so and so in litres is such and such.
+
+507
+00:46:46,090 --> 00:46:50,410
+Okay. Now another thing I've done here is I deliberately made this line long.
+
+508
+00:46:50,650 --> 00:46:53,810
+I think I've probably left the semicolon. No I haven't, I've made this line a bit long here.
+
+509
+00:46:53,970 --> 00:46:57,730
+And if I click on the end here it says this is 90 columns okay.
+
+510
+00:46:58,490 --> 00:47:01,570
+We don't like that okay. We don't like really long lines.
+
+511
+00:47:01,850 --> 00:47:06,250
+They're not very readable. They'll start to, to to to wrap. And we would prefer them to be shorter.
+
+512
+00:47:06,890 --> 00:47:08,210
+And you think well how do I do that then.
+
+513
+00:47:08,410 --> 00:47:13,490
+Because this is this as long as it is, but it isn't because I can just choose to break it at a place like that.
+
+514
+00:47:13,890 --> 00:47:17,570
+And I can do that. Okay. I can split it over multiple lines for readability.
+
+515
+00:47:18,370 --> 00:47:22,730
+So as long as I don't try and split it between the quote marks, which is the text string,
+
+516
+00:47:23,290 --> 00:47:28,810
+I can break the line by breaking, putting a line break in there and going on to the next line.
+
+517
+00:47:29,170 --> 00:47:32,050
+And then Java will treat that as one statement.
+
+518
+00:47:32,690 --> 00:47:37,120
+I and a lot of other people will talk about lines of Java, but really we should be talking about statements,
+
+519
+00:47:38,040 --> 00:47:40,920
+because sometimes when they get longer, you need to break them for readability.
+
+520
+00:47:41,760 --> 00:47:45,680
+And one of the things you'll find is the style checker will actually pick this up for you.
+
+521
+00:47:45,960 --> 00:47:49,640
+Now I'm just going to make sure this actually works. And then we're going to stop because we're out of time.
+
+522
+00:47:50,240 --> 00:47:53,240
+So this is Java. What was it. Volume converter.
+
+523
+00:47:54,960 --> 00:48:03,400
+OOP Java C. Okay.
+
+524
+00:48:11,480 --> 00:48:15,800
+Okay. Now this 9999999 thing isn't great either.
+
+525
+00:48:16,440 --> 00:48:20,400
+Again we can do something about that. But we're not going to be doing it that now because we've run out of time.
+
+526
+00:48:20,640 --> 00:48:26,520
+But it is in the notes. Okay. So this is the basics. And we've got pretty much everything you're going to do tomorrow except for that.
+
+527
+00:48:26,680 --> 00:48:31,320
+You're also going to get to read stuff in here. Okay. So I shall see you in the labs tomorrow.
+
+528
+00:48:32,160 --> 00:48:32,160
+Okay.
+

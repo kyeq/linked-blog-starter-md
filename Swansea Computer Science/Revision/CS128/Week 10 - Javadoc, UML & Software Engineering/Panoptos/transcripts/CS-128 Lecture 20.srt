@@ -1,0 +1,2085 @@
+1
+00:00:03,960 --> 00:00:10,160
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So I don't expect to be, um, necessarily take the whole session.
+
+2
+00:00:10,440 --> 00:00:15,640
+I'm expecting there to be the odd course, but question. So this is the last technical part of the actual program.
+
+3
+00:00:16,480 --> 00:00:18,320
+So I'm going to talk a bit about software engineering.
+
+4
+00:00:19,600 --> 00:00:24,640
+Uh, as we understand software engineering now I've put the subtitle easy to understand, hard to do.
+
+5
+00:00:25,040 --> 00:00:28,560
+It is one of those things which is actually when you actually look at this,
+
+6
+00:00:28,720 --> 00:00:31,720
+you just think, oh, this is all really obvious and straightforward and it is okay.
+
+7
+00:00:32,240 --> 00:00:37,640
+It's not like, I don't know, Fourier transforms or something like that where it's just like brain hurting,
+
+8
+00:00:38,200 --> 00:00:43,320
+hard to get your head around what it actually is and how to do it. But once you do, you are right, I got it.
+
+9
+00:00:43,640 --> 00:00:51,480
+This is not like that. This is. Yeah, this is all sort of obvious, but you still can't actually successfully do it until you've had practice.
+
+10
+00:00:51,960 --> 00:00:59,680
+Now to extend that's a bit like programming but kind of more so it's you know, you can spend you know, I don't know, um,
+
+11
+00:01:00,320 --> 00:01:08,640
+an evening reading up the rules of some game or other, but until you've practised it and learned it and got the experience, you still can't do it.
+
+12
+00:01:08,760 --> 00:01:13,680
+Well, it's like that. Okay, so there's some history. Okay.
+
+13
+00:01:14,240 --> 00:01:17,120
+And first of all, there's some context.
+
+14
+00:01:18,120 --> 00:01:30,560
+So these are essentially all examples of the many instances of software project fiascos that we've had over the past 70 odd, not 70, 60, 50 odd years.
+
+15
+00:01:30,840 --> 00:01:34,960
+Okay. So many, many times software projects go badly wrong.
+
+16
+00:01:35,280 --> 00:01:37,680
+I'm not talking about just well, there was an odd bug in this.
+
+17
+00:01:37,840 --> 00:01:41,320
+I'm talking about the fact that it was like essentially in some way or another, catastrophic.
+
+18
+00:01:42,640 --> 00:01:48,440
+So to run through these and these are just a few I picked because you could get reasonably nice pictures that represented them.
+
+19
+00:01:48,640 --> 00:01:51,360
+Okay. There's many, many others. It's just that they're not very visual.
+
+20
+00:01:52,400 --> 00:01:59,400
+So the spacecraft is, uh, the Mars climate, uh, An observer or orbiter, I can't remember.
+
+21
+00:02:00,400 --> 00:02:05,880
+Lost because someone didn't understand the difference between imperial and metric measurement systems.
+
+22
+00:02:06,560 --> 00:02:10,560
+Okay. Blew up, right? Because of that. Halfway to Mars.
+
+23
+00:02:11,880 --> 00:02:20,560
+The map in the middle is the an early attempt to unify and build a patient record system for the NHS in the UK.
+
+24
+00:02:20,920 --> 00:02:26,480
+This is the first of several of these. This is that not even the the the last one to go badly.
+
+25
+00:02:27,120 --> 00:02:33,960
+Expensively wrong. Okay. So vast amounts of money spent, vast amounts of time spent, nothing actually delivered.
+
+26
+00:02:35,200 --> 00:02:39,640
+The black and white picture is a radiotherapy machine called therapy 25.
+
+27
+00:02:41,040 --> 00:02:46,280
+Uh, it basically irradiated people and killed them because you could push a button saying, ignore all the errors.
+
+28
+00:02:46,880 --> 00:02:50,400
+Okay. The ambulance. Well, this is another example.
+
+29
+00:02:50,840 --> 00:03:00,920
+In 1992, uh, the London Ambulance Service went live with a system that was meant to unify ambulance dispatch all over London.
+
+30
+00:03:02,160 --> 00:03:07,120
+Ambulances took like three days to turn up. People were dead by the time the ambulance got there, you know.
+
+31
+00:03:07,560 --> 00:03:09,160
+And the night? The one that says night.
+
+32
+00:03:09,560 --> 00:03:17,860
+This was a financial example where software issues basically cost this company a half $1 billion in 45 minutes,
+
+33
+00:03:18,480 --> 00:03:21,840
+because it just essentially did lots of really bad automated trades.
+
+34
+00:03:22,160 --> 00:03:26,480
+There's many, many, many examples. This okay. And it's almost I mean, you've all heard this, right?
+
+35
+00:03:26,760 --> 00:03:33,720
+You know, the software problems and no one has come to this thinking, oh yeah, software is really easy and reliable and works perfectly every time.
+
+36
+00:03:33,920 --> 00:03:38,840
+Right. Anyone to think that. No. Okay. So let's go back and have a look at some past okay.
+
+37
+00:03:39,160 --> 00:03:42,800
+So the start of this subject really I mean you can push the start back a long,
+
+38
+00:03:43,000 --> 00:03:46,480
+long time when people start messing around with like automatically computing things.
+
+39
+00:03:46,960 --> 00:03:52,240
+But the kind of real start from our perspective is in the late 1940s when people
+
+40
+00:03:52,560 --> 00:03:57,070
+first built machines which could actually be programmed as we understand them now.
+
+41
+00:03:58,110 --> 00:04:01,430
+This isn't a picture I've shown you before. This is a picture of something called EDSAC.
+
+42
+00:04:01,990 --> 00:04:05,910
+Okay. Which is one of the possible candidates for the first actual computer.
+
+43
+00:04:06,670 --> 00:04:10,710
+There are, of course, other competing candidates, since nothing is so simple, but this is one of them.
+
+44
+00:04:11,030 --> 00:04:16,150
+But you could program this entirely in software. You didn't have to pull wires out or plug bits in or anything like that.
+
+45
+00:04:16,590 --> 00:04:20,310
+And the guy standing there, the one in the sort of white jacket, is the one with the picture.
+
+46
+00:04:20,950 --> 00:04:26,750
+He's the guy who essentially responsible for this, who's a guy called Maurice Wilkes who used to hang around,
+
+47
+00:04:27,190 --> 00:04:30,590
+and the Cambridge Computer Science Department until he was like in his late 90s.
+
+48
+00:04:31,230 --> 00:04:34,830
+But nonetheless, this was basically how this machine worked.
+
+49
+00:04:35,270 --> 00:04:42,150
+Could programmed. You can download a simulator of it now, and you can run programs that were written at the time then,
+
+50
+00:04:42,350 --> 00:04:47,070
+including arguably the first ever computer game, which was, uh, Noughts and crosses.
+
+51
+00:04:47,590 --> 00:04:50,910
+And people still write programs for it. Now. Of course they do.
+
+52
+00:04:51,150 --> 00:04:56,070
+For a laugh, you know, why wouldn't you? Well, I wouldn't. But anyway, anyway, that's an example of what you had to write.
+
+53
+00:04:56,350 --> 00:05:00,630
+Okay, so if you think Java's bad. Think about that, okay?
+
+54
+00:05:00,950 --> 00:05:07,790
+It's just utter gibberish. Okay, so this was the start. It's all about the hardware. Because the question is, can we actually make these things okay.
+
+55
+00:05:08,030 --> 00:05:10,630
+Because no one knew. You know, now we take it for granted. But, but.
+
+56
+00:05:11,550 --> 00:05:16,710
+But at this point, no one was even sure it was possible to do this until they did it.
+
+57
+00:05:17,670 --> 00:05:26,670
+Okay, the next step is write. Well. This gibberish is a bit hard to take if you actually want to do anything other than mess about with it and,
+
+58
+00:05:27,270 --> 00:05:32,950
+you know, do some relatively simple things to show that you could do things or do some mathematical things.
+
+59
+00:05:33,310 --> 00:05:38,870
+That took a lot of computing time, but weren't actually quite that hard to express.
+
+60
+00:05:40,510 --> 00:05:47,830
+As we move on to more complicated stuff, then it's, well, how can we make it possible to program these things in a more meaningful way?
+
+61
+00:05:48,070 --> 00:05:51,510
+So into the 1950s, we get programming languages.
+
+62
+00:05:52,070 --> 00:05:59,030
+That was the next big thing. And again, now we think they're kind of obvious, but at the time it was, well, can we even actually do this?
+
+63
+00:05:59,310 --> 00:06:02,230
+Is it possible? And there's a couple of examples there.
+
+64
+00:06:02,790 --> 00:06:10,510
+The one are on this side, the one that's largely in German because it's the only example of the original Fortran programming language I can find.
+
+65
+00:06:11,070 --> 00:06:17,750
+Okay, because it went through many later versions and got better. The actual programs, only the little bit of the bottom there, and again,
+
+66
+00:06:18,230 --> 00:06:22,950
+pretty much gibberish, but slightly less gibberish than perhaps the previous one.
+
+67
+00:06:23,510 --> 00:06:27,150
+And the guy there is a guy called John Backus who was the lead developer.
+
+68
+00:06:28,070 --> 00:06:31,150
+The other one is an example of another early language called COBOL.
+
+69
+00:06:31,750 --> 00:06:35,990
+This one was more sciency engineering. The other one was more business, you know, processing.
+
+70
+00:06:36,910 --> 00:06:43,110
+And the people at the top are the one in the middle is someone called Jean Sammet, who is one of the leading developers of that.
+
+71
+00:06:43,510 --> 00:06:48,150
+And everyone thinks it was the woman in the military uniform who's Grace Hopper.
+
+72
+00:06:48,430 --> 00:06:51,790
+But actually she developed a predecessor language on which this was based.
+
+73
+00:06:52,150 --> 00:06:58,670
+Okay, so this was the big thing. Can we actually program these things in a way that doesn't involve us writing total,
+
+74
+00:06:59,230 --> 00:07:02,670
+meaningless gibberish, which is not much above lists of ones and zeros?
+
+75
+00:07:03,390 --> 00:07:09,750
+Okay, so yes, things are going well, then things start to go horribly, horribly wrong.
+
+76
+00:07:10,110 --> 00:07:14,950
+Okay, so into the 1960s, people start building bigger and more powerful computers.
+
+77
+00:07:15,430 --> 00:07:21,710
+Now, from your point of view, the fact that they are massively big and this is like a fraction of this actual machine,
+
+78
+00:07:22,470 --> 00:07:25,430
+they they are the size of rooms and they are ludicrously,
+
+79
+00:07:26,430 --> 00:07:33,470
+you know, feeble in comparison with things that you carry on or carry around with you all the time is sort of beside the point.
+
+80
+00:07:33,830 --> 00:07:39,710
+At the time they were exceptionally powerful compared with what when before and exceptionally sophisticated.
+
+81
+00:07:41,590 --> 00:07:44,550
+And it turns out that things started to go horribly wrong at this point.
+
+82
+00:07:46,870 --> 00:07:53,950
+So basically, in the late 1960s, everyone kind of thought, ooh, this is a complete and utter weapons grade disaster.
+
+83
+00:07:54,590 --> 00:07:59,910
+We cannot make this stuff work in a reliable way in a cost effective way.
+
+84
+00:08:00,270 --> 00:08:03,750
+Okay. So the picture of the book is, is that it?
+
+85
+00:08:04,190 --> 00:08:07,670
+This is a book written by the guy in the middle. This is a book called The Mythical Man Month.
+
+86
+00:08:08,030 --> 00:08:11,470
+Okay. It's almost certainly in the library. It's a very quick and easy read.
+
+87
+00:08:11,750 --> 00:08:18,030
+It's not technical at all. We probably wouldn't. It probably uses terminology we wouldn't use these days like man months.
+
+88
+00:08:18,550 --> 00:08:26,670
+So it's written by this guy called Fred Brooks, and it describes the process of trying to write the operating system for this.
+
+89
+00:08:27,030 --> 00:08:35,550
+This is an IBM 360. IBM was by far and away the biggest computer company in the world, several times bigger than its rivals at the time.
+
+90
+00:08:35,950 --> 00:08:41,790
+And this machine actually is the ancestor of the machines that most of you have.
+
+91
+00:08:42,470 --> 00:08:50,430
+If you've got one sitting in front of you are using. So the architecture of this essentially is traceable back from our current machines.
+
+92
+00:08:51,270 --> 00:08:55,950
+The current Intel based machines all go back to this.
+
+93
+00:08:56,230 --> 00:08:58,190
+Ultimately, you can see it in the system architecture.
+
+94
+00:08:59,670 --> 00:09:07,590
+Those people with ARM based machines, with ARM based Macs or ARM based windows or phones, then that's kind of a bit of an alternative generation.
+
+95
+00:09:08,230 --> 00:09:13,790
+And there's a certain amount of tension between the two kinds of philosophies of approach, but that's beside the point.
+
+96
+00:09:14,230 --> 00:09:20,430
+Anyway, they tried to write an operating system for this, okay? And it just went massively, massively wrong.
+
+97
+00:09:20,790 --> 00:09:24,470
+They were essentially delivering nothing. Things were going much, much slower than they expected.
+
+98
+00:09:25,270 --> 00:09:30,670
+And the reason it's called the Mythical Man month is that, oh, this is taking longer than we expected to do.
+
+99
+00:09:31,110 --> 00:09:38,190
+We'll put more people on it. We'll give it the job to more people, because if we give it to more people, they'll be able to do more work.
+
+100
+00:09:38,710 --> 00:09:40,470
+But actually they did less work.
+
+101
+00:09:40,910 --> 00:09:46,990
+They got less done because they spent all their time failing to work together properly and understand what they were doing.
+
+102
+00:09:47,590 --> 00:09:48,990
+Hence the mythical man. Months.
+
+103
+00:09:49,310 --> 00:09:59,030
+The reason for the title is that the idea that you can simply divide a job into a certain amount of time for a certain number of people,
+
+104
+00:09:59,670 --> 00:10:03,830
+and if you want it to take half the amount of time, you just give them twice as many people.
+
+105
+00:10:04,590 --> 00:10:07,070
+That's where the mythical comes from, because it turns out it's not true.
+
+106
+00:10:07,630 --> 00:10:11,830
+And the picture at the front is also quite famous because this is essentially the guy's philosophy.
+
+107
+00:10:12,830 --> 00:10:19,150
+These are the lumbering giants, you know, prehistoric animals walking into something called the La Brea Tar Pits, which are basically,
+
+108
+00:10:19,870 --> 00:10:27,710
+you know, open pits of really thick oil, essentially oil and tar that are bizarrely, these days right in the middle of Los Angeles.
+
+109
+00:10:28,190 --> 00:10:34,830
+And you can go there, there's a park. Okay. So it's essentially these big monstrous projects like getting bogged down and failing.
+
+110
+00:10:36,510 --> 00:10:38,870
+Well, he wasn't the only one. There was a big meeting.
+
+111
+00:10:39,390 --> 00:10:44,540
+The other thing that that's actually the front cover of the report of a project which was held in Germany.
+
+112
+00:10:44,940 --> 00:10:50,220
+And this is where the term software engineering was coined, because it's like, okay, we have to do something about this.
+
+113
+00:10:50,580 --> 00:10:56,780
+And it isn't just a case of the software's all about the programming, because it's not all about the programming.
+
+114
+00:10:57,340 --> 00:11:04,260
+That's only a small part of it. Now, things were going on with the programming, too.
+
+115
+00:11:04,620 --> 00:11:07,700
+Okay. Because to start with, when you when people invented these programming languages,
+
+116
+00:11:08,140 --> 00:11:12,940
+they didn't understand the kind of things that were going to be problems for them.
+
+117
+00:11:13,260 --> 00:11:17,860
+We taught these days about something called technical debt, which is, okay, I've done it in this way,
+
+118
+00:11:18,340 --> 00:11:22,820
+but what I haven't done is I haven't considered what will happen in the future when I need to change it,
+
+119
+00:11:23,140 --> 00:11:26,460
+and how difficult and expensive I might have made that for me.
+
+120
+00:11:26,700 --> 00:11:31,100
+They didn't understand that as a thing. They just wrote stuff that worked and they didn't really care how.
+
+121
+00:11:31,740 --> 00:11:35,140
+So we had code, for example, that modified itself. Okay.
+
+122
+00:11:35,460 --> 00:11:40,340
+It wrote to itself as it was running to change how it behaved, which is, ooh, isn't this clever?
+
+123
+00:11:40,900 --> 00:11:45,380
+But it's really hard to understand, okay. And really hard to change. And it's a real, real problem later on.
+
+124
+00:11:45,940 --> 00:11:52,740
+So the main development okay. And some of you will remember I walked around the lab, you know, not quite shouting but yelling at people,
+
+125
+00:11:53,300 --> 00:11:59,060
+not yelling, but certainly slightly annoyed that people were writing things like, well, true, if da da da break.
+
+126
+00:12:00,260 --> 00:12:07,460
+This again goes back to this time when people started to realise that we're saving up problems for ourselves in future software quality,
+
+127
+00:12:08,220 --> 00:12:14,740
+maintenance and reliability. By not structuring carefully how we write our programs in the first place.
+
+128
+00:12:15,180 --> 00:12:19,980
+There is a reason why we have these loops which say right, while this is true,
+
+129
+00:12:20,420 --> 00:12:26,860
+do this and we don't randomly exit from the middle or jump about, uh, to to other places.
+
+130
+00:12:27,380 --> 00:12:30,180
+And this is I don't expect you to read this, but it's again,
+
+131
+00:12:30,420 --> 00:12:35,060
+a relatively easy thing to read is something called that these days we call it go to Considered Harmful,
+
+132
+00:12:35,860 --> 00:12:44,020
+which was actually a letter written to something called the Communications of the ACM and the ACM is the Association for Computing Machinery.
+
+133
+00:12:44,460 --> 00:12:50,580
+It's the American professional body. It's like the BCS in this country. And that guy is the guy who wrote it is a Dutch guy called Edgar Dijkstra.
+
+134
+00:12:51,860 --> 00:12:55,940
+Um, not a nice guy, actually, but nonetheless, you know, significant figure in the field.
+
+135
+00:12:56,220 --> 00:13:04,340
+So lots of things were happening here. But ultimately, hey, and actually, in terms of programming, good practice, there have been many,
+
+136
+00:13:04,580 --> 00:13:08,580
+many developments over the years and lots of the things you're doing like,
+
+137
+00:13:08,900 --> 00:13:16,460
+you know, object orientation, the structured programming, and try to get people to do when you, you write your sort of your, um, code.
+
+138
+00:13:17,500 --> 00:13:24,140
+Uh, the fact that we have more experience, our languages have improved, they have more capabilities, they have more abstraction.
+
+139
+00:13:25,300 --> 00:13:31,380
+So those for each type loops, you know, the one that where you instead of writing for I equals one to blah, blah, blah, go through the array.
+
+140
+00:13:31,940 --> 00:13:35,900
+The one where you, you have the more simplified syntax, the more abstract syntax,
+
+141
+00:13:36,780 --> 00:13:45,540
+all of those things and our better understanding of languages allow us to build software quicker, more robustly and more reliably.
+
+142
+00:13:46,300 --> 00:13:54,780
+But there is still reliable lying behind this this underlying issue of how do we actually manage this?
+
+143
+00:13:55,020 --> 00:14:02,780
+That's what it comes down to. It's not the programming. It's basically how you do the whole project thing, okay,
+
+144
+00:14:02,980 --> 00:14:07,500
+because it's easy to think that software is just programming, but hopefully I've made it a bit clear.
+
+145
+00:14:08,020 --> 00:14:14,980
+The that software is also a lot about testing. And if you were, you know, in the lecture last week, or if you look at the example you could download,
+
+146
+00:14:15,700 --> 00:14:18,980
+I upload yesterday, you will see that there's more test code than real code, you know.
+
+147
+00:14:19,340 --> 00:14:24,900
+So the actual real program you deliver is actually a small amount of even the
+
+148
+00:14:25,060 --> 00:14:27,900
+programming work because there's a lot of other stuff going on behind it.
+
+149
+00:14:28,140 --> 00:14:35,420
+But there's also this other prop issue of actually managing the almost always teams that build this,
+
+150
+00:14:35,820 --> 00:14:43,340
+teams that build this software over a period of weeks to months to years, depending upon what they're doing.
+
+151
+00:14:46,380 --> 00:14:50,820
+And a big part of this is actually knowing what you were supposed to be doing in the first place,
+
+152
+00:14:51,220 --> 00:14:55,180
+which might seem obvious, but I'll show some slides in a minute,
+
+153
+00:14:55,380 --> 00:15:00,900
+which hopefully will make it a bit clear that it's not so obvious that you should know you knew what you were doing in the first place.
+
+154
+00:15:01,860 --> 00:15:06,860
+The fact that software is, I would say, the most complex thing that humans make potentially.
+
+155
+00:15:07,540 --> 00:15:10,340
+Now people from another area of science and engineer will probably dispute that.
+
+156
+00:15:10,460 --> 00:15:13,580
+But nonetheless, in terms of the number of possible combinations of things you can do,
+
+157
+00:15:13,940 --> 00:15:18,060
+they are by far it's by far and away the most complex things that are on the planet.
+
+158
+00:15:19,220 --> 00:15:23,900
+And also, there are big communication barriers between the people who are involved here.
+
+159
+00:15:24,340 --> 00:15:28,660
+And it doesn't help that everyone thinks like software is easy to change, right?
+
+160
+00:15:29,060 --> 00:15:33,860
+You know, it's just like you just can rewrite it. It's not it's not like a building where it's kind of there.
+
+161
+00:15:34,220 --> 00:15:39,580
+Okay, I'll get back to that in a minute. Okay, so this is a very, very famous cartoon.
+
+162
+00:15:40,620 --> 00:15:44,100
+It's in the notes and it's it's old, you see, 1973.
+
+163
+00:15:45,300 --> 00:15:48,060
+And at the time people came out and said, yeah, that's about right, you know.
+
+164
+00:15:48,620 --> 00:15:53,940
+And essentially the kind of underlying message taken from this is that, you know,
+
+165
+00:15:54,220 --> 00:15:58,060
+software development, people who do software developer use this, they can't do anything. They just do it all wrong.
+
+166
+00:15:58,340 --> 00:16:01,380
+It doesn't work. But actually it's not as simple as that.
+
+167
+00:16:01,700 --> 00:16:07,340
+So just to run through what this means, essentially various people have essentially attempted to build something,
+
+168
+00:16:07,900 --> 00:16:11,460
+then they've attempted to fix it and get it to work and do what it's supposed to do.
+
+169
+00:16:11,540 --> 00:16:14,780
+And eventually you've come up with something that kind of sort of does what it's supposed to do,
+
+170
+00:16:15,140 --> 00:16:19,820
+but in a really bad way, when in fact, all the person wanted originally was something really simple.
+
+171
+00:16:20,380 --> 00:16:29,220
+Okay, the thing about this is, though, a the person who wanted the tire swing would not have been able to actually tell the software development
+
+172
+00:16:29,820 --> 00:16:34,420
+team that they wanted a tire swing because they didn't really know they wanted a tire swing.
+
+173
+00:16:34,860 --> 00:16:41,220
+And also they didn't have the mutual, uh, language to be able to explain what they wanted.
+
+174
+00:16:41,620 --> 00:16:49,460
+So there's a big communication problem here when it comes to, uh, the people who want software being able to explain what they want,
+
+175
+00:16:50,220 --> 00:16:54,660
+partly because they have trouble explaining it to people who are going to develop it,
+
+176
+00:16:55,060 --> 00:16:58,860
+and partly because they don't really know what they want in the first place, either.
+
+177
+00:16:59,420 --> 00:17:06,060
+That is quite a serious thing. Now, this isn't true of other kinds of engineering as much, okay.
+
+178
+00:17:06,540 --> 00:17:10,460
+So if you're going to build a bridge, fundamentally the questions are, okay,
+
+179
+00:17:11,140 --> 00:17:15,180
+where's the bridge going to start and where is the bridge going to end okay. And what's it going to go over.
+
+180
+00:17:16,100 --> 00:17:21,020
+Is it going to be like road rail or both? How much traffic is it going to have to deal with?
+
+181
+00:17:21,380 --> 00:17:25,140
+Of what kind? What's the weather going to be like? Is it in an earthquake zone?
+
+182
+00:17:25,460 --> 00:17:29,260
+Those are things that you kind of like. So kind of like, um, have to answer.
+
+183
+00:17:29,780 --> 00:17:34,490
+And it's relatively easy for the people who want it and will be paying for it,
+
+184
+00:17:34,850 --> 00:17:39,850
+and the people who are building it to communicate and describe to each other what they can and can't do.
+
+185
+00:17:40,290 --> 00:17:47,850
+So that's the first thing. The second thing is that everyone kind of understands that once you've half built the bridge,
+
+186
+00:17:48,650 --> 00:17:51,730
+if you suddenly massively changed your mind about what you want,
+
+187
+00:17:52,290 --> 00:17:57,570
+it's going to be really expensive to do something about that, and it's going to take a really long time, okay.
+
+188
+00:17:57,810 --> 00:18:01,090
+And people don't often understand that about software, you know.
+
+189
+00:18:01,250 --> 00:18:05,610
+So one of the characteristics of software projects is that halfway through them,
+
+190
+00:18:06,050 --> 00:18:08,930
+someone will come along and say, no, actually, we want something quite a bit different now.
+
+191
+00:18:09,330 --> 00:18:15,250
+And they do struggle to understand that this is going to be difficult to do given the amount of work and efforts committed.
+
+192
+00:18:15,850 --> 00:18:21,770
+Okay. To be fair to them, it's not usually that they're coming along and changing their mind just because they're changing their mind.
+
+193
+00:18:22,330 --> 00:18:26,090
+Usually they're changing their mind because they've seen what's come out of the first part of the
+
+194
+00:18:26,170 --> 00:18:31,930
+project and realise that what they actually wanted isn't quite what they said they wanted because.
+
+195
+00:18:32,290 --> 00:18:35,610
+Because, you know, they've had some insight. Oh, this does it like this.
+
+196
+00:18:35,970 --> 00:18:42,130
+Oh, right. Well, okay. Yeah. So there are all sorts of issues here that make this hard.
+
+197
+00:18:43,730 --> 00:18:47,130
+So how do we solve it? Well, the first thing people came up with was this.
+
+198
+00:18:47,930 --> 00:18:51,290
+Okay. And I've written or how not to do it here because this project,
+
+199
+00:18:52,170 --> 00:19:01,610
+this this approach to doing software projects famously was held up quite early on as not how to do projects, but how not to do projects.
+
+200
+00:19:02,170 --> 00:19:06,450
+But nonetheless, it's been essentially adopted and has been widely used.
+
+201
+00:19:06,810 --> 00:19:11,610
+Okay. Now there are some instances where this makes sense, but not really very many.
+
+202
+00:19:11,970 --> 00:19:15,730
+And I'm going to say this multiple times. It's absolutely not in your third year project.
+
+203
+00:19:16,090 --> 00:19:20,610
+You know, people come along and they say, well, I'm going to use the waterfall project waterfall model for my third year project.
+
+204
+00:19:21,250 --> 00:19:24,570
+Not if you want it to work. You're not okay. So please bear that in mind.
+
+205
+00:19:24,850 --> 00:19:27,450
+Okay, so the idea here is, and it seems obvious,
+
+206
+00:19:27,970 --> 00:19:34,290
+is that you go through a series of stages and once you're happy that that stage is done, you move on to the next stage.
+
+207
+00:19:34,570 --> 00:19:35,650
+It does seem really logical.
+
+208
+00:19:36,450 --> 00:19:44,330
+So you start off with this requirement stage, which is essentially you work out what actual problem do we want to solve here?
+
+209
+00:19:44,850 --> 00:19:48,090
+Not what piece of software we want, but what what are we?
+
+210
+00:19:48,210 --> 00:19:52,810
+What are we trying to achieve? I've got an example in the notes that says I want to get from place A to place B.
+
+211
+00:19:53,290 --> 00:20:00,210
+That's a requirement. Okay. Now one way of actually dealing with that is to have a car.
+
+212
+00:20:00,610 --> 00:20:09,210
+Okay. So then it's like, well, I can solve the requirement of getting from place to place B by having a car, but it's not the only way of doing it.
+
+213
+00:20:09,490 --> 00:20:14,930
+Now I take slight issue with this diagram and that there's something missing from the between the requirements analysis and design.
+
+214
+00:20:15,450 --> 00:20:20,650
+There's often another phase called specification where you say, all right, this is what you actually want to be able to do.
+
+215
+00:20:21,410 --> 00:20:26,650
+This is the specification of the thing we propose to provide you to do that okay.
+
+216
+00:20:27,610 --> 00:20:34,050
+so those are different and they're often confused. The problem you want to solve and the way you're going to solve it okay.
+
+217
+00:20:34,410 --> 00:20:38,210
+Are the two things there. Then you'd move on to well okay.
+
+218
+00:20:38,810 --> 00:20:43,650
+Now I'm going to solve it in this particular way. I need to provide a piece of software to do this.
+
+219
+00:20:44,210 --> 00:20:49,490
+Here's my design for this piece of software. Then I'm going to go away and I'm going to implement this piece of software.
+
+220
+00:20:50,130 --> 00:20:57,130
+And then I'm going to check that it works. Again I've got a slight issue with the term verification because in this department of many departments,
+
+221
+00:20:57,570 --> 00:21:03,970
+verification means, uh, mathematically proving, uh, we were probably more accurate to say validation.
+
+222
+00:21:04,930 --> 00:21:07,250
+And then you go on to the stage of like fixing it afterwards.
+
+223
+00:21:08,690 --> 00:21:15,850
+The problem with this model in practice is that it when you get to the end of one phase and you move on to the next phase and,
+
+224
+00:21:16,450 --> 00:21:24,930
+and it assuming you actually start talking to the people who wanted this in the first place, often they'll go, oh no, no, not quite like that.
+
+225
+00:21:25,250 --> 00:21:29,770
+Okay, So the idea that you can go from one stage to the next stage to the next stage,
+
+226
+00:21:30,050 --> 00:21:33,810
+to the next stage, and this nice pattern and end up with what you wanted at the end.
+
+227
+00:21:34,370 --> 00:21:41,690
+Turns out many cases not to be true, because what people wanted in the first place fundamentally wasn't really clear,
+
+228
+00:21:42,530 --> 00:21:48,250
+or at least even if they were very clear about what they wanted. It turns out that they were wrong about what they wanted.
+
+229
+00:21:49,890 --> 00:21:59,250
+Another issue with this is that it does tend to lead to, um, something where you get exactly what you said you wanted at the start.
+
+230
+00:21:59,770 --> 00:22:02,450
+Okay. Now, that might seem to be like an obvious thing. And if you go back to the bridge.
+
+231
+00:22:03,330 --> 00:22:05,730
+Yeah, you do exactly want the bridge you wanted at the start.
+
+232
+00:22:06,250 --> 00:22:12,570
+But as I said, in this particular case, if you don't actually know for sure what you wanted in the first place,
+
+233
+00:22:13,450 --> 00:22:15,250
+or you were wrong about what you needed,
+
+234
+00:22:15,890 --> 00:22:21,330
+someone coming along and delivering something at the end, you think, oh, right, yeah, that is what I asked for.
+
+235
+00:22:21,490 --> 00:22:22,810
+But actually that's not what I need. Okay.
+
+236
+00:22:25,730 --> 00:22:32,330
+Another problem is that another reason you shouldn't use this for your third year project is the idea that you're getting some fixed.
+
+237
+00:22:32,890 --> 00:22:41,010
+Particular specific thing at the end is great, but in practice it's very difficult to be clear about how long it's going to take you to do that.
+
+238
+00:22:41,530 --> 00:22:45,050
+And the one thing you'll find about your third year project is that you've got
+
+239
+00:22:45,490 --> 00:22:49,290
+lots and lots of flexibility as to what you actually do and deliver at the end,
+
+240
+00:22:49,690 --> 00:22:52,850
+but you have an absolutely fixed deadline. It's got to be in by then.
+
+241
+00:22:53,130 --> 00:22:56,770
+Okay. So please bear that in mind. Okay. So this problems with this okay.
+
+242
+00:22:57,370 --> 00:23:03,730
+But nonetheless it was widely used for quite a long time because it was all people had.
+
+243
+00:23:04,010 --> 00:23:07,970
+It's all they came up with for a while. Okay.
+
+244
+00:23:08,370 --> 00:23:11,730
+And I think I've just said all that. Yeah okay. All right.
+
+245
+00:23:11,890 --> 00:23:16,690
+So here's the next one. This is a slight variation on this.
+
+246
+00:23:16,850 --> 00:23:21,610
+And this tries to attempt to solve the problem of not knowing what you want in the first place.
+
+247
+00:23:21,930 --> 00:23:23,490
+This is really what this is about. Okay.
+
+248
+00:23:24,050 --> 00:23:33,570
+So it's the idea is that you revisit the earlier phases, but rather than going and committing and building everything from scratch and finishing it,
+
+249
+00:23:33,730 --> 00:23:37,610
+start with and then going back and revisiting it, which would obviously be expensive and difficult.
+
+250
+00:23:38,370 --> 00:23:47,130
+You go through this process known as prototyping, which means you knock up simple, basic prototypes of the actual software you're planning to deliver.
+
+251
+00:23:47,610 --> 00:23:50,410
+And then and this is the kind of genius but obvious step.
+
+252
+00:23:50,850 --> 00:23:54,930
+You talk to the people who wanted it in the first place, say, look, we're thinking of something that does this, okay?
+
+253
+00:23:55,250 --> 00:24:00,970
+And that way you can show them what it does. So rather than having some document that describes what the software is going to do,
+
+254
+00:24:01,330 --> 00:24:05,330
+you've got a prototype of the software that they can use and you can demo to them.
+
+255
+00:24:05,690 --> 00:24:16,010
+And it goes around in these circles of essentially revisiting earlier phases of the of the process where you fundamentally go back to.
+
+256
+00:24:16,410 --> 00:24:18,290
+Right, okay. We've shown them this prototype.
+
+257
+00:24:18,890 --> 00:24:25,440
+They said this, this is how we move on to the next prototype, and eventually you establish all the ideas you establish.
+
+258
+00:24:26,240 --> 00:24:30,080
+Okay. This is really what they actually want. This is what we're going to go away and build.
+
+259
+00:24:30,440 --> 00:24:34,560
+Now this has got various other things in it here like risk analysis and other stuff like that.
+
+260
+00:24:34,880 --> 00:24:36,920
+And it does talk a little bit about that in the notes.
+
+261
+00:24:37,160 --> 00:24:43,400
+But fundamentally that is the key difference between the two is that you're not just producing the thing they said they wanted in the first place.
+
+262
+00:24:43,920 --> 00:24:47,120
+You're actually having a okay, are you sure this is what we've said so far?
+
+263
+00:24:47,520 --> 00:24:52,160
+Have you got any uh, do you have anything where you changed your mind about this at the moment?
+
+264
+00:24:52,680 --> 00:24:59,360
+Okay. So that's better for many kinds of projects, okay.
+
+265
+00:24:59,800 --> 00:25:03,920
+And that's fundamentally what it does. It adds a, you know, is this what you want phases to the beginning of this.
+
+266
+00:25:09,600 --> 00:25:13,240
+The thing about it is though, that the things that get produced as you go along, they are only prototypes.
+
+267
+00:25:14,120 --> 00:25:19,560
+They aren't something you can actually use because they often are just mocked up part of it.
+
+268
+00:25:19,680 --> 00:25:23,080
+You know, it'll be like, okay, well, when you press this button, then this happens.
+
+269
+00:25:23,600 --> 00:25:28,000
+But it's kind of a fixed thing. You know, a specific thing to demo what would happen.
+
+270
+00:25:28,560 --> 00:25:31,960
+You can't then say, okay, well, if I put different data in, what happens then?
+
+271
+00:25:32,160 --> 00:25:40,040
+It's just purely essentially a sort of, you know, a fake front end, if you like, a fake fake model of this is what your software would do.
+
+272
+00:25:40,480 --> 00:25:47,520
+Is this what you wanted? So yes, you get to have some input in it, but you don't get to use it over any kind of extended period of time and say,
+
+273
+00:25:47,680 --> 00:25:51,440
+well, actually, you know, so it's better, but it does have that drawback.
+
+274
+00:25:53,680 --> 00:25:57,040
+Okay, here's what we mostly do now. Okay.
+
+275
+00:25:57,320 --> 00:26:03,280
+And this tends to mostly be better. Okay. And in practice what we're doing is we're moving away from the fixed.
+
+276
+00:26:04,160 --> 00:26:07,320
+Here's the grand plan. This is what we're going to do.
+
+277
+00:26:07,760 --> 00:26:11,640
+Now there are some cases where this will not work okay.
+
+278
+00:26:12,240 --> 00:26:18,560
+There are some areas where you've got quite a lot of regulation involved, where there's quite a lot of law involved.
+
+279
+00:26:20,040 --> 00:26:29,360
+For example, anything safety critical. Okay. Anything involving a sort of data that relates to people and stuff like that.
+
+280
+00:26:29,880 --> 00:26:33,920
+You do tend to have to have a clear idea of what you're setting out to do in the first place,
+
+281
+00:26:34,400 --> 00:26:41,080
+because you've normally got to satisfy some regulatory or legal body that what you're doing meets the requirements and or is legal.
+
+282
+00:26:41,720 --> 00:26:47,600
+But many projects are not like that. They are kind of. Well, okay, we wish to develop something that solves this problem for us.
+
+283
+00:26:48,160 --> 00:26:55,200
+If we're honest, we don't exactly know what that would be, but we think that the start would be something like this.
+
+284
+00:26:55,640 --> 00:26:55,640
+Okay.
+
+285
+00:26:56,400 --> 00:27:03,440
+Now if you look in the notes, you can see there's a whole load of stuff about, you know, the Agile Manifesto and the pillars of this and the other.
+
+286
+00:27:03,640 --> 00:27:08,720
+And fundamentally, this is kind of all about making this agile movement,
+
+287
+00:27:09,200 --> 00:27:16,040
+because it is a movement of people who got together and sort of like said, this is how we should do it, more sort of high profile and visible.
+
+288
+00:27:16,600 --> 00:27:19,040
+But fundamentally, this is kind of what we're doing.
+
+289
+00:27:19,280 --> 00:27:25,360
+We're taking away the idea that we're going to develop, deliver you some product at the end and we're going to say,
+
+290
+00:27:25,560 --> 00:27:27,920
+right, well, to start with, we're going to do this thing, okay, okay.
+
+291
+00:27:28,160 --> 00:27:31,480
+And then we're going to basically say, depending on how you get on with that and how that works,
+
+292
+00:27:32,080 --> 00:27:39,200
+we can then move on to do the next thing and the next thing and the next thing. So it's a more organically grown process where you critically,
+
+293
+00:27:40,080 --> 00:27:47,120
+you actually involve the people throughout the whole process who are actually going to be using this, and typically the people who are paying for it.
+
+294
+00:27:47,240 --> 00:27:52,960
+Okay. So rather than them coming to you and saying, we want this, you're writing some big contract and some like, this is what you're going to get.
+
+295
+00:27:53,360 --> 00:27:57,680
+Go away. And then okay, we'll give you a few updates. But five years later, ta da.
+
+296
+00:27:58,120 --> 00:28:02,560
+Here it is. And they say oh right. Okay. Yeah. Not quite what we really need.
+
+297
+00:28:02,960 --> 00:28:07,280
+It turns out you get them involved throughout the whole process here.
+
+298
+00:28:07,520 --> 00:28:16,280
+So I put communication in uppercase because that is one of the main differences here is now to an extent that's true of this spiral model.
+
+299
+00:28:16,680 --> 00:28:23,720
+Okay, you are involving people. You are showing the prototype, the prototypes. But here the intention is they are much more closely involved.
+
+300
+00:28:24,360 --> 00:28:29,120
+And rather than delivering them a prototype, that just shows them how things would work.
+
+301
+00:28:29,720 --> 00:28:32,920
+You are delivering them something that does part of what they want.
+
+302
+00:28:33,840 --> 00:28:43,360
+They can then use that to then say, well, actually, having used this, then what we really need is some variation on this.
+
+303
+00:28:43,680 --> 00:28:47,520
+So before you go and finish it, this is what we now know.
+
+304
+00:28:47,840 --> 00:28:53,800
+Okay. So you you collectively develop these things together and rather than you know.
+
+305
+00:28:54,120 --> 00:28:59,240
+So because often people ask what's the difference between this agile thing where you're delivering things in stages.
+
+306
+00:28:59,600 --> 00:29:03,640
+And this spiral thing is with agile you get something you get to use.
+
+307
+00:29:04,200 --> 00:29:07,320
+Okay. For real. Okay.
+
+308
+00:29:07,960 --> 00:29:11,080
+So and there are various kinds of terminology used in here.
+
+309
+00:29:11,200 --> 00:29:14,960
+So this term sprint is quite widely used, and I'll get to that in a minute.
+
+310
+00:29:15,600 --> 00:29:19,360
+Okay, now, agile isn't one thing. There's a whole load of them.
+
+311
+00:29:19,680 --> 00:29:25,880
+Okay. And I'm just going to show you three. Three. And the other thing about them is they're not all really aimed at doing the same thing.
+
+312
+00:29:26,080 --> 00:29:27,360
+And you can use them in combination.
+
+313
+00:29:27,960 --> 00:29:34,560
+So you can say, well, okay, well this particular agile, uh, philosophy if you like and approach is useful for, for dealing with this problem.
+
+314
+00:29:35,160 --> 00:29:38,640
+This one is useful for dealing with this problem. This one is useful for dealing with this problem.
+
+315
+00:29:38,920 --> 00:29:43,000
+So you can collect together more than one okay.
+
+316
+00:29:43,520 --> 00:29:49,960
+So it bumps down to partnership. We use this term stakeholders. So the stakeholders are a the people who want it in the first place.
+
+317
+00:29:50,200 --> 00:29:55,600
+The people who are paying for it, the people who are developing it. These are all stakeholders and it's a partnership between the two.
+
+318
+00:29:55,760 --> 00:29:56,920
+So you work much more closely.
+
+319
+00:29:59,000 --> 00:30:04,640
+It is good for the things where you don't exactly know what you want in the first place, even even though you might think you do.
+
+320
+00:30:04,960 --> 00:30:10,080
+You know many things. You as you, as you start to get to see what's happening, your views change.
+
+321
+00:30:10,680 --> 00:30:15,960
+But as I said, it isn't so good for things that are where where regulation is important.
+
+322
+00:30:16,400 --> 00:30:20,320
+I would personally be a bit unhappy if they started developing aeroplane software.
+
+323
+00:30:20,800 --> 00:30:26,640
+Actually, you know, they normally they want a very tightly, highly controlled quality control process for that.
+
+324
+00:30:26,920 --> 00:30:32,320
+And the fact that that might make it more expensive and take more, more time, well, that's probably good, okay.
+
+325
+00:30:32,600 --> 00:30:35,720
+Because we really want that stuff to work. Okay.
+
+326
+00:30:36,080 --> 00:30:39,120
+So there's there's loads of them okay. And I'm just picked three okay.
+
+327
+00:30:39,400 --> 00:30:45,240
+Because these are the three most widely known and also the three that approach different parts of the problem too.
+
+328
+00:30:45,720 --> 00:30:49,960
+So some of them are kind of competitors. There are others you can go out and find that there are competitors to each of these.
+
+329
+00:30:50,320 --> 00:30:55,120
+But these are sort of things you could potentially say, well, I could use all of them on the same project and people do.
+
+330
+00:30:56,720 --> 00:31:01,840
+So there's something called scrum, the something called XP, which is short for extreme programming, and there's something called Kanban.
+
+331
+00:31:02,480 --> 00:31:07,400
+Okay. And as I said, um, XP is more about programming, okay.
+
+332
+00:31:07,880 --> 00:31:11,630
+It's more about it's more programming focussed. You could say that it's got programming in the name.
+
+333
+00:31:12,150 --> 00:31:14,270
+Scrum is more about planning and project management.
+
+334
+00:31:15,550 --> 00:31:20,110
+Kanban is more about keeping track of what you've done, what you're doing, what's ongoing, what to do next.
+
+335
+00:31:22,190 --> 00:31:26,550
+Okay, so I put project management at the top here. Okay. So somehow this name comes from rugby.
+
+336
+00:31:27,110 --> 00:31:31,590
+Some often people capitalise it thinking it's an acronym and stands for something it doesn't.
+
+337
+00:31:32,150 --> 00:31:33,510
+Somehow it's inspired by rugby.
+
+338
+00:31:34,990 --> 00:31:41,630
+I mean that's I don't know how I don't know what particularly did this, but the person who invented it called it that for that reason.
+
+339
+00:31:43,190 --> 00:31:51,350
+Okay. So the idea is it's based around these short periods of time called sprints, where you say over the next period of time in two weeks is common,
+
+340
+00:31:51,750 --> 00:31:55,630
+or it doesn't have to be two weeks, but over there, say two weeks, we're going to do this, okay,
+
+341
+00:31:55,910 --> 00:32:03,670
+we have a team, we're going to do this thing, and you decide what you're going to do in collaboration with the project owner,
+
+342
+00:32:04,350 --> 00:32:10,830
+which is the person who has got an interest in having this, you know, the potential customer, the buyer, if you like.
+
+343
+00:32:11,590 --> 00:32:17,470
+There's someone in charge, project manager. They're called the scrum master for some bizarre reason, but they're essentially a project manager.
+
+344
+00:32:17,710 --> 00:32:22,310
+And then you have a development team who work on this, and you collectively decide which thing you're going to do next.
+
+345
+00:32:22,870 --> 00:32:27,670
+And the thing you decide is from a list of possible things you can do next called the backlog.
+
+346
+00:32:28,430 --> 00:32:34,230
+This is how this university's software development teams in ES do software development.
+
+347
+00:32:34,750 --> 00:32:39,990
+They basically use this model. They talk in terms of sprints, they talk in terms of things in the backlog.
+
+348
+00:32:40,670 --> 00:32:46,870
+And they also complain how big the backlog is because of how many things we ask them to do and how little time they got to do it.
+
+349
+00:32:46,950 --> 00:32:51,310
+That's a fairly common model, too. So you basically say, okay, well, what are we going to do?
+
+350
+00:32:51,430 --> 00:32:55,350
+And this is a decision based upon well, practically, what can we do now?
+
+351
+00:32:55,870 --> 00:32:59,390
+Practically, what does the person who wants this project want most next.
+
+352
+00:32:59,870 --> 00:33:04,350
+And you go away and you essentially spend a period of time developing this.
+
+353
+00:33:04,550 --> 00:33:08,510
+Now the most famous thing about scrum seems to be the stand up meetings for some reason,
+
+354
+00:33:08,830 --> 00:33:12,230
+which is every day you stand up and you hold a meeting standing up.
+
+355
+00:33:12,390 --> 00:33:15,910
+And the reason you you're standing up if you can obviously is that way.
+
+356
+00:33:16,110 --> 00:33:18,110
+The meetings don't go on any longer than strictly necessary.
+
+357
+00:33:18,590 --> 00:33:23,590
+They're quick update meetings and at the end you have a review to say, well, how did that go?
+
+358
+00:33:25,350 --> 00:33:28,710
+What could we have done better? Is there anything we can do to improve our process?
+
+359
+00:33:29,390 --> 00:33:33,510
+And then you move on and you do the next sprint. So you're delivering things in these two week chunks.
+
+360
+00:33:33,950 --> 00:33:38,110
+I would say this is a good way to do a third year project. Don't hold a stand up meeting with yourself.
+
+361
+00:33:38,630 --> 00:33:44,910
+Simplify it because it's just you. You're all the all the roles. But nonetheless, this is an important way of managing and planning things.
+
+362
+00:33:45,350 --> 00:33:52,430
+What am I going to do for the next week? How do the last week go, for example? Okay, so this works well at the project management part.
+
+363
+00:33:52,670 --> 00:33:57,630
+Notice no one's talked really about programming here. This one OO got two GS.
+
+364
+00:33:58,590 --> 00:34:02,230
+This is more about programming. And this is older. It's been around longer.
+
+365
+00:34:02,750 --> 00:34:05,150
+And some of these agile things have been around a while.
+
+366
+00:34:05,590 --> 00:34:11,030
+And then someone came along and said, oh, we could like view these in a similar way and we could collect them together under our jar.
+
+367
+00:34:11,310 --> 00:34:14,950
+So, so, you know, some of them pre-date this idea, including this one.
+
+368
+00:34:15,310 --> 00:34:19,510
+Okay. So extreme programming. Of course, you know, it's a capital X and a capital P.
+
+369
+00:34:20,310 --> 00:34:24,150
+And the key part about this is when you program you program in pairs.
+
+370
+00:34:24,710 --> 00:34:28,630
+Please do not do this for any coursework unless you're told you're allowed to, by the way.
+
+371
+00:34:29,070 --> 00:34:30,190
+But you know, this is how it works.
+
+372
+00:34:30,590 --> 00:34:36,230
+And the way this would normally work is that there was one person doing the typing and there's one person essentially,
+
+373
+00:34:37,110 --> 00:34:40,910
+you know, looking at and making comments and suggestions and quality control suggestions.
+
+374
+00:34:41,470 --> 00:34:47,910
+And they use the term nowadays driver and navigator. But this is quite a common model of programming that's gone back a long time.
+
+375
+00:34:48,270 --> 00:34:52,430
+Is that someone sitting there doing the typing and someone else is there saying stuff,
+
+376
+00:34:52,790 --> 00:34:56,950
+and they're having this discussion between each other about how this should go.
+
+377
+00:34:57,270 --> 00:35:04,510
+Okay. And, you know, it's essentially a two heads is better than one. It's a simple way of putting this this idea of test driven development.
+
+378
+00:35:04,990 --> 00:35:08,350
+I've said several times, really? You should be writing tests before you write the code.
+
+379
+00:35:08,910 --> 00:35:14,310
+That's a key principle of this extreme programming. You write the test before you write the code.
+
+380
+00:35:14,590 --> 00:35:19,390
+You decide what this bit of code is supposed to do, how and what it will and won't do.
+
+381
+00:35:19,750 --> 00:35:25,590
+Before you write the code and you write the testing for that, you continuously integrate.
+
+382
+00:35:26,630 --> 00:35:32,710
+By that I mean, if you've got a team of people and they're all or pairs of people and they're all developing this bit, this bit,
+
+383
+00:35:32,950 --> 00:35:38,110
+this bit and this bit, rather than saying, okay, it's been a couple of months now, maybe we should see how this works together.
+
+384
+00:35:38,710 --> 00:35:43,790
+You're doing this on a continual basis. Now this is easier these days because we have software.
+
+385
+00:35:44,270 --> 00:35:49,190
+We have version control software which allows people to collaborate in real time to what's
+
+386
+00:35:49,470 --> 00:35:54,670
+called commit software changes and to push them to the actual software repository,
+
+387
+00:35:55,590 --> 00:35:59,150
+which then means that they can automatically be tested by a test suite.
+
+388
+00:35:59,550 --> 00:36:03,790
+This is known as regression testing, where? Okay, someone's put some new code in here.
+
+389
+00:36:04,230 --> 00:36:09,950
+We run the regression tests. Have we broken everything? This is something that wasn't really so possible back in the 1960s.
+
+390
+00:36:10,830 --> 00:36:15,430
+We they didn't have this capability. So to be fair, that's something they couldn't have done back then.
+
+391
+00:36:15,590 --> 00:36:18,750
+In the early days I've mentioned refactoring a lot.
+
+392
+00:36:19,110 --> 00:36:22,670
+Okay. The idea that when you've kind of written your code, you just don't say find.
+
+393
+00:36:23,150 --> 00:36:27,390
+That's it. It'll do you think, how could I make this better? How can you improve the code?
+
+394
+00:36:29,030 --> 00:36:33,990
+They also focus on keeping things simple. Don't do things you don't need to do now.
+
+395
+00:36:34,590 --> 00:36:37,790
+Okay? Now that can come back and be a problem, but usually it's okay.
+
+396
+00:36:38,270 --> 00:36:41,270
+This is acronym jargon. You ain't going to need it.
+
+397
+00:36:41,470 --> 00:36:46,550
+Okay? So don't write stuff on the basis of oh, in the future I might need it to be able to do this.
+
+398
+00:36:47,190 --> 00:36:54,510
+If you don't need it to do it now, don't do it now. That, because it's quite likely that eventually it'll turn out that you never did need that.
+
+399
+00:36:54,830 --> 00:36:57,350
+Okay. And that's another problem with traditional software development.
+
+400
+00:36:58,070 --> 00:37:01,230
+You come up when you develop software that's got lots of capabilities and features.
+
+401
+00:37:01,750 --> 00:37:04,750
+But then later on, it turns out that people using it don't use half of them.
+
+402
+00:37:05,230 --> 00:37:06,430
+They don't need half of them.
+
+403
+00:37:06,750 --> 00:37:12,270
+Now that's different from things like, I don't know, Microsoft Office, where there's the have you had the 80 over 20 rule?
+
+404
+00:37:13,190 --> 00:37:21,230
+There's lots of 80 over 20 rules. The one when it comes to software like office is that is that 80% of people only use 20% of the features.
+
+405
+00:37:21,950 --> 00:37:24,950
+The problem is that they all use a different 20% of the features.
+
+406
+00:37:25,230 --> 00:37:26,790
+So you can't easily leave things out.
+
+407
+00:37:27,110 --> 00:37:34,950
+But with big software projects, often it turns out that large parts of it, significant parts of it aren't actually really used.
+
+408
+00:37:35,630 --> 00:37:38,710
+Okay. Because although we thought we might need this, it turns out we didn't.
+
+409
+00:37:39,550 --> 00:37:42,590
+So we spent money making something that was actually a waste of time.
+
+410
+00:37:42,870 --> 00:37:48,670
+Okay. And essentially, uh, try and get things done quickly and frequently.
+
+411
+00:37:49,070 --> 00:37:52,310
+So this small frequent releases relates to this continuous integration.
+
+412
+00:37:53,150 --> 00:37:58,900
+But rather than saying coming soon, version two, you know, it's like we have version 1.1, 1.1.1.
+
+413
+00:37:59,820 --> 00:38:04,780
+You push out small changes progressively rather than send out some big, huge new update.
+
+414
+00:38:06,540 --> 00:38:10,740
+Everyone is allowed to change any of the code. That's quite a big thing here.
+
+415
+00:38:11,020 --> 00:38:15,620
+Is that just because you did not write this bit does not mean to say you cannot go and change this bit.
+
+416
+00:38:16,060 --> 00:38:21,780
+Okay, that upsets some people and you have to have quite well defined and agreed coding standards.
+
+417
+00:38:22,180 --> 00:38:25,380
+One reason why I've been going on about and made you do things like Czech style,
+
+418
+00:38:25,900 --> 00:38:32,300
+is that you will face professionally the idea that here are our coding standards, you are expected to stick to them.
+
+419
+00:38:32,500 --> 00:38:40,540
+Okay, that is one example of that. Now, we haven't talked here in this one at all about project management because it's not really about that part.
+
+420
+00:38:40,860 --> 00:38:46,420
+This is about about the quality of the programming. And Kanban I think is easier.
+
+421
+00:38:46,740 --> 00:38:50,460
+Just to show you the picture that I've used in the notes. This is the typical example of this. Essentially it's just a case.
+
+422
+00:38:50,620 --> 00:38:54,820
+It's a visual medium for recording what is going on.
+
+423
+00:38:55,260 --> 00:38:57,820
+Okay. And this actually predates all of this stuff.
+
+424
+00:38:58,460 --> 00:39:04,220
+It comes from Toyota in like the 1940s and the 1950s, where they famously developed their just in time,
+
+425
+00:39:04,860 --> 00:39:10,140
+uh, model of, uh, sort of, uh, problem solving and project management and delivering stuff.
+
+426
+00:39:10,500 --> 00:39:16,300
+And the Kanban board is essentially something which initially would have been literally a board like this on the wall,
+
+427
+00:39:16,900 --> 00:39:21,620
+and it would have been a here are the things we've got to do. So this is the backlog in the scrum terminology.
+
+428
+00:39:22,580 --> 00:39:25,300
+In the middle it might be these are the things we are doing now.
+
+429
+00:39:25,900 --> 00:39:30,420
+These are the things we have done typically in software rather than there being a doing phase.
+
+430
+00:39:30,780 --> 00:39:32,900
+You divide this up into different stages. Okay.
+
+431
+00:39:33,140 --> 00:39:40,620
+So there would be a you know, in development testing, um, uh, beta, there would be various kinds of phases in the middle.
+
+432
+00:39:40,860 --> 00:39:44,420
+It wouldn't just be three, but it essentially allows you to keep track of where you are.
+
+433
+00:39:45,220 --> 00:39:49,460
+Now. You can use all of these together. Okay. Collectively can be used together.
+
+434
+00:39:49,780 --> 00:39:53,660
+No problem. Okay. Or you could replace any of them by some of the other competitive ones.
+
+435
+00:39:54,180 --> 00:39:58,220
+I will say don't go mad though because you are a venture.
+
+436
+00:39:58,580 --> 00:40:05,580
+You are using resources here, okay? It is taking you time and effort and money to manage the project.
+
+437
+00:40:06,100 --> 00:40:09,500
+Now you have to do that because if you think, oh, this is a waste of time and money,
+
+438
+00:40:09,740 --> 00:40:12,940
+then I guarantee you if you're doing something where there's more than one of
+
+439
+00:40:13,100 --> 00:40:17,180
+you and you've got some kind of specific thing that someone says they want,
+
+440
+00:40:17,660 --> 00:40:24,580
+then it's going to be a disaster. Okay. So you do need to commit some resources to this, but you also need to be sensible, keeping it under control.
+
+441
+00:40:24,940 --> 00:40:28,260
+And I'm going to go on about third year projects again. And this is an acronym.
+
+442
+00:40:28,620 --> 00:40:32,140
+Probably most people know what Kiss stands for. No.
+
+443
+00:40:33,260 --> 00:40:36,580
+Keep it simple stupid okay. That's the terminology there, right?
+
+444
+00:40:36,940 --> 00:40:41,900
+So people will come to me and say, oh yeah, I'm going to use a modified version of scrum for my project management,
+
+445
+00:40:42,300 --> 00:40:45,820
+and I'm going to use this Kanban software, F1. And I'm going to do this, I'm going to do this and do this.
+
+446
+00:40:46,220 --> 00:40:49,860
+And I'll say you're never going to do any of that, right. You're just you're just say you're going to do that.
+
+447
+00:40:50,020 --> 00:40:53,940
+You're right in the document and then you're just code and you'll forget all about it because it's too complicated.
+
+448
+00:40:54,740 --> 00:40:56,740
+So you do need to keep things reasonably simple.
+
+449
+00:40:57,020 --> 00:41:04,420
+So you need to keep a sense of proportion and balance what you're doing, particularly for third year projects, but also in reality too.
+
+450
+00:41:04,700 --> 00:41:11,540
+Don't let the the machinery of project management take over, but you do need to take the project management seriously.
+
+451
+00:41:11,940 --> 00:41:16,380
+There is a reason that people in the real world have meetings with minutes and actions.
+
+452
+00:41:17,220 --> 00:41:21,020
+It's because they've found if they don't do that, people say, oh, I thought you were doing that. No, you're doing that.
+
+453
+00:41:21,780 --> 00:41:25,460
+That's the situation you don't want to be in. All right. What are we doing for time?
+
+454
+00:41:25,660 --> 00:41:29,260
+Okay, fine. I'm just going to say right. I've got to speed up a bit now.
+
+455
+00:41:29,420 --> 00:41:39,020
+Sorry about this. Okay? I'm okay. This is a model of software capability, and it's something that's being that's worth being aware of.
+
+456
+00:41:39,980 --> 00:41:46,220
+There's something called the Capability Maturity model and it's called CMM because it comes from a university Carnegie Mellon.
+
+457
+00:41:46,540 --> 00:41:48,420
+So they were doing the C and the M thing quite a lot.
+
+458
+00:41:48,580 --> 00:41:56,540
+It's a famous big American university and they categorised software companies according to how capable they were.
+
+459
+00:41:57,380 --> 00:42:01,060
+So at the bottom is chaotic, which doesn't sound good. And it isn't okay.
+
+460
+00:42:01,260 --> 00:42:04,540
+And the idea is that a software company might have produced a brilliant piece of software,
+
+461
+00:42:05,180 --> 00:42:08,380
+but if you ask them to do a another piece of software, they can't.
+
+462
+00:42:08,980 --> 00:42:11,980
+And it's because they didn't really know how to.
+
+463
+00:42:12,380 --> 00:42:19,220
+They did it in the first place. They flocked it essentially. The next level up is defined, which means that they do know what they're doing,
+
+464
+00:42:19,820 --> 00:42:25,940
+and someone actually will be able to repeat the process again, because they're not just kind of randomly doing stuff.
+
+465
+00:42:26,180 --> 00:42:27,660
+And we're lucky they've got a process.
+
+466
+00:42:28,980 --> 00:42:34,860
+The problem is that the process is in someone's head, and if that person leaves, then they don't know how to do it anymore.
+
+467
+00:42:35,260 --> 00:42:38,340
+Okay. The third stage is documented.
+
+468
+00:42:39,260 --> 00:42:43,260
+They've written it down. Okay. Some. And it seems obvious, right?
+
+469
+00:42:43,580 --> 00:42:52,140
+It's just obvious. But nonetheless, you know, people didn't do it. Managed means that their process includes what we would call project controls.
+
+470
+00:42:53,220 --> 00:42:59,020
+That is, as you're going along, you keep track of how well you're doing and you modify your behaviour.
+
+471
+00:42:59,900 --> 00:43:03,420
+If things, for example, are not going as quickly or as well as you want.
+
+472
+00:43:03,740 --> 00:43:06,980
+You don't just take the view, okay, we're going to do this, we're going to do this, we're going to do this.
+
+473
+00:43:07,300 --> 00:43:10,980
+We've got to the end. Oh look, it didn't work, okay? We could have worked that out five weeks ago.
+
+474
+00:43:11,260 --> 00:43:20,060
+If we manage the project and the final one is optimising, that is at the end of each project, you say, right, how could we have done this better?
+
+475
+00:43:20,420 --> 00:43:25,100
+How do we update our process so that the things that were not so good don't happen again?
+
+476
+00:43:25,580 --> 00:43:31,100
+When this was developed, then there was nobody at level five, you know, the best company in the world was only at level four.
+
+477
+00:43:31,460 --> 00:43:36,420
+Okay. And of course then lots of people said we were the first at level five and who was and who wasn't.
+
+478
+00:43:37,700 --> 00:43:47,420
+Okay, I'm going to just quickly mention this because this is in the notes, an attempt really to start off by.
+
+479
+00:43:49,860 --> 00:44:01,060
+Bridging the gap between what you and your customers know and understand is one of the languages in what's called UML.
+
+480
+00:44:01,860 --> 00:44:05,900
+It's called the Unified Modelling Language. It's not one language.
+
+481
+00:44:06,740 --> 00:44:08,060
+It's not really a language at all.
+
+482
+00:44:08,180 --> 00:44:14,980
+It's a whole bunch of different, mostly graphical notations that allow you to represent different parts of the process.
+
+483
+00:44:15,300 --> 00:44:19,180
+Something like 19 of those lots. Anyway, in practice we only really use three.
+
+484
+00:44:19,420 --> 00:44:23,300
+Some of them are only for specialised kinds of projects, like real time software, stuff like that.
+
+485
+00:44:23,620 --> 00:44:27,220
+For most things we'll only use three. And again there are examples in the notes.
+
+486
+00:44:27,740 --> 00:44:32,860
+So the first one is one called and I've this should be I haven't changed the title.
+
+487
+00:44:33,180 --> 00:44:42,580
+This this UML this should be use case diagram. This is one you use to work with a potential customer to help them decide okay.
+
+488
+00:44:43,020 --> 00:44:47,650
+This is how we're going to actually this is what what what you want this to do?
+
+489
+00:44:47,850 --> 00:44:55,410
+This is I am a user, and I wish to be able to use this library software to do things like find books by title, search books by author.
+
+490
+00:44:55,770 --> 00:44:59,010
+As you can see, I've just constructed this from the books and libraries example I shared.
+
+491
+00:44:59,250 --> 00:45:04,090
+Okay, so this is the idea of a use case. Okay, now it's meant to be deliberately simple.
+
+492
+00:45:04,770 --> 00:45:12,690
+It's meant to leave out a lot of things that in reality you would need, but which are kind of usually obvious in the context of the discussion.
+
+493
+00:45:13,650 --> 00:45:16,130
+If you look in the notes example, it's about vending machine.
+
+494
+00:45:16,450 --> 00:45:21,570
+And one of the things it skips in, in that it's not actually present in the notation at all,
+
+495
+00:45:22,010 --> 00:45:25,850
+is the fact that in many examples, there's actually an order in which you do things.
+
+496
+00:45:26,250 --> 00:45:29,330
+But when you use a vending machine, first of all, you kind of, you know,
+
+497
+00:45:30,170 --> 00:45:33,890
+either put the money in first or you choose the thing first, or you choose the thing and put the money in first.
+
+498
+00:45:34,090 --> 00:45:37,130
+But the machine will define that these you have to do this, then you have to do this. Okay.
+
+499
+00:45:37,530 --> 00:45:41,970
+So these diagrams don't contain that deliberately because they're meant to be about
+
+500
+00:45:42,610 --> 00:45:46,210
+explaining and understanding the problem with whoever wants it in the first place.
+
+501
+00:45:46,850 --> 00:45:54,290
+These are widely used. These are also widely used, which are essentially a more complicated version of that which are sequence diagrams.
+
+502
+00:45:54,890 --> 00:45:59,970
+Okay. So these basically now bring in that okay, you can do this, but you've got to do these things in these particular order.
+
+503
+00:46:00,450 --> 00:46:04,570
+And if you look at the vending machine example of the use case diagram and the sequence diagram,
+
+504
+00:46:05,170 --> 00:46:08,650
+you can see the sequence diagram is much more complicated because it defines the order.
+
+505
+00:46:09,330 --> 00:46:13,850
+This is now where we're beginning to move to the kind of thing you would use for the software design process,
+
+506
+00:46:14,810 --> 00:46:24,330
+rather than for the actual, um, working out what you want in the first place process, and also to represent the actual software itself.
+
+507
+00:46:24,730 --> 00:46:28,370
+We have these things called class diagrams. Okay. Those are the main most commonly used.
+
+508
+00:46:28,570 --> 00:46:31,570
+Now you will be doing this more in software engineering next year.
+
+509
+00:46:32,130 --> 00:46:34,930
+You will. Well most of you depends on which kind of program you're on.
+
+510
+00:46:35,210 --> 00:46:41,810
+Most of you will be doing a group project in software engineering, where you will be kind of dealing with this kind of software process management.
+
+511
+00:46:42,610 --> 00:46:47,610
+They will be teaching you more about it than one lecture. Don't worry, there are going to be lectures and kind of examples and stuff to do.
+
+512
+00:46:47,850 --> 00:46:52,370
+But just to be clear. Programming a software development is not.
+
+513
+00:46:52,770 --> 00:46:58,890
+The main cost is not in the programming. The main cost is in all the other stuff to make sure that we deliver what we want.
+
+514
+00:46:59,770 --> 00:47:09,410
+Okay, so I'm a bit out of time and um, so next week I, I, I'm happy to show up to answer any questions,
+
+515
+00:47:09,890 --> 00:47:15,370
+to talk through things, how they're going to go from the exam. I've noticed not many people have done the example questions here.
+
+516
+00:47:15,610 --> 00:47:20,170
+I guess it's kind of like I'll do this after the coursework. Please do not leave it too late, okay?
+
+517
+00:47:20,530 --> 00:47:26,810
+This isn't something because this is a skill you know, you don't get in the World Cup team by reading the rules of football.
+
+518
+00:47:27,170 --> 00:47:30,530
+And then six months later, before the first match, deciding you better practice.
+
+519
+00:47:30,930 --> 00:47:37,090
+You know, you do need to kind of like, sort of keep, keep on top of this stuff and practice and look at the material.
+
+520
+00:47:37,810 --> 00:47:41,410
+But I appreciate this off the course. So it might be a priority okay.
+
+521
+00:47:41,930 --> 00:47:42,090
+All right.
+

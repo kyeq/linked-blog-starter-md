@@ -1,0 +1,2897 @@
+1
+00:07:37,985 --> 00:07:42,025
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Yeah, I this happened all the time when it's something about Panopto doesn't
+
+2
+00:07:42,265 --> 00:07:46,185
+particularly like it if you've got a few different programs that you're showing. So I just have to keep an eye on that.
+
+3
+00:07:47,865 --> 00:07:54,505
+Uh, yeah. If it looks like the workspace suddenly shifts and I haven't spotted that sort of look at look alarmed at me,
+
+4
+00:07:54,665 --> 00:07:57,905
+and I'll check that Panopto is still recording. Okay.
+
+5
+00:07:58,625 --> 00:08:03,065
+Good assembly. Oh, I should get rid of this online thing so it isn't always in the way.
+
+6
+00:08:04,825 --> 00:08:10,625
+Right. I'm going to get confused because the, um, the displays aren't oriented the way they are physically.
+
+7
+00:08:11,425 --> 00:08:14,625
+This one is over here sort of logically, so I need to rearrange them.
+
+8
+00:08:14,825 --> 00:08:21,305
+Otherwise I'm going to keep losing my cursor. Uh, didn't R.E.M. write a song about that?
+
+9
+00:08:25,185 --> 00:08:28,705
+Okay. Uh, good. Now the doc is there.
+
+10
+00:08:28,985 --> 00:08:33,425
+You can see how many unread emails I have. Nobody wants to see that assembly language.
+
+11
+00:08:34,345 --> 00:08:41,805
+Um, it uses the mnemonic codes. How could it get this mnemonic code to represent machine language instructions,
+
+12
+00:08:42,645 --> 00:08:51,805
+rather than those long string of bits that we saw last Lecture were instead going to have short, full character, um, names for these things.
+
+13
+00:08:53,565 --> 00:09:01,405
+The assembler is a program that takes each of those instructions and translates it into the machine language equivalent.
+
+14
+00:09:02,325 --> 00:09:07,445
+So this is going to to seem like a pretty straightforward syntactic thing to us here.
+
+15
+00:09:08,205 --> 00:09:15,005
+Actually, an assembler is going to be much more important when you're working across a variety of computers and processor architectures,
+
+16
+00:09:15,845 --> 00:09:16,685
+because those might vary.
+
+17
+00:09:17,325 --> 00:09:23,165
+So the assembler may not always just be able to do a straightforward 1 to 1 mapping, as the Pep nine one is going to be able to do.
+
+18
+00:09:24,965 --> 00:09:28,645
+Okay. Uh, yeah. So that's what I've just said.
+
+19
+00:09:28,845 --> 00:09:34,805
+Basically, um, the machine code is what actually ends up being executed, not the assembler program.
+
+20
+00:09:35,905 --> 00:09:40,985
+not sorry, not the assembly program, not your Java program or whatever it is.
+
+21
+00:09:41,185 --> 00:09:53,785
+Ultimately, the machine code. Um, and, um, uh, you might notice or you might be thinking to yourself, um, that this is a very important program.
+
+22
+00:09:54,425 --> 00:10:02,185
+This has a really critical, uh, significance, because if there's something wrong in this program or in any other compiler,
+
+23
+00:10:02,785 --> 00:10:04,585
+anything that translates one language into another,
+
+24
+00:10:05,065 --> 00:10:09,665
+but particularly the ones that are part of the stack, that are ultimately going to cause the code to execute on our computers.
+
+25
+00:10:10,505 --> 00:10:15,385
+If there's a bug in one of those, then your high level program that you're working on might be completely correct
+
+26
+00:10:15,745 --> 00:10:18,985
+and still be producing the wrong results because of a bug in the compiler.
+
+27
+00:10:19,825 --> 00:10:25,505
+This happens pretty rarely, because the people that make assemblers and compilers put a lot of effort into getting them right.
+
+28
+00:10:25,865 --> 00:10:30,865
+But it does happen. It has happened in the past and it causes chaos when it does happen.
+
+29
+00:10:32,905 --> 00:10:35,925
+So some common assembly languages are those that are used for.
+
+30
+00:10:36,845 --> 00:10:46,565
+Um. Sorry. I'm putting on. Do not disturb. Uh, the ARM series of processors, the x86 series of processors, and so on.
+
+31
+00:10:48,845 --> 00:10:53,045
+Um, here's how the assembly process looks, uh, in a nice variety of coloured shapes.
+
+32
+00:10:57,965 --> 00:11:06,565
+Programming, along with some input, goes into the assembler, which produces potentially some output and some programming machine code.
+
+33
+00:11:08,725 --> 00:11:13,925
+Right. So this is what our program might look like in, uh, assembly code.
+
+34
+00:11:14,245 --> 00:11:20,845
+There you go. There's your first look at it. Um, and what the assembler is going to do is convert that into the machine code equivalent,
+
+35
+00:11:21,365 --> 00:11:24,885
+which is expressed here in hex, but could also be in strings of binary digits.
+
+36
+00:11:26,165 --> 00:11:34,015
+Um, you will see that the, uh, assembly instructions are not the most straightforward things to remember,
+
+37
+00:11:34,535 --> 00:11:40,975
+but they are hopefully easier to remember than whether loading is 011 0 or 0 111.
+
+38
+00:11:43,055 --> 00:11:47,575
+Uh, so these these particular ones are in fact loading and storing values from the accumulator.
+
+39
+00:11:49,775 --> 00:11:56,255
+Right. There are a number of assembly instructions in pseudo ops I think I said 40 earlier.
+
+40
+00:11:56,695 --> 00:12:05,015
+So maybe it's changed between versions. And pseudo ops are instructions for the assembler rather than instructions for the CPU to execute.
+
+41
+00:12:05,735 --> 00:12:10,135
+They're included there to guide the assembler towards correctly constructing a machine
+
+42
+00:12:10,455 --> 00:12:16,775
+language program that is going to capture the desired behaviour that the programmer,
+
+43
+00:12:17,415 --> 00:12:24,535
+if they're writing directly in assembler, wishes. We're only going to look at a few of these things again like we did last time.
+
+44
+00:12:24,655 --> 00:12:30,415
+We're going to have more detail here, so hopefully you'll be able to get a bit more of a sense of how you can use this to do realistic things,
+
+45
+00:12:30,855 --> 00:12:37,115
+but again, this is about giving you the principles here and you are very welcome to learn more.
+
+46
+00:12:37,715 --> 00:12:45,435
+This nice little pap nine um, uh, tool, um, will let you experiment in in some depth.
+
+47
+00:12:47,595 --> 00:12:57,115
+Right. So here are some of the assembly instructions. And they are similar to the ones that we looked at last time.
+
+48
+00:12:58,155 --> 00:13:05,355
+Um, they are for, um, loading things and storing things to and from the accumulator,
+
+49
+00:13:06,035 --> 00:13:09,795
+as well as adding or adding things to or subtracting things from the accumulator.
+
+50
+00:13:10,715 --> 00:13:14,395
+And there's a mnemonic to stop. Uh, here's a question.
+
+51
+00:13:14,835 --> 00:13:19,675
+What do the I and the D stand for? Any thoughts?
+
+52
+00:13:20,675 --> 00:13:24,675
+Mhm. Is it the addressing mode. It is indeed the addressing mode.
+
+53
+00:13:25,915 --> 00:13:29,395
+Uh it's the immediate and direct addressing modes.
+
+54
+00:13:33,655 --> 00:13:40,255
+And here are some further ones as well. Um, you can see that they work with different types essentially.
+
+55
+00:13:40,855 --> 00:13:50,095
+So whilst these ones are working with numbers. These ones are working with um, uh, differently formatted numbers and character strings.
+
+56
+00:13:51,015 --> 00:13:58,455
+Note as well, these um instructions towards the end about branching, those are going to be what we use to do.
+
+57
+00:13:59,175 --> 00:14:04,615
+Um, uh uh, conditionals if statements as it were, and loops.
+
+58
+00:14:06,255 --> 00:14:11,815
+Um, so these are a lower level kind of way to structure programs than, um, branching.
+
+59
+00:14:14,535 --> 00:14:17,175
+Oh, and the bottom one a comparison. True. False. Okay.
+
+60
+00:14:19,295 --> 00:14:26,615
+Uh, here is a slide that I have inserted newly and put in a sort of vaguely reddish background to indicate that this is not examiner content.
+
+61
+00:14:27,295 --> 00:14:30,915
+You don't have to know all of this. Um, but this is to answer that question.
+
+62
+00:14:31,595 --> 00:14:36,755
+Why are the three bits for the addressing mode? It is because there are eight different addressing modes that are available.
+
+63
+00:14:37,915 --> 00:14:42,155
+And this also answers my annoying annoyance at Immediate and direct.
+
+64
+00:14:42,675 --> 00:14:48,555
+Turns out there is also an indirect kind of addressing, as well as ones that involve operating a built in stack,
+
+65
+00:14:49,195 --> 00:14:57,275
+which happens to be available in the Pep nine virtual machine. Um, as well as doing indexing, um, rather than directly going to the memory address.
+
+66
+00:14:57,755 --> 00:15:03,755
+So, um, you don't need to know all of these, but these provide more flexibility.
+
+67
+00:15:05,515 --> 00:15:11,275
+Um, and I guess this affords me the opportunity to briefly, um, briefly discuss.
+
+68
+00:15:15,315 --> 00:15:17,235
+No, I'll do that later. I'll do that later.
+
+69
+00:15:17,595 --> 00:15:23,555
+I want to talk about whether you do something in hardware or in software, and at what level you do it, and why that makes a difference.
+
+70
+00:15:23,875 --> 00:15:29,335
+But I think I'll do that once we've done a bit more low level stuff. So the pseudo ops, then?
+
+71
+00:15:30,095 --> 00:15:37,015
+Um, these do not have direct meanings in the, um, uh, in the, uh, machine language,
+
+72
+00:15:38,055 --> 00:15:41,695
+but signalling the end of the assembly language program is important,
+
+73
+00:15:42,495 --> 00:15:48,735
+representing some string of characters, reserving some word, and reserving a particular number of bytes.
+
+74
+00:15:49,455 --> 00:15:59,135
+These are also important things that are done at an assembly level, rather than having um, uh, direct machine language, uh, translations.
+
+75
+00:16:01,095 --> 00:16:08,335
+That said, they may result in operation, they may result in effects which will affect the machine language, like reserving memory locations.
+
+76
+00:16:08,855 --> 00:16:13,735
+And we will see some of those. Right. Finally we get to an example program.
+
+77
+00:16:14,375 --> 00:16:20,095
+And, um. Why is it gone to three first?
+
+78
+00:16:22,055 --> 00:16:25,175
+I guess programs one and two. Do they come later?
+
+79
+00:16:30,595 --> 00:16:38,995
+What were programs one and two? One moment please. Uh, this is not the finder window I thought it would be.
+
+80
+00:16:41,875 --> 00:16:48,595
+This is the one that I want. Is it this one?
+
+81
+00:16:52,755 --> 00:17:02,355
+Oh, I see. Okay. All right. Fine. Um, we are going to begin with example program three for reasons which are an important.
+
+82
+00:17:03,755 --> 00:17:10,395
+Um, what we're going to do is print something. Typical. Hello world would be a first program, but instead we're going to start by printing.
+
+83
+00:17:10,915 --> 00:17:18,675
+Hi. Okay, so it's time for some live coding.
+
+84
+00:17:19,155 --> 00:17:29,095
+And live coding is great. It's exciting. Um, but it's, um, always fraught with things going wrong.
+
+85
+00:17:29,655 --> 00:17:33,215
+So bear with me. I will type things wrong, and I will make mistakes.
+
+86
+00:17:34,375 --> 00:17:36,135
+Uh, but, hey, that's just what happens.
+
+87
+00:17:37,615 --> 00:17:43,935
+Uh, I do have the program pre-written, so I am at least able to look at something rather than just doing it totally from scratch.
+
+88
+00:17:44,215 --> 00:17:48,295
+But maybe we'll do something from scratch at some point. So what I want to do is print.
+
+89
+00:17:48,655 --> 00:17:56,175
+Hi. So I'm going to have to first of all get some stuff into the accumulator because we can only get things into and out of the accumulator.
+
+90
+00:17:57,015 --> 00:18:02,455
+What I want ultimately is to be able to put stuff into the output device, but I have to have it in the accumulator first.
+
+91
+00:18:02,775 --> 00:18:06,095
+So I'm going to start with that and I want to load a value in.
+
+92
+00:18:06,375 --> 00:18:18,855
+So I'm going to say load something into the accumulator. Um, and what I want to load is a particular character code which is number 48.
+
+93
+00:18:19,855 --> 00:18:28,465
+So this is very small isn't it. Yeah. Is there a way for me to make it any bigger?
+
+94
+00:18:29,825 --> 00:18:33,065
+Is that an option eight command.
+
+95
+00:18:34,185 --> 00:18:37,745
+Option eight. Oh, yeah. Yeah. Nice.
+
+96
+00:18:39,345 --> 00:18:43,785
+And I remember that there was a zoom in to a certain portion of the screen, but I just couldn't remember what it was.
+
+97
+00:18:43,985 --> 00:18:51,105
+Okay, great. Thank you for that. So, uh, 48 is the Ascii character code for uppercase H.
+
+98
+00:18:52,185 --> 00:18:57,905
+Um, so that's what I want to load in here. Uh, and that.
+
+99
+00:19:01,065 --> 00:19:04,905
+Is immediate because I am giving the value that I want to load.
+
+100
+00:19:05,305 --> 00:19:10,385
+I'm not giving a memory location containing a value. I'm saying this is what I want to load immediately.
+
+101
+00:19:12,105 --> 00:19:18,305
+Then I want to store this door, this byte from the accumulator,
+
+102
+00:19:19,825 --> 00:19:27,325
+and I want to put it into a memory location and remember, the memory location for output is FC 16, so it's zero x.
+
+103
+00:19:27,605 --> 00:19:31,285
+This, by the way, is the little prefix to say memory location or operand specifier.
+
+104
+00:19:31,965 --> 00:19:36,765
+In this case uh fc one six uh.
+
+105
+00:19:37,205 --> 00:19:40,805
+And would it make sense to say that that's immediate?
+
+106
+00:19:42,525 --> 00:19:47,045
+No, I want to this this I'm treating as a memory location. I'm not storing it to that number.
+
+107
+00:19:47,565 --> 00:19:51,525
+I'm storing it to the memory location at that number. So that is correct.
+
+108
+00:19:53,605 --> 00:19:58,965
+Then I want to load the next one, which is uh, lowercase I0X0069.
+
+109
+00:20:03,925 --> 00:20:10,925
+And that is immediate. I'm again treating this directly as a value rather than getting something from memory.
+
+110
+00:20:13,165 --> 00:20:21,705
+And now I'm going to store this do the same thing again zero x FC one six Direct.
+
+111
+00:20:25,625 --> 00:20:29,585
+Stop. And now I'm going to do the pseudo op end. Right.
+
+112
+00:20:30,345 --> 00:20:35,825
+All being well I should be able to assemble this and it gives me some source.
+
+113
+00:20:37,065 --> 00:20:41,265
+You can see it has also given me some slightly better annotated stuff here.
+
+114
+00:20:43,105 --> 00:20:54,545
+I didn't include any comments. I could include comments with a semicolon to say load the value h into the accumulator.
+
+115
+00:20:55,305 --> 00:21:00,505
+For example, if I assemble that, you see the comment appears they're going to take that part in.
+
+116
+00:21:00,625 --> 00:21:03,905
+And actually it's a little bit lengthy right? Load the value h.
+
+117
+00:21:05,025 --> 00:21:13,105
+Good. Now, um, I should be able to step through it which is this button single step.
+
+118
+00:21:15,105 --> 00:21:19,185
+Did it do anything. No I think I have to start it in debug mode and then I can do the steps.
+
+119
+00:21:19,885 --> 00:21:24,125
+Okay. Good. Now we're in the debugger, which is going to let us go through it one line at a time.
+
+120
+00:21:24,365 --> 00:21:30,525
+I could just run it. Maybe I'll do that first. I'll just run it. I'm still in the debugger.
+
+121
+00:21:33,045 --> 00:21:38,525
+Ah, no. There we go. It's in the output. What I want to do now is do it one at a time.
+
+122
+00:21:38,725 --> 00:21:42,805
+So if I launch it in the debugger, I can do step. And we can look at these values here.
+
+123
+00:21:43,885 --> 00:21:46,645
+Take a look at a few of these things and see what changes as we go through.
+
+124
+00:21:47,205 --> 00:21:51,125
+You should see the accumulator change and the program counter change in particular.
+
+125
+00:21:51,645 --> 00:21:57,045
+So first of all. We have loaded our value into the accumulator.
+
+126
+00:21:59,045 --> 00:22:02,245
+00048 in hex is 72 in decimal.
+
+127
+00:22:02,685 --> 00:22:07,045
+So that's what's appearing here in our accumulator. Notice the program counter has actually gone ahead.
+
+128
+00:22:07,365 --> 00:22:13,845
+Three things. Why might that be. Does anybody have any thoughts?
+
+129
+00:22:18,105 --> 00:22:22,385
+Yes, when you should. Last time you had.
+
+130
+00:22:24,785 --> 00:22:37,465
+I don't know. I don't know. I was thinking that you had the eight bits of the instruction and a dressing mode, and then 16 bits for your tutor.
+
+131
+00:22:38,945 --> 00:22:42,145
+So you said it was 16 bits on that particular reasoning. Mhm.
+
+132
+00:22:43,465 --> 00:22:48,065
+So I think it's because in the machine language there will have been more operations.
+
+133
+00:22:48,865 --> 00:22:52,425
+That's my guess, is that this counter is going through the machine language operations.
+
+134
+00:22:53,305 --> 00:22:59,385
+But I might be wrong. Um, so let's have a look at what happens if I do the next step.
+
+135
+00:23:01,385 --> 00:23:08,705
+It has placed this into the output. The next one loads the next value.
+
+136
+00:23:10,505 --> 00:23:14,505
+That's moving around a bit because it's magnified. And then finally it does the other value.
+
+137
+00:23:14,865 --> 00:23:20,245
+Then it stops and then it should end. Great. We've done our first program in assembler.
+
+138
+00:23:22,365 --> 00:23:27,485
+Eight. There we go. I'm going to do a quick check to see if Panopto is upset.
+
+139
+00:23:28,325 --> 00:23:32,485
+No it's not. Good job. Panopto. Okay, so.
+
+140
+00:23:35,685 --> 00:23:42,005
+That was our program. Um, and I didn't comment it completely, fully, but there we go.
+
+141
+00:23:43,165 --> 00:23:48,245
+Um, so what does the assembler do? It's going to take that assembly code, translating it to the machine code.
+
+142
+00:23:48,885 --> 00:23:57,165
+It could also be loaded into memory to be executed. So I could store the whole of that into, uh, memory and then execute it.
+
+143
+00:23:58,485 --> 00:24:06,365
+Um, that requires us to translate each of the different parts of the program and store those into the memory addresses.
+
+144
+00:24:09,965 --> 00:24:16,545
+Okay. That is just showing some of those outputs that you saw already.
+
+145
+00:24:17,345 --> 00:24:20,425
+Right. Let's discuss naming memory locations.
+
+146
+00:24:25,105 --> 00:24:32,745
+There, when I was working with address locations, I was using very specific ones that were for the output.
+
+147
+00:24:33,465 --> 00:24:37,505
+If I were storing some intermediate values, I could choose any memory location that I wanted.
+
+148
+00:24:38,065 --> 00:24:42,425
+But it's a bit inconvenient, particularly if you're working with, I don't know, ten, 20, 30,
+
+149
+00:24:42,865 --> 00:24:50,705
+hundreds of memory locations to try to remember exactly which number corresponds to which particular thing that you want to store.
+
+150
+00:24:51,625 --> 00:24:54,825
+Instead, what we can do is give them names, give them labels,
+
+151
+00:24:55,785 --> 00:25:00,265
+much in the same way that you declare variables in a programming language, you could just call all of your variables.
+
+152
+00:25:01,065 --> 00:25:05,025
+VAR one, var two, var three, and so on. And that kind of works okay for small programs,
+
+153
+00:25:05,505 --> 00:25:10,945
+but it gets frustrating and and difficult to understand once you get into bigger programs, as I'm sure you already know.
+
+154
+00:25:12,665 --> 00:25:25,395
+And we do this in Pep nine by putting a, um, a name before a colon, uh, and then the, uh, operand and the mode.
+
+155
+00:25:27,155 --> 00:25:41,275
+So we could, uh, name a, uh, a literal, the literal value five.
+
+156
+00:25:45,675 --> 00:25:52,035
+This is going to reserve a little block of memory and put the value five into it, and we can use that later to refer to the memory address.
+
+157
+00:25:53,435 --> 00:25:56,995
+Um, and this address is therefore going to contain data or a value.
+
+158
+00:25:59,595 --> 00:26:04,115
+Uh, we can also name instructions.
+
+159
+00:26:05,515 --> 00:26:10,555
+So this is going to put this instruction into a memory location and give it this particular
+
+160
+00:26:11,075 --> 00:26:17,335
+label so that instead of having to write add a and then the value five immediately.
+
+161
+00:26:18,935 --> 00:26:26,735
+We can instead just call. Add five. And here the the address is going to contain an instruction rather than a value.
+
+162
+00:26:27,415 --> 00:26:36,375
+This is because we are working in this stored program model, where memory can contain either values or programs or bits of programs in this case.
+
+163
+00:26:39,495 --> 00:26:45,535
+We could even combine those two together. We could say that we're going to label add five.
+
+164
+00:26:46,535 --> 00:26:53,815
+And rather than having that simple um value expressed in hex, there we have the label instead.
+
+165
+00:26:56,735 --> 00:27:00,575
+Now I haven't prepared doing this. So maybe it's going to go wrong.
+
+166
+00:27:00,815 --> 00:27:10,735
+But let's see if I can have a go at this. Uh, so I'm going to do a very simple little program that is going to output the value five.
+
+167
+00:27:11,255 --> 00:27:17,155
+But I'm going to see if I can do some of those naming things first. Uh, I'm going to be a bit lazy and reuse some of this.
+
+168
+00:27:18,035 --> 00:27:26,875
+Um, so that is I should probably put some comments on these store for you to output.
+
+169
+00:27:29,035 --> 00:27:35,515
+Okay. So I'm going to want to do that sort of thing. Um, so let's do some labelling.
+
+170
+00:27:39,515 --> 00:27:44,075
+To go back like this. This is tedious. Is it okay. Right. So if I want to do this five.
+
+171
+00:27:49,835 --> 00:27:57,395
+Then I will label this. Okay.
+
+172
+00:27:58,835 --> 00:28:02,035
+Oh no. Not enough. That should be it. 0X005.
+
+173
+00:28:06,075 --> 00:28:09,795
+The number five. And by the way number.
+
+174
+00:28:10,475 --> 00:28:19,055
+Do you know if you if you come across the distinction between number and numeral? Generally some knowledge, but mostly no.
+
+175
+00:28:19,775 --> 00:28:27,455
+Um, this is kind of once you. Once you're looking at representations in computer science, but in mathematics as well, and working across bases,
+
+176
+00:28:28,255 --> 00:28:32,735
+it's worth to distinguish between the concept of number, which is the kind of the abstract thing.
+
+177
+00:28:33,975 --> 00:28:41,815
+Um, five is the concept of quantity, which is shared between the number of fingers on my hand and the number of toes on my foot.
+
+178
+00:28:42,815 --> 00:28:49,655
+Um, and, uh, the numeral is the string of digits that denotes it or represents it.
+
+179
+00:28:50,015 --> 00:28:57,135
+So, um, five the number five is represented by the numeral that looks like the Arabic letter.
+
+180
+00:28:57,575 --> 00:29:03,815
+The Arabic number five as well as the numeral uh 111.
+
+181
+00:29:06,375 --> 00:29:10,155
+Is that right? Or is that seven? That's probably seven, isn't it?
+
+182
+00:29:10,435 --> 00:29:16,395
+101. That's five. Okay. So the number five is represented by two different numerals there.
+
+183
+00:29:17,915 --> 00:29:23,995
+But what we're storing here is the number five. And this matters because I could have I don't know if I did this.
+
+184
+00:29:24,395 --> 00:29:29,395
+It would not be the number five. It would be the numeral one five. But because it's hex it would actually be 21.
+
+185
+00:29:30,355 --> 00:29:38,315
+The number 21, I think, uh, I might have been slightly out in the number, but hopefully you get the principle.
+
+186
+00:29:39,595 --> 00:29:43,275
+Okay, good. All right. I see it's interpreting it like that.
+
+187
+00:29:43,515 --> 00:29:51,995
+Is it? Uh, right. So we also want to store our add five um, uh, instruction.
+
+188
+00:29:54,795 --> 00:29:57,795
+So we're going to use that ad a um, code.
+
+189
+00:29:58,315 --> 00:30:06,275
+And we could either do 0X005005 or we could put five in here.
+
+190
+00:30:10,015 --> 00:30:14,255
+I keep forgetting about using this magnifier? Um, right.
+
+191
+00:30:17,495 --> 00:30:24,775
+And then that should let us store. So if we do, if we now do add five.
+
+192
+00:30:29,295 --> 00:30:34,135
+And then we should. That should put it into the accumulator. And this should then put that into the output.
+
+193
+00:30:35,055 --> 00:30:38,615
+Let's see if I'm right with this. I hope I'm right. Oh no.
+
+194
+00:30:38,855 --> 00:30:41,895
+Invalid mnemonic. What have I done wrong here?
+
+195
+00:30:42,335 --> 00:30:46,895
+Do I have to still put the colon after it? That can't be right.
+
+196
+00:30:48,895 --> 00:30:53,615
+No, that's not right. And then we have a semicolon. Can that be it?
+
+197
+00:30:54,735 --> 00:30:59,775
+Probably not. No. That's saying it was already defined. So how do I use this thing?
+
+198
+00:31:02,135 --> 00:31:07,515
+Hmm. Hmm. Maybe I'll have to come back to this one in a bit.
+
+199
+00:31:10,035 --> 00:31:14,435
+I should have practised this first. This is what happens when you go. I know I'll do it on the fly and you don't practice it.
+
+200
+00:31:16,235 --> 00:31:22,235
+Uh, if I was just running that, it would be at A0X005.
+
+201
+00:31:29,835 --> 00:31:33,355
+Invalid mnemonic. Okay. Never mind. I'll have to go back to that one.
+
+202
+00:31:36,315 --> 00:31:40,635
+Unless somebody else knows the answer. No.
+
+203
+00:31:41,795 --> 00:31:46,115
+Okay, uh, let us talk about branching and loops, then.
+
+204
+00:31:49,155 --> 00:31:53,115
+So remember, we talked about the fetch decode, execute cycle.
+
+205
+00:31:55,035 --> 00:31:59,755
+Um, if we want to have some kind of branching behaviour, which is, um,
+
+206
+00:32:01,195 --> 00:32:06,925
+programs that can go off in different directions as a result of some kind of value or particularly some kind of test.
+
+207
+00:32:08,125 --> 00:32:12,605
+Um, what we're actually doing is we are updating our program counter.
+
+208
+00:32:13,485 --> 00:32:18,965
+So if you remember, when we ran the last program, this program counter increased as we went through it.
+
+209
+00:32:19,885 --> 00:32:26,685
+Um, and it was pointing to the next sequential address, the next memory address where the next instruction was located.
+
+210
+00:32:27,965 --> 00:32:35,205
+Um, what actually happens if we use branching is that we're going to get the program counter to point to a different memory address,
+
+211
+00:32:35,525 --> 00:32:46,365
+rather than just the next one. Uh, and we have these instructions that include the characters BR so we have bara for branch always.
+
+212
+00:32:47,125 --> 00:32:48,085
+Oh there's missing a there.
+
+213
+00:32:48,805 --> 00:32:59,245
+Uh, b are equal if the accumulator is zero and br gt br branch is greater than, which is going to branch if the accumulator is greater than zero.
+
+214
+00:32:59,725 --> 00:33:03,045
+And those are the only ones that we have. So we have pretty limited options here.
+
+215
+00:33:03,645 --> 00:33:08,665
+We can't say if and then some random test. We're just going to be doing it based on the value in the accumulator.
+
+216
+00:33:10,825 --> 00:33:16,025
+And then the operand for those is the memory address to go to if the condition is true.
+
+217
+00:33:17,025 --> 00:33:20,105
+What about if the condition is false? Where do we go to?
+
+218
+00:33:24,145 --> 00:33:28,185
+I think somebody whispered it. The next sequential one right.
+
+219
+00:33:28,825 --> 00:33:33,305
+Ah. Here is a program example. So let's do this in the emulator.
+
+220
+00:33:36,265 --> 00:33:39,705
+Is there another way to move this about, or do I just have to nudge the edge of the screen?
+
+221
+00:33:40,105 --> 00:33:43,145
+I guess I'm just nudging nudge nudge right. Okay.
+
+222
+00:33:43,825 --> 00:33:49,185
+So I'm going to have stop and end at the end. And I'm going to but I'm going to start here.
+
+223
+00:33:50,585 --> 00:33:53,705
+Okay. Uh, so.
+
+224
+00:33:56,905 --> 00:34:04,765
+This is going to take some input. From a particular location.
+
+225
+00:34:07,325 --> 00:34:10,765
+Then we're going to load this word into the accumulator.
+
+226
+00:34:16,885 --> 00:34:25,805
+Again directly. Then we're going to say branch. If this is less than um zero.
+
+227
+00:34:29,685 --> 00:34:34,485
+And end is going to be a label for this particular place.
+
+228
+00:34:38,925 --> 00:34:47,125
+And if deck E is get a decimal value as input deck oh is print a decimal value as output.
+
+229
+00:34:47,805 --> 00:34:54,685
+So we're going to use deck oh. Right.
+
+230
+00:34:58,165 --> 00:35:06,745
+Okay. That's what our program is going to do Hopefully. Uh, maybe I should have stepped through it in the slides first.
+
+231
+00:35:07,945 --> 00:35:11,785
+Never mind. It's done. Assemble! Good. It has assembled.
+
+232
+00:35:12,985 --> 00:35:22,225
+Uh. And therefore, there's no syntax errors. Now, uh, we can go into debug mode and we'll start to step through it.
+
+233
+00:35:22,625 --> 00:35:29,225
+So the first thing it's going to want to do is to take some input. Uh, so somebody give me a number that's greater than zero.
+
+234
+00:35:32,105 --> 00:35:39,225
+One. Okay. I was I was not sure what somebody was going to go for because it's going to be one of the funny numbers, but one is fine.
+
+235
+00:35:41,585 --> 00:35:45,585
+What is the funniest number? We just don't know. Okay, good.
+
+236
+00:35:46,185 --> 00:35:52,345
+So hopefully this is now going to get loaded. Oh, interesting.
+
+237
+00:35:53,905 --> 00:35:56,945
+Have we got a problem here? It looks like we have. What have I done?
+
+238
+00:35:58,465 --> 00:36:02,165
+Have I loaded this into an incorrect place.
+
+239
+00:36:07,005 --> 00:36:14,165
+Ah, yes. Invalid decimal input. Curious. How have we got invalid input?
+
+240
+00:36:16,885 --> 00:36:20,285
+What's wrong with one? Maybe.
+
+241
+00:36:20,525 --> 00:36:25,285
+Let's try something that's more obviously decimal. Like, I don't know, ten?
+
+242
+00:36:25,565 --> 00:36:29,485
+That's very obviously decimal, but that shouldn't make a difference, should it?
+
+243
+00:36:31,285 --> 00:36:37,045
+Oh, it did make a difference. Okay, so that worked. Uh, so that is now somewhere in our memory.
+
+244
+00:36:38,845 --> 00:36:43,365
+Uh, now we can step again and it should go into the accumulator.
+
+245
+00:36:47,925 --> 00:36:52,085
+Interesting. Sure.
+
+246
+00:36:53,325 --> 00:36:58,785
+Now let's branch. Uh, it's not less than zero, so we don't branch to end.
+
+247
+00:36:59,185 --> 00:37:02,305
+So instead it should now do output its output one.
+
+248
+00:37:03,865 --> 00:37:07,025
+Why is that? That is curious.
+
+249
+00:37:09,105 --> 00:37:13,145
+Could it be the addressing mode? It could be the addressing mode.
+
+250
+00:37:15,585 --> 00:37:21,625
+I don't think it's the addressing mode. You think the addressing mode could be immediate if it's taking.
+
+251
+00:37:22,105 --> 00:37:25,945
+If yes, it takes the input tense output one.
+
+252
+00:37:26,465 --> 00:37:32,545
+Yes. Maybe it's expecting your second number to be something that isn't part of that additional input.
+
+253
+00:37:33,985 --> 00:37:37,585
+It could be. It could be. Let's try it and see what happens.
+
+254
+00:37:39,745 --> 00:37:43,385
+Uh, but I think that what's supposed to happen here is that.
+
+255
+00:37:47,705 --> 00:37:55,865
+I think I'm going to go back through my slides. I think that the decimal input.
+
+256
+00:37:58,925 --> 00:38:05,125
+It's supposed to store something in a particular location. So I think the operation, the operand that we're giving is for a memory location.
+
+257
+00:38:05,965 --> 00:38:12,205
+So I think that it should be this zero zero x20 should be a memory location.
+
+258
+00:38:13,605 --> 00:38:19,045
+But let's try it. Let's see what happens. No illegal addressing this instruction okay.
+
+259
+00:38:19,485 --> 00:38:25,925
+So I do have to do it directly. Um, read a decimal number and store it into this particular location.
+
+260
+00:38:26,565 --> 00:38:29,845
+I'm going to try it again with a different number. And maybe that's going to make a difference.
+
+261
+00:38:32,405 --> 00:38:35,685
+Oh, this time it did do it. I wasn't told the three digit number.
+
+262
+00:38:36,165 --> 00:38:39,765
+Let's try a three digit number. Um, okay. Let's go for one of the funny numbers.
+
+263
+00:38:44,325 --> 00:38:49,005
+Okay. That did work. Good. Um, but why didn't it work with ten?
+
+264
+00:38:51,485 --> 00:38:55,405
+It did work with ten. Did it work with one? Hmm.
+
+265
+00:38:55,985 --> 00:39:01,945
+So somehow it's not doing it in the debugger even though it's doing it when I run it all mysterious.
+
+266
+00:39:02,825 --> 00:39:05,825
+Okay. Let's try again. I'm going to try once more in the debugger.
+
+267
+00:39:08,025 --> 00:39:11,105
+And if it still doesn't do it then I don't know what's going on.
+
+268
+00:39:11,625 --> 00:39:15,665
+Let's try putting ten. Here. Step.
+
+269
+00:39:16,785 --> 00:39:25,185
+Invalid decimal input. Now, why is that? But if I do run, it's perfectly happy with it.
+
+270
+00:39:27,985 --> 00:39:33,985
+Oh well, never mind a mystery for another day, perhaps. Uh, let's return to our slides.
+
+271
+00:39:34,625 --> 00:39:38,305
+And we are now a long way back from where we were.
+
+272
+00:39:38,745 --> 00:39:43,425
+And we're probably getting a little bit later on time branching on loops.
+
+273
+00:39:44,185 --> 00:39:49,425
+Okay. Ah, we should also try to see what happens if the value in the accumulator is less than zero.
+
+274
+00:39:49,865 --> 00:39:53,505
+So if instead of ten, we have negative ten.
+
+275
+00:39:59,315 --> 00:40:07,715
+This time nothing is output. Good. Because this end label is just pointing directly at stop.
+
+276
+00:40:11,555 --> 00:40:19,235
+Right. So if the value is less than zero, the program counter is updated to point at end, and that's where we resume the execution.
+
+277
+00:40:20,275 --> 00:40:25,195
+Otherwise it stays where it is pointing out the next sequential address, which is the printing instruction.
+
+278
+00:40:26,595 --> 00:40:34,555
+Great. We can also create loops. And this particular loop we're using the same kind of functionality.
+
+279
+00:40:35,315 --> 00:40:39,395
+We're doing branching based on the value of the accumulator. Is it greater than or less than zero.
+
+280
+00:40:39,915 --> 00:40:45,275
+And we're going to say if the value is greater than we're going to go back to the point called loop.
+
+281
+00:40:47,315 --> 00:40:52,695
+Otherwise it's going to stay up pointing to the next sequential address, which is the stop instruction.
+
+282
+00:40:53,815 --> 00:41:00,855
+So looking at this, um, what do we think that this program is going to do?
+
+283
+00:41:10,495 --> 00:41:19,375
+Any thoughts? Yeah. And input into its, um, operations there.
+
+284
+00:41:20,015 --> 00:41:23,935
+Right. Keep taking an input until the branch is bypassed.
+
+285
+00:41:26,495 --> 00:41:31,255
+So I'm curious how this is going to work when I run it, cause I don't know if it's going to keep prompting me for input or not.
+
+286
+00:41:31,495 --> 00:41:37,335
+I think it might, but we'll find out. Okay. If I put the cursor here, does it zoom into my cursor?
+
+287
+00:41:37,775 --> 00:41:43,855
+It does. Nice. Okay. So let's say that this is now called loop.
+
+288
+00:41:44,975 --> 00:41:50,575
+There's our input. Uh, and we are going to.
+
+289
+00:41:52,675 --> 00:42:04,195
+Store it. And then get back to the loop.
+
+290
+00:42:06,955 --> 00:42:15,955
+Yeah. Luke. I guess I could do this output thing. It's going to keep branching there until we get to this, where it will output it and then stop.
+
+291
+00:42:17,755 --> 00:42:24,995
+So we have a value which is less than ten sorry, less than zero at the moment.
+
+292
+00:42:25,355 --> 00:42:28,635
+So it should bypass that loop and just print it out again.
+
+293
+00:42:28,995 --> 00:42:36,035
+Maybe I'll change the value. Okay.
+
+294
+00:42:37,075 --> 00:42:41,275
+That's not what I expected at all. Where did 241 come from?
+
+295
+00:42:42,915 --> 00:42:49,935
+Hmm. Maybe there's something strange going on with the memory location, so I'm going to change it to a different memory location and see what happens.
+
+296
+00:42:52,375 --> 00:42:58,135
+Gosh, isn't programming fun? Ah. Yes.
+
+297
+00:43:00,095 --> 00:43:06,295
+Is it? Is that if. It's just that you can't do negative numbers.
+
+298
+00:43:07,335 --> 00:43:10,775
+Because if you take right here 56.
+
+299
+00:43:11,815 --> 00:43:14,855
+Yes. Good point. That could very well be it.
+
+300
+00:43:16,695 --> 00:43:20,215
+Yeah. Maybe. Maybe decimal number doesn't like that.
+
+301
+00:43:21,295 --> 00:43:25,815
+Or decimal output maybe doesn't like it. Maybe it's decimal output that doesn't like it.
+
+302
+00:43:27,295 --> 00:43:31,455
+Yeah. Curious. Okay, let's try something.
+
+303
+00:43:32,855 --> 00:43:37,215
+Greater than. And this is just going to loop and then stop.
+
+304
+00:43:38,735 --> 00:43:42,895
+Uh, because we haven't got another one. But let's do I don't know 17.
+
+305
+00:43:44,095 --> 00:43:47,735
+And then by this ten hopefully that'll loop a couple of times.
+
+306
+00:43:48,375 --> 00:43:55,995
+I guess we won't see it looping a couple of times. Uh, I will assemble it and then debug, and we can go step.
+
+307
+00:43:57,995 --> 00:44:02,435
+Uh, and you can see it goes to the loop and it's going to branch back again.
+
+308
+00:44:07,235 --> 00:44:13,555
+Branch. And now this one. There we go.
+
+309
+00:44:13,835 --> 00:44:18,875
+It is now outputting and ending. Okay.
+
+310
+00:44:21,075 --> 00:44:25,915
+Yeah. That must be it that this decimal output is only managing positive values.
+
+311
+00:44:27,915 --> 00:44:38,515
+Okay. Right. Here is an example program which is longer and which I am not going to write out in its entirety.
+
+312
+00:44:39,875 --> 00:44:45,595
+Um, we have a couple of examples which I rewrote so I should be able to load those.
+
+313
+00:44:48,175 --> 00:44:55,495
+Where's the load? There I go. That's the way to do it. I should check which one it is.
+
+314
+00:44:56,935 --> 00:45:02,615
+One moment please. OOP. Is it this one?
+
+315
+00:45:05,695 --> 00:45:09,975
+Nope. This one? No.
+
+316
+00:45:12,295 --> 00:45:18,015
+This one? Yes.
+
+317
+00:45:19,015 --> 00:45:24,655
+Yes. It is the one that's called add two dot pep.
+
+318
+00:45:29,095 --> 00:45:35,055
+I do not want to save my current changes. That's fine. So what we have is this program that we see before.
+
+319
+00:45:36,055 --> 00:45:39,535
+Okay, so let's go a bit zoomed in.
+
+320
+00:45:40,415 --> 00:45:47,435
+Um. We are allocating some space up at the top.
+
+321
+00:45:47,675 --> 00:45:59,355
+We've got an error message here. We are loading the sum to be ready in the accumulator, reading in our number.
+
+322
+00:46:00,355 --> 00:46:05,115
+Adding to the sum. Reading a second number. Adding to it. Branching. If the sum is negative, that's our branch.
+
+323
+00:46:05,475 --> 00:46:09,995
+If less than store the sum to memory and output it to.
+
+324
+00:46:10,195 --> 00:46:15,755
+That is, if we have not gone to this part, if we haven't branched away, then we're going to get to that part.
+
+325
+00:46:16,195 --> 00:46:23,675
+Okay. So two numbers, uh, and we want two numbers that are going to be positive.
+
+326
+00:46:24,235 --> 00:46:32,595
+So let's have 15 and minus ten and check what happens if I run it.
+
+327
+00:46:35,395 --> 00:46:41,195
+Our sum is five. I guess I should maybe step through this a little bit right.
+
+328
+00:46:41,875 --> 00:46:56,045
+So we start here. And we are initialising our some reading the first number, which is 15.
+
+329
+00:46:57,805 --> 00:47:02,685
+Then we're going to add to the sum and our accumulator is now 15.
+
+330
+00:47:03,685 --> 00:47:05,485
+Read the second number which goes away into the memory.
+
+331
+00:47:06,885 --> 00:47:11,925
+There is a way, I think, to look at individual memory addresses in this simulator, but it's a bit difficult to get at.
+
+332
+00:47:13,085 --> 00:47:16,845
+Um, then we should add our next value. So that goes to five.
+
+333
+00:47:17,885 --> 00:47:24,605
+Is the sum negative? No. So then we continue to store the sum and output it and then stop.
+
+334
+00:47:26,125 --> 00:47:29,925
+But we can otherwise take I guess I should put the other values in here.
+
+335
+00:47:30,125 --> 00:47:37,125
+If we swap these around ten and -15. Right.
+
+336
+00:47:40,965 --> 00:47:44,865
+Add to sum we've got the ten. Read the second number.
+
+337
+00:47:45,665 --> 00:47:48,105
+Add to sum. We now have minus five. Branch.
+
+338
+00:47:48,545 --> 00:47:55,065
+If it's negative and we end up going here and it's, the next thing will be output that error message which we've defined up here.
+
+339
+00:47:56,145 --> 00:47:59,265
+And the error message says error. And then we stop and we've reached the end of the program.
+
+340
+00:48:01,945 --> 00:48:06,545
+Good. So there are example Pep nine programs.
+
+341
+00:48:07,945 --> 00:48:11,745
+Uh, either they're either on canvas already or I will put them on canvas if they're not.
+
+342
+00:48:12,505 --> 00:48:16,385
+Um, so feel free to play around with those as well as looking at some yourself.
+
+343
+00:48:19,065 --> 00:48:27,665
+That takes us to the end of the first part where we've talked about assembly language, how the assembly language, what it is, how the assembler works.
+
+344
+00:48:27,905 --> 00:48:33,465
+We've looked at Pep nine as an example and done a couple of, um, example programs.
+
+345
+00:48:34,905 --> 00:48:40,385
+So we now have a ten minute break and I'm going to pause the recording.
+
+346
+00:48:44,085 --> 00:48:47,845
+Those of you who want to, I don't know, get up and go to the bathroom, get a drink or whatever.
+
+347
+00:48:48,405 --> 00:48:53,685
+Feel free. Uh, for everybody else, I have an intermezzo available to play with you.
+
+348
+00:48:54,645 --> 00:48:58,365
+So, um, I can walk around because I'm not recording this.
+
+349
+00:48:58,605 --> 00:49:07,605
+Great. I can really stride about. So pedagogic research suggests that we can only pay attention for a certain amount of time.
+
+350
+00:49:08,325 --> 00:49:12,885
+Actually, it's really only about 20 to 25 minutes, so I'm already pushing it for the 50 minute lecture.
+
+351
+00:49:13,645 --> 00:49:16,845
+But hey, at least a break in the middle is going to make some bit of a difference,
+
+352
+00:49:18,125 --> 00:49:25,525
+and something that really helps you regain your concentration is doing something completely different in the gap in between,
+
+353
+00:49:26,845 --> 00:49:33,085
+uh, and uh, that is why I'm going to have you thinking about something totally separate to what we've been talking about,
+
+354
+00:49:33,525 --> 00:49:35,605
+and also doing a bit of moving, if you like.
+
+355
+00:49:36,885 --> 00:49:42,385
+So what I will do is we're going to play this game to find out who's done the most cool things with computers.
+
+356
+00:49:43,505 --> 00:49:47,105
+Anybody who wanted to take place in the game take part in the game.
+
+357
+00:49:47,985 --> 00:49:54,625
+Um, uh, stand up, and then I will go through a series of cool things you might have done with computers,
+
+358
+00:49:55,145 --> 00:49:59,385
+and if you haven't done them, then you sit down, and then we ultimately find out who's done the most cool things.
+
+359
+00:49:59,945 --> 00:50:00,825
+That's one way to do it.
+
+360
+00:50:00,945 --> 00:50:07,345
+We could also do it with hands up, if you prefer not to stand up, so you can put your hand up if you want to take part but don't want to stand up.
+
+361
+00:50:08,105 --> 00:50:10,225
+Um, but doing a bit of physical movement does help.
+
+362
+00:50:10,825 --> 00:50:15,305
+So I have my list of cool things, which I've prepared many years ago, and we'll see if they're still relevant.
+
+363
+00:50:16,585 --> 00:50:22,425
+Uh, okay. So I am hoping that some people are ready to, uh, to, to join in.
+
+364
+00:50:22,785 --> 00:50:26,785
+So now is the time that if you wish to take part, you can either stand up or put your hand up.
+
+365
+00:50:28,185 --> 00:50:32,145
+Okay. People appear to prefer hands up than standing up.
+
+366
+00:50:32,345 --> 00:50:36,585
+That's totally fine. So, uh, we have some people with their hands up.
+
+367
+00:50:36,745 --> 00:50:42,565
+Your hands will now get tired, but. Okay. Sure. I tell you what, I will also join in as well.
+
+368
+00:50:43,605 --> 00:50:49,725
+Uh, so put your hand down. If you have never used two screens at the same time.
+
+369
+00:50:50,885 --> 00:50:53,885
+Have you been doing such cool computing work? You need more than one screen.
+
+370
+00:50:54,245 --> 00:50:59,685
+But I certainly have. I'm doing it right now. Okay, good. It's a nice, easy one to get you started now.
+
+371
+00:51:00,565 --> 00:51:06,125
+Uh, keep your hand up. If you have attempted to guess somebody else's password or written a JavaScript program.
+
+372
+00:51:07,925 --> 00:51:11,485
+Okay. Everybody here either loves JavaScript or has tried to hack their friends.
+
+373
+00:51:11,845 --> 00:51:15,845
+One of those two things. Great. Now put your hand down.
+
+374
+00:51:16,365 --> 00:51:21,085
+You can get slightly more tricky here. If you have ever run a command, that's a terminal prompt.
+
+375
+00:51:22,565 --> 00:51:27,205
+If you've never run your if. Leave your hand up. If you have run a command at a terminal prompt.
+
+376
+00:51:28,645 --> 00:51:35,325
+Okay. Most people's hands are still up. Great. Uh, now, have you ever used three screens at the same time?
+
+377
+00:51:35,725 --> 00:51:40,065
+Your computing problem is so severe, you need maybe a laptop and a monitor and a mobile phone.
+
+378
+00:51:41,825 --> 00:51:50,825
+Yeah. Okay. All right. Still a lot of cool computer users here. Now, tell me, have you ever modified a text file using VI or Emacs or Nano?
+
+379
+00:51:51,705 --> 00:51:55,345
+Put your hand down if you have never done that. Okay. Okay.
+
+380
+00:51:55,745 --> 00:52:00,185
+Okay. Now we have narrowed down the list of items.
+
+381
+00:52:01,225 --> 00:52:04,665
+Now put down your hand. If you have never written a Python program.
+
+382
+00:52:07,145 --> 00:52:12,345
+Okay. Okay. Some people have done this. Have you built the PC from individual components?
+
+383
+00:52:13,025 --> 00:52:17,745
+Put your hand down. If not. Okay. We're down to a few people here.
+
+384
+00:52:18,265 --> 00:52:21,465
+One. Two. Three. Four. Five. Six. Seven. Sorted by my count.
+
+385
+00:52:21,985 --> 00:52:26,305
+Great. Uh, now, put down your hand. If you have never written a regular expression.
+
+386
+00:52:28,545 --> 00:52:31,785
+Everybody here. Okay. 1 or 2 people haven't written regular expressions.
+
+387
+00:52:32,585 --> 00:52:41,485
+I envy you. Um. Now, have you successfully guessed someone else's password, or written sorry or SSH into a remote host.
+
+388
+00:52:43,085 --> 00:52:49,485
+Yes. Okay, good. People have done this. I don't, I don't ask, I don't just do the guessing of a password because that's technically illegal.
+
+389
+00:52:49,885 --> 00:52:54,965
+So I offer you another thing that you might have done as well. Great. Okay. Um, put down your hand.
+
+390
+00:52:55,365 --> 00:53:00,805
+If you have never created an app. Only people who have created an app should have their hands up now.
+
+391
+00:53:02,085 --> 00:53:09,685
+Okay. Gosh, we've really got some cool people here. Now, have you ever successfully executed a Tar command without checking the man page first?
+
+392
+00:53:12,565 --> 00:53:15,685
+I certainly haven't done that. Okay, we've got a few people. Great.
+
+393
+00:53:16,085 --> 00:53:19,965
+So that's two people that's going to see out of the two of you, who is the coolest?
+
+394
+00:53:21,005 --> 00:53:25,285
+Have you ever used four screens at the same time? Yeah, yeah.
+
+395
+00:53:26,125 --> 00:53:31,365
+Okay. All right. Um, have you ever, uh, solved a problem with a regular expression?
+
+396
+00:53:33,245 --> 00:53:37,135
+Wow. Now, that is impressive. Have you ever typed on two keyboards at once?
+
+397
+00:53:38,655 --> 00:53:42,455
+Yes. Okay, we found the person that's done the coolest thing. But tell me, my friend.
+
+398
+00:53:42,735 --> 00:53:46,055
+Have you ever hacked a US military database? No. Okay. Right.
+
+399
+00:53:46,935 --> 00:53:52,055
+Um. Uh, then almost made it to the bottom of the list of cool things, but there we go.
+
+400
+00:53:52,575 --> 00:53:56,495
+Hopefully you enjoyed the game of who has done the most cool things with a computer.
+
+401
+00:53:58,495 --> 00:54:01,535
+Um, and I have a whole bunch of other things that you may or may not have done.
+
+402
+00:54:02,415 --> 00:54:06,175
+Um, what else have I got? Who's seen the most cats? That's the fun one.
+
+403
+00:54:06,415 --> 00:54:09,695
+Who's eaten the most round things? Who's played the most games?
+
+404
+00:54:10,855 --> 00:54:15,655
+Um, who's been under the most things? Uh, who's touched the most hot things?
+
+405
+00:54:16,935 --> 00:54:23,895
+Uh, who's done the most running? Maybe we'll find that out. Um, and I have a few other potential games that we can play as well.
+
+406
+00:54:25,375 --> 00:54:30,055
+In fact, we still have five minutes left. Do I force another game on you?
+
+407
+00:54:30,655 --> 00:54:34,435
+Nah. Maybe I will.
+
+408
+00:54:34,915 --> 00:54:38,995
+Ah. I will take the suggestion for video games. Have you played the description yet?
+
+409
+00:54:39,755 --> 00:54:43,035
+A description? So I think so.
+
+410
+00:54:43,555 --> 00:54:46,955
+This is the one with the guy in the chat? Yeah. Yes I have.
+
+411
+00:54:47,235 --> 00:54:50,315
+That was very good. That was like doing some stuff.
+
+412
+00:54:50,955 --> 00:54:59,355
+It was a great, great game. Very good suggestion. And I have a mobile phone here.
+
+413
+00:55:00,595 --> 00:55:05,395
+I have played bilaterally, so. Yes. Thank you. That's another very good suggestion, although it is one that I've played.
+
+414
+00:55:05,755 --> 00:55:08,075
+But perhaps I should go back to it because I haven't played that for a while.
+
+415
+00:55:13,355 --> 00:55:17,555
+One of my favourite games that I played somewhat recently was Steam World Heist,
+
+416
+00:55:18,275 --> 00:55:26,275
+which is not card based and and not necessarily touchscreen either, but is sort of very low on repetitive things and is very cool.
+
+417
+00:55:27,115 --> 00:55:30,475
+Does anybody play Steam World Heist? No.
+
+418
+00:55:31,115 --> 00:55:36,895
+It's so much fun. You play as like, this, This crew of, um, steampunk space pirate robots.
+
+419
+00:55:38,135 --> 00:55:42,935
+Um, and you're trying to steal back a hat or something like that?
+
+420
+00:55:43,535 --> 00:55:51,095
+There's hats are involved in some quite fundamental way. Um, but the fun mechanic is it's sort of like 2D from the side,
+
+421
+00:55:51,615 --> 00:55:58,535
+and you line up shots from weapons and then then that they sort of bounce off things, and it's all very good.
+
+422
+00:56:02,655 --> 00:56:09,335
+Yeah. Brilliant. Thank you. The next thing is going to be the little man computer.
+
+423
+00:56:10,015 --> 00:56:15,015
+So I should get that ready I think. All right.
+
+424
+00:56:15,655 --> 00:56:23,535
+Injuries solely from playing video games. Yeah yeah yeah. It was World of Warcraft that first did it for me way back in.
+
+425
+00:56:24,695 --> 00:56:29,135
+And would it have been 2015, I guess. No.
+
+426
+00:56:29,415 --> 00:56:32,495
+2016. First year of my PhD. I really got into raiding.
+
+427
+00:56:33,279 --> 00:56:37,039
+Good afternoon everybody. It's CS 107. It's lecture 14.
+
+428
+00:56:37,039 --> 00:56:41,959
+And we are going to be having fun with a little man and his computer.
+
+429
+00:56:41,959 --> 00:56:55,972
+Now I wish it wasn't gendered, but there we are. Um, okay.
+
+430
+00:56:47,759 --> 00:56:54,359
+Oh, I really would prefer it if, uh, if these things weren't on top of each other.
+
+431
+00:56:54,359 --> 00:56:55,972
+There we go.
+
+432
+00:57:00,372 --> 00:57:11,932
+Right. So this is a, um, a little web based emulator of a sort of basic architecture.
+
+433
+00:57:11,932 --> 00:57:18,172
+Um, and it's going to have a bunch of different things in it. It'll have an accumulator like Pep nine does a program counter.
+
+434
+00:57:18,172 --> 00:57:23,772
+Again, like PAP nine, that's going to show the particular memory location that the code is looking at.
+
+435
+00:57:23,772 --> 00:57:27,652
+Um, instruction types and the data being used for it.
+
+436
+00:57:27,652 --> 00:57:38,332
+Um, we also have an input box, an output box, a CPU, which is where the, um, sort of processing is going to happen.
+
+437
+00:57:38,332 --> 00:57:44,972
+Uh, and it has a place that you put in commands, so.
+
+438
+00:57:44,972 --> 00:57:50,372
+Oh, it's in the wrong window. There we go. So this is what this thing looks like.
+
+439
+00:57:50,372 --> 00:57:55,152
+We have the, um, the input box here.
+
+440
+00:57:55,152 --> 00:57:58,072
+Uh, where do we see output? Output is up there.
+
+441
+00:57:58,072 --> 00:58:05,152
+So the nice thing about this particular emulator is that the, um, the Ram, the main memory is also all visible.
+
+442
+00:58:05,152 --> 00:58:09,712
+So we will be able to see what happens when when we start assembling some programs,
+
+443
+00:58:09,712 --> 00:58:15,952
+we'll see those go into memory and get fetched from there, then decoded and then executed.
+
+444
+00:58:15,952 --> 00:58:23,352
+So there are of course a number of mnemonics. If I keep switching, it's really going to become unhappy.
+
+445
+00:58:23,352 --> 00:58:28,512
+The likelihood is that Panopto is going to stop again. Maybe what I should do is I don't have one iPad with me.
+
+446
+00:58:28,512 --> 00:58:33,312
+Never mind my mind. I was going to look at the slides on my iPad, so I don't really need to show you the slides.
+
+447
+00:58:33,312 --> 00:58:39,032
+Oh, I can do this. Great. Okay, so, um, we can do some very basic stuff.
+
+448
+00:58:39,032 --> 00:58:48,592
+Uh, we can simply do. Is that the, um, the car battery compressor thing again?
+
+449
+00:58:48,592 --> 00:58:55,862
+No, no, no. Okay. The mobile phone. Fine. So the mnemonic is simply going to be for input.
+
+450
+00:58:55,862 --> 00:59:04,342
+Um, it will just do something very basic. But if I do assemble into Ram, you can see that already the code 901,
+
+451
+00:59:04,342 --> 00:59:10,582
+which is the opcode for this particular instruction, has appeared in the memory in the first available memory location.
+
+452
+00:59:10,582 --> 00:59:19,782
+And if I were to run this then. You see it's going to go the program counter updates.
+
+453
+00:59:19,782 --> 00:59:23,862
+It's going to fetch the instruction from memory. And now it's going to wait.
+
+454
+00:59:23,862 --> 00:59:26,782
+It's going to decode the instruction and say, oh, I want some input.
+
+455
+00:59:26,782 --> 00:59:41,862
+So we will use our, our old friend, the uh, the number one, uh, and then uh, if I press enter then it's going to load that into the accumulator.
+
+456
+00:59:41,862 --> 00:59:48,622
+And that's it. Go to the next place in the memory, find that there's a zero there and goes oops, stop.
+
+457
+00:59:48,622 --> 00:59:55,682
+Time to end. Right. Um, the program counter.
+
+458
+00:59:55,682 --> 01:00:03,962
+By the way, you probably noticed that ticking up to two. Which is why it then went and checked the next memory location.
+
+459
+01:00:03,962 --> 01:00:11,042
+Right. Output is done with out.
+
+460
+01:00:11,042 --> 01:00:15,802
+That's very straightforward. Notice it now appears here in the next place.
+
+461
+01:00:15,802 --> 01:00:20,642
+Uh, so if I run this, it's going to do the same thing.
+
+462
+01:00:20,642 --> 01:00:28,882
+Go and get that instruction. Add one to the program counter and then ask me for some input inputs required.
+
+463
+01:00:28,882 --> 01:00:40,962
+Our old friend ten goes into the accumulator. Then, um, the computer fetches the next instruction, which is going to be 902, which is output.
+
+464
+01:00:40,962 --> 01:00:45,162
+So it outputs that value from the accumulator there into the output checks.
+
+465
+01:00:45,162 --> 01:00:46,482
+Whatever the next instruction is,
+
+466
+01:00:46,482 --> 01:00:56,622
+it's going to find that it's A000 and therefore it will halt And Holt is indeed the mnemonic that is next on the slides.
+
+467
+01:00:56,622 --> 01:00:59,942
+So we've already created a very straightforward program here.
+
+468
+01:00:59,942 --> 01:01:04,382
+Now it's actually better to be a little bit more explicit and include the Holt instruction.
+
+469
+01:01:04,382 --> 01:01:10,022
+But you can see that the Holt instruction is just 000. So it doesn't actually look any different in the memory.
+
+470
+01:01:10,022 --> 01:01:20,422
+There's our very straightforward, um, uh, program takes in a value output for that same value.
+
+471
+01:01:20,422 --> 01:01:26,662
+Ah, yes. That's the simple program alarm. Thank you. Um, great.
+
+472
+01:01:26,662 --> 01:01:33,062
+We can also store and load data into memory and retrieve it from memory.
+
+473
+01:01:33,062 --> 01:01:37,982
+Um, the command for that is star for store.
+
+474
+01:01:37,982 --> 01:01:43,582
+Um, and it's going to store data from the accumulator and put it into the given memory location.
+
+475
+01:01:43,582 --> 01:01:50,292
+Um, and that memory location is whatever we give it as a variable name, then it's going to move to whatever happens to be next.
+
+476
+01:01:50,292 --> 01:02:00,932
+So perhaps what I'm going to say is that I will store this, uh, in location, uh, two.
+
+477
+01:02:00,932 --> 01:02:06,972
+Okay, let's submit that and we can run this.
+
+478
+01:02:06,972 --> 01:02:18,252
+So it's going to go and get the input data. Sorry. The input instruction. Then that will let me put something into the input and I can go uh ten.
+
+479
+01:02:18,252 --> 01:02:28,292
+Great. So now the next thing that it's going to get is, uh, this, um, this instruction here, 302 store it.
+
+480
+01:02:28,292 --> 01:02:33,172
+And I've told it to store this in Ram address two. Uh oh.
+
+481
+01:02:33,172 --> 01:02:42,332
+Uh oh. There was something there. Now that ten is going to be treated as an instruction.
+
+482
+01:02:42,332 --> 01:02:48,912
+What is that going to cause the machine to do? Well, just halt as it happens.
+
+483
+01:02:48,912 --> 01:02:55,272
+Happily, it didn't actually do anything important, but if I had entered 302, then that would treat me.
+
+484
+01:02:55,272 --> 01:02:58,752
+Treat it as an opcode? Yes. So what if you put number one in there?
+
+485
+01:02:58,752 --> 01:03:07,552
+The answer. My question is, I don't know. Yes it would. It would gather that what I thought was data and treat it as an instruction,
+
+486
+01:03:07,552 --> 01:03:12,672
+because it's then loading it out of the memory in the fetch part of the cycle.
+
+487
+01:03:12,672 --> 01:03:22,112
+Okay. So you probably don't actually want to do that. Um, loading uh, is done with the LDA variable, so maybe let's store this somewhere else.
+
+488
+01:03:22,112 --> 01:03:34,072
+Let's store this in 20. Uh, then we could do, uh, an input again, um, output whatever we had as our most recent input.
+
+489
+01:03:34,072 --> 01:03:39,032
+Then we could load from 20 and then output.
+
+490
+01:03:39,032 --> 01:03:45,592
+Uh, right. So I might go a little bit quicker this time.
+
+491
+01:03:45,592 --> 01:03:50,372
+So you're not going to see it quite as quickly. Quite as in as much depth.
+
+492
+01:03:50,372 --> 01:03:56,092
+I'll do it a bit slower on certain later programmes, so it just jumps straight to the input.
+
+493
+01:03:56,092 --> 01:04:03,652
+So I'm going to put ten in there let's say, and you will see that that has now loaded to the accumulator.
+
+494
+01:04:03,652 --> 01:04:08,732
+Step it to the next instruction. Um and it is store it in Ram address 20.
+
+495
+01:04:08,732 --> 01:04:13,052
+So you'll see that that ten has now appeared there. Step again.
+
+496
+01:04:13,052 --> 01:04:22,372
+It's going to ask me for another input. Let's go 20. Which has now been loaded into the accumulator step.
+
+497
+01:04:22,372 --> 01:04:27,092
+Again it outputs that 20. The next is going to be.
+
+498
+01:04:27,092 --> 01:04:34,812
+Now load once more load the contents of the Ram address 20 so that ten has gone into the accumulator.
+
+499
+01:04:34,812 --> 01:04:38,732
+And now when I step once more oh it didn't do the output.
+
+500
+01:04:38,732 --> 01:04:45,162
+I did do the output. The output there. At ten appears there.
+
+501
+01:04:45,162 --> 01:04:52,562
+good? And now it is halted. Okay.
+
+502
+01:04:52,562 --> 01:05:00,202
+Now, rather than explicitly saying the particular place that we want to store something, we can label them like we did with pep as well.
+
+503
+01:05:00,202 --> 01:05:08,402
+And with that, we do the name of a variable and then the keyword data.
+
+504
+01:05:08,402 --> 01:05:20,362
+So we could say, um. Uh, I guess I'll use the example from the slides.
+
+505
+01:05:20,362 --> 01:05:24,802
+If we do this, then we're going to reserve a memory location.
+
+506
+01:05:24,802 --> 01:05:30,882
+Call it one. That's this first part. And then store the value one in it.
+
+507
+01:05:30,882 --> 01:05:41,402
+Then instead of doing this store here let's load from one.
+
+508
+01:05:41,402 --> 01:05:46,062
+And that should then enable us to get that value back out.
+
+509
+01:05:46,062 --> 01:05:53,782
+So let's submit this. Um, and.
+
+510
+01:05:53,782 --> 01:06:00,902
+Let's begin stepping through it.
+
+511
+01:06:00,902 --> 01:06:05,982
+Okay. So it is now prompting us for input.
+
+512
+01:06:05,982 --> 01:06:06,862
+But if you notice,
+
+513
+01:06:06,862 --> 01:06:16,982
+this is all started a little bit later because the first thing that this program has done is reserved this spot in the memory for data.
+
+514
+01:06:16,982 --> 01:06:25,142
+Maybe I should reset this and put something else in here. Let's put a different number in here.
+
+515
+01:06:25,142 --> 01:06:32,022
+Our old friend the funny number. And you can see that 420 is stored in that location.
+
+516
+01:06:32,022 --> 01:06:38,822
+And the program now begins at a later part. So you see, we're mixing together programs and data there.
+
+517
+01:06:38,822 --> 01:06:47,602
+And based on our declaration, it appears there. Now, we could put that declaration later.
+
+518
+01:06:47,602 --> 01:06:55,842
+And the question is, is it still going to work? You see that there's the value there.
+
+519
+01:06:55,842 --> 01:07:02,882
+Let's see if it's going to do it first thing. Ask for some input. Um.
+
+520
+01:07:02,882 --> 01:07:06,802
+Uh, I can't think of any numbers, so we'll go with 15. Good.
+
+521
+01:07:06,802 --> 01:07:11,882
+That's been loaded into the accumulator. And then I need to click step, not press enter.
+
+522
+01:07:11,882 --> 01:07:17,242
+It gets output. Then the next thing is it's going to load whatever is in one.
+
+523
+01:07:17,242 --> 01:07:23,442
+And indeed it has loaded that 420 so that when we output everybody can see that we're very cool.
+
+524
+01:07:23,442 --> 01:07:27,642
+Um, and ultimately we stop and we have both 15 and 420.
+
+525
+01:07:27,642 --> 01:07:35,402
+They're good. Uh, that was variables.
+
+526
+01:07:35,402 --> 01:07:40,832
+Okay. So now on my slides I have this Classification.
+
+527
+01:07:40,832 --> 01:07:53,312
+Create a program which is going to take in and store two inputs from the user, and then output them, um, in the order that they were input.
+
+528
+01:07:53,312 --> 01:07:58,952
+Okay, so you have checked the Panopto is still happy.
+
+529
+01:07:58,952 --> 01:08:03,992
+It is still happy. Thank you. Panopto. Oh, no.
+
+530
+01:08:03,992 --> 01:08:08,152
+But now I'm on a different workspace. Okay.
+
+531
+01:08:08,152 --> 01:08:12,392
+Uh, right. So let's call this our variable.
+
+532
+01:08:12,392 --> 01:08:18,032
+And we're not going to put 420 in there. We're going to leave that blank and we're going to store something there instead.
+
+533
+01:08:18,032 --> 01:08:30,472
+So we want to input two inputs from the user. So we'll do input one and then store it whatever it happens to be in this var location.
+
+534
+01:08:30,472 --> 01:08:40,932
+Then we'll take another input. In and then output that.
+
+535
+01:08:40,932 --> 01:08:49,292
+Now this is going to be the second, followed by the first, which I think is actually what I wanted to do with this program.
+
+536
+01:08:49,292 --> 01:08:53,532
+It's just written the wrong way in the slides. So let's do it this way.
+
+537
+01:08:53,532 --> 01:08:59,172
+And then I guess I'll change it to be the other way around, uh, out and then hold.
+
+538
+01:08:59,172 --> 01:09:06,532
+Okay. Hopefully this is going to work. So let's submit that and we will see it appearing in Ram.
+
+539
+01:09:06,532 --> 01:09:10,892
+We can see um, those were our various instructions.
+
+540
+01:09:10,892 --> 01:09:16,252
+And our variable is in number seven, but nothing has been put there yet.
+
+541
+01:09:16,252 --> 01:09:24,332
+Why is it not in number six? Number six is the halt. So the halt instruction and an empty memory location are both all zeros.
+
+542
+01:09:24,332 --> 01:09:29,612
+This might seem like a problematic overload, but actually what it means is that, um,
+
+543
+01:09:29,612 --> 01:09:33,852
+if a programmer forgets to include halt and you just reach an empty bit of memory,
+
+544
+01:09:33,852 --> 01:09:39,112
+then the program will stop, which is usually a bit better than continuing on past it.
+
+545
+01:09:39,112 --> 01:09:45,272
+Treating you could treat 000 as skip, and just keep going on until you find something to actually do.
+
+546
+01:09:45,272 --> 01:09:50,072
+But the likelihood that you would find data rather than an instruction or something like that is quite high.
+
+547
+01:09:50,072 --> 01:09:54,872
+So better to have zeros be hold. Okay, hopefully this is going to work.
+
+548
+01:09:54,872 --> 01:09:59,192
+So let's do some stepping. Uh, first of all input some kind of number.
+
+549
+01:09:59,192 --> 01:10:03,472
+Our second number to come out will be 15. That's the first one we put in.
+
+550
+01:10:03,472 --> 01:10:10,512
+It goes into the accumulator and then step. It is stored there.
+
+551
+01:10:10,512 --> 01:10:27,032
+Great input. Another number um 25 that has been loaded within the accumulator then output then uh our contents address number seven.
+
+552
+01:10:27,032 --> 01:10:30,872
+Notice it's been assigned to seven because that's the next available memory location.
+
+553
+01:10:30,872 --> 01:10:41,822
+Or it's the place where that, um, where that command Commands, uh, then store the output, then halt.
+
+554
+01:10:41,822 --> 01:10:45,342
+And even though I've stepped on to seven at this point, I've halted it.
+
+555
+01:10:45,342 --> 01:10:54,822
+So nothing's happening. Great.
+
+556
+01:10:54,822 --> 01:11:07,982
+Okay. Example program three takes and stores four inputs from the user, and then inputs the third and outputs the third input to the user.
+
+557
+01:11:07,982 --> 01:11:13,462
+Why do these also example program three. Who knows.
+
+558
+01:11:13,462 --> 01:11:18,742
+Um so there's a suggestion.
+
+559
+01:11:18,742 --> 01:11:24,342
+Take and store four inputs. That's the suggestion. Alarm and output the third input to the user.
+
+560
+01:11:24,342 --> 01:11:30,022
+You can try that in your own time. Uh right.
+
+561
+01:11:30,022 --> 01:11:36,282
+Let's do some, um, arithmetic addition and subtraction.
+
+562
+01:11:36,282 --> 01:11:54,082
+We can start to modify this. Um, and let us, for example, uh, input something, store it, then, um, know we'll input something.
+
+563
+01:11:54,082 --> 01:12:00,162
+We'll have it in the assembly input store. Let's input again. Let's do it that way around input again.
+
+564
+01:12:00,162 --> 01:12:08,402
+And then we can um add our stored value to whatever's in the accumulator.
+
+565
+01:12:08,402 --> 01:12:15,722
+Add var and then output.
+
+566
+01:12:15,722 --> 01:12:22,282
+Good. So step through. Get us some input 25.
+
+567
+01:12:22,282 --> 01:12:28,482
+Yep. Next thing it will store that in address six.
+
+568
+01:12:28,482 --> 01:12:32,862
+Next is more input. So we're going to add this to that 25.
+
+569
+01:12:32,862 --> 01:12:37,662
+So let's go. 15. That's now in the accumulator.
+
+570
+01:12:37,662 --> 01:12:43,302
+Now we're going to add what we've got stored the contents of Ram address six.
+
+571
+01:12:43,302 --> 01:12:52,742
+And in the accumulator we now have 40. Then we can output that and finish.
+
+572
+01:12:52,742 --> 01:13:03,422
+Right. Subtraction works in a similar way. So um I have a couple of specifications for more programs here.
+
+573
+01:13:03,422 --> 01:13:08,142
+Um, create a program which takes and stores in two inputs from the user and outputs the sum of them,
+
+574
+01:13:08,142 --> 01:13:15,222
+or create a program which takes in three numbers and stores them, outputs the sum of the first two numbers with the third subtracted.
+
+575
+01:13:15,222 --> 01:13:20,622
+I've probably got time to do one of those, and I'll leave the other one as an exercise to the attendee.
+
+576
+01:13:20,622 --> 01:13:24,382
+Which one should we output? A sum or a sum with a subtraction?
+
+577
+01:13:24,382 --> 01:13:28,302
+I guess that's more exciting, isn't it? Let's do that one.
+
+578
+01:13:28,302 --> 01:13:33,042
+So we want to take in three numbers and store all of them.
+
+579
+01:13:33,042 --> 01:13:50,842
+So we will do bar one, bar two, which is also data all and bar three.
+
+580
+01:13:50,842 --> 01:13:59,562
+Store it in bar two. I really haven't done a very good job with my tabbing.
+
+581
+01:13:59,562 --> 01:14:04,322
+Input and store bar three.
+
+582
+01:14:04,322 --> 01:14:11,322
+Then I want to add to the accumulator bar.
+
+583
+01:14:11,322 --> 01:14:24,762
+Then add bar two, then subtract bar three and then output whatever I have left.
+
+584
+01:14:24,762 --> 01:14:32,872
+Oh, have I done something wrong. Are bar one not just bar?
+
+585
+01:14:32,872 --> 01:14:42,072
+Try again. There we go. That looks better. So you can see we've got our reserved things for memory here in, uh, 11, 12 and 13.
+
+586
+01:14:42,072 --> 01:14:51,432
+And, um, in the sort of compiled assembly code, it's turned our annotations, our labels into address locations, memory locations instead.
+
+587
+01:14:51,432 --> 01:14:59,032
+Right. Let's do it. So, uh, give me a number 12.
+
+588
+01:14:59,032 --> 01:15:05,472
+Great. Uh, then we will store that number. Another number?
+
+589
+01:15:05,472 --> 01:15:11,112
+32. 32. Good. And a final.
+
+590
+01:15:11,112 --> 01:15:15,752
+Number 42. Good.
+
+591
+01:15:15,752 --> 01:15:19,232
+Right now we're going to add those together.
+
+592
+01:15:19,232 --> 01:15:28,932
+Hopefully that will be. What happens next is we are going to add together those those two numbers v1 and v2.
+
+593
+01:15:28,932 --> 01:15:39,412
+Okay. Uh oh. Something's gone wrong. Uh, we've already ended up with 54 and then 86.
+
+594
+01:15:39,412 --> 01:15:45,092
+And then even when we take away the 42, okay, the subtraction works fine.
+
+595
+01:15:45,092 --> 01:15:50,212
+But why did we end up with a larger number there? Can anybody see what went wrong?
+
+596
+01:15:50,212 --> 01:15:56,892
+Yes. Yes, sir. Um, the input from R3 is still in the accumulator when you add one.
+
+597
+01:15:56,892 --> 01:16:03,452
+Right. Absolutely. So what I could do is.
+
+598
+01:16:03,452 --> 01:16:09,012
+Make this slightly more efficient by recognising. Okay, I'm going to end up with one of the values in the accumulator.
+
+599
+01:16:09,012 --> 01:16:17,012
+So if the thing that I want to subtract let's do it this way around.
+
+600
+01:16:17,012 --> 01:16:27,072
+Store the subtracted thing first, then the two things that we want to sum, and then we don't even need this part input.
+
+601
+01:16:27,072 --> 01:16:32,352
+Store it in var three input. Store it in var two input it will be in the accumulator.
+
+602
+01:16:32,352 --> 01:16:37,912
+Add whatever we saved there and then subtract from var three.
+
+603
+01:16:37,912 --> 01:16:47,152
+Hopefully that's going to work and it'll be slightly more efficient because we will have achieved the behaviour that we want with fewer instructions.
+
+604
+01:16:47,152 --> 01:16:53,152
+Right. Let's start again. Input required 12.
+
+605
+01:16:53,152 --> 01:16:57,392
+Is that what we started with? I think so 12 good. We store our 12.
+
+606
+01:16:57,392 --> 01:17:01,752
+But this time we're going to be subtracting the 12. Uh fine.
+
+607
+01:17:01,752 --> 01:17:06,152
+Store it. Good. Next input was 32. So we should get 32.
+
+608
+01:17:06,152 --> 01:17:11,312
+Plus 42 is uh, 74.
+
+609
+01:17:11,312 --> 01:17:15,472
+Yes. -1260. That's what we're hoping for. Good. 32.
+
+610
+01:17:15,472 --> 01:17:20,672
+Sorry. I had to do a slightly lower stance in order to do some mental math. Uh, right.
+
+611
+01:17:20,672 --> 01:17:27,462
+Uh, store that value. Good. Then the next one was 42. Excellent step.
+
+612
+01:17:27,462 --> 01:17:31,822
+Add the contents from Bram address ten. Which is that? 32? That looks good.
+
+613
+01:17:31,822 --> 01:17:36,502
+We've got 62 in the accumulator. Are we've done the subtraction?
+
+614
+01:17:36,502 --> 01:17:43,022
+Have we done the subtraction or have I just failed to add things? 62 is correct.
+
+615
+01:17:43,022 --> 01:17:48,222
+Yes it is. And then the output is stored there.
+
+616
+01:17:48,222 --> 01:17:55,582
+Great. Good. Uh, right.
+
+617
+01:17:55,582 --> 01:18:01,582
+So those were our programs. Uh, and then we should talk about branching again.
+
+618
+01:18:01,582 --> 01:18:06,382
+Um, and we have the, uh, branch always break.
+
+619
+01:18:06,382 --> 01:18:11,742
+Um, and this means we always branch. Whenever we hit this memory location, we'll always branch to it.
+
+620
+01:18:11,742 --> 01:18:22,822
+To the the operand. Uh, and then we have a conditional branch.
+
+621
+01:18:22,822 --> 01:18:32,202
+Where we branch if the accumulator is zero, and also one if the accumulator is zero or positive.
+
+622
+01:18:32,202 --> 01:18:38,482
+Uh, and this is a brief summary of the different instructions.
+
+623
+01:18:38,482 --> 01:18:46,282
+Just a slide that I referred to a number of times when I was, um, uh, preparing some of these example programs.
+
+624
+01:18:46,282 --> 01:18:51,362
+Uh, right. So we're going to do another one.
+
+625
+01:18:51,362 --> 01:18:56,242
+Um, takes and stores two inputs from the user and then outputs the smallest number.
+
+626
+01:18:56,242 --> 01:19:00,562
+How are we going to do this. Right.
+
+627
+01:19:00,562 --> 01:19:07,562
+How am I going to. Okay. Sure. So it takes and stores two numbers.
+
+628
+01:19:07,562 --> 01:19:11,362
+We will need two things here. Or will we.
+
+629
+01:19:11,362 --> 01:19:16,362
+Maybe we're only going to need one. I'll start with two. Maybe I can make it more efficient afterwards.
+
+630
+01:19:16,362 --> 01:19:22,142
+Uh, so input and store in far one, then input and store in var two.
+
+631
+01:19:22,142 --> 01:19:26,982
+Great. Um, okay.
+
+632
+01:19:26,982 --> 01:19:35,342
+Then I want to output the smallest of those numbers. So currently in the accumulator, after doing this I'm going to have var two.
+
+633
+01:19:35,342 --> 01:19:46,422
+So if I subtract var one. Then I will be left with either a positive number or a negative number.
+
+634
+01:19:46,422 --> 01:19:51,102
+If I'm left with a positive number then var one was bigger. No.
+
+635
+01:19:51,102 --> 01:19:54,902
+Then var two was bigger. From left with the negative number, var one was bigger.
+
+636
+01:19:54,902 --> 01:19:58,422
+I think it's that way around. Good. Some people are nodding. Great.
+
+637
+01:19:58,422 --> 01:20:12,622
+So now I'm going to have to figure out how to do my branching. So uh I want to print out one of these two depending on whichever is the uh.
+
+638
+01:20:12,622 --> 01:20:20,262
+The larger. So let's say if our one is going to be bigger, we'll do print one.
+
+639
+01:20:20,262 --> 01:20:36,172
+We'll say this is out. Um. Bar one.
+
+640
+01:20:36,172 --> 01:20:44,572
+We don't need this out. And then once we've done that, we will halt. Seems reasonable.
+
+641
+01:20:44,572 --> 01:20:50,692
+Okay, good. Let's step through it and see how we go.
+
+642
+01:20:50,692 --> 01:21:01,372
+Uh, right. First number. Uh, I think I don't particularly care which one I want to be going first.
+
+643
+01:21:01,372 --> 01:21:08,292
+Um, let's do, uh, let's say that the first one is going to be bigger, so I'll do 42.
+
+644
+01:21:08,292 --> 01:21:11,932
+Great. It's been loaded into the accumulator. We'll store it. We store it in Ram.
+
+645
+01:21:11,932 --> 01:21:19,172
+Address eight. Nice input required again. We'll do 32. Great.
+
+646
+01:21:19,172 --> 01:21:22,192
+Now we're going to subtract those. Oh that's the store.
+
+647
+01:21:22,192 --> 01:21:32,032
+Then we're going to subtract and we get minus ten which is an indicator that the first number was bigger.
+
+648
+01:21:32,032 --> 01:21:40,352
+Okay. Now we actually don't have any branching I haven't put any branching in here.
+
+649
+01:21:40,352 --> 01:21:44,152
+So it's just going to print them both out which is not what I wanted.
+
+650
+01:21:44,152 --> 01:21:49,112
+In fact all that's happening is it's just printing out the accumulator twice, which is also not what I wanted.
+
+651
+01:21:49,112 --> 01:21:54,312
+So I've sort of started, but I need to do some more to get this, to actually do some things that I want.
+
+652
+01:21:54,312 --> 01:21:58,392
+Let's try again. Okay.
+
+653
+01:21:58,392 --> 01:22:06,072
+Uh, I forgot to do the branching, and I also forgot that printing prints from the accumulator and not from the location that is specified.
+
+654
+01:22:06,072 --> 01:22:11,272
+So let's take that out. I've got the syntax of that command from some of these mistakes I'm doing deliberately.
+
+655
+01:22:11,272 --> 01:22:14,312
+Some of them I'm not doing deliberately, but it doesn't really matter.
+
+656
+01:22:14,312 --> 01:22:19,052
+The point is that I'm building a program, and this is what happens when you build programs?
+
+657
+01:22:19,052 --> 01:22:25,452
+You make mistakes and then you figure out how to fix them. Okay, so let's do some branching.
+
+658
+01:22:25,452 --> 01:22:32,092
+So I've done the subtraction. I discovered that I had a negative value when my first one was bigger,
+
+659
+01:22:32,092 --> 01:22:48,092
+which means that at this point I want to branch if positive towards print two because one being bigger will be a negative value.
+
+660
+01:22:48,092 --> 01:22:56,572
+So if it's a positive value, then two is bigger. So now I want to branch if positive to print two.
+
+661
+01:22:56,572 --> 01:23:05,092
+And print two. Instead of being output print two should probably be load farty.
+
+662
+01:23:05,092 --> 01:23:09,572
+Maybe this is going to be better. I suspect I've still made some mistake here.
+
+663
+01:23:09,572 --> 01:23:14,972
+I'm going to need some more things, but let's see where we get to. So we'll do 42 first.
+
+664
+01:23:14,972 --> 01:23:19,042
+It's been loaded into the accumulator. Now it's been stored. Where did it get stored?
+
+665
+01:23:19,042 --> 01:23:26,682
+There it is. Notice how these are getting further and further down into memory as our program gets bigger.
+
+666
+01:23:26,682 --> 01:23:31,162
+Uh, good. And then 32. Yes.
+
+667
+01:23:31,162 --> 01:23:36,242
+Loaded into the accumulator and store the value.
+
+668
+01:23:36,242 --> 01:23:42,482
+Do the subtraction. It's negative, which means the first one was bigger.
+
+669
+01:23:42,482 --> 01:23:48,762
+So we should. Ah, yes, we should have branched to print one.
+
+670
+01:23:48,762 --> 01:23:55,922
+So what's going to happen is they're going to print out value two, aren't I? Okay. Uh.
+
+671
+01:23:55,922 --> 01:24:02,362
+Okay. And also I appear to now be outputting the value in the accumulator sooner than I expected.
+
+672
+01:24:02,362 --> 01:24:06,962
+Oh, no. Because it's negative. Yes. So it was negative. So I didn't branch.
+
+673
+01:24:06,962 --> 01:24:11,482
+So I printed out the value in the accumulator, which is not what I wanted either.
+
+674
+01:24:11,482 --> 01:24:21,502
+Uh, and then I've just moved on again, because this isn't like an if statement whereby if you if you fail the test,
+
+675
+01:24:21,502 --> 01:24:27,902
+you don't continue in the same place. So I've come on to this next one anyway, which also isn't what I wanted.
+
+676
+01:24:27,902 --> 01:24:32,622
+So I'm going to have to branch away to something where I've done. So I'm going to have to put another command in here.
+
+677
+01:24:32,622 --> 01:24:43,302
+So I'm just going to reset this. I'm going to need to have something here to say done when I'm finished.
+
+678
+01:24:43,302 --> 01:24:56,902
+So if it's branch of positive to print two and then after I've done print two I halt and it's good.
+
+679
+01:24:56,902 --> 01:25:06,262
+Otherwise I print one. I'm going to have to load something.
+
+680
+01:25:06,262 --> 01:25:13,682
+I have to load var one, then do my output and then branch always to.
+
+681
+01:25:13,682 --> 01:25:17,682
+Done so this time.
+
+682
+01:25:17,682 --> 01:25:25,882
+If the if the first number was bigger, then I'm going to, uh, after I've done the output,
+
+683
+01:25:25,882 --> 01:25:30,002
+hit this branch and therefore I will skip printing out the second one.
+
+684
+01:25:30,002 --> 01:25:35,362
+This I think, is closer to being correct, except I've got something wrong with the labels.
+
+685
+01:25:35,362 --> 01:25:44,362
+What have I got wrong with the labels? Unknown r load var load var one.
+
+686
+01:25:44,362 --> 01:25:50,562
+That's more like it. Okay, let's try again.
+
+687
+01:25:50,562 --> 01:25:57,442
+Let's start with 42. It's bigger. Store it.
+
+688
+01:25:57,442 --> 01:26:04,522
+Input again 32. It's smaller. Store it subtract.
+
+689
+01:26:04,522 --> 01:26:09,042
+Now I've got the negative value. So branch if positive will not happen.
+
+690
+01:26:09,042 --> 01:26:13,272
+Therefore I should load. Yeah. So do the branch.
+
+691
+01:26:13,272 --> 01:26:20,592
+I don't branch. Instead, I load the value of the contents of Ram address 12, which is 42.
+
+692
+01:26:20,592 --> 01:26:30,072
+Good. Now I can output it branch to memory address 11, which is done.
+
+693
+01:26:30,072 --> 01:26:34,872
+And it's finished. Great. Let's reset that.
+
+694
+01:26:34,872 --> 01:26:41,312
+Let's try it the other way around. Uh, let's go with 32 first.
+
+695
+01:26:41,312 --> 01:26:46,832
+So now I should get the 30. I should always get the same one out, regardless of the order in which I put them in.
+
+696
+01:26:46,832 --> 01:26:58,632
+Right. Yeah. Positive branch to nine.
+
+697
+01:26:58,632 --> 01:27:04,712
+Load 13. The output is stored. It's 42.
+
+698
+01:27:04,712 --> 01:27:13,292
+Ah. What I've done is written a program that prints the larger of the two numbers, rather than the smaller of the two templates.
+
+699
+01:27:13,292 --> 01:27:23,212
+Okay, um, maybe I will say that I will leave it to you to work out how to write the program that prints the smaller of the two numbers.
+
+700
+01:27:23,212 --> 01:27:26,612
+I mean, you can also find it in the slides. I have got the correct program in the slides.
+
+701
+01:27:26,612 --> 01:27:31,852
+I could have just written out the program that I prepared in advance, but I think it was more fun this way.
+
+702
+01:27:31,852 --> 01:27:44,572
+I also suspect that I could probably have optimised this a bit more by not storing as many values and not loading as many values, but never mind.
+
+703
+01:27:44,572 --> 01:27:54,092
+It is what it is. Um. Great. So that is, um, our program here.
+
+704
+01:27:54,092 --> 01:27:58,812
+And that brings me to. Yeah, that's the program.
+
+705
+01:27:58,812 --> 01:28:02,132
+How it should have gone. Uh oh.
+
+706
+01:28:02,132 --> 01:28:08,092
+And this, this sort of format is, um, if you save the, the files,
+
+707
+01:28:08,092 --> 01:28:15,352
+this underscore is in place because every one of these could have an operand and it could have a label.
+
+708
+01:28:15,352 --> 01:28:23,552
+Yes, you can literally do the lowest part of the number just by changing the subtract to an addition.
+
+709
+01:28:23,552 --> 01:28:31,872
+So change the subtract to an addition, change it to add and then another.
+
+710
+01:28:31,872 --> 01:28:37,032
+Okay, let's try it. I'm not totally convinced, but let's try it.
+
+711
+01:28:37,032 --> 01:28:43,872
+I suspect what's going to happen if I do add is every time I put in two positive numbers,
+
+712
+01:28:43,872 --> 01:28:50,232
+it's just always going to be positive because what it's doing is branching on whether there's a positive thing here, but let's try it.
+
+713
+01:28:50,232 --> 01:29:00,072
+Uh, 32 step step 42 step step, step by step.
+
+714
+01:29:00,072 --> 01:29:03,872
+It has indeed put out the 42 again. I would have to change.
+
+715
+01:29:03,872 --> 01:29:18,782
+The branching is what I'd have to do. Okay, so there is an annotation here.
+
+716
+01:29:18,782 --> 01:29:25,582
+But that is the end. So we have come to the end of um assembly programming.
+
+717
+01:29:25,582 --> 01:29:30,742
+And um there are some example programs there for you to think about doing.
+
+718
+01:29:30,742 --> 01:29:34,382
+Um, have a go at Pep nine. Have a go at the little man computer.
+
+719
+01:29:34,382 --> 01:29:39,462
+The little man computer is a little bit better for learning, but Pep nine is the thing that's integrated with this module.
+
+720
+01:29:39,462 --> 01:29:43,862
+So that's the one that you'll be assessed on. I should give a little note.
+
+721
+01:29:43,862 --> 01:29:48,942
+I said before about what would you have to memorise instruction code.
+
+722
+01:29:48,942 --> 01:29:59,062
+No you wouldn't. Um, but the mnemonics for Pep nine that are in this slide definitely are examined and may appear in the exam.
+
+723
+01:29:59,062 --> 01:30:03,182
+So that is it for this, uh, topic.
+
+724
+01:30:03,182 --> 01:30:07,073
+And I'm going to try and join all of these recordings together.
+

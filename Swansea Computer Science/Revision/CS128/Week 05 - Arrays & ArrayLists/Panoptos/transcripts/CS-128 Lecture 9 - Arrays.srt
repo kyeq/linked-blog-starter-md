@@ -1,0 +1,1629 @@
+1
+00:00:00,975 --> 00:00:11,095
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So let's begin. So if you've made it up to this point, if you've made it up to this point in the module and you've understood,
+
+2
+00:00:11,895 --> 00:00:16,895
+understood all the different concepts that you've been subject to,
+
+3
+00:00:17,175 --> 00:00:26,855
+such as variables and branching and looping and so on, then you could at this point, technically program everything that you need to.
+
+4
+00:00:27,255 --> 00:00:31,495
+You could tackle a whole set of different problems with your programming knowledge.
+
+5
+00:00:32,655 --> 00:00:43,135
+But to begin this lecture, I want to illustrate that many of the problems that you may encounter when programming would be very challenging to do,
+
+6
+00:00:43,535 --> 00:00:50,375
+using only that knowledge. So I have this kind of fictitious example here.
+
+7
+00:00:51,335 --> 00:00:54,655
+This is what I've called. I have this class a grading system.
+
+8
+00:00:55,055 --> 00:00:59,415
+So this is in effect this is a fictitious database of student grades.
+
+9
+00:01:01,135 --> 00:01:06,895
+And we have at the top here we have different variables for each of the different students.
+
+10
+00:01:08,095 --> 00:01:20,495
+Um, each of them being an integer. So we have int student grade one being equal to the value of 83, in student grade, two being the value of 95, etc..
+
+11
+00:01:23,255 --> 00:01:26,695
+Now that we have that set of variables for the different students,
+
+12
+00:01:28,815 --> 00:01:38,285
+we may then want to perform some kind of calculation with them in this example here I'm calculating the average of all of those grids.
+
+13
+00:01:38,845 --> 00:01:44,005
+So I have this int sum. So I'm creating this integer variable called sum.
+
+14
+00:01:45,085 --> 00:01:54,005
+And I'm setting it setting the value to be equal to two in grid one plus two and grid two etc. etc. all the way up to student grid five.
+
+15
+00:01:54,925 --> 00:01:59,005
+So I have then the total sum of all of those grids, and then the next line.
+
+16
+00:01:59,325 --> 00:02:07,005
+Then on line 13 we're creating a double because the the average may be a float may include decimal places.
+
+17
+00:02:07,845 --> 00:02:12,845
+We have our average grid, which is the sum over how many students that we have.
+
+18
+00:02:13,325 --> 00:02:17,245
+So in this case we have our sum variable divided by 5.04.
+
+19
+00:02:19,365 --> 00:02:27,405
+How many students that we have. And then simply on the last line we can print out that average to the console.
+
+20
+00:02:29,405 --> 00:02:35,405
+So as I say, so if you've been following along with this module and you feel yourself pretty confident with all of these concepts.
+
+21
+00:02:36,365 --> 00:02:43,725
+That example should look pretty similar to something that you may write, and you may be able to follow it very easily.
+
+22
+00:02:46,085 --> 00:02:54,045
+The issue with this, however, is that as our programs get more complicated, they include more data.
+
+23
+00:02:55,125 --> 00:03:02,965
+These types of programs become less scalable. Let's imagine then we add another student to.
+
+24
+00:03:03,125 --> 00:03:09,565
+Another student joins the course. They have agreed. They've they've, uh, done the exam and they have a grid.
+
+25
+00:03:10,005 --> 00:03:13,045
+And so now we have to create a new student grid variable.
+
+26
+00:03:14,245 --> 00:03:16,405
+We add that to our set of student grids.
+
+27
+00:03:16,965 --> 00:03:28,405
+And in addition, all subsequent calculations that is contingent on those, uh, student grids also needs to be updated.
+
+28
+00:03:29,805 --> 00:03:40,235
+So on line 14. Now, where we calculate an average by the sum over the number of students that we have, we must update this five to a six.
+
+29
+00:03:41,795 --> 00:03:50,915
+Okay. In this fictitious example, again it's going to be quite easy to go through it line by line and update any of the values that you need to.
+
+30
+00:03:51,355 --> 00:03:59,555
+Depending on what you've changed. But you could imagine if your code base was hundreds of lines long over a multiple files different project,
+
+31
+00:04:00,515 --> 00:04:03,595
+it would be almost impossible to get it right the first time.
+
+32
+00:04:04,235 --> 00:04:07,955
+And actually, now that I look at it, I've made a mistake in this program.
+
+33
+00:04:08,835 --> 00:04:12,515
+So this program is actually incorrect. Can anybody see what I've done wrong?
+
+34
+00:04:13,275 --> 00:04:16,315
+Thumbs up if you see the error that I've made. Yeah.
+
+35
+00:04:17,235 --> 00:04:24,795
+Good. There are a couple of you. Yeah. The error, if you didn't spot it, is that I didn't add student grade six onto the sum.
+
+36
+00:04:25,795 --> 00:04:29,835
+Even in creating this example where I wanted to get it right, I still got it wrong.
+
+37
+00:04:30,315 --> 00:04:32,075
+And you can see how very,
+
+38
+00:04:33,595 --> 00:04:42,435
+very difficult these kind of problems become if we're only using variables and the things that we've learned up to this point.
+
+39
+00:04:44,155 --> 00:04:49,035
+So instead today we're going to look at a different concept called arrays.
+
+40
+00:04:49,915 --> 00:04:56,955
+And arrays will help us resolve these kind of issues where we have lots of bits of data okay.
+
+41
+00:04:58,435 --> 00:05:02,955
+Instead of using multiple variables, um, for all of those bits of data,
+
+42
+00:05:03,475 --> 00:05:10,995
+we're going to use a single variable to kind of illustrate this point before I actually show you how this works in Java.
+
+43
+00:05:11,475 --> 00:05:18,675
+And before we swap over to our IntelliJ IDE, I want to kind of introduce it as a bit of an analogy.
+
+44
+00:05:22,115 --> 00:05:28,825
+So let's imagine that we own a bit of land and we decide to make a car park.
+
+45
+00:05:29,825 --> 00:05:34,425
+This car park contains six spaces, so we build something that looks like this.
+
+46
+00:05:35,785 --> 00:05:39,465
+There is a couple of things to note about this car park that we've built.
+
+47
+00:05:40,305 --> 00:05:50,425
+You can see there we have six different spaces, as indicated by the lines, and we have a label associated with each base.
+
+48
+00:05:54,385 --> 00:06:03,625
+The label starts at zero and it goes in one increments all the way up to how many spaces we have minus one.
+
+49
+00:06:03,905 --> 00:06:08,705
+So we have six spaces. So our last label for the space will be five.
+
+50
+00:06:10,785 --> 00:06:15,305
+In programming terms, that label is called an index.
+
+51
+00:06:16,065 --> 00:06:22,865
+And you can think of the index as the offset or steps that you need to take from the start.
+
+52
+00:06:23,545 --> 00:06:27,145
+Okay. So if I'm at the start, if I'm at this point here.
+
+53
+00:06:28,305 --> 00:06:32,345
+Hopefully you can see my mouse here on the far left.
+
+54
+00:06:34,065 --> 00:06:37,505
+The number of steps that we need to get to that space from the start is zero.
+
+55
+00:06:37,825 --> 00:06:44,545
+We don't need to move any steps. If I want to get to the second space, I need to move one step.
+
+56
+00:06:45,265 --> 00:06:51,985
+Okay. So we have this index. And we can think of it as the number of steps that we need to go from the start of this car park.
+
+57
+00:06:54,305 --> 00:06:59,385
+The second thing to note is that we're kind of very strange car park owners, right?
+
+58
+00:06:59,625 --> 00:07:04,625
+We've built this car park and we're only going to allow cars to park there.
+
+59
+00:07:05,225 --> 00:07:08,745
+Not motorcycles, not trucks, only cars. Right?
+
+60
+00:07:09,025 --> 00:07:18,865
+So when we're building this car park, we're saying, okay, this is only for cars and we're not going to let anybody else, um, stay in this car park.
+
+61
+00:07:21,825 --> 00:07:31,975
+And the third thing to note is that after we have created this car park, we cannot change its sizes effectively set in stone in that way.
+
+62
+00:07:32,335 --> 00:07:38,095
+So we've created six parking spaces and we cannot add any more parking spaces.
+
+63
+00:07:38,495 --> 00:07:42,175
+We don't have the room and we cannot reduce any parking spaces. Right.
+
+64
+00:07:45,055 --> 00:07:48,495
+We will resolve this in this last point in tomorrow's lecture.
+
+65
+00:07:49,175 --> 00:07:54,975
+But for the moment, this is the way that it is that we cannot change the size after it's created.
+
+66
+00:07:56,695 --> 00:08:06,575
+So if you've kind of followed along with that analogy a little bit, then you already understand a great deal about how arrays work in programming.
+
+67
+00:08:07,935 --> 00:08:14,135
+So now let's go back to oh yes. And of course we have our spaces and cars can park there.
+
+68
+00:08:14,615 --> 00:08:21,375
+And so if we wanted to refer to, let's say the the first blue car or let's say the first police car,
+
+69
+00:08:21,855 --> 00:08:30,765
+then it would add it would be at index three, which is the fourth element in that set of car parks of car parking spaces.
+
+70
+00:08:31,965 --> 00:08:37,045
+Yeah, but let's go back now to what we had before in terms of the grading system.
+
+71
+00:08:37,405 --> 00:08:41,565
+So we had our set of student grades, um, each.
+
+72
+00:08:42,085 --> 00:08:46,125
+So each student grid is represented by its own integer variable.
+
+73
+00:08:49,405 --> 00:08:53,685
+Instead what we're going to do we're going to create a set of spaces.
+
+74
+00:08:54,685 --> 00:09:00,045
+Right. We're going to go through this together slowly. So don't worry about that because a lot has changed very quickly.
+
+75
+00:09:00,805 --> 00:09:06,285
+So we're going to get rid of all of those variables. And we're going to create an array okay.
+
+76
+00:09:06,765 --> 00:09:10,405
+And this array is just going to be like our car park with our set of spaces.
+
+77
+00:09:11,485 --> 00:09:20,485
+Okay. So let's explain this together. So the first part that we have of of this on line two is this int.
+
+78
+00:09:21,005 --> 00:09:26,845
+So we're we're giving it a type. Okay. So we have this we're creating this variable and we're giving it a type.
+
+79
+00:09:27,365 --> 00:09:30,445
+So you've seen you know creating variables with ints before.
+
+80
+00:09:30,765 --> 00:09:40,125
+So this part shouldn't be so surprising. But after this int type we have this open and clause square bracket.
+
+81
+00:09:41,405 --> 00:09:51,245
+And what these two things together denote is that we're creating an array for only integers right.
+
+82
+00:09:52,085 --> 00:09:55,405
+We're creating a set of spaces only for cars.
+
+83
+00:09:56,045 --> 00:09:59,365
+We're creating a set of spaces only for strings. Right.
+
+84
+00:09:59,845 --> 00:10:03,325
+So we're designating that this is going to be a set of spaces.
+
+85
+00:10:03,925 --> 00:10:07,125
+But only integers can be stored in that in the spaces.
+
+86
+00:10:08,005 --> 00:10:13,245
+Just like with our car park we created a set of six spaces and only cars could park there.
+
+87
+00:10:14,205 --> 00:10:17,645
+So that is the type, right? So we have an integer array.
+
+88
+00:10:20,085 --> 00:10:29,835
+After that, we have our variable name. And because we're going to talk about many different student grid scores, I'm going to call it scores.
+
+89
+00:10:30,195 --> 00:10:33,995
+So I'm going to pluralised it right. So I'm not going to say score a single element.
+
+90
+00:10:34,355 --> 00:10:37,075
+I'm talking about many elements. So I'm going to call it scores.
+
+91
+00:10:40,115 --> 00:10:48,635
+After then this equality sign this equal sign we have this new int and then five in square bracket.
+
+92
+00:10:49,875 --> 00:10:56,755
+So this new int is going to say okay well we're going to create a set of spaces in the memory on our computer.
+
+93
+00:10:57,715 --> 00:11:03,195
+And this five in the square brackets. Now designate how many spaces to make.
+
+94
+00:11:03,995 --> 00:11:10,555
+When we had our car park we were creating six spaces. Here I'm going to create five spaces okay.
+
+95
+00:11:11,155 --> 00:11:16,675
+So if the Java is going to take this, take this line and say, okay,
+
+96
+00:11:17,035 --> 00:11:25,195
+I need to go to memory and I need to create enough space in memory such that I can hold five integer values,
+
+97
+00:11:26,315 --> 00:11:35,715
+five spaces for integer values, and so after line two, what we have is an empty array for integers.
+
+98
+00:11:37,435 --> 00:11:42,475
+So, like our empty car park. So we have five different spaces with no values in them.
+
+99
+00:11:43,635 --> 00:11:47,635
+And so after that point then we can start to populate that array.
+
+100
+00:11:49,315 --> 00:11:57,075
+So the way that we write to that array, the way that we put values into those different spaces in a similar way,
+
+101
+00:11:57,275 --> 00:12:00,835
+is you have your car park and you could drive cars into particular parking spaces.
+
+102
+00:12:01,635 --> 00:12:05,235
+This is the way that we write to particular spaces of this array.
+
+103
+00:12:05,875 --> 00:12:09,755
+So first of all, we're referencing the variable name that we gave it before.
+
+104
+00:12:10,115 --> 00:12:16,795
+So that was scores. And again we use this square bracket opening clause with a number in between it.
+
+105
+00:12:17,705 --> 00:12:28,145
+And so when we have it in this form here, this zero represents this particular space that we're, that we're referring to.
+
+106
+00:12:28,465 --> 00:12:35,985
+So if we have zero then we were talking about the start of the array, the first element of that array, the first space.
+
+107
+00:12:36,825 --> 00:12:41,825
+And in the first space we want to put in the value of 83.
+
+108
+00:12:46,745 --> 00:12:53,665
+So now we have an array that is empty except from the first space which has the value of 83.
+
+109
+00:12:55,465 --> 00:12:59,465
+We then move on to the next line and we can populate the second element of this array.
+
+110
+00:13:00,265 --> 00:13:06,865
+Again we're referencing scores the variable name. And we're what is called indexing into this array.
+
+111
+00:13:07,545 --> 00:13:14,785
+So we're referring to this boost index which is in fact the second element the second space.
+
+112
+00:13:15,345 --> 00:13:26,585
+And we put in the value of 95 so we can continue to do that for all of the different spaces, populating them with the different values.
+
+113
+00:13:27,265 --> 00:13:39,065
+And again, to note, even though we have five spaces here, the index of our last element is full because we we're starting from zero.
+
+114
+00:13:39,625 --> 00:13:41,145
+Our index starts from zero.
+
+115
+00:13:46,745 --> 00:13:56,185
+If in this case, we already know the values that we want to put into our different spaces, our array, we already know that.
+
+116
+00:13:56,385 --> 00:14:00,905
+So we're creating an empty array. And then we populate it with these values.
+
+117
+00:14:02,625 --> 00:14:08,865
+We could do this in a much shorter way if we already know the values that we want to put into the array.
+
+118
+00:14:09,425 --> 00:14:19,495
+We could instead create an array like this where we again, we're saying that this is an array of integers, right?
+
+119
+00:14:20,295 --> 00:14:25,775
+Using this int and open and close square brackets, we're giving it a variable name called scores.
+
+120
+00:14:26,655 --> 00:14:37,655
+But this time on the right hand side side of the equals sign, we have this set of numbers exactly the same that we had before 83,
+
+121
+00:14:38,615 --> 00:14:46,695
+95, 76, etc. and we place them in open enclosed curly braces.
+
+122
+00:14:49,015 --> 00:14:55,815
+So Java can look at this set of numbers, work out how many elements there are.
+
+123
+00:14:56,255 --> 00:14:59,735
+So it looks at this set of numbers and says there are five elements.
+
+124
+00:15:00,495 --> 00:15:09,335
+So I'm going to create a array of integers for five elements and then immediately populate the array with these numbers.
+
+125
+00:15:10,095 --> 00:15:15,375
+So it's a much quicker way if you already know what values you want to put into that array,
+
+126
+00:15:16,095 --> 00:15:23,095
+then you could do it this way and save you the headache of writing out all of these different lines like you see here.
+
+127
+00:15:28,615 --> 00:15:33,815
+So after this line is executed, then we we, we would have something that looks like this.
+
+128
+00:15:34,615 --> 00:15:46,295
+We would have our array of scores and we can see the different, uh, different elements, the different spaces of this with the index below the boxes.
+
+129
+00:15:46,775 --> 00:15:53,935
+So we can see that index zero contains the value 83, index one contains the value of 95, etc..
+
+130
+00:15:55,175 --> 00:15:58,255
+So that's how we create an array in Java.
+
+131
+00:16:00,175 --> 00:16:05,495
+And so if we wanted to access. So if we wanted to instead read a value from this array,
+
+132
+00:16:06,135 --> 00:16:15,445
+well again we refer to this scores variable and we index into this array using the open and closed square brackets,
+
+133
+00:16:16,405 --> 00:16:21,325
+providing the index upon which we want to read the element for.
+
+134
+00:16:22,205 --> 00:16:33,205
+So if we if we do a System.out.println and pass in scores with index zero, then 83 be in the element within this array.
+
+135
+00:16:33,485 --> 00:16:39,445
+The first element within this array that's going to be what's passed to print line and subsequently printed to the console.
+
+136
+00:16:45,125 --> 00:16:53,885
+Even if we've created our array with a set of values like we have here in line one, we can always change the values afterwards.
+
+137
+00:16:55,485 --> 00:17:01,805
+Again using by referring to the variable name index into it, providing an index.
+
+138
+00:17:02,805 --> 00:17:10,605
+In this case, we're setting the the second element at index one to be the value of of 85.
+
+139
+00:17:11,525 --> 00:17:17,325
+So where it was originally 95. Now we can see that we have the value of 85.
+
+140
+00:17:18,085 --> 00:17:23,205
+So we can always change the value in this array even after we've created it.
+
+141
+00:17:29,285 --> 00:17:32,645
+Okay. So now we have our array of student grades.
+
+142
+00:17:33,525 --> 00:17:39,525
+Maybe now we want to go back to what we would do in before and calculate the average grid.
+
+143
+00:17:41,245 --> 00:17:52,645
+So the way that we did it before was we created this uh, integer variable called sum and set it to be equal to all of the different variables,
+
+144
+00:17:53,565 --> 00:17:57,205
+the student grade variables that we had, uh, the addition of all of those.
+
+145
+00:17:58,285 --> 00:18:04,165
+So now that we have an array, we could do it in a slightly different way.
+
+146
+00:18:04,325 --> 00:18:14,115
+We should do it in a slightly different way. The first thing that I'm going to do here is I'm going to create again this integer, some variable.
+
+147
+00:18:14,835 --> 00:18:18,475
+And I'm going to start off by setting it to zero. Okay.
+
+148
+00:18:20,115 --> 00:18:23,195
+Then I'm going to use the looping construct the for loop.
+
+149
+00:18:24,235 --> 00:18:34,235
+And I'm going to have this for loop I'm going to create an integer I and set that to be zero because zero is the first index in our array.
+
+150
+00:18:34,755 --> 00:18:37,235
+Right. So I want to start at I equals zero.
+
+151
+00:18:38,555 --> 00:18:48,355
+Then I want to check whether this index that's going to increment at every stage of the for loop at every iteration of this for loop,
+
+152
+00:18:48,755 --> 00:18:53,235
+I want to check whether it's within the bounds of all the spaces that I have.
+
+153
+00:18:54,795 --> 00:18:59,355
+So I want it to go 0123, four and then stop.
+
+154
+00:19:00,155 --> 00:19:07,145
+Okay. So I'm going to check whether I is less than um, our length of the array.
+
+155
+00:19:07,865 --> 00:19:13,025
+So I can use this property of the array scores dot length.
+
+156
+00:19:13,585 --> 00:19:21,025
+So I have this dot length property that I can access, which will tell me how many elements there are in this array.
+
+157
+00:19:21,665 --> 00:19:27,945
+So in this case where I have five elements in the array scores dot length will be five.
+
+158
+00:19:28,985 --> 00:19:37,625
+So I can have this condition within the for loop that I should always be less than our length of the array, in this case five.
+
+159
+00:19:38,185 --> 00:19:41,945
+And then of course at every iteration I want to increment I.
+
+160
+00:19:44,585 --> 00:19:53,865
+So then I can calculate the sum I can iteratively add on to this sum variable by accessing a single element from this array,
+
+161
+00:19:54,425 --> 00:20:01,985
+by indexing it using the variable I which will increase it will increment it every iteration of the for loop.
+
+162
+00:20:02,505 --> 00:20:07,025
+So I can I can iteratively Increase the value of the sum.
+
+163
+00:20:08,265 --> 00:20:12,785
+As I iterate through this array. So let's have a look at to see what happens here.
+
+164
+00:20:14,345 --> 00:20:18,065
+So I start off my my sum is zero.
+
+165
+00:20:18,705 --> 00:20:23,185
+Then I go into this for loop. I set I to be zero.
+
+166
+00:20:23,905 --> 00:20:27,865
+I check whether zero is less than five which it is.
+
+167
+00:20:28,225 --> 00:20:31,985
+And after the body of the loop then I'm going to increment I.
+
+168
+00:20:32,585 --> 00:20:38,345
+So because it passes this condition here I then execute the body of this for loop.
+
+169
+00:20:39,025 --> 00:20:43,305
+I say sum which is a well I get back to that in seconds.
+
+170
+00:20:43,625 --> 00:20:48,545
+So I do some which is equal to zero at this point.
+
+171
+00:20:49,185 --> 00:20:56,105
+Plus, whatever the value of scores at index I is, I is equal to zero.
+
+172
+00:20:56,985 --> 00:21:01,065
+And so the value that I read from that array is 83.
+
+173
+00:21:01,785 --> 00:21:06,175
+And I add that to my sum which is zero, and set that to be the new sum.
+
+174
+00:21:06,695 --> 00:21:11,975
+So sum after this first iteration of the body of the loop is now 83.
+
+175
+00:21:13,615 --> 00:21:22,695
+And then I iterate again over this for loop. And so now I'm checking whether a I has incremented by one.
+
+176
+00:21:23,295 --> 00:21:29,095
+I check whether one is less than five. It is. So I execute this body of the for loop.
+
+177
+00:21:29,335 --> 00:21:36,535
+So I then index into scores at index I and I read that value I is equal to one.
+
+178
+00:21:37,055 --> 00:21:47,735
+So this will be the second element of our array. So we have then 83 plus 85 which if I've calculated it correctly it should be 168.
+
+179
+00:21:49,415 --> 00:21:52,455
+So I get to the end of the body of the for loop and I iterate again.
+
+180
+00:21:53,615 --> 00:21:59,015
+I is now two. So we read uh index two from this array.
+
+181
+00:21:59,695 --> 00:22:05,695
+Add that onto the previous sum 244, 321, etc..
+
+182
+00:22:06,615 --> 00:22:14,735
+So in this way, we can see that we're iteratively creating or calculating the sum by each iteration.
+
+183
+00:22:16,055 --> 00:22:26,455
+Uh, walking through this array from start to finish. And by the end of this for loop, I should have then calculated how big that sum actually is.
+
+184
+00:22:27,695 --> 00:22:33,855
+And so no matter how long this how big this array is, this for loop should be exactly the same.
+
+185
+00:22:34,255 --> 00:22:44,655
+We won't have to change anything about it. And so once we've then calculated our sum we can go back and we can calculate then the average.
+
+186
+00:22:45,295 --> 00:22:52,655
+So again we have this average variable. We have our sum.
+
+187
+00:22:53,135 --> 00:22:59,615
+And we can divide by how many elements that we had in this array how big this array is.
+
+188
+00:23:00,255 --> 00:23:06,325
+Right. Because if you remember from the from the example where we had simply variables.
+
+189
+00:23:07,205 --> 00:23:10,205
+Then we divided by five when we had five variables.
+
+190
+00:23:10,925 --> 00:23:14,525
+In this case I can simply use scores dot length.
+
+191
+00:23:15,045 --> 00:23:18,005
+And it will tell me how big how big this array is.
+
+192
+00:23:20,445 --> 00:23:28,925
+So even if I add now an additional element onto this, a new student has joined the course and they get a grid.
+
+193
+00:23:29,685 --> 00:23:34,805
+We simply add them into this list here and everything else remains the same.
+
+194
+00:23:35,245 --> 00:23:42,965
+I don't need to change anything else because I'm using the scores dot length, and we're iterating through this array to calculate the sum iteratively.
+
+195
+00:23:44,085 --> 00:23:47,245
+Nothing else needs to change. And that's a whole headache.
+
+196
+00:23:47,805 --> 00:23:54,085
+Gone because I haven't introduced any errors by introducing more data to this.
+
+197
+00:23:54,605 --> 00:23:59,925
+So great. I don't need to change anything else here. Okay.
+
+198
+00:24:00,925 --> 00:24:04,965
+So now let me jump over to our IDE here.
+
+199
+00:24:06,005 --> 00:24:15,445
+And we're going to go through some more examples of using arrays here just so you can build up some familiarity with it.
+
+200
+00:24:16,445 --> 00:24:23,565
+And certainly then by the lab on Friday you should be at least pretty comfortable with the syntax.
+
+201
+00:24:24,405 --> 00:24:31,285
+Of course, it will be a challenge because you will have to adapt what you know about the syntax of the keywords of
+
+202
+00:24:31,605 --> 00:24:37,725
+creating and using arrays to different problems than than really what I would be showing showing you here.
+
+203
+00:24:40,005 --> 00:24:44,085
+So I have here my IntelliJ IDE.
+
+204
+00:24:45,245 --> 00:24:48,565
+Let's just see if everybody can read that okay. Yeah.
+
+205
+00:24:50,325 --> 00:24:58,835
+If not just let me know when I can make it a little bit larger. So the first thing I'm going to do is I'm going to create a new Java class,
+
+206
+00:24:59,515 --> 00:25:10,755
+and let's take a look at another problem that we may run into if we don't use, uh, if we don't use arrays in Java.
+
+207
+00:25:12,355 --> 00:25:15,995
+So I'm going to create a new class here. I'm going to use public static void mean.
+
+208
+00:25:21,395 --> 00:25:27,995
+So that I can run this code. And let's go ahead and reproduce what we had before.
+
+209
+00:25:28,835 --> 00:25:32,555
+So we had score one I'm just going to pick random numbers for this.
+
+210
+00:25:33,275 --> 00:25:39,435
+I'm going to create a set of different variables, one for each score.
+
+211
+00:25:40,475 --> 00:25:51,635
+And I'm going to try to not make an error here. Okay.
+
+212
+00:25:52,035 --> 00:25:57,275
+So we have four different scores here One variable for each score.
+
+213
+00:25:58,035 --> 00:26:05,795
+And maybe what I want to do in this case, instead of calculating how many the average score.
+
+214
+00:26:06,515 --> 00:26:11,155
+What I may want to do instead is calculate what the highest grade is.
+
+215
+00:26:11,875 --> 00:26:20,395
+Okay? Of course, this is a fictitious example. I can simply just look at the four different variables and easily see which one the highest score is.
+
+216
+00:26:20,555 --> 00:26:26,075
+But let's pretend that we have, you know, hundreds of students, which we certainly do in this in this module.
+
+217
+00:26:26,515 --> 00:26:29,435
+Right. So let's figure out how we would do this.
+
+218
+00:26:31,155 --> 00:26:35,355
+The first thing that I would want to do in this case, or the first thing that I could do in this case,
+
+219
+00:26:35,995 --> 00:26:40,275
+is I'm going to create a variable that is going to be the highest score that we found so far.
+
+220
+00:26:40,835 --> 00:26:43,235
+So I'm going to say highest score.
+
+221
+00:26:44,675 --> 00:26:53,555
+And if I'm going to look through each score one at a time, then I'm going to start at the start I'm going to start with score one.
+
+222
+00:26:54,185 --> 00:27:00,985
+And if it's if I'm starting with score one, then I can safely assume that that's the highest score that I've seen so far.
+
+223
+00:27:01,225 --> 00:27:05,145
+Because it is. So I'm going to say the highest score so far is score one.
+
+224
+00:27:05,745 --> 00:27:10,745
+So I could set that to zero and then check whether score one is higher than zero.
+
+225
+00:27:11,305 --> 00:27:17,465
+But that would always be the case. Or at least it would be equal. So there would be no no need to to do that.
+
+226
+00:27:18,945 --> 00:27:26,825
+So we have our highest score variable. And now I want to check whether score two is higher than higher than this higher score.
+
+227
+00:27:27,745 --> 00:27:34,345
+So I can do this function. If statement I can say is score two higher than the higher score.
+
+228
+00:27:35,945 --> 00:27:42,705
+If it is, then set higher score equal to whatever that score was of score two.
+
+229
+00:27:44,505 --> 00:27:56,465
+And I can do that then for the third score. And I could do that for the fourth score as well.
+
+230
+00:28:04,825 --> 00:28:11,225
+And then finally at the end, I might want to print that out to the console so that we can actually see what the highest score is.
+
+231
+00:28:14,785 --> 00:28:27,345
+And I'm just going to use a printf here. And we can pass in the highest score variable.
+
+232
+00:28:30,345 --> 00:28:42,265
+Now we can run this. And we should see that indeed we've calculated it correctly that 88 was the highest score.
+
+233
+00:28:42,865 --> 00:28:47,785
+Okay. So you've watched that and perhaps you think okay nothing surprising in that, which is great.
+
+234
+00:28:48,545 --> 00:28:52,735
+But you can see how tedious that was even for just poor students.
+
+235
+00:28:54,055 --> 00:28:58,295
+One could imagine if you were trying to do that for hundreds of students who would simply be impractical,
+
+236
+00:28:59,095 --> 00:29:02,455
+and you might have a mental breakdown before you even get to ten.
+
+237
+00:29:03,055 --> 00:29:08,615
+Okay, so instead we have all of those data, all of the same bits of data.
+
+238
+00:29:08,855 --> 00:29:15,175
+We have a bunch of student scores, and we're going to now change it to put it into an array format.
+
+239
+00:29:15,895 --> 00:29:19,575
+So instead of having multiple variables for all of those bits of data,
+
+240
+00:29:20,015 --> 00:29:25,535
+we're going to have a single variable that's going to contain all of that data that we can refer to.
+
+241
+00:29:26,375 --> 00:29:29,495
+Let's hide that and we can comment this out.
+
+242
+00:29:30,895 --> 00:29:35,135
+So that's what we had before. So now we're going to create our array.
+
+243
+00:29:35,735 --> 00:29:45,375
+We're going to make it so that it's an array of integers which we can specify using this int and open and closing square bracket.
+
+244
+00:29:46,015 --> 00:29:51,845
+And now we want to give it a variable name. Again I'm going to call it scores because I'm not very original.
+
+245
+00:29:54,365 --> 00:30:02,805
+And now we want to give it a value. We can either create an empty array and we can say, well, there are four scores.
+
+246
+00:30:03,125 --> 00:30:06,885
+So we could say new int and four, which would give us four spaces.
+
+247
+00:30:07,685 --> 00:30:14,965
+And then we could say okay scores at the first element index zero should be 87.
+
+248
+00:30:16,725 --> 00:30:21,685
+Scores at index one should be 57. We could do that right.
+
+249
+00:30:22,045 --> 00:30:28,085
+But again that doesn't really change anything up to the different variables that we have.
+
+250
+00:30:28,325 --> 00:30:34,925
+It might be tedious to write it in that way. So instead I'm going to create a and populate an array in one go.
+
+251
+00:30:35,405 --> 00:30:39,365
+So I'm going to use these curly braces here. Let's get rid of that.
+
+252
+00:30:41,045 --> 00:30:44,725
+And we can simply then list out the elements separated by commas.
+
+253
+00:30:45,405 --> 00:30:49,965
+So 87 87, 88 and 67.
+
+254
+00:30:51,245 --> 00:30:56,605
+Okay. So we have this array then of four, uh, student grids for scores.
+
+255
+00:30:59,285 --> 00:31:08,685
+And now we need to update our code because we don't have individual, uh, individual variables anymore.
+
+256
+00:31:09,325 --> 00:31:10,765
+We now have a single array.
+
+257
+00:31:12,525 --> 00:31:21,565
+So if we wanted to translate what we've wrote previously to use arrays, one of the things that we could naively do is do it like this.
+
+258
+00:31:22,045 --> 00:31:26,845
+So we're referencing the first element of scores to be the highest score.
+
+259
+00:31:27,405 --> 00:31:35,765
+Then we need to check the second element of scores. So scores one, etc. we could do something like that.
+
+260
+00:31:35,925 --> 00:31:43,765
+But again that doesn't really help us because we still have all of these different branching if statements that we have to write.
+
+261
+00:31:44,205 --> 00:31:47,875
+And again, we could very easily make an error with this.
+
+262
+00:31:49,555 --> 00:31:59,355
+So instead I'm going to use the technique that we saw when calculating the sum is we're going to iterate over this array.
+
+263
+00:31:59,675 --> 00:32:03,275
+We're going to move through the array one element at a time.
+
+264
+00:32:04,035 --> 00:32:09,875
+So I'm going to get rid of all of this. And now we need to calculate what the highest score is.
+
+265
+00:32:13,355 --> 00:32:16,995
+So first of all I'm going to again create this highest score variable.
+
+266
+00:32:18,235 --> 00:32:23,835
+And I'm going to assume that the highest grid is starting off is going to be zero right.
+
+267
+00:32:24,035 --> 00:32:29,755
+I'm going to be very pessimistic. I'm going to say that it's zero because that is the lowest possible grades that we could have.
+
+268
+00:32:30,755 --> 00:32:35,955
+And we want to check we want to check whether any of these student grades are higher than that.
+
+269
+00:32:37,595 --> 00:32:39,395
+So we start off with our highest grade being zero.
+
+270
+00:32:40,035 --> 00:32:47,635
+And now we can iterate through our for loop check in one element at a time, comparing it with the current highest grade that we have.
+
+271
+00:32:48,275 --> 00:32:54,355
+So we're going to iterate. So we have our forward loop. With inside our for loop.
+
+272
+00:32:54,755 --> 00:32:59,155
+We're going to create our eye variable that is going to be our index.
+
+273
+00:32:59,875 --> 00:33:07,395
+And because we want to start at the first point in this loop I'm going to set it I to be equal to zero.
+
+274
+00:33:08,195 --> 00:33:15,435
+And then I only want to increment I such that we get to the end of our array.
+
+275
+00:33:16,075 --> 00:33:26,555
+So we have four elements here. So I want to check whether I is less than or equal less than our length which will be four.
+
+276
+00:33:27,555 --> 00:33:32,955
+So I will be incrementing and uh reading values from this array.
+
+277
+00:33:33,475 --> 00:33:36,555
+So then I can increment I. Okay.
+
+278
+00:33:36,875 --> 00:33:43,665
+So we can then iterate over this whole loop. And let's go ahead and let's just print out what we see within this array.
+
+279
+00:33:44,505 --> 00:33:53,545
+So I'm just going to print out scores. And I if I comment this out and run this we can see what happens.
+
+280
+00:33:55,425 --> 00:34:01,665
+We can see here that every iteration of the for loop we're accessing one element at a time.
+
+281
+00:34:01,865 --> 00:34:05,665
+So first we have 87 then 57, then 88 then 67.
+
+282
+00:34:06,345 --> 00:34:11,145
+Great okay. So we know that this for loop is now working and it's going one element at a time.
+
+283
+00:34:11,905 --> 00:34:18,705
+So now I want to check whether the current elements that we're accessing from our array is higher than our highest score.
+
+284
+00:34:19,865 --> 00:34:27,585
+So if our current element scores I is higher than our highest score,
+
+285
+00:34:29,065 --> 00:34:36,705
+then we want to set our highest score equal to whatever that value with inside the array was.
+
+286
+00:34:37,705 --> 00:34:41,785
+And that's all I need to do. So at this point, if I run this Nish again.
+
+287
+00:34:43,705 --> 00:34:50,065
+We should now see once again, 88 is the highest score and this is great.
+
+288
+00:34:50,305 --> 00:34:54,305
+This is much better than the branch in example, because I don't have to create all of these variables.
+
+289
+00:34:55,225 --> 00:34:58,225
+I don't have to add new branches for the new variables.
+
+290
+00:34:58,865 --> 00:35:08,865
+I can simply just add to this array with very absurd numbers if I wanted to, and then the rest of the code will still work.
+
+291
+00:35:19,625 --> 00:35:24,185
+Let's do a slightly different example. So let's move on from our student grids.
+
+292
+00:35:28,025 --> 00:35:33,345
+And let's look at a different way to iterate through our four loops.
+
+293
+00:35:33,585 --> 00:35:39,145
+So we've seen that when we have this for loop we're creating an index I we're checking
+
+294
+00:35:39,585 --> 00:35:46,135
+whether I is less than the number of elements that we have and we increment I.
+
+295
+00:35:47,255 --> 00:35:51,375
+There is a certain time in which we can use a better for loop.
+
+296
+00:35:52,055 --> 00:36:02,735
+In fact, if I hover over this here, IntelliJ is helpfully telling me that this for loop can be replaced with what they call an enhanced four,
+
+297
+00:36:03,895 --> 00:36:12,335
+and we'll see what this enhanced four looks like. In a different example, let's say I'm just going to call this a for each.
+
+298
+00:36:12,935 --> 00:36:17,135
+Okay. So now I create my public static void me.
+
+299
+00:36:21,215 --> 00:36:26,615
+With our string args. So now at this point maybe this is a little bit of a revelation.
+
+300
+00:36:27,535 --> 00:36:33,615
+You've written this perhaps this public static void main maybe hundreds of times by this point.
+
+301
+00:36:34,135 --> 00:36:41,015
+And you've always written this string args here. At this point You may know what this means.
+
+302
+00:36:41,575 --> 00:36:47,495
+Yeah. So main is a method that takes a variable called args.
+
+303
+00:36:49,175 --> 00:36:52,975
+And it's of type an array of strings. Okay.
+
+304
+00:36:53,255 --> 00:36:59,055
+So now you've been writing that for so long. Maybe now you can see what that what that type is.
+
+305
+00:36:59,975 --> 00:37:03,055
+But anyway let's now carry on with our example.
+
+306
+00:37:03,695 --> 00:37:08,055
+So we're going to create a string an array of strings.
+
+307
+00:37:08,695 --> 00:37:15,255
+So in this case instead of int and open and close square brackets we're going to use string open and close square brackets.
+
+308
+00:37:16,015 --> 00:37:19,055
+And let's say that we have card names okay.
+
+309
+00:37:19,335 --> 00:37:25,455
+So we're going to have arts uh diamonds clubs.
+
+310
+00:37:28,815 --> 00:37:35,455
+Bid okay. So the four different suits of uh that we have with count.
+
+311
+00:37:39,005 --> 00:37:44,005
+We could iterate over this, over this array and print out each of these out.
+
+312
+00:37:44,365 --> 00:37:53,165
+So again we can say int i's equal to zero, I's less than card names dot length and increment I.
+
+313
+00:37:54,165 --> 00:38:01,125
+And then we could print out card names at index a.
+
+314
+00:38:01,845 --> 00:38:10,005
+If we run this, we shouldn't get anything too surprising. We should see that each of these different suits is printed on a different line.
+
+315
+00:38:10,245 --> 00:38:15,245
+So we have hearts, diamonds, etc. and once again, in this case,
+
+316
+00:38:15,725 --> 00:38:21,645
+IntelliJ is telling us that this for loop that we've written can be replaced with an enhanced fork.
+
+317
+00:38:22,125 --> 00:38:28,485
+So let's look at that. Now instead of this what I'm going to do is I'm going to write something like this.
+
+318
+00:38:29,165 --> 00:38:36,965
+So again I use the keyword for. But now instead of a int I equals to zero.
+
+319
+00:38:37,685 --> 00:38:45,245
+I'm going to create a variable called uh of type string because each element of this array is a string.
+
+320
+00:38:46,005 --> 00:38:50,405
+Right. Overall the type of this array is an array of strings.
+
+321
+00:38:50,805 --> 00:39:00,085
+But each individual element is a string. And I'm going to create a variable for a single element of this array.
+
+322
+00:39:01,245 --> 00:39:06,885
+So whenever I have card names here I'm going to create a variable called card nim singular.
+
+323
+00:39:09,365 --> 00:39:16,605
+Then I have this call on and I refer to this array of strings.
+
+324
+00:39:17,685 --> 00:39:27,845
+So what is this going to do. So each iteration of this for Loop Java is going to take a single element from this array.
+
+325
+00:39:28,605 --> 00:39:35,355
+And set that and set the value of card name to be whatever this whatever that value is.
+
+326
+00:39:36,955 --> 00:39:45,595
+And so I don't have to bother with this index in using I and check in whether I is less than the length of the array.
+
+327
+00:39:46,235 --> 00:39:49,515
+Java is going to do all of that for me. All I can do,
+
+328
+00:39:49,795 --> 00:40:01,275
+all I need to do is just refer to this card name variable and so I can go ahead and print these out again just using this card name variable.
+
+329
+00:40:03,115 --> 00:40:06,715
+And if I run this you should see I have exactly the same result.
+
+330
+00:40:07,315 --> 00:40:10,755
+But as you see there I didn't need to bother with indexing.
+
+331
+00:40:11,435 --> 00:40:17,555
+I didn't need to check what the length of the array was i.e. how many times we're iterating through this for loop.
+
+332
+00:40:18,075 --> 00:40:25,915
+Java has done all of that for me, and that's what we call a for each loop, or maybe an enhanced for as IntelliJ seems to suggest.
+
+333
+00:40:27,755 --> 00:40:30,835
+So that's a slightly different way that we can iterate through our for loop.
+
+334
+00:40:31,475 --> 00:40:40,225
+This this This type of iteration through an array is very good if we're not writing to the array,
+
+335
+00:40:40,745 --> 00:40:48,545
+if we're not changing any of the elements in this array, then this is a very, very good way to iterate through it.
+
+336
+00:40:49,225 --> 00:40:58,705
+Because the reason, the reason that we we can't use it when we're writing to an array is because we don't have the index for which to write back.
+
+337
+00:40:59,465 --> 00:41:07,345
+Right. So let's take a look at that. For example, let's create a new array here of integers just for the example.
+
+338
+00:41:08,105 --> 00:41:11,865
+And again let's because I'm not very creative let's just call it scores.
+
+339
+00:41:17,065 --> 00:41:20,305
+And actually that might be a good time to also show you something else. Right.
+
+340
+00:41:20,785 --> 00:41:28,465
+As I've mentioned before, quite a number of times when we're creating an array, we can only put a single type into it.
+
+341
+00:41:28,585 --> 00:41:37,105
+So if I try to put a string into it, you can see there that we get an error, that it requires integers, but we're providing a string.
+
+342
+00:41:37,665 --> 00:41:44,465
+Okay. So all we can do, once we've declared that it's an array of integers, all we can do is put integers into that.
+
+343
+00:41:49,025 --> 00:41:55,385
+So let's iterate through this. And let's do it using the for each loop first.
+
+344
+00:41:56,185 --> 00:41:59,745
+So each element of this integer array is an integer.
+
+345
+00:42:00,545 --> 00:42:05,865
+So our type is going to be an int. And it's a single element of this array.
+
+346
+00:42:06,145 --> 00:42:10,385
+So we have this plural scores. So the single of that would just be score.
+
+347
+00:42:11,665 --> 00:42:16,585
+We can use this colon to say okay take one element from scores at each iteration.
+
+348
+00:42:19,665 --> 00:42:27,945
+And what I could do for example is I could print out the score maybe times two or something like that.
+
+349
+00:42:30,815 --> 00:42:35,895
+So we have our scores doubled. So each element has been doubled.
+
+350
+00:42:37,695 --> 00:42:43,575
+Imagine if I wanted to write back then. So I calculate what the double value of that score is.
+
+351
+00:42:43,735 --> 00:42:52,175
+And I wanted to write it back to the array. Using this for each loop here I wouldn't be able to do that because I would be able I would,
+
+352
+00:42:52,375 --> 00:43:00,775
+for example, be able to calculate the doubled score, which is score times times two.
+
+353
+00:43:02,135 --> 00:43:12,735
+But I at every iteration in this for loop, I don't know which element I'm currently at, so I don't have an index for that.
+
+354
+00:43:13,055 --> 00:43:16,295
+So where do I put double score? Where do I write it to.
+
+355
+00:43:18,695 --> 00:43:27,375
+So I don't really know what I could do here. So in those cases where I'm writing to an array I have to use the original.
+
+356
+00:43:28,735 --> 00:43:33,255
+Um, for loop instance, with the int I equals zero.
+
+357
+00:43:34,375 --> 00:43:42,455
+And I can check that i's less than scores dot length and iterate increment I.
+
+358
+00:43:43,175 --> 00:43:51,975
+We can calculate our double score. Actually we will need to then index into our way to get the current score times two.
+
+359
+00:43:52,695 --> 00:43:56,615
+And then we can write back to the array at index I.
+
+360
+00:43:57,375 --> 00:44:02,455
+What that double score. Is.
+
+361
+00:44:03,815 --> 00:44:10,575
+Yeah. So you can see there are some situations where you can use this for each looping construct.
+
+362
+00:44:11,735 --> 00:44:17,535
+In those cases where you only read in elements from the array and you're not writing them back,
+
+363
+00:44:17,935 --> 00:44:25,895
+but in other cases where you are writing to the array or doing some manipulations that require this knowing this index value,
+
+364
+00:44:26,495 --> 00:44:34,445
+then you will have to use the original for loop. The way that I think about it is I pretty much write this normal for loop.
+
+365
+00:44:35,245 --> 00:44:40,965
+And if it if it comes that you know, Java tells me that I can use the enhanced four,
+
+366
+00:44:41,485 --> 00:44:49,645
+then maybe you can click and let's see replace it with the enhanced four and IntelliJ.
+
+367
+00:44:50,525 --> 00:44:59,405
+It's intelligent enough and it can go ahead and change all the variable names uh to to do that automatically.
+
+368
+00:45:02,045 --> 00:45:08,525
+So we have only a couple of minutes. Now let us look at one last example.
+
+369
+00:45:15,085 --> 00:45:21,325
+Which example shall we look at. So we're going to do another example quite quickly.
+
+370
+00:45:23,325 --> 00:45:26,725
+Let's delete all this. Come on.
+
+371
+00:45:30,165 --> 00:45:34,205
+There we go. Let's say that we wanted to test.
+
+372
+00:45:34,685 --> 00:45:39,765
+We wanted to calculate how many people had, um, the score of 70.
+
+373
+00:45:40,565 --> 00:45:47,485
+Okay. So again, we, we can iterate through our for loop looking for how many times people had empty.
+
+374
+00:45:48,325 --> 00:45:57,765
+So before I even increment through this for loop, before I even iterate through this for loop, I can say, well, nobody has found empty.
+
+375
+00:45:58,085 --> 00:46:02,965
+So first of all, what I'm going to do is I'm going to create a variable saying, I don't know, looking for.
+
+376
+00:46:03,405 --> 00:46:08,965
+So this is going to be the value that we're looking for, just so that we could change it at a later point if we wanted to.
+
+377
+00:46:09,845 --> 00:46:19,485
+And we can iterate through this for loop int I is equal to zero I less than a score length number of elements that we have,
+
+378
+00:46:20,005 --> 00:46:27,435
+and at every iteration we want to increment I. So we go in one element at a time,
+
+379
+00:46:27,835 --> 00:46:35,835
+and we want to check whether the current element of this array is exactly the same as what we're looking for this variable.
+
+380
+00:46:36,635 --> 00:46:52,115
+So we can do that test using the if we can say if scores I at index I is equal to this looking for value, then we may want to increment some number.
+
+381
+00:46:52,475 --> 00:47:00,315
+So we can say okay it occurred two times or four times. We also need to create this occurrences variable.
+
+382
+00:47:02,915 --> 00:47:10,715
+And okay we can set it to zero because before this loop starts we haven't seen any occurrences of it yet.
+
+383
+00:47:11,235 --> 00:47:15,875
+And if we found this looking for element then we can increment occurrences.
+
+384
+00:47:19,475 --> 00:47:26,555
+So it will look one element at a time. It will check whether that is equal to um our looking for element.
+
+385
+00:47:27,075 --> 00:47:31,035
+And then if it is then increment the number of times that we've seen it.
+
+386
+00:47:31,275 --> 00:47:35,315
+And then at the end we can simply print out this occurrences.
+
+387
+00:47:43,915 --> 00:47:48,075
+Now why didn't that print. I think because I need to run this instead.
+
+388
+00:47:48,555 --> 00:47:54,515
+There we go. Yeah. So we can see that that works. And we have found two occurrences of empty.
+
+389
+00:47:55,035 --> 00:48:01,195
+And now I could change that to be 87, for example. And then the rest of the code is exactly the same.
+
+390
+00:48:03,395 --> 00:48:09,075
+Let's take a very quick look now at, um, a visualisation of how this works.
+
+391
+00:48:09,515 --> 00:48:17,995
+Right. So if we're looking for the smallest element we have, we can specify that there was smallest element is the first element of our grids or our
+
+392
+00:48:18,195 --> 00:48:25,065
+scores because we've already determined that our smallest element is the first element.
+
+393
+00:48:25,745 --> 00:48:31,745
+When we have this full loop, we could instead set I equal to one at the beginning.
+
+394
+00:48:32,225 --> 00:48:42,025
+So we skip in the first element of this grid, and then we test whether I is less than our length of grids which is five.
+
+395
+00:48:42,705 --> 00:48:49,625
+So of course that's true. So we're going to run the loop body. We're going to test each element is less than the smallest.
+
+396
+00:48:50,865 --> 00:48:56,025
+This variable smallest. If it's if it's true then we're going to execute it.
+
+397
+00:48:56,265 --> 00:48:58,545
+Else we're going to skip executing that.
+
+398
+00:48:58,945 --> 00:49:08,345
+And so we're going to iterate through this testing whether the each individual element within our grid is smaller than that smallest element.
+
+399
+00:49:08,905 --> 00:49:21,665
+And then change it if necessary. So you can see there then when we have arrays we have this kind of pattern of programming, we iterate through a loop.
+
+400
+00:49:22,945 --> 00:49:31,185
+One element at a time may be doing some computation, either using a branching statement or, you know, doing some kind of arithmetic.
+
+401
+00:49:32,145 --> 00:49:37,985
+You can see by learning these kind of common patterns, you can reuse them in different programs.
+
+402
+00:49:40,265 --> 00:49:44,025
+Okay. Great. So that's going to be our lecture to it for today. So that is arrays.
+
+403
+00:49:44,985 --> 00:49:49,305
+Tomorrow we're going to look at a different construct called array lists which is going to
+
+404
+00:49:49,425 --> 00:49:56,945
+help us when we have um data that we don't know how much data that we're going to have.
+
+405
+00:49:57,385 --> 00:50:03,345
+In the cases that we've seen, we've always specified five elements or six elements with array lists.
+
+406
+00:50:03,625 --> 00:50:12,905
+We may not know how much data that we have. And so array lists allow us to, uh, use arrays for variable sized amounts of data.
+
+407
+00:50:13,625 --> 00:50:16,105
+But okay. Great. So see you tomorrow for the next lecture.
+

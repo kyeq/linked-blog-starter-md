@@ -1,0 +1,1293 @@
+1
+00:00:00,040 --> 00:00:03,560
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Morning everybody. Welcome to CS 107. It's lecture 12.
+
+2
+00:00:04,280 --> 00:00:12,520
+Introduction to low level languages. And I have to say when taking on this module, this is the topic I was most looking forward to learning myself.
+
+3
+00:00:13,720 --> 00:00:18,960
+Um, because when I did a computer science undergraduate degree, we didn't do low level programming for some reason,
+
+4
+00:00:19,520 --> 00:00:22,600
+and it always remained a little gap in my knowledge, and it really frustrated me.
+
+5
+00:00:22,920 --> 00:00:29,240
+And I tried at various times to think, oh, I really should figure out how like assembly works or what what an accumulator means,
+
+6
+00:00:29,480 --> 00:00:30,560
+because I had these sort of vague concepts,
+
+7
+00:00:31,520 --> 00:00:37,480
+but it's only been in putting together these slides and working through the examples that I've really been to, got to get my head around it myself.
+
+8
+00:00:38,240 --> 00:00:42,920
+And it was I genuinely had to stop myself writing Little man computer programs.
+
+9
+00:00:43,320 --> 00:00:51,280
+It was so much fun. But we'll be doing that next week. So, um, we are on this journey to understand the stack.
+
+10
+00:00:52,560 --> 00:00:57,040
+Uh, people often call it, um, or the kind of the pipeline from the stuff.
+
+11
+00:00:57,360 --> 00:01:00,740
+That's all the electronics, pulses of electricity.
+
+12
+00:01:02,100 --> 00:01:06,060
+High and low voltages all the way through to. Applications of computers.
+
+13
+00:01:07,060 --> 00:01:15,700
+And um, in particular, we're going to go, uh, into the programming part from the low level machine part.
+
+14
+00:01:16,220 --> 00:01:25,860
+So you may remember, the stored program paradigm says that you only have one memory that you can store your instructions and your data in.
+
+15
+00:01:26,500 --> 00:01:33,620
+They are put together in the same place, and the machine is programmed by loading a program from this memory, typically when it first starts.
+
+16
+00:01:34,140 --> 00:01:38,900
+So there'll be some program that loads when the computer power is on, it will load another program from elsewhere in memory,
+
+17
+00:01:39,180 --> 00:01:44,620
+it will load another, and then eventually it arrives at a point where you can start directly inputting stuff yourself as a user.
+
+18
+00:01:46,340 --> 00:01:58,500
+Um, so this, uh, machine, um, the kind of machine archetype has five key parts, um, input output, memory and arithmetic and logic unit.
+
+19
+00:01:59,020 --> 00:02:03,320
+So input output. Get stuff. Input stuff out. Uh, memory is where you store everything.
+
+20
+00:02:04,080 --> 00:02:08,680
+Arithmetic and logic unit is where actual computational calculation happens and.
+
+21
+00:02:09,000 --> 00:02:14,600
+Oops. Uh control unit which kind of manages where different things go and what happens at what times.
+
+22
+00:02:15,520 --> 00:02:22,160
+Uh, in the CPU, we have both the arithmetic and logic unit and the control together, and it actually has its own separate memory.
+
+23
+00:02:22,680 --> 00:02:28,960
+So when we talk about a computer having one memory in the sense of we store instructions and data in it, actually,
+
+24
+00:02:29,360 --> 00:02:35,240
+that's usually distributed across a number of different components, like one of your modern laptops is going to have memory in the CPU,
+
+25
+00:02:35,880 --> 00:02:42,920
+in the Ram, in the graphics card, maybe even some of the cards, like network interface cards, might have a bit of onboard memory as well,
+
+26
+00:02:43,440 --> 00:02:48,320
+as well as some memory, just like stuck on the motherboard itself to do those very basic early programs.
+
+27
+00:02:49,800 --> 00:02:55,600
+And the stuff that connects everything together is called a bus. Uh, and in particular there are the address data and control buses.
+
+28
+00:02:57,320 --> 00:03:00,010
+Um, so we have this cycle of instructions.
+
+29
+00:03:00,930 --> 00:03:07,730
+And the word instruction is useful here because it's a kind of throwback to the very early days of computers,
+
+30
+00:03:08,570 --> 00:03:14,530
+where this was just a machine and you were giving it instructions to tell it what to do.
+
+31
+00:03:15,570 --> 00:03:19,970
+Before we get to the level of thinking of a whole program, which is like a program of instructions,
+
+32
+00:03:20,890 --> 00:03:26,490
+a set of a sequence of instructions to complete the instruction is just the very simple do this one thing.
+
+33
+00:03:27,730 --> 00:03:31,210
+Um, and you have to fetch it from memory, decode it, execute it, repeat.
+
+34
+00:03:32,250 --> 00:03:39,370
+These things get carried about through registers. And the actual execution execution process happens in the arithmetic and logic unit.
+
+35
+00:03:39,970 --> 00:03:47,290
+We're going to see this most clearly in the little man computer. Um and then some example four instructions there.
+
+36
+00:03:47,770 --> 00:03:53,970
+Eight passes through the cycle. Um, the so-called von Neumann bottleneck, which annoyed John Backus so much.
+
+37
+00:03:54,890 --> 00:03:58,190
+Um, is that both instructions and data goes in the same place.
+
+38
+00:03:58,670 --> 00:04:02,510
+So they're being funnelled through this tighter place and the processor has to spend some time,
+
+39
+00:04:03,190 --> 00:04:06,270
+some of its valuable cycles waiting for the memory to provide instructions.
+
+40
+00:04:07,270 --> 00:04:14,270
+So we have faster memory closer to the CPU, a cache, um, to hold some recently used values.
+
+41
+00:04:14,910 --> 00:04:17,390
+And then registers are what holds the memory in use.
+
+42
+00:04:17,830 --> 00:04:26,550
+So, um, one kind of organising principle throughout hardware is that fast memory is expensive and slower memory is cheaper,
+
+43
+00:04:27,110 --> 00:04:31,230
+and you actually only need a fairly small amount of the highest speed.
+
+44
+00:04:31,550 --> 00:04:38,830
+Memory and bias. When I say expensive, I mean not just to like build it the cost to build it and buy it, but also to run it.
+
+45
+00:04:39,270 --> 00:04:43,190
+So you want to have a balance between fast memory and stored and slow memory.
+
+46
+00:04:43,790 --> 00:04:50,790
+And so you have faster memory closer to the CPU that you want to like get the same data in and out of very quickly.
+
+47
+00:04:51,830 --> 00:04:59,170
+And then the slower memory, like, um, your programs in some kind of Ram that you can read a bit quicker, but you can take them in and out still.
+
+48
+00:04:59,490 --> 00:05:04,850
+And then the stuff that's your data that you're just storing and goodness knows when you're going to need those photos from 2018.
+
+49
+00:05:06,170 --> 00:05:10,130
+Uh, they can stay on some kind of long term storage, like a disk or some flash memory.
+
+50
+00:05:11,650 --> 00:05:17,050
+Um, there are other architectures, like the Harvard architecture, which separates the instruction memory from the data memory.
+
+51
+00:05:18,250 --> 00:05:22,730
+Um, and there are also other kind of control architectures, like the, uh,
+
+52
+00:05:22,850 --> 00:05:28,290
+control architecture proposed by Alan Turing in his design for the automatic computing engine at the end of the 1940s,
+
+53
+00:05:29,410 --> 00:05:36,290
+had a whole bunch of distributed logic and control units for higher speed, rather than everything going into one place,
+
+54
+00:05:36,570 --> 00:05:43,210
+distribute them around, put them next to all their own little bits of memory, much faster, but much harder to organise the programs for it.
+
+55
+00:05:44,810 --> 00:05:49,530
+Okay. And we are now moving towards that kind of architecture with multiple CPU cores.
+
+56
+00:05:51,290 --> 00:05:55,050
+Well, this is an awful lot of recap. Okay. Um, I think I've said some of this already.
+
+57
+00:05:57,590 --> 00:06:01,990
+distinctions between the different types of memory. Volatile memory is only active when it's running.
+
+58
+00:06:02,430 --> 00:06:07,150
+It's using electricity constantly to store data, whereas read only memory you get fixed.
+
+59
+00:06:08,270 --> 00:06:12,150
+It's the values are saved even when the memory when the power is taken out.
+
+60
+00:06:12,910 --> 00:06:14,470
+And that tends to hold the start up code.
+
+61
+00:06:15,110 --> 00:06:20,350
+So the beginning of the computer turning on is going to take stuff from the read only memory and put it into the Ram,
+
+62
+00:06:20,630 --> 00:06:24,590
+because that's where the processor can get at it. I talked about the costs.
+
+63
+00:06:25,710 --> 00:06:31,030
+You get magnetic disks, maybe not so much in your laptops, but they're still used for long term storage stuff.
+
+64
+00:06:31,910 --> 00:06:39,030
+Um, and, um, depending on how much moving parts there are that's going to govern, how long it's going to take to get hold of the data,
+
+65
+00:06:39,550 --> 00:06:42,590
+because you can only read data from the reading head when it's on top of the data.
+
+66
+00:06:43,990 --> 00:06:53,190
+Um, okay. So, um, some things to do with processing word size is how many chunks of bits the processor handles, all in a single go.
+
+67
+00:06:53,990 --> 00:07:00,450
+Quick check. Panopto is working. Yes it is. Um, and, uh, that sets how much work a single instruction can do.
+
+68
+00:07:01,130 --> 00:07:06,170
+Uh, does anybody remember the sort of the big switch to 64 bit? It's maybe.
+
+69
+00:07:07,090 --> 00:07:08,890
+Maybe it's already slightly too far in the past.
+
+70
+00:07:09,130 --> 00:07:17,050
+That's like maybe five, between 5 and 10 years ago, there was a the sort of consumer computers were divided between 32 bit and 64 bit architecture.
+
+71
+00:07:17,610 --> 00:07:22,930
+And then there was a sort of a general switch over towards 64 bit. Basically everything these days is 64 bit.
+
+72
+00:07:23,850 --> 00:07:28,530
+Um, and that means you could do more work in a single task. You get parallelism at these different levels.
+
+73
+00:07:29,810 --> 00:07:33,370
+Um, and specification sheets tell you things about computer.
+
+74
+00:07:34,530 --> 00:07:39,290
+Uh, right. So now we're going to start talking about instructions. So what is a machine language.
+
+75
+00:07:40,130 --> 00:07:44,570
+That's what we're going to cover. Um we're going to start looking at Pep nine as our first worked example,
+
+76
+00:07:47,050 --> 00:07:51,250
+as a kind of virtual computer that we can see having machine language and assembly language.
+
+77
+00:07:51,850 --> 00:07:57,030
+We're going to do machine language today talking about instructions, what they do, how they address memory.
+
+78
+00:07:57,710 --> 00:08:03,670
+And we're going to look at some example programs in this Pep nine system. Okay.
+
+79
+00:08:04,510 --> 00:08:09,230
+So we've covered that uh, the fetch execute decode cycle.
+
+80
+00:08:09,510 --> 00:08:16,750
+We've covered that, um, the principle of abstraction, um, hiding away complicated details at a certain point,
+
+81
+00:08:17,030 --> 00:08:20,030
+allowing us to focus on what we, what we care about at that point.
+
+82
+00:08:21,070 --> 00:08:29,830
+Um, and this applies to programming languages. So, um, later on in the, in the module, we'll have a lecture on high level programming languages.
+
+83
+00:08:30,310 --> 00:08:32,870
+But we're going to start with a low level programming languages today.
+
+84
+00:08:33,510 --> 00:08:39,590
+And we can see that there's the kind of hierarchy of, of languages, um, that sit in various stacks above the hardware.
+
+85
+00:08:40,190 --> 00:08:47,110
+And there is what's not shown on this particular diagram is there's some kind of program or system that runs between
+
+86
+00:08:47,630 --> 00:08:54,440
+each of these layers that's going to do the translating or the compiling or the changing from one format to another.
+
+87
+00:08:56,200 --> 00:09:01,880
+Okay, so a machine language is a language that is as close as possible to the hardware.
+
+88
+00:09:02,680 --> 00:09:11,640
+It's instructions coded in some kind of, uh, um, system and then expressed as binary digits.
+
+89
+00:09:12,800 --> 00:09:21,400
+Um, and they are very machine specific. So there's a whole bunch of different machine languages depending on the particular processor that's in use.
+
+90
+00:09:22,400 --> 00:09:32,680
+Um, so the machine language on my, uh, MacBook with a Apple silicon processor is going to be different to the one on my Linux laptop that has,
+
+91
+00:09:33,280 --> 00:09:37,320
+um, uh oh, I've blanked the word, not a Zeus.
+
+92
+00:09:37,920 --> 00:09:41,720
+AMD has an AMD processor. They will have different, um, machine languages.
+
+93
+00:09:42,440 --> 00:09:46,880
+And there's just a little example, um, of what something might look like.
+
+94
+00:09:47,760 --> 00:09:53,980
+Um, it is eight bit has eight bit words. You can see these, these um, Uh, these little chunks.
+
+95
+00:09:54,980 --> 00:10:03,540
+Um, and it's going to do something. Probably. So why would anyone choose to use machine language?
+
+96
+00:10:06,500 --> 00:10:12,180
+Any thoughts? Maybe we could reframe the question as, um.
+
+97
+00:10:12,980 --> 00:10:19,580
+How how? Uh. No, I can't reframe it like that without giving away the answer.
+
+98
+00:10:20,940 --> 00:10:27,580
+Any thoughts? Why are you. Yes. I mean, it was more of a communication with hardware directly.
+
+99
+00:10:28,220 --> 00:10:30,060
+Right. It's about very fine grained control.
+
+100
+00:10:30,780 --> 00:10:40,860
+And, um, this emerged as kind of the earliest way to program computers, essentially was, um, by flipping switches or doing wiring.
+
+101
+00:10:41,380 --> 00:10:42,980
+So we talked about some of those very early computers.
+
+102
+00:10:43,820 --> 00:10:51,180
+So once you get beyond wires, flip some switches to do some initial, um, code, the switch is going to be in one of two positions.
+
+103
+00:10:51,660 --> 00:10:58,680
+That's going to be some kind of, um, binary digit. Okay, so what is this to say about machine language?
+
+104
+00:10:59,720 --> 00:11:08,000
+Process of specific, um, and the digital logic that's encoded into the CPU, its own kind of running program,
+
+105
+00:11:08,560 --> 00:11:13,640
+if you will, um, will recognise the binary representations of the instructions.
+
+106
+00:11:14,440 --> 00:11:21,560
+So the CPU is going to have some kind of instruction table to use a, um, the old Turing term.
+
+107
+00:11:22,400 --> 00:11:24,960
+Um, did I tell you all I was reading the biography of Turing?
+
+108
+00:11:25,640 --> 00:11:29,320
+I told my other module, I don't remember, so I'm thinking about a lot of things in Turing EE contexts.
+
+109
+00:11:30,360 --> 00:11:36,960
+Uh, so there's like a table in the CPU that says for each particular instruction, here's what that means, here's what to do with it.
+
+110
+00:11:38,360 --> 00:11:42,280
+Uh, and each one does one very low level task. Right.
+
+111
+00:11:43,000 --> 00:11:48,680
+So Pep nine is a virtual computer, which is to say it's a hypothetical machine.
+
+112
+00:11:49,000 --> 00:11:55,660
+It doesn't exist in reality. There are implementations of it, there are emulations of it, but it doesn't actually exist.
+
+113
+00:11:56,860 --> 00:12:02,180
+Um, but what it does is it illustrates certain features of existing machines that we want to care about.
+
+114
+00:12:02,660 --> 00:12:06,220
+Another word would be an abstract machine. We're just looking at abstraction again.
+
+115
+00:12:06,460 --> 00:12:10,220
+But instead of talking about abstraction in languages, we're abstracting machines here.
+
+116
+00:12:10,820 --> 00:12:17,060
+And this particular one is based on the textbook for this module, the Stanley Warford Computer Systems Book.
+
+117
+00:12:17,420 --> 00:12:21,820
+And Pep nine is this virtual computer which has 40 instructions.
+
+118
+00:12:22,940 --> 00:12:34,940
+The architecture for the processor is 16 bit. Um, the processor has certain features that we can use in our low level programs.
+
+119
+00:12:35,900 --> 00:12:41,220
+A program counter referred to as a PC, which contains the address, the memory address,
+
+120
+00:12:41,700 --> 00:12:46,180
+where to find in memory, the next instruction to be executed after the current one.
+
+121
+00:12:47,220 --> 00:12:53,840
+It has an instruction register, which is where the current executing instruction gets saved during execution.
+
+122
+00:12:55,320 --> 00:13:02,240
+It has an accumulator, and this is going to be something that features very heavily over the course of the next three lectures,
+
+123
+00:13:02,800 --> 00:13:08,960
+because this is the bit where, um, the results of any kind of operation are going to appear.
+
+124
+00:13:09,440 --> 00:13:12,400
+First of all, this is the place that when we load things from memory,
+
+125
+00:13:12,760 --> 00:13:16,440
+they'll go when we do additions, subtractions, whatever they're going to go in there.
+
+126
+00:13:17,880 --> 00:13:21,840
+The main memory unit has 64kB of storage with single byte locations.
+
+127
+00:13:25,160 --> 00:13:28,960
+Okay. So here is a sort of example diagram of it.
+
+128
+00:13:29,760 --> 00:13:33,280
+Um, the accumulator, the program counter and the instruction register we've just talked about.
+
+129
+00:13:33,680 --> 00:13:43,000
+And then um, we see the memory, uh, which is addressed with these um, uh, bytes as shown.
+
+130
+00:13:43,920 --> 00:13:47,520
+So each instruction, um, has two parts.
+
+131
+00:13:48,120 --> 00:13:53,020
+One is the type of instruction it is the specifier, and the other is the operand.
+
+132
+00:13:54,060 --> 00:13:57,540
+If you come across the term operand, if you have an operation,
+
+133
+00:13:58,660 --> 00:14:03,900
+then an operation is composed of two parts an operator which tells you what the operation is,
+
+134
+00:14:04,180 --> 00:14:07,540
+and an operand, which is what the operation operates on or with.
+
+135
+00:14:07,980 --> 00:14:12,660
+So like in a sum five plus four, the operands are five and four.
+
+136
+00:14:15,820 --> 00:14:24,900
+And then the instruction specifier has a subdivision into the operation code, which is the first part that's going to say what the operation is.
+
+137
+00:14:25,820 --> 00:14:32,980
+Um, the bit in the middle is going to specify a register, or it's going to be the fifth bit of the opcode.
+
+138
+00:14:33,860 --> 00:14:38,220
+Some of the opcodes are five bits long. And then the final one is the addressing mode.
+
+139
+00:14:40,620 --> 00:14:42,140
+So let us split this up a little more.
+
+140
+00:14:43,300 --> 00:14:50,710
+The operation code tells us the operation the instruction to carry out the register says which register is going to be used.
+
+141
+00:14:50,910 --> 00:15:00,710
+And we're always going to be using the accumulator here, which is zero. And then the addressing mode specifier tells us how we're going to operate.
+
+142
+00:15:01,510 --> 00:15:05,630
+Interpret that operand. And I'll say a bit more about that now.
+
+143
+00:15:08,510 --> 00:15:13,270
+So um, the operand specifier, uh, sorry.
+
+144
+00:15:14,310 --> 00:15:24,790
+The instruction, the addressing mode is going to tell us whether the value that we're going to apply for the operand is specified directly,
+
+145
+00:15:26,390 --> 00:15:39,030
+or whether it is somewhere in memory. If it is, uh, directly within the instruction itself, then we're using immediate addressing mode.
+
+146
+00:15:41,270 --> 00:15:44,310
+It's immediately there in the instruction the value we want to use.
+
+147
+00:15:45,190 --> 00:15:49,450
+If, however, we want to go and look something up in memory, we use direct addressing mode?
+
+148
+00:15:50,450 --> 00:15:54,210
+This is a terrible naming scheme. They both sound like the same thing.
+
+149
+00:15:54,490 --> 00:15:58,610
+I have no idea why. They're called immediate and direct every time I get them confused.
+
+150
+00:15:59,050 --> 00:16:07,570
+It's irritating, I guess. Immediate sounds slightly more right now than direct, but I wish it had a different name.
+
+151
+00:16:07,810 --> 00:16:11,130
+But there we are, immediate addressing mode. It's right there.
+
+152
+00:16:11,530 --> 00:16:14,050
+This is like suppose you're writing a Java program.
+
+153
+00:16:14,810 --> 00:16:32,450
+You could write something like um int I assign five plus four, or you could have int a, assign four, int b assign five int I assign a plus b.
+
+154
+00:16:34,330 --> 00:16:38,730
+Uh. The first one where you're using the numbers directly is like immediate addressing mode,
+
+155
+00:16:38,970 --> 00:16:44,650
+and the second one where you're using the names of variables that then have to be evaluated is like direct addressing mode.
+
+156
+00:16:46,930 --> 00:16:50,150
+So if we're using immediate then there's the data. It's right there.
+
+157
+00:16:50,470 --> 00:16:55,670
+It's in the operand. If we're using direct then we go.
+
+158
+00:16:56,230 --> 00:17:00,910
+It contains a number. And instead of interpreting the number as a number directly, we treat it as a memory location.
+
+159
+00:17:01,350 --> 00:17:05,070
+And we go and look up whatever the value is in memory there.
+
+160
+00:17:08,030 --> 00:17:13,430
+Right. So what are those instructions then?
+
+161
+00:17:13,590 --> 00:17:18,910
+What can we actually do? In this language here are these opcodes.
+
+162
+00:17:19,350 --> 00:17:26,070
+Remember it's four bits for the operation code. And you can see these are very basic operations.
+
+163
+00:17:27,190 --> 00:17:29,430
+The first one is stop. That's a really important one.
+
+164
+00:17:30,390 --> 00:17:40,150
+Um, and um, some of the very, very early programming systems didn't have a stop instruction and you stopped by sort of,
+
+165
+00:17:41,470 --> 00:17:46,530
+um, powering the machine somehow. And that's, uh, really awkward to get things running again,
+
+166
+00:17:47,610 --> 00:17:54,530
+and a woman called Betty Holberton suggested to John von Neumann, hey, we should actually have an instruction for this.
+
+167
+00:17:54,930 --> 00:17:57,530
+So thanks, Betty, for the fact that we can stop our programs.
+
+168
+00:17:59,250 --> 00:18:03,490
+Um, and then some of our other ones, we're all going to be doing stuff together with the A register.
+
+169
+00:18:04,130 --> 00:18:04,530
+That's the accumulator.
+
+170
+00:18:05,370 --> 00:18:11,490
+That's the register, the bit of memory that's right there next to the processor that it's really quick to get things in and out of.
+
+171
+00:18:12,170 --> 00:18:21,250
+So we're going to load things into it either words or bytes. We're going to store things from the accumulator into memory either words or bytes.
+
+172
+00:18:21,890 --> 00:18:30,690
+And we can do some arithmetic operations like adding and subtracting from or to the accumulator register.
+
+173
+00:18:31,210 --> 00:18:32,650
+So there's going to be a value in the accumulator.
+
+174
+00:18:33,490 --> 00:18:40,770
+And then we're going to add or subtract that operand from the uh the value just the value in the accumulator.
+
+175
+00:18:42,850 --> 00:18:46,110
+Okay. So here's an example. And we're going to try and figure out what this is.
+
+176
+00:18:46,550 --> 00:18:51,110
+1100 is the, um, uh, the instruction specifier.
+
+177
+00:18:52,190 --> 00:18:55,390
+So 1100 that load a word into the accumulator.
+
+178
+00:18:57,230 --> 00:19:08,790
+Uh, and, uh, the, um, 000 there that's telling us the, uh, that we are using 000.
+
+179
+00:19:09,790 --> 00:19:14,230
+That's saying immediate addressing mode. Therefore, the operand should be treated as a number.
+
+180
+00:19:16,830 --> 00:19:22,510
+000. And then the operand specifier is this long string of zeros with 101 at the end.
+
+181
+00:19:23,310 --> 00:19:26,670
+Loading the binary number from that operand directly into the accumulator.
+
+182
+00:19:28,590 --> 00:19:32,990
+Great. Ah, this is going to step through it isn't it?
+
+183
+00:19:33,110 --> 00:19:36,590
+Load from accumulator using the addressing mode.
+
+184
+00:19:36,870 --> 00:19:46,010
+Immediate uh and sorry load from memory I should say to the accumulator using the addressing mode.
+
+185
+00:19:46,250 --> 00:19:50,610
+Immediate hello addressing mode to use free bits.
+
+186
+00:19:52,530 --> 00:19:56,730
+That's a very good question. Um, I don't know the answer.
+
+187
+00:19:57,010 --> 00:20:00,810
+Immediately. I'd have to look it up. Um, maybe we can look it up later.
+
+188
+00:20:01,730 --> 00:20:06,010
+Uh, I guess there could be additional addressing modes that could be in use.
+
+189
+00:20:07,050 --> 00:20:13,090
+Um, and three bits would allow you to have up to eight addressing modes, but I don't know what those are.
+
+190
+00:20:16,530 --> 00:20:27,850
+Uh, yeah. This is the bit of the course that I want to do much more studying on myself when I have the time for that,
+
+191
+00:20:28,450 --> 00:20:31,850
+which is probably after the course is over, unfortunately. Um, okay.
+
+192
+00:20:32,290 --> 00:20:39,490
+So, um, immediate addressing mode directly interpret the number in the operand specifier as a number.
+
+193
+00:20:40,090 --> 00:20:44,340
+Therefore put that into the accumulator. Okay, here's another one.
+
+194
+00:20:44,780 --> 00:20:49,620
+We have a different instruction specifier but the same operand specifier.
+
+195
+00:20:52,580 --> 00:20:55,980
+Sorry, the same addressing mode and a different operand specifier.
+
+196
+00:20:58,620 --> 00:21:02,580
+So it is 0100. I could go all the way back.
+
+197
+00:21:04,100 --> 00:21:08,020
+0100 add whatever the operand is to the accumulator.
+
+198
+00:21:12,260 --> 00:21:20,060
+And again, because it is immediate we're going to add that binary number 113 uh to the accumulator.
+
+199
+00:21:26,580 --> 00:21:30,260
+Okay. That's what I just did. Okay.
+
+200
+00:21:30,660 --> 00:21:34,700
+Here's another one. This time I'm not going to go back. Uh, okay.
+
+201
+00:21:35,060 --> 00:21:38,420
+So this one is again we're still in immediate addressing mode.
+
+202
+00:21:38,660 --> 00:21:42,180
+It's going to subtract this binary number from the value in the accumulator.
+
+203
+00:21:45,600 --> 00:21:51,840
+Subtract from. That's what that opcode is. Accumulator using immediate addressing mode.
+
+204
+00:21:52,640 --> 00:21:58,240
+And because it's immediate 1110 is the decimal number.
+
+205
+00:21:59,080 --> 00:22:04,120
+Um, in writing these out is a bit frustrating to do all those zeros, but luckily, um,
+
+206
+00:22:04,480 --> 00:22:09,720
+we're not going to ask you to do much writing in binary when it comes to, um, machine code.
+
+207
+00:22:11,640 --> 00:22:16,960
+Okay. Uh, this time we can see we're going to be in direct addressing mode.
+
+208
+00:22:17,160 --> 00:22:22,280
+So we're going to be looking up some value in memory, uh, storing.
+
+209
+00:22:25,200 --> 00:22:32,680
+Um, so this is subtract from the accumulator using the direct addressing mode.
+
+210
+00:22:32,920 --> 00:22:37,440
+So therefore we're going to treat this number not as a number but instead as a memory location.
+
+211
+00:22:39,400 --> 00:22:47,260
+And it's 1110 which is, how quickly can I do this in my head?
+
+212
+00:22:48,100 --> 00:22:51,380
+Uh. 25.
+
+213
+00:22:53,780 --> 00:23:00,100
+Is that right? Nope. Uh, let's try again. 16 plus eight is 24, plus two is 26.
+
+214
+00:23:01,340 --> 00:23:04,820
+That's it. Right? Nods. Okay, good.
+
+215
+00:23:09,460 --> 00:23:13,300
+That still doesn't feel right. Might it be 14?
+
+216
+00:23:13,900 --> 00:23:18,580
+Okay. That's it.
+
+217
+00:23:21,140 --> 00:23:24,140
+That's a different number, but okay. So we should be able to do this right.
+
+218
+00:23:25,460 --> 00:23:30,100
+Zero one's 12181 16.
+
+219
+00:23:33,180 --> 00:23:37,100
+I'm missing a four. Okay. Right. Zero ones.
+
+220
+00:23:37,700 --> 00:23:40,700
+Okay. One, two. That's two. One. Four.
+
+221
+00:23:41,660 --> 00:23:45,520
+That's six. One. Eight. That's 14. Yes. There we go.
+
+222
+00:23:46,400 --> 00:23:51,120
+There we go. Got there in the end. Uh, yeah.
+
+223
+00:23:52,000 --> 00:23:59,120
+So if you also haven't fixed every single binary number into your memory in a straightforward lookup table, you're not the only one.
+
+224
+00:23:59,400 --> 00:24:02,600
+But if you have. Great. Okay.
+
+225
+00:24:03,520 --> 00:24:09,280
+Um, now, so far, we've been talking about just moving numbers around within the little kind of gated community
+
+226
+00:24:10,000 --> 00:24:15,080
+of the processor to be able to actually do something useful in the world with a machine,
+
+227
+00:24:15,440 --> 00:24:17,880
+you need to get information in and out of it.
+
+228
+00:24:18,360 --> 00:24:27,840
+And the model of this in Pep nine is what's called memory mapped IO, where we designate certain parts of our memory as being connected to IO.
+
+229
+00:24:28,280 --> 00:24:31,200
+So we treat them as though they were directly input and output.
+
+230
+00:24:32,240 --> 00:24:40,240
+Um, in a more realistic machine, we'd have some buses connected to those memory locations and some kind of little controller that would move values,
+
+231
+00:24:41,420 --> 00:24:44,900
+um, from the memory to output and from input to the memory.
+
+232
+00:24:47,220 --> 00:24:51,420
+Um, and in Pep nine, these two particular memory locations happen to be used.
+
+233
+00:24:51,860 --> 00:25:00,260
+FC 15 and FC 16. So therefore for getting input in, we're going to load that value from that location into the accumulator.
+
+234
+00:25:01,100 --> 00:25:07,820
+And for output we're going to store values to the memory location.
+
+235
+00:25:08,460 --> 00:25:11,900
+FC eight okay. Right.
+
+236
+00:25:12,780 --> 00:25:19,740
+Now note each of those is just a single byte of location because it's just a single byte of information, because that's just a piece of memory.
+
+237
+00:25:20,060 --> 00:25:26,460
+So you would need to repeatedly read in or write out if you wanted to do larger amounts of data.
+
+238
+00:25:28,580 --> 00:25:38,060
+Okay. I'm going to show you an example program, but I'm going to pause briefly now and say, um, those of you who tend to think about,
+
+239
+00:25:38,940 --> 00:25:45,710
+um, uh, Assessment may be worrying about having to memorise long strings of binary digits for exams.
+
+240
+00:25:46,470 --> 00:25:50,750
+I can assure you, we're not going to ask you to write machine language in the exam.
+
+241
+00:25:51,470 --> 00:25:55,710
+We may very well ask you to write assembly code in the exam, but as you will see later,
+
+242
+00:25:56,150 --> 00:26:01,190
+assembly code has much more easy to remember instruction codes and the like.
+
+243
+00:26:01,750 --> 00:26:10,350
+They are words rather than just strings of digits. So we're going through this to show you kind of how things are working at that binary digit level.
+
+244
+00:26:10,830 --> 00:26:14,070
+But you won't have to completely commit all of that to memory.
+
+245
+00:26:14,670 --> 00:26:18,350
+It's important that you understand the principles of how it's working, rather than being able to memorise,
+
+246
+00:26:19,310 --> 00:26:25,270
+say, what the binary digit 14 is or what any particular opcode is in binary.
+
+247
+00:26:26,590 --> 00:26:34,150
+Good. Right now I'm doing well for time, which means I get to introduce one of my favourite lecturing techniques to the intermezzo.
+
+248
+00:26:35,350 --> 00:26:38,550
+So for this, I'm going to, um.
+
+249
+00:26:38,830 --> 00:26:45,570
+Oh, well, I'll briefly explain it. Um, so literature on how education works, studies of how education works,
+
+250
+00:26:45,850 --> 00:26:49,330
+say that there's only a certain amount of time that you can memorise things and you can pay attention.
+
+251
+00:26:50,010 --> 00:26:54,850
+And when there's a lot of information coming in quickly, you don't necessarily remember it very well.
+
+252
+00:26:55,290 --> 00:26:58,250
+So when I have the time and I'm doing okay for time in this lecture,
+
+253
+00:26:58,610 --> 00:27:03,290
+I'm going to break up the lecture by focusing your minds on something else totally different.
+
+254
+00:27:04,010 --> 00:27:08,570
+And then when we come back to doing assembly programming, sorry, machine language programming,
+
+255
+00:27:09,330 --> 00:27:12,210
+you'll be better able to absorb it than if we just kept going and going.
+
+256
+00:27:12,890 --> 00:27:14,125
+So I'm going to pause the recording briefly, and it's intermezzo time, which means we're going to play a little game.
+
+257
+00:27:20,986 --> 00:27:24,746
+And we're going to look at an example program now. So printing.
+
+258
+00:27:25,306 --> 00:27:31,226
+Hello, world. What do we want to do for this? Um, well, we know that we're going to want to do some kind of output.
+
+259
+00:27:31,546 --> 00:27:35,706
+So we're going to use that output instruction ultimately. And we're probably going to have to use that a number of times.
+
+260
+00:27:39,306 --> 00:27:42,906
+But before we can start printing things out we can print out from the accumulator.
+
+261
+00:27:44,066 --> 00:27:49,466
+So we need to get things into the accumulator. So we're going to start by loading this letter into the accumulator.
+
+262
+00:27:51,126 --> 00:27:56,926
+Then we're going to store that value to the output device. Then we're going to load the next letter and store it to the output device.
+
+263
+00:27:57,326 --> 00:28:07,566
+And so on and so on and so on. So we're going to have these whole bunch of instructions, each of which can be specified by a load,
+
+264
+00:28:07,926 --> 00:28:11,926
+then an output, then a load, then an output, then a load and an output.
+
+265
+00:28:12,366 --> 00:28:17,246
+I've probably got them in the wrong order now, but it's a repeated string of loads and outputs and loads and outputs and loads and outputs,
+
+266
+00:28:18,406 --> 00:28:21,966
+and it's a lot of instructions until we finally get to halt at the very end.
+
+267
+00:28:24,046 --> 00:28:28,086
+Or we could write it as a single string, rather than with these line breaks in them,
+
+268
+00:28:28,326 --> 00:28:31,766
+and you've just got a whole bunch of ones and zeros there, and it's very difficult to process.
+
+269
+00:28:34,966 --> 00:28:40,566
+Another way to express them is in little hexadecimal chunks, which makes it at least slightly easier to see.
+
+270
+00:28:41,686 --> 00:28:45,326
+Um, but it's still difficult to memorise.
+
+271
+00:28:48,246 --> 00:28:55,506
+Now, if we're wanting to actually work with some kind of predefined set of data, um,
+
+272
+00:28:55,986 --> 00:29:01,866
+like letters, then there are particular, um, particular ways of representing them.
+
+273
+00:29:02,106 --> 00:29:08,586
+We already discussed representations of text and the American Standard for Communication and Information Interchange Ascii.
+
+274
+00:29:09,706 --> 00:29:15,146
+Um, and that means that we can interpret numbers as letters in a particular way.
+
+275
+00:29:15,666 --> 00:29:23,186
+So, uh, the capital letter H is 72 because it is uh, at row seven, column two.
+
+276
+00:29:25,106 --> 00:29:29,506
+Yes. Um, and uh, in hexadecimal that's 48.
+
+277
+00:29:31,586 --> 00:29:37,066
+And then the lowercase e is entry 101 left the left digit one zero.
+
+278
+00:29:37,346 --> 00:29:41,146
+And then we look at the uh, uh, the E is in column one.
+
+279
+00:29:41,386 --> 00:29:44,386
+So that's 101 and so on.
+
+280
+00:29:45,666 --> 00:29:53,286
+Very tedious. Um, let's look at an addition program, a numerical program.
+
+281
+00:29:54,046 --> 00:29:59,286
+Suppose we want to add together the numbers four and five, and then store the result in a particular memory address.
+
+282
+00:30:00,446 --> 00:30:06,246
+This particular memory address 00001100. What do we need to do?
+
+283
+00:30:08,046 --> 00:30:14,926
+First of all we need to load the number five into the accumulator. Or we could do the number four because um addition is commutative.
+
+284
+00:30:15,526 --> 00:30:17,166
+It's not going to matter which way round we do it.
+
+285
+00:30:18,806 --> 00:30:25,246
+Then we add the number four to the accumulator, and then we store the answer into a particular memory location.
+
+286
+00:30:25,926 --> 00:30:32,566
+So everything goes through the accumulator. So to load the number five we're going to use the load instruction.
+
+287
+00:30:33,926 --> 00:30:38,806
+Um we're using a number. So we're going to use immediate addressing mode.
+
+288
+00:30:39,086 --> 00:30:50,106
+So that's the addressing mode 000. And then our number five is this long string of zeros followed by 101 to add the number four to the accumulator,
+
+289
+00:30:50,626 --> 00:30:54,666
+we're going to use the add opcode um zero for the accumulator register.
+
+290
+00:30:55,106 --> 00:30:58,506
+And again we're going to use direct address immediate addressing mode.
+
+291
+00:31:00,346 --> 00:31:09,706
+So we treat that string of binary digits in the operand specifier as a number rather than as a memory location.
+
+292
+00:31:10,706 --> 00:31:14,266
+Finally, to store the result we use the store to memory opcode.
+
+293
+00:31:15,586 --> 00:31:20,386
+And we're going to be working with memory this time. So we're going to use direct addressing mode.
+
+294
+00:31:20,786 --> 00:31:28,066
+And we interpret um this number in the operand specifier therefore as a memory address rather than as a number.
+
+295
+00:31:29,066 --> 00:31:35,506
+Finally, to stop the program we issue the halt opcode. The full program then looks like this.
+
+296
+00:31:38,306 --> 00:31:43,946
+Or it can also be expressed in hexadecimal. Pep nine does it in hexadecimal or in binary digits.
+
+297
+00:31:47,186 --> 00:31:55,926
+Right. So we've been through some of the basics of machine language.
+
+298
+00:31:57,326 --> 00:32:00,646
+Talking about, um, how the CPU operates.
+
+299
+00:32:01,926 --> 00:32:10,926
+Um, our virtual computer has been introduced and we've talked about how the instructions are specified and the two confusingly named addressing modes,
+
+300
+00:32:11,286 --> 00:32:20,126
+direct and immediate. Um, some initial work on reading and tracing Pep nine instructions, including input and output.
+
+301
+00:32:20,526 --> 00:32:28,406
+And then we've looked at two particular programs. Now, I haven't gone through them in as much detail as I will in the next couple of lectures,
+
+302
+00:32:29,166 --> 00:32:36,006
+simply because I think it's really, um, time consuming to do it for bitwise programs.
+
+303
+00:32:37,046 --> 00:32:45,566
+Again, as I said, the important thing is that you understand that these, um, these instructions are ultimately being interpreted bitwise.
+
+304
+00:32:46,926 --> 00:32:50,976
+Um, but there are much more convenient ways to work with them.
+
+305
+00:32:51,496 --> 00:32:54,416
+And starting on Monday, we will be looking at assembler,
+
+306
+00:32:55,056 --> 00:33:01,456
+which is basically the same kinds of instructions but expressed in a more human readable format.
+
+307
+00:33:02,096 --> 00:33:04,456
+So we're still going to be working with very low level machine instructions,
+
+308
+00:33:05,216 --> 00:33:14,216
+but they will say things like add a and um, load a rather than just the 0100110.
+
+309
+00:33:16,696 --> 00:33:20,096
+And whatever the opcodes were, I haven't memorised the opcodes.
+
+310
+00:33:20,656 --> 00:33:22,496
+But you see, I can remember the mnemonics but not the opcodes.
+
+311
+00:33:23,216 --> 00:33:28,776
+And then, uh, Monday's lecture, I'm going to be doing more kind of worked examples going through them.
+
+312
+00:33:29,056 --> 00:33:34,776
+I've installed the Pep nine um, virtual machine on my computer.
+
+313
+00:33:35,416 --> 00:33:41,736
+And we'll also do the little man computer, which is another kind of, um, virtual machine.
+
+314
+00:33:42,536 --> 00:33:49,756
+It's not the one associated with the textbook. So you aren't going to have to understand its workings as well as Pac nine, but it's.
+
+315
+00:33:50,116 --> 00:33:54,036
+It's got a really nice web interface, and we can we can go through a bunch of different programs there.
+
+316
+00:33:55,676 --> 00:34:01,316
+Right. So we did the intermezzo and, uh, finally, a question to you all.
+
+317
+00:34:01,556 --> 00:34:07,556
+Has anybody checked out the assignments tab on canvas? Yeah, some people have good coursework.
+
+318
+00:34:08,076 --> 00:34:16,066
+One is available now. In fact, it became available on Wednesday, I believe, on the 21st, and it's available until the 4th of November.
+
+319
+00:34:16,796 --> 00:34:22,406
+Um, it is a quiz. Um, and the answers will be made available on the 18th of November.
+
+320
+00:34:23,316 --> 00:34:32,476
+You only get one attempt at it, so take your time, do it carefully, and, um, get the best that you can out of your single attempt.
+
+321
+00:34:35,076 --> 00:34:38,596
+That is it for today. Thank you very much for joining me.
+
+322
+00:34:39,236 --> 00:34:43,516
+And, uh, on Monday, I already talked about what we're doing on Monday.
+
+323
+00:34:43,996 --> 00:34:46,329
+We'll have fun on Monday. See you then.
+

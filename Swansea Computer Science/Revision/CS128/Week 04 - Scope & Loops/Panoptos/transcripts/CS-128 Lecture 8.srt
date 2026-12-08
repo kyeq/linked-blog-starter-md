@@ -1,0 +1,1757 @@
+1
+00:00:02,160 --> 00:00:07,000
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So what I want to do first is go through a technique that can be helpful in developing loops.
+
+2
+00:00:07,400 --> 00:00:10,960
+Now, if you've got experience with programming, this kind of stuff is perhaps obvious.
+
+3
+00:00:11,440 --> 00:00:15,520
+You know, you kind of think it's kind of obvious what you need to do, but if you haven't done any programming before,
+
+4
+00:00:16,000 --> 00:00:20,200
+it's not obvious what you need to do to create a loop to solve a problem.
+
+5
+00:00:20,520 --> 00:00:24,480
+So I'm going to go to a technique that I think is helpful. So first of all we've got an example.
+
+6
+00:00:24,800 --> 00:00:28,600
+It's got to be a slightly complicated example because it can't be something obviously simple for this because
+
+7
+00:00:28,840 --> 00:00:32,560
+the intention is it's got to be something that's a little bit tricky because otherwise it would just be,
+
+8
+00:00:32,840 --> 00:00:37,800
+as I said, obvious. So this is what we've got a circle inside a square here.
+
+9
+00:00:38,160 --> 00:00:42,080
+And this is about the ratio of the area of the circle to the area of the square.
+
+10
+00:00:42,320 --> 00:00:46,960
+And obviously the circle is got less area than the square because there's bits of the square outside it.
+
+11
+00:00:47,400 --> 00:00:50,520
+So what actually is the ratio? Well let's make some assumptions.
+
+12
+00:00:51,480 --> 00:00:54,720
+Let's assume the circle and the square are both centred on zero zero.
+
+13
+00:00:55,320 --> 00:00:59,140
+And the area of the circle of course is pi r squared Okay.
+
+14
+00:01:00,140 --> 00:01:05,020
+If we assume that R is one, then the area is pi because r squared is one.
+
+15
+00:01:05,220 --> 00:01:09,700
+So the area of the circle is pi because this from here to here is one.
+
+16
+00:01:10,380 --> 00:01:16,540
+And similarly if this from here to here is one that means from here to here and from here to here is two.
+
+17
+00:01:17,020 --> 00:01:20,780
+So the square it's in is two by two. So it has area four.
+
+18
+00:01:21,380 --> 00:01:25,020
+So the ratio is pi over four okay.
+
+19
+00:01:25,540 --> 00:01:29,700
+Which is about 0.78. Now that is kind of manifestly obvious from this.
+
+20
+00:01:29,980 --> 00:01:33,460
+You know that's essentially the proof. But we'd like to empirically test this.
+
+21
+00:01:33,940 --> 00:01:38,140
+And the way we'd like to do this is by generating a whole load of random numbers between X
+
+22
+00:01:38,340 --> 00:01:44,940
+and Y that range between plus one and minus one for x and plus one and minus one for y.
+
+23
+00:01:45,580 --> 00:01:54,540
+And working out how many are inside the circle. And it should be about pi over four, about 0.78, provided we do enough of these.
+
+24
+00:01:54,740 --> 00:01:59,400
+If we do lots and lots and lots and lots of them, because if we just do one, it's either going to be inside or outside.
+
+25
+00:01:59,800 --> 00:02:05,440
+You know you do. Two. Again, chances are that it's going to be like not necessarily accurate.
+
+26
+00:02:05,920 --> 00:02:11,280
+But if we do enough of these, if we run run this enough times in a loop, then we should get something close to 0.78.
+
+27
+00:02:12,400 --> 00:02:19,240
+So how do we know if it's inside the circle? Well the equation of a circle is this x squared plus y squared equals r squared.
+
+28
+00:02:19,720 --> 00:02:25,440
+So what that basically says is any numbers x and y for which that is true are on the border of the circle.
+
+29
+00:02:26,440 --> 00:02:30,840
+Since r is one then we can say x squared plus y squared equals one.
+
+30
+00:02:31,520 --> 00:02:33,800
+And because we're interested in things inside the circle,
+
+31
+00:02:34,720 --> 00:02:41,840
+if our random numbers we generate the x and the y when we square them and add them are less than or equal to one, that means they're in the circle.
+
+32
+00:02:42,520 --> 00:02:46,440
+Otherwise they're not in the circle. So how do we do this?
+
+33
+00:02:46,800 --> 00:02:52,120
+Well, the basic technique I'm going to suggest is that the first thing you do is you basically say,
+
+34
+00:02:52,320 --> 00:02:57,010
+right, well, I'm going to work out what code I need to do to run this test one time.
+
+35
+00:02:57,410 --> 00:03:02,010
+Okay, I need to run it lots and lots of time. So let's see how how I write the code to do it one time.
+
+36
+00:03:02,530 --> 00:03:06,650
+And then immediately below that I'm going to write the code again to do it a second time.
+
+37
+00:03:07,130 --> 00:03:14,210
+And then what I'm going to try and do is work out how I can turn the second bit of code into the same as the first bit of code.
+
+38
+00:03:14,450 --> 00:03:20,130
+So they're identical. Once they're identical, we can say, right, well, I don't have to have those two bits of code one after another.
+
+39
+00:03:20,490 --> 00:03:24,210
+I can just run the first bit code a bit of code in a loop because they are the same.
+
+40
+00:03:24,810 --> 00:03:29,730
+And at that point we've got the body of the loop. So let's go and have a little look at this okay.
+
+41
+00:03:29,970 --> 00:03:33,370
+And I've started this. Now essentially this process is known as Monte Carlo simulation.
+
+42
+00:03:33,850 --> 00:03:37,490
+I'm not sure I'm not sure if I said that before, but essentially it's because, you know,
+
+43
+00:03:37,930 --> 00:03:42,170
+they have lots of casinos in Monte Carlo and it's a lot of chance and random stats.
+
+44
+00:03:43,810 --> 00:03:51,130
+Okay, so I already put a couple of lines in to basically start this up, because I want to basically show you how you would generate random numbers.
+
+45
+00:03:51,610 --> 00:03:57,780
+There's lots of ways of doing it. You can do Math.random that generates a random number between 0 and 1.
+
+46
+00:03:58,230 --> 00:04:06,080
+So if I want to generate a random number between 1 and -1, I need to multiply that by two, which gives me a number between 0 and 2.
+
+47
+00:04:06,310 --> 00:04:09,510
+And then I subtract one, which gives me one between -1 and 1.
+
+48
+00:04:09,990 --> 00:04:13,350
+And I would say, oh no, I don't like, um, single letter variable names.
+
+49
+00:04:13,790 --> 00:04:17,030
+But in the case of this x and y are kind of the obvious names, right.
+
+50
+00:04:18,150 --> 00:04:24,230
+So okay, what we need to do is we need to keep track of how many times we do this and how many
+
+51
+00:04:24,470 --> 00:04:29,550
+times the result is inside the circle I x squared plus y squared is less than one.
+
+52
+00:04:29,950 --> 00:04:33,910
+Okay. Now I'm kind of making this up as I go along. So there's bound to be a few little glitchy bits.
+
+53
+00:04:34,390 --> 00:04:39,750
+But one thing we're going to need is we're going to need an integer to count attempts.
+
+54
+00:04:40,470 --> 00:04:44,710
+How many times we're going to do this. And remember, we're writing the code to do this once.
+
+55
+00:04:45,390 --> 00:04:54,250
+So to start with this is going to be one okay. Once we've generated the random numbers we need to check whether this is within this circle or not?
+
+56
+00:04:54,770 --> 00:05:01,570
+Okay. Well this is an if statement. If x star x plus y star y.
+
+57
+00:05:01,890 --> 00:05:05,850
+Oops. Star y less than or equal to one.
+
+58
+00:05:07,690 --> 00:05:09,090
+Then we're going to be saying right.
+
+59
+00:05:09,410 --> 00:05:20,010
+Now in this particular case, the number of attempts that are inside the circle is one, because we've done it once and it happened one time.
+
+60
+00:05:20,730 --> 00:05:29,250
+Right. So we've got to count the number of times we've tried this, but we need another one int in circle.
+
+61
+00:05:29,770 --> 00:05:33,170
+The number of times that where it's in the circle equals zero.
+
+62
+00:05:34,330 --> 00:05:40,570
+And at this point we're going to say in circle I want to do that later on.
+
+63
+00:05:40,690 --> 00:05:44,210
+But for now unfortunately the AI is being extra helpful and I don't want it to be okay.
+
+64
+00:05:45,490 --> 00:05:48,370
+Right. So that's what you would do to do this one time.
+
+65
+00:05:48,850 --> 00:05:54,510
+Now you might be thinking, well, there's some obvious things I could do here to kind of, you know, make this more, uh, like, what I want to do.
+
+66
+00:05:54,990 --> 00:05:58,910
+Yeah, we'll get to that. Okay. But now I want to write the code to do it a second time.
+
+67
+00:05:59,070 --> 00:06:03,590
+And the easiest way to do that, to start with is just to say, well, I'm going to copy this bit, okay.
+
+68
+00:06:03,990 --> 00:06:14,390
+And I'm going to copy from there because this is the bit that actually doesn't involve.
+
+69
+00:06:24,830 --> 00:06:28,110
+Oops. Okay.
+
+70
+00:06:28,470 --> 00:06:31,630
+So generally speaking when you write a loop there's some setup code you do.
+
+71
+00:06:31,790 --> 00:06:35,430
+First there's some things you do to start with okay I've got to set this create this. Da da da da da da.
+
+72
+00:06:35,710 --> 00:06:41,750
+Now I get the loop okay. And you can put whatever you want there. So there's a little bit beforehand where you do whatever initialisation you need.
+
+73
+00:06:42,270 --> 00:06:45,750
+And then you have what's going to actually go in the loop from here to here.
+
+74
+00:06:46,150 --> 00:06:48,150
+And I've just simply copied this code twice.
+
+75
+00:06:48,670 --> 00:06:54,330
+And one thing I need to do immediately is fix the fix compiler errors because I've already declared x and y.
+
+76
+00:06:54,810 --> 00:07:04,530
+So I'm going to take the double out there, and I'm going to just make it so that it is actually this does it the second time.
+
+77
+00:07:05,050 --> 00:07:09,010
+And obviously now I need to change that to two.
+
+78
+00:07:09,610 --> 00:07:15,410
+And I need to say count attempts equals two.
+
+79
+00:07:15,690 --> 00:07:19,530
+Again, it's trying to be a bit too helpful.
+
+80
+00:07:19,890 --> 00:07:23,570
+All right. So this is doing it kind of once. And this is doing it kind of twice.
+
+81
+00:07:24,450 --> 00:07:29,570
+And just to make things perhaps a little bit clearer I'm going to move that back to there okay.
+
+82
+00:07:31,570 --> 00:07:36,850
+Because what I want to do is I want to turn this into this.
+
+83
+00:07:38,650 --> 00:07:46,010
+Right. That's what we're trying to do. Okay. And we can do that by putting whatever code we want here.
+
+84
+00:07:46,450 --> 00:07:52,100
+We can either move things from here to here, or we can actually put things in here to here to help us with this.
+
+85
+00:07:52,860 --> 00:07:58,380
+So one obvious difference is that we're declaring these things as doubles here and down here.
+
+86
+00:07:58,540 --> 00:08:03,140
+We've already declared them as doubles. So in this particular case we can't do that again.
+
+87
+00:08:03,540 --> 00:08:06,620
+So if we put double there doesn't work. So these lines and here these lines aren't the same.
+
+88
+00:08:07,100 --> 00:08:15,980
+So why don't I just move the creation of these x and y to here double x double y.
+
+89
+00:08:16,860 --> 00:08:22,340
+Then I get to take these away. So now we're a bit closer okay.
+
+90
+00:08:23,380 --> 00:08:27,860
+The only other difference is that we've got counter one here and counter two here.
+
+91
+00:08:28,100 --> 00:08:30,500
+And encircle one here and encircle two here.
+
+92
+00:08:30,940 --> 00:08:35,820
+And you've got I mean this this isn't some kind of magic technique where you just follow some rules and magically the thing comes out,
+
+93
+00:08:35,940 --> 00:08:39,020
+you've got to have some kind of insight and kind of say, okay, I see what's going on here.
+
+94
+00:08:39,500 --> 00:08:46,020
+Well, obviously these things are growing by one each time, which is why, you know, IntelliJ said, oh, why don't you just use plus plus here?
+
+95
+00:08:46,500 --> 00:08:54,600
+So again, we can move these declarations up here. Of course.
+
+96
+00:08:54,840 --> 00:08:58,000
+Nought int uh. What's the other one called?
+
+97
+00:08:59,240 --> 00:09:14,800
+Encircle. And at this point I can just say count attempts plus plus to make it go from 0 to 1.
+
+98
+00:09:15,040 --> 00:09:19,640
+And then I can do count attempts plus plus to make it go from 1 to 2.
+
+99
+00:09:20,760 --> 00:09:24,160
+What's it complaining about? Oh, yeah. It doesn't like the white space here. That's the style.
+
+100
+00:09:24,680 --> 00:09:31,120
+And similarly for the encircle thing, I can do plus plus there and I can do plus plus there.
+
+101
+00:09:31,800 --> 00:09:39,640
+Okay. So essentially by looking at how you would do it once and then how you would do it twice and then trying to um,
+
+102
+00:09:42,160 --> 00:09:45,600
+and then trying to make the second one the same as the first one.
+
+103
+00:09:46,120 --> 00:09:54,020
+You essentially create the body of the loop. Okay. It's it's not magic, but it does help as an idea, particularly if you're a bit new to this.
+
+104
+00:09:54,980 --> 00:10:00,860
+Okay. Right. At that point I can get rid of that because this is my loop body.
+
+105
+00:10:01,140 --> 00:10:09,740
+This is what I need to do. And the second part is to say, well, what kind of loop are we going to have?
+
+106
+00:10:11,540 --> 00:10:15,620
+And I'm going to suggest we start off with a while loop. And I want to basically count.
+
+107
+00:10:16,540 --> 00:10:22,260
+How long is it going to be until we get within a certain distance of, uh, 0.78?
+
+108
+00:10:23,060 --> 00:10:28,100
+How many times do we actually have to run this actual thing? So we're going to say while okay.
+
+109
+00:10:28,820 --> 00:10:33,420
+And then that's really unhelpful. Okay.
+
+110
+00:10:33,660 --> 00:10:39,660
+And we're going to put the. Okay.
+
+111
+00:10:40,740 --> 00:10:42,660
+The, the um brackets around it.
+
+112
+00:10:42,820 --> 00:10:52,320
+And within here I've got to think of some condition that basically says, okay, how close is this going to be to what we want it to be?
+
+113
+00:10:53,000 --> 00:11:01,840
+Um, and we're going to suggest that I'm going to introduce a constant up here and, and the usual name for a constant.
+
+114
+00:11:02,880 --> 00:11:07,160
+The usual name for a small number in maths anyway. Mathematics. Greek letter suggestion.
+
+115
+00:11:10,640 --> 00:11:14,760
+We'd usually call it epsilon. Okay. But it doesn't matter what we call it.
+
+116
+00:11:17,600 --> 00:11:24,120
+Um, we'll call it, uh, diff, because I don't want to be typing epsilon all the time.
+
+117
+00:11:24,320 --> 00:11:27,320
+Equals 0.0001. Let's suppose we go for that.
+
+118
+00:11:27,480 --> 00:11:32,000
+So basically if it's it's obviously a double not an int okay.
+
+119
+00:11:32,640 --> 00:11:49,700
+So what we're basically saying. I've already declared that once is if that ratio is that far away from what we're actually expecting it to be?
+
+120
+00:11:50,660 --> 00:11:54,380
+Then we're done. Okay, we've got close enough.
+
+121
+00:11:56,180 --> 00:12:06,700
+Right. Well, the actual ratio is in circle slash count attempts.
+
+122
+00:12:07,980 --> 00:12:13,540
+Okay. Again really unhelpful. Okay. Now, unfortunately Java is a bit funny about this.
+
+123
+00:12:13,860 --> 00:12:18,420
+And Java. Basically if you do that it will say um okay well those are both integers.
+
+124
+00:12:18,820 --> 00:12:19,900
+Therefore I'll do integer division.
+
+125
+00:12:20,380 --> 00:12:26,140
+So in practice this is always going to end up being a zero because in circles is always going to be smaller than counter temps.
+
+126
+00:12:26,620 --> 00:12:34,460
+So that's not very useful. Now if you've read the notes, you'll know that I can force one of these to be a double by putting this in front of it.
+
+127
+00:12:35,660 --> 00:12:50,240
+This is called casting. If I do that, that says making circle a double.
+
+128
+00:12:50,880 --> 00:12:56,320
+So when I divide it by count attempts, even though count attempts are still an integer, that means that the result will be a double right.
+
+129
+00:12:56,960 --> 00:13:02,560
+So that has got to be less than a quarter of pi.
+
+130
+00:13:07,040 --> 00:13:11,080
+Except that that's just a magic number.
+
+131
+00:13:11,320 --> 00:13:23,000
+Ignore it. Except that of course, it could be sorry that the difference between this and a quarter of pi has to be less than diff.
+
+132
+00:13:23,880 --> 00:13:28,480
+Okay, that's the idea. It's got to be within that distance apart.
+
+133
+00:13:29,040 --> 00:13:31,120
+Okay. When we take one away from the other, it's got to be that close.
+
+134
+00:13:32,080 --> 00:13:38,640
+Now, the problem is, of course, this could be slightly bigger or slightly smaller than math dot pi.
+
+135
+00:13:39,240 --> 00:13:42,850
+So we've got to take the absolute value in this case, that's just math.
+
+136
+00:13:43,210 --> 00:13:47,010
+Dot abs. Okay. That's a built in function. So that's what we need.
+
+137
+00:13:47,370 --> 00:13:55,890
+Okay. We need to basically be checking that if you divide the number in the circle by the number of attempts we've had,
+
+138
+00:13:56,330 --> 00:14:02,370
+and we take the absolute value of that after we've subtracted a quarter of pi, that's going to be less than diff.
+
+139
+00:14:02,770 --> 00:14:11,970
+Okay. And down here we'll print out. This.
+
+140
+00:14:21,250 --> 00:14:28,610
+The actual ratio. And we'll. Print out how many attempts it's taken.
+
+141
+00:14:33,570 --> 00:14:39,410
+So if I run it. That condition is always false.
+
+142
+00:14:42,070 --> 00:14:47,270
+So what have I done wrong here? I've done something wrong. It's telling me that this is always false.
+
+143
+00:14:50,550 --> 00:14:54,630
+Count attempts equals zero. Plus plus plus plus.
+
+144
+00:14:58,070 --> 00:15:06,550
+Hmm. Anything. Anyone? Maybe we use the debugger.
+
+145
+00:15:13,830 --> 00:15:37,270
+If you've spotted anything, just let me know. Okay. I'm not. In circle equals zero.
+
+146
+00:15:43,050 --> 00:15:46,850
+Count attempts equals zero. Oh, hang on a minute.
+
+147
+00:15:48,970 --> 00:15:55,330
+I know why. It's because I'm checking it up here, and I should really be checking it down the bottom there.
+
+148
+00:16:02,730 --> 00:16:20,010
+We need to do it at least once. Okay, let's try again.
+
+149
+00:16:22,170 --> 00:16:28,730
+Let's just risk not having that. Still doing it.
+
+150
+00:16:29,170 --> 00:17:10,190
+So I still got something wrong. So x and y are.
+
+151
+00:17:11,790 --> 00:17:15,030
+So it does encircle gets this loop.
+
+152
+00:17:15,310 --> 00:17:21,150
+And at this point count attempts is equal to one. In circles equal to one.
+
+153
+00:17:21,790 --> 00:17:28,750
+So one divided by one should be one. -0.78 should not be less than dif.
+
+154
+00:17:30,750 --> 00:17:35,190
+Have I just. Messed up where I'm putting.
+
+155
+00:17:43,050 --> 00:17:52,290
+I hate it when this happens. Tell you what.
+
+156
+00:17:55,490 --> 00:17:58,690
+No, we're not going to do that. That's tacky. All right. Okay.
+
+157
+00:18:00,330 --> 00:18:04,050
+Okay. Um, time's getting on. I really don't know why I have messed this up.
+
+158
+00:18:04,290 --> 00:18:07,850
+Okay? But I will fix it. And I will tell you why. Because I need to get on with something else.
+
+159
+00:18:08,050 --> 00:18:16,050
+Okay? But essentially, the idea is that if you want to build a loop and you kind of think, uh, you know, do it once, do it a second time.
+
+160
+00:18:16,690 --> 00:18:20,810
+Work out how you can make the two bits of code the same. That gives you the loop body.
+
+161
+00:18:21,290 --> 00:18:26,570
+Okay. It's just a kind of helpful step along with the like, don't get sucked in.
+
+162
+00:18:26,890 --> 00:18:30,930
+Solve one problem at a time. Don't get drawn into the next one. All right okay.
+
+163
+00:18:32,890 --> 00:18:37,580
+Let's get rid of that okay. So at this point let's look at something else.
+
+164
+00:18:38,900 --> 00:18:43,660
+So if you've been reading the notes, you know that there's some stuff on testing and we've kind of skipped past some of it so far,
+
+165
+00:18:44,580 --> 00:18:47,660
+mostly because we haven't really done enough Java to meaningfully do any testing.
+
+166
+00:18:47,980 --> 00:18:50,700
+But we're getting to near that point now where we can. Okay.
+
+167
+00:18:51,500 --> 00:18:57,660
+And, uh, as we progress through, there'll be more stuff where I suggest how you come up with strategies of testing,
+
+168
+00:18:57,980 --> 00:19:02,500
+and eventually we'll get something called unit testing, which is where you write code to do the testing for you.
+
+169
+00:19:03,300 --> 00:19:07,380
+Okay. Now it's really, really difficult. Okay. And it's really difficult for practical reasons.
+
+170
+00:19:08,060 --> 00:19:13,380
+So there's a whole bunch of people. And these are just some of them have been involved in this and the old black and white pictures,
+
+171
+00:19:13,780 --> 00:19:19,100
+basically the guys who worked out before we even invented computers that this was next to impossible to practically do.
+
+172
+00:19:19,660 --> 00:19:24,660
+And the other ones are people who worked out among those who worked out strategies for saying,
+
+173
+00:19:24,860 --> 00:19:36,520
+well, given it's impossible, what's the best we can manage here? Okay, so we provably cannot write a program that you can say, okay.
+
+174
+00:19:36,920 --> 00:19:41,320
+Take this program and tell me if it works or not. That would be great to be able to do that.
+
+175
+00:19:41,640 --> 00:19:45,480
+Okay. To say, here's what this program needs to do. Expressed in some way.
+
+176
+00:19:45,920 --> 00:19:51,080
+Tell me if it does or doesn't. We can show mathematically. It is impossible to write such a program.
+
+177
+00:19:52,920 --> 00:19:57,440
+This is something known as undecidability. Okay. And it's been known a long time.
+
+178
+00:19:57,720 --> 00:20:00,760
+So one of those people there is Alan Turing.
+
+179
+00:20:01,560 --> 00:20:06,000
+He's known for all sorts of things nowadays, but the first thing he was known for is basically working out that.
+
+180
+00:20:06,320 --> 00:20:08,800
+And it was a big deal at the time, because up to that time,
+
+181
+00:20:08,960 --> 00:20:12,520
+people thought mathematics was all nice and formal and we could we could formalise everything.
+
+182
+00:20:13,120 --> 00:20:16,960
+And it's not like random made up stuff. And it kind of is a bit random made up stuff.
+
+183
+00:20:17,200 --> 00:20:24,920
+It turns out we can construct a mathematical proof to show that a program works or doesn't.
+
+184
+00:20:25,480 --> 00:20:29,160
+Okay. Anyone fancy that? No, no.
+
+185
+00:20:30,240 --> 00:20:33,620
+Mathematically prove that windows works. How do you go about doing that?
+
+186
+00:20:33,820 --> 00:20:36,980
+Yeah, it's really difficult. It's really resource expensive.
+
+187
+00:20:37,780 --> 00:20:46,100
+It is occasionally done. So for example, Airbus do it for their avionics systems, but only for the bits that it's really, really, really critical for.
+
+188
+00:20:46,300 --> 00:20:49,380
+And they've got a, you know, design architecture to separate the bits out.
+
+189
+00:20:49,860 --> 00:20:55,500
+So it's only done in exceptional circumstances. So what we're relying on is testing okay.
+
+190
+00:20:56,100 --> 00:20:59,780
+Coming up with some test data, sticking it in and seeing whether it works or not.
+
+191
+00:21:01,060 --> 00:21:04,900
+But that's a problem too. Okay.
+
+192
+00:21:05,580 --> 00:21:13,380
+It's because of the exponential function. And the way it works like this is that if you, um, I show you an example.
+
+193
+00:21:14,020 --> 00:21:17,260
+Probably the best if I do this. Uh, okay.
+
+194
+00:21:17,460 --> 00:21:21,940
+So this is the truck axles example from earlier, and I've installed a plug in for this.
+
+195
+00:21:22,100 --> 00:21:28,300
+You don't need to do this, but, um. Where is it?
+
+196
+00:21:28,460 --> 00:21:33,400
+Function graph overview. If I click on one of these lines, you can see this thing here.
+
+197
+00:21:33,640 --> 00:21:41,640
+This is called a function graph or a program graph. And it shows that a graph of the um, the structure of the program,
+
+198
+00:21:42,080 --> 00:21:47,200
+where every time the an arrow splits is some kind of branch, this could happen or that could happen.
+
+199
+00:21:47,440 --> 00:21:50,920
+And these happen at the start of every loop. And they happen every if statement okay.
+
+200
+00:21:53,960 --> 00:21:58,720
+In practice, about 10 to 20% of statements in programs are branches.
+
+201
+00:22:00,200 --> 00:22:04,080
+So let's assume it's 10% okay. Because 10% is less.
+
+202
+00:22:04,400 --> 00:22:07,800
+And that's that makes the numbers we want here better. Okay.
+
+203
+00:22:08,960 --> 00:22:13,200
+Every time you branch, you double the number of potential paths the programmer take.
+
+204
+00:22:13,600 --> 00:22:18,040
+Actually, that's not strictly true. That's worst case. But it's sufficiently, you know, bad.
+
+205
+00:22:18,520 --> 00:22:23,880
+Even if you didn't do that, that it's bad. Okay, so let's look at a realistic example I mentioned.
+
+206
+00:22:24,240 --> 00:22:27,240
+Anyone fancy proving windows is mathematically correct?
+
+207
+00:22:27,520 --> 00:22:32,820
+Windows has got between currently between 50 and 100 million lines of code. It depends on who you ask and what you count.
+
+208
+00:22:33,140 --> 00:22:38,460
+Those are estimates because Microsoft are not very forthcoming about that. So let's assume it's the lower one.
+
+209
+00:22:38,980 --> 00:22:43,540
+Well, if it's 10% and it's 50 million lines of code, that means there's 5 million branches.
+
+210
+00:22:44,460 --> 00:22:47,700
+So this is two to the power of 5 million, okay.
+
+211
+00:22:48,420 --> 00:22:53,500
+Which is about nine times ten to the power of 1.5 million and a bit.
+
+212
+00:22:53,820 --> 00:22:56,820
+Okay. So let's think what does that number mean.
+
+213
+00:22:58,420 --> 00:23:08,660
+It's got 1.5 million digits. It's like unbelievably larger than the number of grains of sound on Earth.
+
+214
+00:23:09,100 --> 00:23:12,820
+The number of atoms on Earth, the number of stars in the universe, the number of atoms in the universe.
+
+215
+00:23:13,300 --> 00:23:19,340
+It is an absolutely enormous number. There is no possible way you would ever be able to test all those.
+
+216
+00:23:19,820 --> 00:23:23,900
+Now, like I said, that is kind of worst case, because if you go back and look at the graph here,
+
+217
+00:23:24,420 --> 00:23:31,070
+sometimes after you've done one or the other, they kind of merge a bit. So, you know, it isn't as bad as that, but it's still bad.
+
+218
+00:23:32,070 --> 00:23:39,710
+Okay. This is why you cannot guarantee that software is bug free, essentially, because you cannot really, really test it exhaustively.
+
+219
+00:23:41,230 --> 00:23:48,030
+Which is why when it really matters that it's bug free, like your aeroplane avionics software, you do the expensive proofing thing.
+
+220
+00:23:49,630 --> 00:23:58,030
+We can't test everything. So what we need to do is we need to make programs that need less testing.
+
+221
+00:23:58,470 --> 00:24:02,350
+That's one thing we do and design for testability. I'm going to show you an example of that.
+
+222
+00:24:02,590 --> 00:24:07,270
+And again this comes down to this thinking about how you approach the solving of problems.
+
+223
+00:24:07,870 --> 00:24:13,710
+And and don't just go diving in with the first thing you think we need to make the tests.
+
+224
+00:24:14,150 --> 00:24:20,230
+We do count. Okay. In other words, some tests we'll do do more cover more things.
+
+225
+00:24:20,590 --> 00:24:26,990
+And we use this term test coverage to basically say, okay, how much of the program has been covered by this set of tests?
+
+226
+00:24:27,230 --> 00:24:32,450
+How much has been tested by it? That's what it means. Okay. And we've got various ways of categorising this.
+
+227
+00:24:33,330 --> 00:24:40,890
+So C0 coverage zero basically means all statements or lines in the program have been run at least once.
+
+228
+00:24:42,850 --> 00:24:50,650
+Statement C1 means says that all branches in the statement have been taken in each direction at least once.
+
+229
+00:24:51,650 --> 00:24:59,530
+It might look as if there's not much difference between those two, but I can show you that there is C2 basically the same as C1,
+
+230
+00:25:00,290 --> 00:25:03,970
+only it takes the count of the fact that sometimes branch conditions are a bit complex.
+
+231
+00:25:04,770 --> 00:25:13,930
+If you remember back to the forest carbon example, when I was doing those funny if statements to work out how dense is this particular word?
+
+232
+00:25:14,490 --> 00:25:23,610
+There was one example where I think it was white oak had the same density as beech, so that if it's oak and it's white, or if it's beech, okay.
+
+233
+00:25:24,210 --> 00:25:32,910
+C2 basically checks each of those particular conditions separately and doesn't just assume, well, if I've worked it out, it's true for beech.
+
+234
+00:25:33,190 --> 00:25:36,350
+I'm going to assume it's true for white oak. So it's basically more tests.
+
+235
+00:25:37,390 --> 00:25:40,430
+And then see infinity is the impossible one.
+
+236
+00:25:40,630 --> 00:25:48,510
+It's like we have tested everything. Okay. That's the one I just showed you. Okay. Other things now in practice we're going to be doing C0 or C1.
+
+237
+00:25:48,830 --> 00:25:54,230
+That's really all you realistically can do okay. And that's pretty much what the software we have will tell us about.
+
+238
+00:25:54,510 --> 00:25:57,630
+And I'll show you the kind of thing you can see in IntelliJ in a minute.
+
+239
+00:25:59,430 --> 00:26:07,350
+Other things we can do to help our test automation. If you're not running these things manually, then that's better because you can run more,
+
+240
+00:26:07,710 --> 00:26:13,510
+but you still can't run all of them because the amount of light, energy, and time needed is just unreasonable.
+
+241
+00:26:14,310 --> 00:26:18,790
+It's impossible. We can structure and classify test.
+
+242
+00:26:19,150 --> 00:26:20,830
+And I'm going to say a little bit about that in a minute.
+
+243
+00:26:21,030 --> 00:26:25,730
+And as I've said in practice, C0 is what we end up doing because it's all we can really afford.
+
+244
+00:26:26,130 --> 00:26:30,690
+Even with this, the amount of testing that's done is much more than you would typically have done with any programs you've written so far.
+
+245
+00:26:31,050 --> 00:26:34,570
+So rule of thumb around half the budget goes on testing.
+
+246
+00:26:35,090 --> 00:26:38,370
+Okay. If it's like something really critical, it's 90% of the budget.
+
+247
+00:26:38,930 --> 00:26:45,250
+A lot of people historically have started their jobs as test engineers, writing the test code and trying to break other people's code, basically.
+
+248
+00:26:46,530 --> 00:26:51,210
+Some people like that. Okay. So we're going to focus on something called structural testing here.
+
+249
+00:26:51,810 --> 00:26:56,690
+Used to be called white box testing. And you'll still find that term. But we're not going to use that term anymore.
+
+250
+00:26:57,410 --> 00:27:01,010
+And what this does compared with what we would call functional testing,
+
+251
+00:27:01,450 --> 00:27:07,650
+which used to be called black box text testing, is this essentially takes account of how the code works.
+
+252
+00:27:07,930 --> 00:27:11,010
+It's not just a case of this is what the code is supposed to do.
+
+253
+00:27:11,250 --> 00:27:17,890
+We're allowed to look at how the code works for this, and this is really what we would use during development rather than checking at the end.
+
+254
+00:27:18,130 --> 00:27:21,770
+Is this okay? And there's various kinds of ways we can classify this.
+
+255
+00:27:22,210 --> 00:27:24,830
+So there's smoke testing or sanity testing, which is very lightweight.
+
+256
+00:27:25,510 --> 00:27:28,710
+And you're basically saying, well, if I do some simple things and it kind of is okay,
+
+257
+00:27:29,270 --> 00:27:35,150
+then it's worth putting the effort into doing more complicated testing. If it falls apart with the simple testing, I know I need more work on this.
+
+258
+00:27:35,350 --> 00:27:41,510
+Okay, there's no point spending more resources. That's another way of cutting down the time and effort we do on it by not doing anything complicated.
+
+259
+00:27:42,150 --> 00:27:46,390
+Start with, you know, doing something basic unit testing we're going to get to later on.
+
+260
+00:27:46,630 --> 00:27:53,790
+That's where you actually write code traditionally before you've written the code, you're going to test that actually tests the units of code okay.
+
+261
+00:27:54,110 --> 00:27:56,950
+And what a unit is. We'll get to that later on as well okay.
+
+262
+00:27:57,110 --> 00:28:01,470
+But that's something that's more that's formal and something that if you're a professional programmer,
+
+263
+00:28:01,950 --> 00:28:09,270
+you should be writing unit tests, typically as you go along, before you actually write the code, you need to test another thing.
+
+264
+00:28:09,510 --> 00:28:12,270
+Again, we're not going to get to this really, but something called regression testing.
+
+265
+00:28:12,950 --> 00:28:17,070
+That's something that's usually run periodically, say typically overnight on some shared project.
+
+266
+00:28:17,750 --> 00:28:21,070
+And this is the have I broken anything by what I've done today. Testing.
+
+267
+00:28:21,510 --> 00:28:23,520
+You know, essentially it runs a set of tests overnight.
+
+268
+00:28:24,120 --> 00:28:28,360
+And if you've done something in the day that meant that yesterday it worked and today it doesn't.
+
+269
+00:28:28,920 --> 00:28:34,320
+Then you kind of know okay. So there's other kinds to like integration testing, acceptance testing.
+
+270
+00:28:34,600 --> 00:28:39,680
+And these are all really kind of for functional testing which are going to be in a later module.
+
+271
+00:28:40,040 --> 00:28:43,480
+You'll do those later on. But for now it's this. Okay.
+
+272
+00:28:43,840 --> 00:28:51,240
+So that's the basic demo. So let's have a look at some examples of what this means.
+
+273
+00:28:51,800 --> 00:28:57,600
+Okay. So I'm going to first of all we're not going to run this one.
+
+274
+00:28:57,800 --> 00:29:02,000
+Which one have we got. Yeah. Test examples here.
+
+275
+00:29:02,280 --> 00:29:08,960
+Okay. So. Um I something else I need to open it.
+
+276
+00:29:40,660 --> 00:30:12,820
+Okay. Okay.
+
+277
+00:30:13,980 --> 00:30:31,360
+Right. Okay, so first of all, I want to show the difference between the C0 and C1.
+
+278
+00:30:31,920 --> 00:30:35,320
+Okay. So this is uh, a shipping cost example.
+
+279
+00:30:36,000 --> 00:30:41,560
+And the idea is that we've got three boolean variables that alter the cost of how much something cost to ship.
+
+280
+00:30:41,800 --> 00:30:46,000
+So if something is heavy it costs an extra five. If it's fragile it cost an extra five.
+
+281
+00:30:46,320 --> 00:30:52,600
+And if it's international it cost an extra 15. So if it's all of these three things, you'd be adding an extra 25 to the cost.
+
+282
+00:30:53,160 --> 00:30:55,680
+And let's assume the initial cost is five. Okay.
+
+283
+00:30:56,560 --> 00:31:07,320
+So in other words, if I want to do this C0 testing, then if I show you the graph of this then uh view two windows function graph.
+
+284
+00:31:09,040 --> 00:31:13,440
+Then what that basically means is I need to go and execute each of these boxes.
+
+285
+00:31:14,200 --> 00:31:17,440
+It doesn't mean I have to follow all of the lines, right?
+
+286
+00:31:18,260 --> 00:31:22,260
+So if I give you an example, the first one it means to do C0 testing.
+
+287
+00:31:22,980 --> 00:31:27,340
+I've got to test it with how is heavy equals true because I've got to run that line.
+
+288
+00:31:27,940 --> 00:31:32,140
+Okay. But C1 testing the branch one would mean as well as testing it with.
+
+289
+00:31:32,420 --> 00:31:37,780
+True I'd also have to test it with false because I have to test what the effect of going skipping that line is.
+
+290
+00:31:37,980 --> 00:31:52,940
+Okay. There's two things there. Okay. Now a key difference between now if I run this particular one, this is one which is correct, then I get 30 okay.
+
+291
+00:31:53,300 --> 00:31:59,260
+Which is what I assumed it would be to start with because I started off with this as five and I've set all these booleans.
+
+292
+00:31:59,780 --> 00:32:02,820
+True. So I'm adding in the amount I need to add in for all of them.
+
+293
+00:32:03,500 --> 00:32:16,240
+Okay. Get rid of that now. Okay. If I set this is heavy to false then and I run it again, then I get a different answer because it's now only.
+
+294
+00:32:21,320 --> 00:32:25,760
+Why is it 30? Now this heavy force is fragile.
+
+295
+00:32:27,480 --> 00:32:36,400
+Oh, I'm just not having a good day. Surely.
+
+296
+00:32:55,800 --> 00:33:00,320
+That's because I'm running the bug one, that's why. That's what I wanted to show you next.
+
+297
+00:33:02,600 --> 00:33:06,040
+Okay, let's explicitly run.
+
+298
+00:33:09,040 --> 00:33:12,480
+That one. 25.
+
+299
+00:33:13,800 --> 00:33:18,210
+Okay. All right, so in other words. But that's not necessary for that C0 testing.
+
+300
+00:33:18,570 --> 00:33:23,010
+The C1 testing just says whenever you get to a branch like this,
+
+301
+00:33:23,570 --> 00:33:27,690
+you've got to do the code in the branch, because you've got to run every line of code, okay?
+
+302
+00:33:28,210 --> 00:33:31,690
+You don't have to run every situation where you skip past this.
+
+303
+00:33:32,410 --> 00:33:36,610
+Okay. So you might think, well, that's enough, isn't it? You've run every line of code, but no.
+
+304
+00:33:37,290 --> 00:33:40,650
+Okay, so if I look at this one I've introduced a bug here.
+
+305
+00:33:40,810 --> 00:33:44,650
+Now often examples of this are a bit contrived. I think this one is actually quite good.
+
+306
+00:33:44,850 --> 00:33:50,330
+So the mistake that's been made here is rather than saying if is heavy we've just put is fragile.
+
+307
+00:33:51,210 --> 00:33:56,770
+So he put his fragile in twice. Okay. And if I run this now.
+
+308
+00:33:59,930 --> 00:34:06,690
+Uh, the bug one I get the correct answer 30.
+
+309
+00:34:07,250 --> 00:34:08,530
+It should be 30, right?
+
+310
+00:34:09,090 --> 00:34:17,670
+Because we're saying what happens if you add, um, add the fragile cost, you add the heavy cost and you add the international cost.
+
+311
+00:34:17,990 --> 00:34:18,870
+If you add all those things,
+
+312
+00:34:19,550 --> 00:34:26,470
+then because the fragile and the heavy cost both add five and both because we've set both of them to true, it ends up being wrong.
+
+313
+00:34:26,790 --> 00:34:29,110
+So it cannot catch all possible bugs.
+
+314
+00:34:29,710 --> 00:34:38,750
+So if I now change is fragile to it's heavy to false, which is the one we're going to actually should have in here,
+
+315
+00:34:39,070 --> 00:34:43,470
+which is the test where I'm should be testing whether this skips this or not.
+
+316
+00:34:43,910 --> 00:34:50,710
+Then at this point this is the one that went wrong last time. Then if I run it again it comes out as 30 again.
+
+317
+00:34:51,110 --> 00:34:57,350
+So that's an example of C1 testing as well as testing whether you actually do every statement you test,
+
+318
+00:34:57,590 --> 00:35:01,150
+whether you skip the ones you can skip with if statements. Okay.
+
+319
+00:35:01,750 --> 00:35:11,590
+So. As I said, in practice, it's clear that you can catch more bugs with C1 than you can catch with C0.
+
+320
+00:35:13,050 --> 00:35:18,410
+But we just don't have the resources to be able to do c um.
+
+321
+00:35:19,410 --> 00:35:26,410
+C um, one all the time. Okay. I'm going to show you something else you can do that's helpful.
+
+322
+00:35:26,890 --> 00:35:34,290
+Although slightly unhelpfully, um, IntelliJ seemed to have reintroduced a bug that they seem to have fixed years ago.
+
+323
+00:35:35,170 --> 00:35:39,850
+Um, and if you look on, uh, the notes, there's a video for a version of this.
+
+324
+00:35:40,050 --> 00:35:43,850
+It doesn't have the bug. And although there's a workaround, it's just too complicated at the moment.
+
+325
+00:35:44,370 --> 00:35:50,210
+Okay. You can get IntelliJ to start telling you how much of your code is actually tested for a particular test.
+
+326
+00:35:50,570 --> 00:35:56,090
+And so what will you do with that is you would let's get rid of the function graph thing is that I've got here,
+
+327
+00:35:56,690 --> 00:36:00,650
+I've gone back to the truck weight example. And I've done that because it's got lots of if statements in it.
+
+328
+00:36:01,050 --> 00:36:08,930
+Okay. And we've set this to some fixed values at the top here. And if I click um either run um.
+
+329
+00:36:14,310 --> 00:36:17,910
+Run with coverage here. Or you can also select their run with coverage.
+
+330
+00:36:18,390 --> 00:36:21,790
+Basically gets it to tell you how much of your code has been executed.
+
+331
+00:36:22,390 --> 00:36:26,110
+So this can be handy for testing. And there's two ways it tells you this.
+
+332
+00:36:28,310 --> 00:36:34,950
+One is. Down the bottom sorry.
+
+333
+00:36:35,310 --> 00:36:41,710
+On the side it gives you this little table. Ignore the class and method for now okay.
+
+334
+00:36:41,990 --> 00:36:47,590
+We haven't got to them yet, but it tells you how many lines you've just been executed on.
+
+335
+00:36:47,910 --> 00:36:53,430
+What percentage of your branches have been executed. Okay. And it does show you that graphically here as well.
+
+336
+00:36:53,710 --> 00:36:59,870
+So the green line down there says, yes, you've run that code. The red line says no, you haven't run that code.
+
+337
+00:37:00,790 --> 00:37:04,630
+And the yellow says, well you've kind of done some of these, and these are when you've got an if statement.
+
+338
+00:37:05,070 --> 00:37:05,950
+So what it's saying is, well,
+
+339
+00:37:06,590 --> 00:37:13,370
+you've you've done the case in this case where this is false but you haven't because this line hasn't been executed because it's read,
+
+340
+00:37:13,810 --> 00:37:21,530
+but you haven't done this line when it's yellow. Now, what you're supposed to be able to do, which is broken, is then go and say, all right,
+
+341
+00:37:21,770 --> 00:37:25,250
+well, if I want to get these up to 100%, maybe I can just change some of these numbers.
+
+342
+00:37:25,570 --> 00:37:29,410
+So at the bottom at the moment I've got that this is not legal.
+
+343
+00:37:29,970 --> 00:37:37,690
+If I reduce the truck weight a lot I should be able to make it so it is legal and increase the coverage by, say, make that one.
+
+344
+00:37:38,410 --> 00:37:45,290
+And maybe you shouldn't really be changing multiple things at the same time here, but I am going to do that.
+
+345
+00:37:46,210 --> 00:37:56,890
+Um, and you should then get some different result. Now if I run it again with coverage, it asks you if you want to add this to the active suites.
+
+346
+00:37:57,330 --> 00:38:02,410
+In other words, do you want to like sum up the results and you click that it's supposed to then like add this up.
+
+347
+00:38:02,530 --> 00:38:05,770
+But in practice it tends not to. It tends to replace it okay.
+
+348
+00:38:06,010 --> 00:38:09,390
+Which is a bit unhelpful because it's nice to be able to say, right, okay, well,
+
+349
+00:38:09,670 --> 00:38:13,390
+if I play with these numbers, can I get it to the point where these actually reach 100%?
+
+350
+00:38:14,070 --> 00:38:18,990
+Because if I'm getting the right answer and these have got to 100%, I've done C0 and C1, I'm pretty confident at that point.
+
+351
+00:38:19,230 --> 00:38:23,150
+This is okay. Right. Or improve confidence. Just a bit broken at the moment okay.
+
+352
+00:38:23,350 --> 00:38:28,670
+But this run with coverage is helpful because it does tell you down here which of your lines have just been run.
+
+353
+00:38:29,150 --> 00:38:33,950
+So it's kind of like an alternative simpler version of debug. You're thinking, well, what actually happened then?
+
+354
+00:38:34,390 --> 00:38:38,430
+Rather than stepping through it line by line, you can run this and you can say, oh, it didn't do those lines.
+
+355
+00:38:38,870 --> 00:38:42,590
+Why not? Okay, so it can help you narrow down where you want to do the debugging.
+
+356
+00:38:43,150 --> 00:38:46,350
+You say, well, okay, that's where it's going wrong. I think it should be doing those, but it isn't there.
+
+357
+00:38:46,550 --> 00:38:46,550
+Read.
+
+358
+00:38:47,110 --> 00:38:53,430
+I'll click on a line before that and get to there and step through it from there, rather than having to do it for my whole program from the beginning.
+
+359
+00:38:53,870 --> 00:38:58,030
+Okay. So is a helpful thing. Okay.
+
+360
+00:38:58,470 --> 00:39:03,310
+All right. So it's just one thing else I think I want to show you. And I said back here that.
+
+361
+00:39:09,080 --> 00:39:14,600
+We write programs that need less testing. Okay. And that's where the don't get sucked in comes in.
+
+362
+00:39:15,400 --> 00:39:19,720
+So in previous years, we've had two course works for the previous version of this module rather than one.
+
+363
+00:39:19,920 --> 00:39:22,480
+And the first one was typically a version of something called the Game of Nim.
+
+364
+00:39:22,760 --> 00:39:26,600
+Has anyone come across that is some mathematical game where you essentially
+
+365
+00:39:27,000 --> 00:39:30,360
+have piles of things and you take certain ones of them under certain rules,
+
+366
+00:39:30,880 --> 00:39:35,680
+and either the person takes the last one is the one who loses, or the one who wins, depending on which version.
+
+367
+00:39:36,520 --> 00:39:41,040
+So we had a version which we occasionally did, called Last Biscuit.
+
+368
+00:39:41,480 --> 00:39:47,160
+So this basically is a variation on this. You have two piles or barrels of biscuits and two players.
+
+369
+00:39:47,640 --> 00:39:54,600
+And the players can either they can take as many biscuits as they want, but they have to take them from or from one barrel.
+
+370
+00:39:54,920 --> 00:39:59,200
+But if they take them from both barrels, they've got to take the same number. So they take one. They can take one from either one,
+
+371
+00:39:59,680 --> 00:40:04,880
+or they could take three from one with take and but if they then can't take two from the other, they have to take three.
+
+372
+00:40:05,700 --> 00:40:09,580
+and the winner is essentially the person who, uh.
+
+373
+00:40:10,260 --> 00:40:15,820
+That is, um, forced to take the last biscuit. Or in another version, the winner is the person who takes the last biscuit.
+
+374
+00:40:16,220 --> 00:40:20,980
+You can play it either way, and it's essentially a strategy game to think ahead. Okay.
+
+375
+00:40:21,260 --> 00:40:23,980
+So this is the sample solution for level one.
+
+376
+00:40:24,260 --> 00:40:28,700
+Because typically when I set a course where they've got different levels, you know, so that you can get a certain mark by doing this.
+
+377
+00:40:28,900 --> 00:40:32,980
+But if you do more you can get this, you can get this, get this. So this is level one which is fairly basic one.
+
+378
+00:40:33,620 --> 00:40:38,100
+And this one goes through things in a don't get sucked in way.
+
+379
+00:40:38,460 --> 00:40:39,500
+Right. It basically says right.
+
+380
+00:40:40,060 --> 00:40:48,220
+The first problem I got to solve is, uh, printing out a message to say, uh, is it player one's turn or is it player two's turn?
+
+381
+00:40:48,500 --> 00:40:52,460
+Okay. And so I'm going to have an if statement to do that.
+
+382
+00:40:52,780 --> 00:40:59,020
+The next thing I got to do is I've got to get them to choose whether they're taking biscuits from one barrel or two barrels or both.
+
+383
+00:40:59,540 --> 00:41:05,280
+So I'll then get them to, you know, read in a string and I'll then get them to say whether it's,
+
+384
+00:41:05,800 --> 00:41:10,560
+um, barrel one, barrel two, barrel three or a barrel, barrel one or barrel two.
+
+385
+00:41:10,720 --> 00:41:14,160
+In this case, you can have versions with 3 or 5 barrels. Okay. All right.
+
+386
+00:41:14,600 --> 00:41:17,920
+So the idea is we solve one problem at a time.
+
+387
+00:41:18,280 --> 00:41:23,160
+Okay. The first thing is who's playing print that out. Second thing is get the choice of barrel.
+
+388
+00:41:23,600 --> 00:41:28,320
+Okay. Third thing is get how many biscuits they're going to take. Fourth thing is update the barrels.
+
+389
+00:41:28,840 --> 00:41:32,680
+Fifth thing is, are the barrels empty? So we have to work out who won.
+
+390
+00:41:33,000 --> 00:41:34,040
+Okay. Separate them out.
+
+391
+00:41:34,640 --> 00:41:42,160
+The alternative way of doing this, and I've got a anonymized solution someone submitted, is to essentially get sucked into the next thing.
+
+392
+00:41:42,480 --> 00:41:45,720
+So he says, right, okay, well, it's player one's turn first, so I print player one.
+
+393
+00:41:46,000 --> 00:41:51,600
+Okay. Then I'm going to ask them which barrel it is. If they've said barrel one, I'll get the number of biscuits they want to take.
+
+394
+00:41:51,800 --> 00:41:55,720
+If they said barrel two, I'll get the number of biscuits they want to take. If they said barrel three, I get the number.
+
+395
+00:41:56,520 --> 00:41:58,480
+Sorry. Both. I'll get the number of biscuits they want to take.
+
+396
+00:41:58,640 --> 00:42:03,500
+So essentially what they're doing is they're repeating the code each time because they're not thinking ahead and thinking,
+
+397
+00:42:03,740 --> 00:42:09,940
+I'm going to solve one problem. They're diving straight into the next problem as soon as they've written the if if it's barrel one.
+
+398
+00:42:10,220 --> 00:42:13,380
+Well, obviously I've got to get the number of biscuits taken from barrel one, haven't I?
+
+399
+00:42:14,060 --> 00:42:20,700
+So this is the good version, which even with Constance's Knight is 96 lines.
+
+400
+00:42:21,020 --> 00:42:24,620
+The bad version is also 99 lines.
+
+401
+00:42:24,860 --> 00:42:30,660
+But this hasn't got no constants in at all. Okay, now let's go and do the graph thing.
+
+402
+00:42:32,140 --> 00:42:40,020
+Uh, view tool windows because the function graph for the good version looks like this.
+
+403
+00:42:40,420 --> 00:42:44,820
+Okay. For the this is for.
+
+404
+00:42:45,380 --> 00:42:48,420
+Let's get the right. This one this is the good version okay.
+
+405
+00:42:49,060 --> 00:42:56,660
+Because I've clicked on a particular line in here. Yeah. If I go to the bad version it looks much more complicated.
+
+406
+00:42:57,380 --> 00:43:02,600
+It's got much, much more in the way of branches. Much, many, much more options that need to be tested.
+
+407
+00:43:03,240 --> 00:43:07,880
+Okay. And that means it needs much more testing because there's much more in the way of paths through it.
+
+408
+00:43:08,080 --> 00:43:14,080
+Okay. So it becomes more complicated. So thinking things through, planning ahead and thinking, do I need to solve this problem now?
+
+409
+00:43:14,320 --> 00:43:20,240
+Can I put this off until I've done that? What I'm doing is the way to do this, and you end up with shorter and simpler programs.
+
+410
+00:43:22,040 --> 00:43:27,120
+The other thing I'm just going to quickly mention before we end in the bad version, is that there again,
+
+411
+00:43:27,880 --> 00:43:34,840
+by not thinking ahead, then this treats a turn as player one has their go, then player two has their go.
+
+412
+00:43:35,680 --> 00:43:39,520
+If you think a bit about it, then player one and player two all.
+
+413
+00:43:39,680 --> 00:43:44,560
+The only difference between player one and player two is the thing you print out to start with is player one having a turn,
+
+414
+00:43:44,800 --> 00:43:52,000
+or player two having a turn. So the net result is that halfway through it they have these lines that say.
+
+415
+00:43:55,800 --> 00:43:58,880
+If the barrels are empty. Player one one okay.
+
+416
+00:43:59,200 --> 00:44:04,410
+And therefore we have this statement here, okay? Which remember I told you yesterday not to do.
+
+417
+00:44:04,770 --> 00:44:09,850
+Okay. So again it can help with the structure of the program. Does anyone know about the PHP bug?
+
+418
+00:44:12,330 --> 00:44:15,410
+Yeah. Anyone read my announcement this morning? Okay.
+
+419
+00:44:16,050 --> 00:44:19,930
+All right. So if you go and poke around in the details of that, there's two issues.
+
+420
+00:44:20,290 --> 00:44:24,730
+Actually, both of them involve abuse of, uh, or poor management of memory.
+
+421
+00:44:25,290 --> 00:44:29,810
+And a huge proportion of security problems involve poor management and memory.
+
+422
+00:44:30,330 --> 00:44:35,930
+But one of them also involves something called long jump, which is basically break on steroids.
+
+423
+00:44:36,650 --> 00:44:40,650
+Java doesn't really have it. It does have some other things that are worse than this that I haven't told you about,
+
+424
+00:44:41,450 --> 00:44:44,930
+mostly because most people never manage to find out about them and therefore don't do them.
+
+425
+00:44:45,410 --> 00:44:49,410
+But essentially it's an abuse of structure.
+
+426
+00:44:49,970 --> 00:44:53,770
+And the fix basically they've released essentially removes it amongst other things.
+
+427
+00:44:53,970 --> 00:45:00,030
+So again, please don't be doing this. But if you want to make your programs testable and easier to understand,
+
+428
+00:45:00,670 --> 00:45:07,110
+and shorter and quicker to do because you've got less to type in, then don't get sucked into doing the next thing.
+
+429
+00:45:07,350 --> 00:45:11,550
+Think about it, okay? Am I doing this at the moment? Is what I'm about to do this problem,
+
+430
+00:45:11,990 --> 00:45:18,070
+or is it part of another problem that I can put off for now and do in a minute or in an hour, depending on how long it takes me?
+
+431
+00:45:18,390 --> 00:45:21,510
+Okay. All right. My apologies about the Monte Carlo thing. Okay.
+
+432
+00:45:21,750 --> 00:45:27,470
+The loop body I'm really sure is correct and the strategy is correct, but I will fix it and I will send it out somewhere.
+
+433
+00:45:27,870 --> 00:45:31,270
+Yeah, I spent a little bit of time thinking it the while.
+
+434
+00:45:32,070 --> 00:45:36,630
+Yeah. It says if it's less than. Oh, it always evaluates to false.
+
+435
+00:45:37,310 --> 00:45:40,630
+Okay. All right. Okay. In which case it shouldn't take me long to fix in a minute, then.
+
+436
+00:45:40,790 --> 00:45:47,870
+But thank you. Okay. All right. Okay, so I see you labs tomorrow.
+
+437
+00:45:48,310 --> 00:45:52,190
+Yeah. Okay. I'm not in. You also got my message about the sign off thing.
+
+438
+00:45:52,430 --> 00:45:57,670
+Yeah. That sign off is going to be a bit tricky tomorrow, because the PHP bug effects lab tracker.
+
+439
+00:45:58,070 --> 00:45:58,070
+Okay.
+

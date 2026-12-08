@@ -1,0 +1,361 @@
+1
+00:00:02,600 --> 00:00:10,840
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So in the last lecture we were talking about methods. And um, we went through, uh, how to write them that you need essentially a name,
+
+2
+00:00:11,520 --> 00:00:15,880
+a return type or void if they just go away and do something and don't return anything.
+
+3
+00:00:16,480 --> 00:00:23,360
+And you have parameters. And I made some remarks about what's good practice, and I got some more remarks in a bit.
+
+4
+00:00:23,800 --> 00:00:29,760
+So some of the examples we had here, we've got not all of which I went through in the lecture yesterday.
+
+5
+00:00:30,520 --> 00:00:35,720
+So this is a method which basically returns an integer. You can see that that's the return type there.
+
+6
+00:00:36,360 --> 00:00:40,920
+It's called div three. And it's in this case got one parameter which is an integer.
+
+7
+00:00:41,680 --> 00:00:49,840
+And because we've put this keyword final in, we're saying that we're not going to change the value of this parameter inside the method.
+
+8
+00:00:51,080 --> 00:00:55,480
+Here's another example. This one also returns an integer. It's called average of array.
+
+9
+00:00:55,960 --> 00:01:02,560
+And in this case the parameter is an array. Okay this one we seem to have lots of ints here.
+
+10
+00:01:03,440 --> 00:01:11,180
+Add the numbers up from one to n. This one is a void one, i.e. it doesn't return anything, so there's no return statement.
+
+11
+00:01:11,780 --> 00:01:17,300
+Okay, you can actually just put the keyword in return, which basically will then just say go back to wherever you came from.
+
+12
+00:01:18,420 --> 00:01:23,900
+But it's a bit like using the break statement in a loop. And generally speaking, it's nothing to be.
+
+13
+00:01:24,660 --> 00:01:28,660
+It's not something that I would say never do, but it's nice to be a bit cautious about.
+
+14
+00:01:29,540 --> 00:01:35,420
+But because it's void, it doesn't return anything. And this one's got two parameters and you can have multiple parameters.
+
+15
+00:01:35,940 --> 00:01:36,780
+There's no problem with that.
+
+16
+00:01:38,060 --> 00:01:46,460
+Uh, this is getting int, which we're going to be using in a bit in an example which essentially says go away and get for me from uh,
+
+17
+00:01:46,740 --> 00:01:51,300
+the uh, the user by typing into the keyboard something that's definitely an integer.
+
+18
+00:01:51,700 --> 00:01:58,260
+And we've got two string parameters, which are essentially messages we're going to print asking for what we want, and an error message.
+
+19
+00:01:58,580 --> 00:02:03,620
+If they type something that's not an integer. And then down here we've got one that returns something other than an integer.
+
+20
+00:02:03,940 --> 00:02:10,110
+This one returns a boolean and it's got a bunch of variable Our parameters, which are going to check whether date is legal or not.
+
+21
+00:02:10,350 --> 00:02:18,150
+Now I'll get to those in a minute. One of the things I did say yesterday was that this parameter is a copy.
+
+22
+00:02:18,710 --> 00:02:25,270
+Okay. In that you essentially take whatever data which could be a variable, a calculation or a constant,
+
+23
+00:02:26,230 --> 00:02:31,950
+take whatever it is that the person you calling this, uh, code has written in as the parameter.
+
+24
+00:02:32,670 --> 00:02:34,190
+And you make a copy of that.
+
+25
+00:02:34,590 --> 00:02:42,670
+And we did an example that showed that if you try and change this value of this parameter inside here, then that change was gone when you returned.
+
+26
+00:02:43,150 --> 00:02:49,390
+Okay. I've got another demo here. Okay. And this is this method called average of array.
+
+27
+00:02:50,070 --> 00:02:55,510
+Okay. So I'm going to be calling the method down here called average of array.
+
+28
+00:02:56,070 --> 00:03:00,590
+And it's essentially going to basically go away and calculate the average of an array of data.
+
+29
+00:03:00,990 --> 00:03:08,110
+That's all it's going to do. And what we're going to do is we're going to pass it a data array here.
+
+30
+00:03:08,310 --> 00:03:12,210
+This is essentially just a defined uh constant array with net five three.
+
+31
+00:03:12,570 --> 00:03:21,810
+Blah blah blah. Okay. And we're going to print out the value in the array first using the for each style of loop.
+
+32
+00:03:23,050 --> 00:03:29,010
+Then we're going to print out the average. And then we're going to print out the array of data again.
+
+33
+00:03:29,370 --> 00:03:34,610
+Now as you might imagine, we would expect the data to be the same afterwards as before.
+
+34
+00:03:36,650 --> 00:03:44,130
+So if I run this. Then anytime you're ready.
+
+35
+00:03:50,570 --> 00:03:57,250
+Okay. So down here we're getting the five, three, seven, 11, nine, which is what I typed in.
+
+36
+00:03:57,570 --> 00:04:00,650
+Then the average of this turns out to be seven. Seems reasonable.
+
+37
+00:04:01,330 --> 00:04:05,850
+And then we've got 537, 11, nine again. Okay. So that looks all right.
+
+38
+00:04:07,450 --> 00:04:13,210
+Now I deliberately rewrote this average of array method to use the ordinary type of for loop here,
+
+39
+00:04:13,330 --> 00:04:16,860
+because I want to do something that wouldn't have worked with the other type of loop.
+
+40
+00:04:17,300 --> 00:04:20,260
+And that is I'm going to say, well, as I'm going through this array,
+
+41
+00:04:20,900 --> 00:04:25,500
+as well as adding up the elements of it so I can work out the average I'm going to do.
+
+42
+00:04:29,780 --> 00:04:33,300
+I'm going to try and set them to zero. Now remember what we said yesterday. Okay.
+
+43
+00:04:33,780 --> 00:04:44,620
+This is a copy right. And we showed quite clearly when we passed in in this particular case a copy of a, um, uh,
+
+44
+00:04:45,060 --> 00:04:49,580
+we had an integer parameter that this did not let us change the value of this parameter.
+
+45
+00:04:50,380 --> 00:04:59,660
+So let's run it again. And now, magically, it turns out we have changed the values of the parameter.
+
+46
+00:05:00,220 --> 00:05:04,060
+So it seems like this is contradictory, but it isn't.
+
+47
+00:05:04,700 --> 00:05:08,140
+And I'll show you why it's to do with what actually is getting passed.
+
+48
+00:05:09,060 --> 00:05:16,540
+When you call, when you pass parameters, when you pass simple data like integers and booleans, then yes, you can't change it.
+
+49
+00:05:16,620 --> 00:05:20,960
+But when you pass more complicated things, you can. And it's to do with how these things are represented.
+
+50
+00:05:21,800 --> 00:05:26,560
+Okay, so I drew some pictures yesterday. Now I'm really, really bad at vector graphics drawing.
+
+51
+00:05:26,960 --> 00:05:32,200
+So sorry for the wonky lines and the stuff. You know, if I was good at this, I'd be a graphic artist, but I'm not.
+
+52
+00:05:32,720 --> 00:05:36,360
+Okay, so this is basically the way these things are stored.
+
+53
+00:05:37,080 --> 00:05:47,960
+Okay, so if I create myself an array of integers one, two, three, four and I have a method called do something and I pass that as a parameter to it,
+
+54
+00:05:48,840 --> 00:05:52,480
+then what actually is happening in the memory of the machine is this.
+
+55
+00:05:52,640 --> 00:05:57,800
+Now, I don't know how much you've done about the structure of memory in the module about, you know, how computers work.
+
+56
+00:05:58,360 --> 00:06:02,200
+So if I say memory address, does that mean anything to you? Yeah. Last time I asked it didn't.
+
+57
+00:06:02,520 --> 00:06:09,080
+Okay. All right. So essentially in your machines you've got like memory which is sequentially numbered.
+
+58
+00:06:09,560 --> 00:06:16,120
+Okay. So essentially every single element of the unit of the memory in your machine can store eight bits.
+
+59
+00:06:16,400 --> 00:06:23,490
+And they're all sequentially numbered from zero to some number in the billions between like four and 64 or whatever,
+
+60
+00:06:23,890 --> 00:06:29,170
+depending on how expensive and snazzy your machine is. Okay, so there's a lot more than this, but that's basically the idea.
+
+61
+00:06:29,690 --> 00:06:36,970
+Now, I simplified this because actually you cannot really store anything in a single cell of memory in, um, in these days.
+
+62
+00:06:37,210 --> 00:06:40,090
+Normally things take up multiple cells, but I've simplified it.
+
+63
+00:06:40,650 --> 00:06:48,770
+So when we store create an array, then what actually gets put in the piece of memory corresponding to this array,
+
+64
+00:06:49,170 --> 00:06:55,890
+the one which we've called nums here. Okay. It's not actually the data itself, but it's what's called a reference,
+
+65
+00:06:56,570 --> 00:07:02,130
+a memory address that tells us where abouts elsewhere in the memory that data is stored.
+
+66
+00:07:02,570 --> 00:07:05,890
+Okay. So in this case it doesn't go one two, three, four.
+
+67
+00:07:06,090 --> 00:07:10,850
+At this point it says okay, go away and look somewhere else. And there you'll find the one, two, three, four.
+
+68
+00:07:11,450 --> 00:07:18,450
+We call this a reference. These days sometimes you'll hear the old term pointer, pointer memory, address reference.
+
+69
+00:07:18,930 --> 00:07:22,610
+They're all kind of the same thing but reference is a little bit more controlled.
+
+70
+00:07:24,390 --> 00:07:33,790
+So when you pass a parameter, then what actually happens is that this is the thing that gets copied the actual memory address.
+
+71
+00:07:34,310 --> 00:07:37,750
+So in this case we've made a copy of it called param.
+
+72
+00:07:38,270 --> 00:07:43,990
+But it refers to the same data okay. So we can't change the actual value of param.
+
+73
+00:07:44,590 --> 00:07:49,110
+Well we can but once we finished it we'll find that nums is still pointing back to the same location.
+
+74
+00:07:49,870 --> 00:07:58,150
+Okay, it's still pointing to the same data, but we can follow that reference and change the data it refers to.
+
+75
+00:07:58,590 --> 00:08:01,870
+Now, it might seem kind of weird that the things are structured this way.
+
+76
+00:08:02,070 --> 00:08:07,230
+Why do we have to have it like this? What it's really to do with the way compilers work, the way they generate code,
+
+77
+00:08:07,670 --> 00:08:12,670
+and it is actually just tremendously inconvenient in practical terms to do it any other way.
+
+78
+00:08:13,070 --> 00:08:19,190
+So what this means is that when you're dealing with data that's like an array or some other complicated thing,
+
+79
+00:08:19,470 --> 00:08:30,160
+an array list or some of the stuff we'll get on to next week, you can actually change, not the thing itself, but we got some insect flying about that.
+
+80
+00:08:30,280 --> 00:08:33,600
+Maybe a bee. Oh, great. Okay.
+
+81
+00:08:35,600 --> 00:08:39,120
+All right. Has it gone? It's gone up there somewhere.
+
+82
+00:08:39,520 --> 00:08:42,720
+Okay. Fingers crossed. That'll make listening to the lecture recording interesting.
+
+83
+00:08:43,520 --> 00:08:47,400
+Um, okay, so let me know if it's a problem again.
+
+84
+00:08:47,640 --> 00:08:53,120
+Okay. So basically you can follow this reference and you can change what it refers to.
+
+85
+00:08:53,560 --> 00:08:56,960
+Okay. If you look in the notes you can see this expanded on.
+
+86
+00:08:57,120 --> 00:09:02,680
+And you'll actually see an example, uh, in which uh, data in which we try and change,
+
+87
+00:09:03,200 --> 00:09:10,720
+we basically within this thing actually try and set not just the individual elements of the array to zero,
+
+88
+00:09:11,440 --> 00:09:15,000
+but we try replacing the whole array itself. Is it still back again?
+
+89
+00:09:16,240 --> 00:09:22,520
+It's really picking on you guys isn't it? Do you want to move?
+
+90
+00:09:22,800 --> 00:09:28,640
+Would that help. Or would it. Yeah it's a great.
+

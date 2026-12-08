@@ -1,0 +1,1577 @@
+1
+00:00:01,920 --> 00:00:09,160
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Okay. So we went through, uh, if statements and switch statements and what we call switch expressions in the last lecture.
+
+2
+00:00:09,440 --> 00:00:19,720
+And I'm just going to quickly summarise that. So, uh, the things we looked at were remember that uh, if statements were put some space,
+
+3
+00:00:20,040 --> 00:00:23,680
+they're very sensitive or potentially sensitive to the order in which you do things.
+
+4
+00:00:23,920 --> 00:00:27,080
+You can make things simpler and clearer if you kind of reorganise things.
+
+5
+00:00:27,640 --> 00:00:35,320
+So in this example it bit bit here, which basically says whether the tree is, um, less than or more than or within the range you'd expect.
+
+6
+00:00:36,120 --> 00:00:44,320
+Then if you do the okay version first, you've got to both check it's, you know, greater than 25 or greater than or equal to 25 and less than 50.
+
+7
+00:00:44,600 --> 00:00:48,360
+So this becomes more complicated. So some sometimes reordering them can be simple.
+
+8
+00:00:50,320 --> 00:00:54,600
+We looked at all the possible values of ways you could compare numbers.
+
+9
+00:00:55,040 --> 00:01:02,060
+You know equals not equals less than or equals and so on in particular, remembering to do that instead of that is a common mistake.
+
+10
+00:01:05,500 --> 00:01:09,780
+And we also looked at how you could structure something a little bit more complicated where we had,
+
+11
+00:01:10,020 --> 00:01:13,900
+well, it could be this kind of tree, or it could be that kind of tree. And if it's this kind of tree, it can have subtypes.
+
+12
+00:01:14,540 --> 00:01:19,260
+And depending upon which you have which ones you have, you could have different, um, densities.
+
+13
+00:01:19,900 --> 00:01:24,260
+And some of these densities are the same for different types of trees. And there's different ways you could do this.
+
+14
+00:01:24,420 --> 00:01:33,740
+So I've kind of written out several of them here. So the first one is essentially where we're basically saying, well we're going to deal with um,
+
+15
+00:01:34,300 --> 00:01:43,380
+the possibility that a tree is a particular kind of tree and as a sub kind of tree by using the Boolean and operator here,
+
+16
+00:01:43,700 --> 00:01:46,420
+okay, we're basically saying, well, if this is true and this is true, we do this.
+
+17
+00:01:47,100 --> 00:01:54,500
+And in the second part we're saying, well, okay, if this is true and this is true, and alternatively, or if this is true we do this okay.
+
+18
+00:01:54,780 --> 00:01:58,650
+So this is one way of doing things to use these these boolean and or operators.
+
+19
+00:01:59,730 --> 00:02:05,370
+Okay. Another way of doing this would be to use this idea of nesting if statements to say, well,
+
+20
+00:02:05,530 --> 00:02:13,810
+if it's okay then we will within this rather than doing an and on here will have a separate inner if statement that says,
+
+21
+00:02:14,210 --> 00:02:18,770
+right, well, is it this kind of tree, this kind of oak or is it some other kind of oak?
+
+22
+00:02:19,650 --> 00:02:27,450
+And in this case, I've kept the possibility of beech trees, which are the same as one of the kinds of oak trees separate.
+
+23
+00:02:28,210 --> 00:02:36,410
+Okay. So it's another way of doing it down here. I've got a switch statement which basically says because we're just checking whether
+
+24
+00:02:36,690 --> 00:02:39,490
+this is equal to something or equal to something else or equal to something else.
+
+25
+00:02:39,610 --> 00:02:44,810
+With something else, we can, um, use a switch statement to say, well, if it's Sitka, it's this.
+
+26
+00:02:45,570 --> 00:02:51,370
+If it's oak, well, it's either this or this. Uh, if it's beech, it's this and so on.
+
+27
+00:02:51,610 --> 00:02:58,110
+Okay. And remember, we have to put these break statements in here and we need to put them in all of them, including the last case.
+
+28
+00:02:58,990 --> 00:03:05,670
+The case, which we labelled default. And default, essentially means in comparison with an if statement, it's the final.
+
+29
+00:03:06,150 --> 00:03:14,110
+Else else if it was. None of these do that. Personally, I think this is bad because I'm never a fan of doing that.
+
+30
+00:03:14,390 --> 00:03:17,470
+I'm never a fan of sticking an if statement inside a switch statement.
+
+31
+00:03:18,230 --> 00:03:24,150
+Personally, I think a switch statement should be nice and simple. It should have just like really some very simple piece of code.
+
+32
+00:03:24,430 --> 00:03:28,190
+1 or 2 lines, no more. Okay? If not, kind of shouldn't be a switch statement.
+
+33
+00:03:28,670 --> 00:03:33,430
+Personally, you'll be finding people out there who disagree. And also, as we progress through this module,
+
+34
+00:03:34,070 --> 00:03:38,430
+you'll find that there are ways where what could be quite a lot of complicated code here can
+
+35
+00:03:38,750 --> 00:03:43,230
+be turned into something that's just one line by essentially putting that code somewhere else.
+
+36
+00:03:43,430 --> 00:03:47,110
+So there are ways around this. But personally I don't like these things getting too long.
+
+37
+00:03:48,790 --> 00:03:52,030
+The other case, and this in many ways looks like the ideal one.
+
+38
+00:03:52,510 --> 00:03:58,540
+Okay. is this switch expression. So the difference if you remember is a switch statement says okay.
+
+39
+00:03:59,220 --> 00:04:02,340
+If it's this run this piece of code.
+
+40
+00:04:02,780 --> 00:04:09,180
+Assign the value 750 to would density a switch expression says instead okay,
+
+41
+00:04:09,860 --> 00:04:14,420
+well we're going to return some value and we're going to assign it to some variable.
+
+42
+00:04:15,100 --> 00:04:22,420
+And this is something that's an appropriate choice here. Because if you look at all the possible things we're doing up in this switch statement,
+
+43
+00:04:23,140 --> 00:04:29,620
+they're all wood density equals wood density equals wood density equals we're always assigning to this would density variable okay.
+
+44
+00:04:30,060 --> 00:04:34,260
+So down here then it makes sense to use a switch um expression.
+
+45
+00:04:35,100 --> 00:04:37,940
+And apart from this nasty thing here which I'll talk about in a minute,
+
+46
+00:04:38,340 --> 00:04:45,660
+it would be shorter and simpler and by far the best way of doing it, because we're just writing one line for all possibilities.
+
+47
+00:04:46,460 --> 00:04:51,680
+Okay. But it gets to be difficult because, oh, yeah, there's actually two kinds of oak, aren't there?
+
+48
+00:04:53,120 --> 00:04:58,080
+Now this is keyword. I have a mention called yield, which you can use in this case, which basically says okay,
+
+49
+00:04:58,440 --> 00:05:04,160
+if you have to put some code inside one of these things, you can make it so that it says, right.
+
+50
+00:05:04,720 --> 00:05:08,360
+If this is true, then the thing we're going to assign is going to be 700.
+
+51
+00:05:09,280 --> 00:05:13,280
+And we specify that by the keyword yield. I don't want to go into this too much.
+
+52
+00:05:13,720 --> 00:05:17,720
+It is in the notes which you should be reading because it's something I think you shouldn't be doing.
+
+53
+00:05:17,960 --> 00:05:22,000
+If you get to the point where you're starting to write this. I've been thinking, no, don't do that, okay?
+
+54
+00:05:22,320 --> 00:05:28,640
+It's just not very nice. Fortunately, there is a nice solution to this, and it's the one thing I didn't get to last time,
+
+55
+00:05:29,240 --> 00:05:33,760
+which is something called a, um, switch called a ternary statement.
+
+56
+00:05:37,920 --> 00:05:44,760
+And you can essentially say things like, uh, tree subtype dot equals.
+
+57
+00:05:48,430 --> 00:05:51,990
+Read question mark. Which way round was it again?
+
+58
+00:05:52,990 --> 00:05:56,470
+Question mark. Right. That's it. The red ones are 750.
+
+59
+00:06:01,110 --> 00:06:06,830
+This is a simple way of saying okay, I want to assign to a particular variable something or something else.
+
+60
+00:06:07,350 --> 00:06:13,030
+It's either this or it's that okay. And whether it's this or that depends upon something that's either true or false.
+
+61
+00:06:13,590 --> 00:06:19,030
+So we have this thing called a ternary expression. It's called ternary expression because it's got three arguments.
+
+62
+00:06:19,670 --> 00:06:21,870
+Okay. The first one is the thing that's going to be true or false.
+
+63
+00:06:22,510 --> 00:06:27,350
+The second one is that well, if the thing is true, you you set the wood density equal in this case to 750.
+
+64
+00:06:28,350 --> 00:06:35,550
+Otherwise you set it to 700. Okay. So again another additional way of doing conditional.
+
+65
+00:06:36,390 --> 00:06:38,710
+If something do something else do something else.
+
+66
+00:06:39,430 --> 00:06:47,210
+And in a way this is essentially a version of this switch expression, except that it can only have two possible outcomes.
+
+67
+00:06:48,010 --> 00:06:50,530
+You know something is true. Do this. Something is false. Do that.
+
+68
+00:06:51,010 --> 00:06:54,850
+Obviously, if you wanted to, you could start saying, well, okay, I'm going to put another one in here or another one here.
+
+69
+00:06:55,010 --> 00:06:59,610
+You could do that. But don't again don't write. It's meant to be for simple. Either this or that things.
+
+70
+00:07:00,530 --> 00:07:06,770
+Well, in this case I can just take this and copy it and I can just put that there.
+
+71
+00:07:10,290 --> 00:07:18,170
+And that basically solves my problem, right? So in this case this is definitely best I would say by far.
+
+72
+00:07:18,610 --> 00:07:23,170
+Shorter cleaner simpler easy isn't always going to be true though.
+
+73
+00:07:23,450 --> 00:07:28,810
+It depends upon what you're doing. That's why we have all these different ways of doing things and you've got to use your judgement.
+
+74
+00:07:29,490 --> 00:07:32,490
+The other thing you've got to do is not assume, oh, I've got it working now.
+
+75
+00:07:32,730 --> 00:07:36,330
+That's it. It's done. You really need to look at it and saying, how could I do this better?
+
+76
+00:07:36,770 --> 00:07:41,530
+Okay, that's the professional thing to do. Don't accept that I've finally got this thing to work.
+
+77
+00:07:41,850 --> 00:07:48,030
+I'll just go away now and leave it forever, because other people are going to look at this stuff, you know, it's embarrassing, you know?
+
+78
+00:07:48,150 --> 00:07:51,750
+If your code is awful or it's hard to understand or hard to read. So try and think.
+
+79
+00:07:52,510 --> 00:07:54,830
+Can I make this? Is there a better way of doing this?
+
+80
+00:07:55,230 --> 00:08:02,070
+And your judgement as to what is better will improve as you get more practice, so just trust yourself there.
+
+81
+00:08:04,590 --> 00:08:07,310
+All right. There's one other thing I wanted to say and I wanted to explain.
+
+82
+00:08:07,910 --> 00:08:13,870
+And that is why we're doing this ridiculous tree tree type thing rather than just writing.
+
+83
+00:08:15,030 --> 00:08:19,670
+Uh, why can't we just write that? Wouldn't that be much easier?
+
+84
+00:08:20,110 --> 00:08:29,870
+Okay, we've got an equals. Why do we have to write this other thing? Okay, well, unfortunately, this sometimes work and it works.
+
+85
+00:08:30,150 --> 00:08:33,670
+And I say unfortunately, because this is a problem. Because it is wrong. Okay.
+
+86
+00:08:34,030 --> 00:08:42,470
+It's wrong. And it will not always work. If you look at the things we've been declaring as types, we've had things like int.
+
+87
+00:08:45,100 --> 00:08:49,820
+uh, we, we had boolean a yeah.
+
+88
+00:08:50,540 --> 00:08:57,900
+You know imaginative names here suggested. So we've had things like this integers booleans doubles these are these all start with lowercase letters.
+
+89
+00:08:58,580 --> 00:09:00,500
+String starts with an application letter okay.
+
+90
+00:09:00,700 --> 00:09:04,940
+The distinction between whether things start with uppercase and lowercase letters will become clearer later on.
+
+91
+00:09:05,260 --> 00:09:10,140
+But the thing starting with uppercase letters are significantly more complicated. Things okay, they contain more data.
+
+92
+00:09:10,860 --> 00:09:13,060
+All of these simple ones here are.
+
+93
+00:09:13,900 --> 00:09:20,700
+As well as being rather basic things, they also have the property that the amount of space they take up in the computer's memory is fixed.
+
+94
+00:09:21,180 --> 00:09:27,180
+Okay, so int is 32 bits, four bytes, double its um, eight bytes 64 bits.
+
+95
+00:09:27,500 --> 00:09:30,820
+Boolean is, I don't know, probably a character, a byte. Okay.
+
+96
+00:09:31,260 --> 00:09:35,620
+They're just always fixed size. So the system can basically say okay when you want one of them.
+
+97
+00:09:35,820 --> 00:09:39,140
+I know how much memory you want. Strings aren't like that one.
+
+98
+00:09:39,420 --> 00:09:44,920
+This one's got three characters. This one's got five. Okay. They don't always have the same length.
+
+99
+00:09:45,320 --> 00:09:48,400
+Okay. So when you come to storing these more complicated things,
+
+100
+00:09:48,680 --> 00:09:52,480
+which is any of these things beginning with capitals, and we will see more of these as we progress.
+
+101
+00:09:53,320 --> 00:09:55,680
+Then the machine doesn't say, okay, I'm just going to stick it there.
+
+102
+00:09:56,160 --> 00:10:01,280
+What it basically reserves for you is something which tells you where it's going to store.
+
+103
+00:10:01,640 --> 00:10:07,120
+It doesn't tell you, tells the system. So have you got to memory addresses yet?
+
+104
+00:10:07,440 --> 00:10:11,280
+I asked this question a while ago. No. In the no.
+
+105
+00:10:11,760 --> 00:10:12,760
+You have no idea what I meant. Okay.
+
+106
+00:10:13,320 --> 00:10:20,200
+A memory address is essentially the label attached to a piece of memory in the computer saying where it is in the memory,
+
+107
+00:10:20,600 --> 00:10:25,800
+and it's a number starting from zero, running to most cases, quite a few billion these days.
+
+108
+00:10:26,160 --> 00:10:35,440
+Okay. So essentially what is stored when you create these things is where else they're being kept in the memory of the machine.
+
+109
+00:10:37,240 --> 00:10:42,990
+And the problem problem with equals. Equals is that it does not take account of that.
+
+110
+00:10:43,550 --> 00:10:56,190
+It just goes away and says, all right, is this particular thing here this particular string variable exactly the same as this one.
+
+111
+00:10:56,470 --> 00:10:59,950
+And by exactly the same I don't mean it just has the same letters in it.
+
+112
+00:11:00,270 --> 00:11:02,950
+I mean is it actually the same one. Okay.
+
+113
+00:11:03,950 --> 00:11:13,590
+So the problem with this is if you have got two variables, both with the value Sitka, you think well they're the same aren't you.
+
+114
+00:11:13,710 --> 00:11:18,030
+They've got the same characters in okay. They you know they for us they're the same.
+
+115
+00:11:18,630 --> 00:11:23,030
+You know the word and appearing in multiple places in a document. We don't say, well that's a different.
+
+116
+00:11:23,430 --> 00:11:27,230
+And to this and it is kind of the same word. That's what we want here.
+
+117
+00:11:27,710 --> 00:11:35,150
+But that's not what this is saying. This is saying is not only is it got the same value, it is exactly the same one.
+
+118
+00:11:36,690 --> 00:11:43,570
+Right. Except that I'm going to comment a bunch of this stuff out now, and I'm going to uncomment something down lower on.
+
+119
+00:11:46,330 --> 00:11:56,730
+Because we deal with these strings so much in Java, then oops, they have a special status.
+
+120
+00:11:58,610 --> 00:12:04,130
+And there are various things done to make them behave in a more efficient way.
+
+121
+00:12:05,330 --> 00:12:08,530
+One of which is that whenever you create one, you can never change it.
+
+122
+00:12:08,730 --> 00:12:12,290
+Okay, it's fixed forever. Remember I mentioned the word final last week?
+
+123
+00:12:12,690 --> 00:12:17,010
+Okay. When you declare something, you say it's final. After that, you cannot change it.
+
+124
+00:12:17,330 --> 00:12:23,930
+They're all like that. Every time you do that one string plus another string thing, what you're really doing is making a whole new one.
+
+125
+00:12:24,970 --> 00:12:28,450
+But another thing they do is that the system is clever enough to say, oh, okay,
+
+126
+00:12:29,250 --> 00:12:34,090
+you've created a string here called a tree, and you've given it the value Sitka.
+
+127
+00:12:34,730 --> 00:12:42,720
+But later on I found I've also got Sitka. Here I will save myself some resources by sharing them by basically saying they're the same.
+
+128
+00:12:43,240 --> 00:12:47,000
+Therefore, I will make this one refer to the same string as this one.
+
+129
+00:12:47,720 --> 00:12:51,920
+This means that when you do simple things like this, this equals equals.
+
+130
+00:12:52,400 --> 00:12:54,960
+Business works and you think, fine, no problem.
+
+131
+00:12:56,640 --> 00:13:05,520
+But it will not always work because the system is not clever enough to work out that these things are the same.
+
+132
+00:13:06,040 --> 00:13:12,760
+In all cases, it doesn't have that kind of capability. So it turns out that Sitka, I'm no one going on about trees a lot.
+
+133
+00:13:12,880 --> 00:13:17,120
+I'm not particularly interested in trees. It just came up as an example in my head, and I've kind of gone with it, if you like.
+
+134
+00:13:17,640 --> 00:13:21,600
+So Sitka is a kind of spruce. So you'll find it called Sitka spruce, right.
+
+135
+00:13:21,960 --> 00:13:32,280
+So what we could instead do is we could say, let's check to see if a tree is equal to the first five characters of Sitka spruce, i.e. those.
+
+136
+00:13:33,300 --> 00:13:35,860
+And that's what this dot substring thing means.
+
+137
+00:13:36,140 --> 00:13:43,940
+It says basically starting from position zero which says the s, and then it's the five characters from position zero.
+
+138
+00:13:44,900 --> 00:13:48,420
+It's computer science. We count from zero. We kind of almost always do okay.
+
+139
+00:13:48,820 --> 00:13:54,060
+So dot dot substring zero five is Sitka.
+
+140
+00:13:54,860 --> 00:14:03,180
+Okay. So I've got four possible things going on here. I've got the one where we say we're just try and use equals equals one where we do it properly.
+
+141
+00:14:03,900 --> 00:14:08,420
+Where we do use this dot equals thing, the one where we try using equals equals.
+
+142
+00:14:08,780 --> 00:14:16,620
+But we kind of fool the system by using dot substring. So it then doesn't realise that that is the same as that.
+
+143
+00:14:17,820 --> 00:14:27,980
+And the last one where again we do it properly. So if I run this now I get should have tested this.
+
+144
+00:14:30,620 --> 00:14:35,080
+Oh come on. Right. Okay, so we get true.
+
+145
+00:14:35,560 --> 00:14:39,280
+True. False. True. But that's what I said would happen. Okay. The first one.
+
+146
+00:14:39,480 --> 00:14:45,720
+It's simple enough for it to work out. Yeah. Okay. That's that. That thing there is exactly the same as that thing there.
+
+147
+00:14:46,160 --> 00:14:50,600
+So when you create these two, I'll get them to share the same bit of memory. So they really are the same thing.
+
+148
+00:14:51,000 --> 00:14:54,080
+Okay. This one here though can't work that one out. That's too complicated.
+
+149
+00:14:55,120 --> 00:14:58,840
+Okay. So when you say does this equal this it says no,
+
+150
+00:14:59,480 --> 00:15:04,560
+because I've put this in some other place in memory and that equals equals is
+
+151
+00:15:04,760 --> 00:15:07,960
+checking basically are they in the same place in the memory of the computer.
+
+152
+00:15:08,440 --> 00:15:15,640
+And they're not. Okay. Because they are different strings. And I've just kind of cheated it and worked my way around it by putting in this
+
+153
+00:15:15,840 --> 00:15:18,960
+longer word and then asking it to check whether it's equal to the first part.
+
+154
+00:15:19,440 --> 00:15:24,840
+But the last one works because what we're saying is, is this actually equal?
+
+155
+00:15:25,280 --> 00:15:31,030
+Does it have the same characters in it? Everyone will do that from time to time.
+
+156
+00:15:31,350 --> 00:15:35,150
+Okay. It's just a thing, right? I mean, it's something I will occasionally point out to people in the lab.
+
+157
+00:15:35,710 --> 00:15:40,830
+People do it. And unfortunately it does work most of the time. But it is wrong and it will not always work.
+
+158
+00:15:41,030 --> 00:15:44,310
+So do try and be careful. Okay.
+
+159
+00:15:44,990 --> 00:15:48,230
+Right. So what I.
+
+160
+00:15:48,590 --> 00:15:55,670
+One of the reasons I've introduced this particular, uh, this particular switch expression up here is I want to use it in an example now,
+
+161
+00:15:56,390 --> 00:16:03,710
+and I want to look about how we start to think about designing and breaking things into, into parts and solving problems.
+
+162
+00:16:04,710 --> 00:16:11,670
+Now my best example is is a is what is a leap year.
+
+163
+00:16:11,910 --> 00:16:15,590
+Essentially it's in chapter four. There's a video on it in the notes, but I don't want to go.
+
+164
+00:16:15,710 --> 00:16:21,470
+I mean, I do think that's the best one I've got, but I don't want to go through the same example in the lectures because you really
+
+165
+00:16:21,830 --> 00:16:24,830
+should all be reading all that stuff and you should be rewatching those videos.
+
+166
+00:16:25,270 --> 00:16:32,730
+Okay, so this is a different one, okay. But is kind of similar in the sense it's kind of a lot of things that are kind of interrelate to each other.
+
+167
+00:16:33,250 --> 00:16:40,330
+And what we're going to do is we're going to try and solve the problem of working out whether some truck which has a particular weight is legal,
+
+168
+00:16:40,770 --> 00:16:47,330
+according to a slightly, but not really very much simplified set of rules about what is illegal on UK roads.
+
+169
+00:16:47,810 --> 00:16:50,930
+Okay. So it turns out it depends upon a number of things. Okay.
+
+170
+00:16:51,410 --> 00:16:57,050
+How many axles they've got. Uh, so two, three, four, five, you know, or so on, whether they're articulated,
+
+171
+00:16:57,890 --> 00:17:02,370
+i.e. whether they've got a join and they bend in the middle and whether they have air suspension or not,
+
+172
+00:17:03,290 --> 00:17:07,530
+depending upon those things, that determines the legal maximum weight of a truck.
+
+173
+00:17:08,050 --> 00:17:10,770
+Okay. So we're going to start solving this problem here.
+
+174
+00:17:11,250 --> 00:17:16,610
+And the first thing I'm going to do is I'm going to say int truck weight equals we're not going to say zero.
+
+175
+00:17:17,050 --> 00:17:22,810
+We'll say we'll pick some sensible value within the range. Let's say 26,000 right.
+
+176
+00:17:24,970 --> 00:17:29,040
+And what's it complaining about there? Oh, yeah.
+
+177
+00:17:29,240 --> 00:17:33,600
+I'll get to check stylin a bit. Right. But for now, ignore the fact that it says textile is a magic number.
+
+178
+00:17:33,840 --> 00:17:41,440
+If I get time, I'll tell you about that at the end. Um. Right.
+
+179
+00:17:42,000 --> 00:17:45,640
+So the first thing you'd think was, well, okay.
+
+180
+00:17:46,200 --> 00:17:51,800
+Um. Or this is the way I would think is that you need to address this, and you need to try and break it into parts,
+
+181
+00:17:52,000 --> 00:17:54,560
+and I'm gonna do it in a particular way because I've got a particular point I want to make.
+
+182
+00:17:54,840 --> 00:18:00,200
+Okay, so the first thing is you say, well, okay, I want to print out some message that says it's if it's legal or not.
+
+183
+00:18:00,640 --> 00:18:07,440
+Well, the first thing is if truck weight greater than zero, okay.
+
+184
+00:18:08,120 --> 00:18:13,240
+It's got to be greater than zero. We haven't really looked at this kind of error checking stuff before, but now you have these if statements.
+
+185
+00:18:13,640 --> 00:18:16,640
+You can actually start checking things like oh okay, is that a legal value or not? Okay.
+
+186
+00:18:17,080 --> 00:18:20,320
+Because it's got to be greater than zero because otherwise it makes no sense. Okay.
+
+187
+00:18:20,720 --> 00:18:27,740
+It's got to be greater than zero. And it's got to be less than something.
+
+188
+00:18:33,380 --> 00:18:39,580
+Well, less than what? Is it that number, that number, that number, that number?
+
+189
+00:18:39,820 --> 00:18:45,380
+Which of these numbers is it got to be less than okay. And this is where it starts to go horribly wrong because people think, oh hang on.
+
+190
+00:18:45,700 --> 00:18:50,380
+Yeah. All right. I've got to work out. I've got to work out. Okay. Well start off with I'll get rid of that, okay?
+
+191
+00:18:50,940 --> 00:18:54,020
+Because, uh, I'm gonna have to do some kind of nested if statement here.
+
+192
+00:18:54,140 --> 00:19:02,500
+I'm going to say, okay, if or let's now think I've got, I've got to have some number of axles so I can start int num axles equal.
+
+193
+00:19:03,780 --> 00:19:07,340
+And in my typical way I'd say like pick a sensible value to start with. That's what I did with the truck.
+
+194
+00:19:07,620 --> 00:19:11,180
+Wait, don't start thinking oh I'll read it in from the user. Remember do that last.
+
+195
+00:19:12,020 --> 00:19:14,940
+I'll just say three for now, okay? Because I've got to have this thing here.
+
+196
+00:19:15,220 --> 00:19:22,890
+So I can then say if num axles equals two, Then I can say, well, at this point.
+
+197
+00:19:23,170 --> 00:19:30,090
+Are if truck weight less than or equal to what was it?
+
+198
+00:19:30,490 --> 00:19:39,490
+Yeah. Scroll myself up. Ah 17,000. Then I can do System.out.println line.
+
+199
+00:19:40,730 --> 00:19:47,250
+Legal. Okay. Else not legal.
+
+200
+00:19:47,730 --> 00:19:51,170
+Right. That's the way it normally goes. When people start particularly they're starting out.
+
+201
+00:19:51,330 --> 00:19:53,090
+They're saying oh okay. Ah right okay I've got to do this.
+
+202
+00:19:53,650 --> 00:19:57,330
+This is absolutely, absolutely where you should be thinking, no, no, no, I'm not doing this.
+
+203
+00:19:57,930 --> 00:20:03,170
+Do not get sucked in to solving the next problem before you've solved the first problem.
+
+204
+00:20:03,930 --> 00:20:12,050
+Because one of the things we're always trying to do here is we're trying to break these problems into parts and solve the parts separately.
+
+205
+00:20:12,890 --> 00:20:16,250
+And when you do this, you're not doing that. You said, okay. Ah.
+
+206
+00:20:16,490 --> 00:20:19,870
+All right. Okay. Ah, but then now I've got to deal with the number of Axl's thing.
+
+207
+00:20:20,110 --> 00:20:27,150
+Okay, so you've immediately got drawn into the next problem, and you've got something that's going to end up with some deeply nested if if if, if.
+
+208
+00:20:27,470 --> 00:20:34,470
+Okay. That's how this goes. If you just start doing it without kind of thinking through and without stopping yourself.
+
+209
+00:20:35,030 --> 00:20:39,550
+And I do quite often see code like this, which is if, if, if it's like 5 or 6 times this.
+
+210
+00:20:39,750 --> 00:20:46,390
+Right. And it means that you haven't split the problem up. You've solved the problem in one big complicated expression or bit of code.
+
+211
+00:20:46,990 --> 00:20:57,790
+So don't do that. Okay. In fact, get rid of all of that stuff to there and go back to what we thought before, which is.
+
+212
+00:21:04,950 --> 00:21:11,710
+Because you want to put off the problem of dealing with that until later on, and you want to essentially say,
+
+213
+00:21:11,950 --> 00:21:17,850
+right, I've got to come back to this, but for now, I've got to put something in here that's going to.
+
+214
+00:21:18,050 --> 00:21:22,450
+Actually, let me do that. I want to park that problem. I want to come back to it later.
+
+215
+00:21:23,050 --> 00:21:27,290
+And the way to do this at this point is to say, well, I'm just going to make up some variable,
+
+216
+00:21:28,050 --> 00:21:31,610
+okay, I'm going to make up something which I'm going to call, um.
+
+217
+00:21:34,450 --> 00:21:44,970
+Max truck weight, okay. Which I haven't got yet, but which I'll go back and up here and I'll declare int max equals.
+
+218
+00:21:45,370 --> 00:21:49,330
+And I'm going to pick some sensible value for now because I'm going to come back to it.
+
+219
+00:21:49,570 --> 00:21:51,250
+It's a placeholder okay.
+
+220
+00:21:51,530 --> 00:21:58,890
+It's something that we it's not the real final solution, but it's something that we'll do for now for finishing the bit we're doing now.
+
+221
+00:21:59,370 --> 00:22:06,730
+And let us test the bit we're doing now. This is a very common practice and it's more, you know, partially called mocking, okay.
+
+222
+00:22:07,010 --> 00:22:12,130
+Which is something that you probably would do professionally in that you would end up writing a piece
+
+223
+00:22:12,290 --> 00:22:16,440
+of code that needs some other piece of code that's either very complicated or doesn't exist yet,
+
+224
+00:22:16,720 --> 00:22:20,560
+so you make up some fake simple version of it so you can do your testing.
+
+225
+00:22:20,920 --> 00:22:24,640
+That's all we're doing. Okay. So I'm going to basically say interact Max.
+
+226
+00:22:25,000 --> 00:22:27,280
+Max weight equals well let's pick one of these values.
+
+227
+00:22:28,000 --> 00:22:33,400
+Let's pick 25,000 for now because it's just just because it's in the list of possibilities okay.
+
+228
+00:22:33,840 --> 00:22:36,920
+It doesn't matter. Right.
+
+229
+00:22:45,120 --> 00:22:49,200
+I'm just going to right there legal again okay. Because sometimes this auto suggestion is a bit unhelpful.
+
+230
+00:22:58,800 --> 00:23:04,200
+Is it going to. Yeah. No I'm going to say not legal. Right.
+
+231
+00:23:05,760 --> 00:23:09,360
+Right. We've solved problem one.
+
+232
+00:23:09,760 --> 00:23:11,560
+Right. We've kind of put off the problem.
+
+233
+00:23:12,360 --> 00:23:19,260
+We've got the well okay, I can tell you whether it's illegal or not by not solving all of it, by postponing solving part of the problem,
+
+234
+00:23:19,860 --> 00:23:25,140
+by saying, as soon as I've got to the new problem where I've thought, oh, okay, I need to do that as soon as I think, oh yeah, oh, okay.
+
+235
+00:23:25,380 --> 00:23:30,740
+I need to do that. One of the things you should probably be thinking about is doing something like this, saying, no, I'm not going to do it now.
+
+236
+00:23:31,060 --> 00:23:34,900
+I know it's going to be a number and I know it's going to be one of these numbers.
+
+237
+00:23:35,460 --> 00:23:39,500
+So I'll just create myself a variable for now and I'll make it one of those numbers.
+
+238
+00:23:40,020 --> 00:23:44,300
+Right. So we've solved a problem on on its own. Yeah.
+
+239
+00:23:45,460 --> 00:23:49,100
+Right. Next thing okay. Well we have solved that problem.
+
+240
+00:23:50,740 --> 00:23:55,860
+But we've got to go back to the next problem, which is I've got to work out what this max truck weight is.
+
+241
+00:23:56,180 --> 00:24:00,820
+Okay. So we've chipped a bit of the problem off. And now we're going to go back and we're going to do the next bit.
+
+242
+00:24:01,580 --> 00:24:04,660
+Now what you do now will depend upon what your problem is.
+
+243
+00:24:04,780 --> 00:24:08,100
+But you're looking at the next bit to solve really that's what you're doing.
+
+244
+00:24:08,340 --> 00:24:11,330
+And you're trying to avoid again being sucked into this.
+
+245
+00:24:11,810 --> 00:24:21,130
+And so looking at this, you're thinking, okay, well, if I look at this now, I've got to set this max truck's truck weight to one of these numbers.
+
+246
+00:24:21,610 --> 00:24:26,730
+And the obvious thing to do is to think, okay, well, um, this looks like an if statement.
+
+247
+00:24:27,250 --> 00:24:33,650
+You know, it looks like, if it's rigid. And then I could check whether, if it's two axles, it could be this.
+
+248
+00:24:33,850 --> 00:24:37,850
+If it's three axles, it could be that if it's four axles, it could be that I could do all these things separately.
+
+249
+00:24:38,490 --> 00:24:43,450
+And in each case I could add on the number for, you know, I could work out whether it has air suspension or not.
+
+250
+00:24:43,770 --> 00:24:46,930
+But again, that's not breaking the problem into parts. Okay.
+
+251
+00:24:47,810 --> 00:24:52,650
+You need to be thinking which bits of this can I leave off for now? Which bits do I do not have to do?
+
+252
+00:24:53,170 --> 00:24:58,050
+Okay. And the obvious thing to not have to do at this point is to say, well,
+
+253
+00:24:59,490 --> 00:25:08,210
+the air suspension bit always makes the limit go up, and in most cases it makes it go up by 2000.
+
+254
+00:25:08,970 --> 00:25:13,350
+In fact, the only one it doesn't is when it's four axles, when it makes it go up by only 1000.
+
+255
+00:25:14,190 --> 00:25:21,990
+Okay, so if we can skip the air suspension bit for now, we don't have to do that because once I if I work it out without the air suspension,
+
+256
+00:25:22,670 --> 00:25:25,830
+then I can go back and I can look at well has it got air suspension or not.
+
+257
+00:25:26,070 --> 00:25:31,150
+And then I can add something onto it to make it to kind of change it that way.
+
+258
+00:25:31,350 --> 00:25:33,110
+You've broken up the problem a little bit further.
+
+259
+00:25:35,750 --> 00:25:42,070
+Another thing to look at is to start looking at the actual values we've got here, because many of them are the same.
+
+260
+00:25:42,710 --> 00:25:53,870
+Okay. So we've got at this point, uh, apart from two axles and five and six axles, then it looks as if with the possibility with,
+
+261
+00:25:54,110 --> 00:25:58,390
+with the exception of the fact that whether it's articulated or it makes a difference to the weight of it,
+
+262
+00:25:58,590 --> 00:26:01,870
+when it has four axles, the numbers are quite shared.
+
+263
+00:26:02,590 --> 00:26:10,460
+Okay. So we can kind of for now, skip the number of axles and we can sorry the articulated or the not articulated.
+
+264
+00:26:11,300 --> 00:26:15,300
+And let's just look at these numbers here because we can do the two.
+
+265
+00:26:15,620 --> 00:26:19,100
+We can do the three independent of whether it's rigid or ox are the same.
+
+266
+00:26:19,580 --> 00:26:23,540
+We can do the five and we can do the six. Because again, you know, they're not in this list.
+
+267
+00:26:24,100 --> 00:26:31,060
+The only tricky one is this one okay. And we can use that ternary statement maybe to deal with that.
+
+268
+00:26:31,260 --> 00:26:37,460
+The one we did last time. So the first thing we're going to do now is we're going to say, well let's try and set this.
+
+269
+00:26:43,100 --> 00:26:55,420
+Uh. No axles. Okay.
+
+270
+00:26:55,740 --> 00:26:58,620
+And it's unhelpfully, this is this is the point about that.
+
+271
+00:26:58,780 --> 00:27:03,820
+Sometimes the the auto suggestion isn't great because it's suggesting doing this, but this isn't actually legal.
+
+272
+00:27:04,260 --> 00:27:07,640
+We're actually doing a switch expression. So we're not assigning anything.
+
+273
+00:27:08,000 --> 00:27:12,120
+We're just doing something like this and it should be 17,000, right.
+
+274
+00:27:17,240 --> 00:27:22,120
+Okay. And then case three is going to be 25,000.
+
+275
+00:27:29,200 --> 00:27:33,720
+Case four is well it's two possibilities okay.
+
+276
+00:27:34,280 --> 00:27:38,440
+It's either 30,000 or 33,000. But for now just pick one right.
+
+277
+00:27:38,720 --> 00:27:45,840
+Don't just think and and possibly just note to yourself non-rigid only.
+
+278
+00:27:46,280 --> 00:27:49,440
+So you need to go back to that case five.
+
+279
+00:27:52,440 --> 00:28:01,320
+38,000. Case six is 44,000 I think.
+
+280
+00:28:05,180 --> 00:28:09,940
+And it's going to whinge if we don't specify a default, but I'm going to specify a default of nought.
+
+281
+00:28:10,380 --> 00:28:18,780
+Okay. Now it's not really ideal, but we haven't got to how you manage errors and problems really in this module.
+
+282
+00:28:19,300 --> 00:28:24,340
+Okay. And we kind of won't really get to dealing with that in a really nice way.
+
+283
+00:28:24,580 --> 00:28:32,460
+That's really for after Christmas. Okay. So at this point we've again solved part of the problem.
+
+284
+00:28:32,860 --> 00:28:41,500
+But we have ignored some of it deliberately. Okay. So we haven't at this point got sucked into the business of how we deal with this thing here.
+
+285
+00:28:41,980 --> 00:28:45,940
+Okay. We haven't dealt with that. Now, there's a number of ways we could do it.
+
+286
+00:28:46,260 --> 00:28:55,540
+I could. I'm going to have to introduce some other concept to some other variable to deal with the fact that it's either articulated or it's rigid.
+
+287
+00:28:55,980 --> 00:29:02,370
+And we could that's what data type is that. Boolean.
+
+288
+00:29:02,810 --> 00:29:04,130
+It either is or it isn't. Okay.
+
+289
+00:29:08,570 --> 00:29:15,930
+There's a fairly common naming scheme for things that are booleans, and that's to start them with something that kind of like is something like is.
+
+290
+00:29:16,690 --> 00:29:20,850
+It doesn't always make sense, but you're looking at basically making a statement in the name, okay.
+
+291
+00:29:21,050 --> 00:29:25,530
+You're saying you know, it is this, which means it can either be true or it could be false.
+
+292
+00:29:25,810 --> 00:29:29,210
+Okay. So in this case I've called it as rigid. I could have called. It is articulated.
+
+293
+00:29:30,170 --> 00:29:37,570
+It doesn't really matter which way round it is. So at this point I could say well uh is.
+
+294
+00:29:43,010 --> 00:29:46,810
+And I think it's, is it 32,000, 33,000.
+
+295
+00:29:52,810 --> 00:29:57,370
+Okay. Ignore all these red things. This is the textile thing, which I'm getting to in a minute.
+
+296
+00:29:57,690 --> 00:30:01,630
+Okay. And I could do it like that. That's one way of doing it.
+
+297
+00:30:03,150 --> 00:30:06,710
+Alternatively, I could.
+
+298
+00:30:09,710 --> 00:30:16,630
+If I just go back to what I had before. I could do it like this.
+
+299
+00:30:18,750 --> 00:30:36,510
+If is rigid. What's the difference?
+
+300
+00:30:37,430 --> 00:30:41,550
+3000. Yeah. 3000. I could separately do it like that.
+
+301
+00:30:41,710 --> 00:30:48,590
+I could divide it into more parts. Okay. So I could separately correct it afterwards by saying, well, okay.
+
+302
+00:30:49,310 --> 00:30:52,950
+Actually, in the case that it's I, this is the this is what we are now.
+
+303
+00:30:53,150 --> 00:30:59,020
+But I need to like to fix this. The nice thing about this is it breaks it into more separate parts.
+
+304
+00:30:59,820 --> 00:31:08,300
+But I think in all honesty, in practice it's probably better to do it this way here, because this is not adding any more to this.
+
+305
+00:31:08,540 --> 00:31:12,740
+Really. Okay. But either way, no. Either way, we're dealing with things separately.
+
+306
+00:31:13,300 --> 00:31:17,540
+We're not trying to solve the whole problem once we're forcing ourselves to say, okay,
+
+307
+00:31:18,300 --> 00:31:25,820
+at this point, then we kind of need to, uh, not get drawn into doing all of it at once.
+
+308
+00:31:26,100 --> 00:31:32,380
+That's the key message. And the last part of this is just to simply deal with this air suspension.
+
+309
+00:31:33,620 --> 00:31:37,620
+And you can see that actually, with the exception of four axles,
+
+310
+00:31:38,420 --> 00:31:45,580
+it's basically always going to be, um, 2000 more than if it doesn't have air suspension.
+
+311
+00:31:47,900 --> 00:31:56,720
+So I could say at this point if has and that's another boolean we can create here.
+
+312
+00:32:05,840 --> 00:32:14,640
+Just to stop it complaining, then we again we can either say, well if the number of axles is four.
+
+313
+00:32:40,040 --> 00:32:48,320
+We could do it like that or return it. I could just do max truck weight.
+
+314
+00:33:02,510 --> 00:33:06,390
+We could do it more simply and more and short like that.
+
+315
+00:33:06,590 --> 00:33:12,190
+Why is that complaining about? Can't. Oh, that's because I put a good W in there.
+
+316
+00:33:12,910 --> 00:33:20,470
+W either way is fine. Okay. For those of you who are new to this, I know I'm introducing a lot of new concepts and a lot of new things.
+
+317
+00:33:21,070 --> 00:33:26,150
+If you just want to stick to the if thing, that's fine. If you just want to stick to the basic if and maybe the switch thing, that's fine.
+
+318
+00:33:26,390 --> 00:33:31,910
+You don't have to use this. The other the all these approaches I've given are absolutely no problem.
+
+319
+00:33:32,390 --> 00:33:36,910
+Okay. If you want to skip these ternary operators, if you want to skip the switch expression okay.
+
+320
+00:33:37,630 --> 00:33:47,110
+For now and get the hang of it, absolutely fine. But the key part is to not get the whole problem solved in one big, complicated mess.
+
+321
+00:33:47,550 --> 00:33:51,890
+What you're really ideally looking for is do something.
+
+322
+00:33:52,650 --> 00:33:56,850
+Okay. Solve some little problem on its own. Then solve the next problem.
+
+323
+00:33:57,450 --> 00:34:02,610
+Then solve the next problem. Okay. Sometimes you'll find you have to like, things are kind of a bit entangled.
+
+324
+00:34:03,170 --> 00:34:08,330
+We'll see that when I come up and I show you how you should be checking whether data is illegal or not.
+
+325
+00:34:08,690 --> 00:34:09,450
+But even then,
+
+326
+00:34:09,690 --> 00:34:16,930
+there are ways of splitting the thing up so that you're separating out the parts that you're doing and you're not kind of combining them all together.
+
+327
+00:34:17,410 --> 00:34:21,770
+And it all comes down to the not thinking, I've got to immediately do the next thing,
+
+328
+00:34:23,050 --> 00:34:26,250
+um, before I finish the current thing, just resist that temptation.
+
+329
+00:34:27,130 --> 00:34:35,490
+Okay, that's I think, an important key part to this. If you haven't, look at the, um, similar example,
+
+330
+00:34:35,970 --> 00:34:41,690
+but I think probably better example personally about leap years in chapter four because it goes with the same thing,
+
+331
+00:34:41,930 --> 00:34:43,250
+because again, you can do the same thing.
+
+332
+00:34:43,450 --> 00:34:49,990
+You can come up with a, well, it's a leap year if it's basically checking if it's a legal date, and if you're checking if it's a legal date,
+
+333
+00:34:50,150 --> 00:34:53,350
+you've got to be checking things like, well, you know, what are the number of days in the month?
+
+334
+00:34:53,630 --> 00:34:58,430
+What month is it? Uh oh, it's February, it's this, you know, so you've got to deal with the leap year thing.
+
+335
+00:34:58,790 --> 00:35:04,630
+So the whole thing has got quite a lot of complicated things going on. And again, you can separate out and solve the problem.
+
+336
+00:35:05,110 --> 00:35:10,870
+So in that particular example, the key part from memory is we if rather than having a max truck wait,
+
+337
+00:35:11,270 --> 00:35:14,110
+we're basically saying, well we need to know how many days are in the month.
+
+338
+00:35:14,390 --> 00:35:21,670
+So we just introduce a days in month variable and we worry about working out what that is after we've done the bit we're doing now.
+
+339
+00:35:23,070 --> 00:35:29,670
+Right. Okay. So one other thing I want to talk to you about. And that's all these kind of funny red things here where I hover over it.
+
+340
+00:35:29,830 --> 00:35:40,230
+It says textile 1000 is a magic number. So what I've done here is I've installed if you go to settings you can get this for other tools too.
+
+341
+00:35:40,550 --> 00:35:44,190
+But this is how you do it in IntelliJ. You can also get it as a standalone thing. It's called check style.
+
+342
+00:35:44,790 --> 00:35:50,500
+It's a simple example of what we call static analysis. It's a tool that just looks at your program, not running your program.
+
+343
+00:35:50,820 --> 00:35:54,220
+It just looks at your program and tells you things that you probably aren't good.
+
+344
+00:35:54,700 --> 00:35:57,220
+Okay. We will be using it for the coursework. Okay.
+
+345
+00:35:57,500 --> 00:36:02,940
+And the number of check style errors you get will be a factor in your coursework scores, so it's worth getting the hang of it.
+
+346
+00:36:03,460 --> 00:36:11,740
+So if I scroll myself down to plugins then under marketplace you can then type in textile and you can get this thing here.
+
+347
+00:36:12,180 --> 00:36:19,460
+Okay. Once you've done that, which I've done under settings, magically it will appear.
+
+348
+00:36:20,660 --> 00:36:25,260
+Uh, tools check style.
+
+349
+00:36:25,700 --> 00:36:29,620
+Okay. It will appear as an option under the tools section in settings.
+
+350
+00:36:30,340 --> 00:36:36,380
+And I think you want to pick the this global one. And you want to take one of the textile files I have provided.
+
+351
+00:36:37,020 --> 00:36:43,820
+They're linked in the section in chapter zero. You want to put it somewhere where you're putting your IntelliJ projects or your code,
+
+352
+00:36:44,380 --> 00:36:50,040
+and you want to basically click the Add Global rules as fallback for projects with no active rules,
+
+353
+00:36:50,200 --> 00:36:59,520
+because you want to do this separately for everything you write. And then you will do plus and you browse to that file, select it, click it here.
+
+354
+00:36:59,800 --> 00:37:05,960
+Make it active okay. Because you want to be using one of the two style files I provided.
+
+355
+00:37:06,640 --> 00:37:11,960
+The one you pick depends on which style of bracketing you use, whether you put the brackets on the lines on the end,
+
+356
+00:37:12,160 --> 00:37:15,440
+what I call the inline style, or whether you do them on the separate line.
+
+357
+00:37:15,720 --> 00:37:19,200
+It's a separate line style. So those files for this are provided.
+
+358
+00:37:21,080 --> 00:37:24,720
+Once you've done that, you'll find that this funny little pencil thing will appear here.
+
+359
+00:37:24,960 --> 00:37:28,000
+And if you click it, you can click the little scan button.
+
+360
+00:37:28,960 --> 00:37:33,080
+Oops. First you've got to select active rules, ignore some checks and Google checks.
+
+361
+00:37:33,640 --> 00:37:37,120
+Some checks are from before the dawn of time okay, and can be ignored.
+
+362
+00:37:37,840 --> 00:37:43,710
+Google's checks are if you're writing Java programs on Android okay, and they're weird or a bit weird.
+
+363
+00:37:43,990 --> 00:37:52,070
+So pick the one you created, which is a standard set of rules, and then click run and it goes and tells you what is wrong with this okay.
+
+364
+00:37:52,750 --> 00:37:56,430
+It tells you what it thinks is wrong in terms of the style of your code.
+
+365
+00:37:57,550 --> 00:38:01,550
+Now there's a video in the video is based upon running it from the command line,
+
+366
+00:38:01,710 --> 00:38:06,990
+but it goes through an example of some like really quite badly laid out Java code and points out what the errors are,
+
+367
+00:38:07,350 --> 00:38:16,790
+but it will be telling you what these things are. If I scroll down again in here, 26,000 is a magic number.
+
+368
+00:38:17,190 --> 00:38:23,790
+Okay, that will have a lot of magic number errors in this code, because there are numbers all over the place and it doesn't like them.
+
+369
+00:38:24,110 --> 00:38:28,750
+Basically they should be constants. Now in this particular example,
+
+370
+00:38:29,150 --> 00:38:34,470
+that would be a bit annoying because in this particular example I wouldn't actually be really writing the code like this.
+
+371
+00:38:34,710 --> 00:38:40,790
+It's an illustration, but for the stuff I'd be asking you to do for the coursework, then there will be some numbers that need to be constants.
+
+372
+00:38:41,350 --> 00:38:46,570
+Okay? And this is what this means. It basically is complaining that these should be, um, uh, constants.
+
+373
+00:38:47,450 --> 00:38:51,970
+The other some of the other ones are things about it being really, really picky about layout.
+
+374
+00:38:52,530 --> 00:38:58,130
+But you've got to follow the rules. They are the good practice rules. So this one here switch not followed by whitespace.
+
+375
+00:38:58,970 --> 00:39:05,490
+Line 29 column 30. Well if I go to line 29, what it's not liking is I haven't put a space in there.
+
+376
+00:39:06,010 --> 00:39:09,050
+Yeah. It's lots of rules and no mercy. Right. Really really is.
+
+377
+00:39:11,690 --> 00:39:16,610
+I'm not going to go through all of them because they are there's they're pretty much all magic numbers here,
+
+378
+00:39:16,770 --> 00:39:20,690
+but one that I didn't go through in the video in chapter zero because I thought it was obvious,
+
+379
+00:39:21,170 --> 00:39:27,090
+but it's the one that everyone asked me about, is if I do that, if I take that blank line, it's actually flagged that up here.
+
+380
+00:39:27,330 --> 00:39:29,850
+File does not end it with a new line. People have said, what does that mean?
+
+381
+00:39:30,330 --> 00:39:33,650
+Well, it just means you haven't got a new line character at the end of your file.
+
+382
+00:39:33,810 --> 00:39:37,090
+It's all it means. Okay, you've got to have one. So there's lots of these different things.
+
+383
+00:39:37,290 --> 00:39:44,000
+There are things that will point out to you about the brackets. There point things around the spaces around like equal signs and stuff like that.
+
+384
+00:39:44,480 --> 00:39:50,520
+There's lots of things that it will require you to be picky about, but it is worth starting to look at this.
+
+385
+00:39:51,520 --> 00:39:56,840
+One thing I would suggest, though, is you might not be too happy about having all these red things over the place because you might think,
+
+386
+00:39:57,000 --> 00:40:01,320
+well, these are actual real errors. You can turn that off. I think actually, if I.
+
+387
+00:40:01,880 --> 00:40:04,240
+It's easiest if I hover over here. Okay.
+
+388
+00:40:04,480 --> 00:40:11,040
+If I hover over all this stuff here and I click the dots and where it says configure inspections and a check style,
+
+389
+00:40:11,880 --> 00:40:14,920
+just change it to no highlighting fix available. Okay.
+
+390
+00:40:15,280 --> 00:40:17,880
+That way when you click the run button it will show you where they are.
+
+391
+00:40:18,240 --> 00:40:22,120
+But it won't just put all that red stuff over your code where you think, oh, it's not compiling, why not?
+
+392
+00:40:22,440 --> 00:40:28,040
+And it is okay. Okay, we're running a bit early, but the next thing to start is quite significant.
+
+393
+00:40:28,560 --> 00:40:31,920
+It's on loops, so I don't want to go and start that immediately now. Okay.
+
+394
+00:40:32,760 --> 00:40:35,720
+Um, so I'll see you in the labs tomorrow. Okay.
+

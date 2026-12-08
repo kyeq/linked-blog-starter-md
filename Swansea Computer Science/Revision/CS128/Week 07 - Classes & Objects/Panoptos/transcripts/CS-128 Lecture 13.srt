@@ -1,0 +1,1809 @@
+1
+00:00:05,400 --> 00:00:14,000
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So some PowerPoints start with, I'm afraid. So we're moving on to the part of the module that deals with objects and classes.
+
+2
+00:00:14,840 --> 00:00:20,240
+Now progressively as we go through this, you'll see that you've been using and doing this kind of all the time.
+
+3
+00:00:20,640 --> 00:00:22,520
+And so some of the terms you've been typing in,
+
+4
+00:00:22,680 --> 00:00:28,000
+which probably have been meaningless unless you've been kind of like researching them yourself, will become clear.
+
+5
+00:00:28,520 --> 00:00:36,080
+Okay. So we're going to try and motivate this to start with and give you some an example of the reasons why we're doing this.
+
+6
+00:00:37,160 --> 00:00:42,400
+So I'm not really expecting anyone to know the answer to this, but just on the off charts, does anyone know what this is?
+
+7
+00:00:45,440 --> 00:00:48,680
+Okay, no, it's very obscure these days.
+
+8
+00:00:49,320 --> 00:00:55,200
+It's something called a Nuremberg egg, and it's basically the earliest types of watch or,
+
+9
+00:00:55,680 --> 00:01:00,320
+you know, portable time keeping device that you could actually carry around with you.
+
+10
+00:01:01,280 --> 00:01:07,000
+It was very expensive and it was handmade and obviously from the name.
+
+11
+00:01:07,240 --> 00:01:12,240
+It came ultimately from the German city of Nuremberg, and it's relatively big compared with the modern watches,
+
+12
+00:01:12,560 --> 00:01:17,600
+sort of like fist size, but it's massively small for the time, you know, quite, you know, amazingly so.
+
+13
+00:01:19,160 --> 00:01:23,360
+So what do you think you did if you owned one of these and you broke it?
+
+14
+00:01:23,680 --> 00:01:33,200
+I don't mean like smashed it completely, but damaged it. What would you do, given that this was from the Middle Ages?
+
+15
+00:01:33,680 --> 00:01:39,720
+Really? Well did anyone.
+
+16
+00:01:40,880 --> 00:01:44,480
+Did you bin it? Did you chuck it away?
+
+17
+00:01:45,640 --> 00:01:49,440
+Anyone think you did? So you take it to someone, right?
+
+18
+00:01:50,000 --> 00:01:54,240
+You probably wouldn't take it apart yourself. Most people don't take things.
+
+19
+00:01:54,520 --> 00:02:00,710
+I mean, I know probably, you know, a computer scientists tend to be a bit more prone to, like, dismantle things, but most people don't.
+
+20
+00:02:01,350 --> 00:02:05,030
+So you take it to someone, right? So what would that person be called?
+
+21
+00:02:09,590 --> 00:02:15,230
+Oh, come on, someone must have some idea. You know, there's a profession for this.
+
+22
+00:02:17,750 --> 00:02:22,990
+We even use the term now. Really?
+
+23
+00:02:24,630 --> 00:02:31,430
+Okay, well, they would have been what we would call a watchmaker or clockmaker.
+
+24
+00:02:32,630 --> 00:02:38,790
+You must have heard the term. Okay. It's not so old a term that you haven't come across it or most of you.
+
+25
+00:02:39,150 --> 00:02:43,630
+So what did they do? And this is the key important part.
+
+26
+00:02:45,550 --> 00:02:52,830
+What did this person do generically? Not specifically. What did they actually you know because I'm not I haven't told you what you've done with it.
+
+27
+00:02:53,150 --> 00:02:57,390
+This thing has been slightly damaged. Okay. It looks like this.
+
+28
+00:02:58,150 --> 00:03:05,030
+Okay. What kind of thing would you expect? A watchmaker or a clockmaker to do to fix it?
+
+29
+00:03:06,590 --> 00:03:10,070
+So that we fix problems, diagnosed what the problem is.
+
+30
+00:03:10,230 --> 00:03:13,630
+And then they find that part X is broken. So what do they then do?
+
+31
+00:03:16,190 --> 00:03:21,670
+Replace part x. But where do they get part x from the other install.
+
+32
+00:03:22,910 --> 00:03:26,110
+No no they do not have it in stock. That's the key point here right.
+
+33
+00:03:26,750 --> 00:03:32,510
+The key point is that this stuff back to this time was entirely handmade, right?
+
+34
+00:03:32,830 --> 00:03:38,150
+These were made by people individually. So if they wanted a new part, they had to make it right.
+
+35
+00:03:38,710 --> 00:03:40,550
+There's no concept of stock here.
+
+36
+00:03:40,710 --> 00:03:46,390
+There's no concept of, oh, I'll go to the back and I'll find the thing in a piece of plastic and I'll bring it out and I'll stick it in.
+
+37
+00:03:46,670 --> 00:03:50,430
+Oh, sorry, we haven't got one of them. We'll order it from the manufacturer. They're the manufacturer.
+
+38
+00:03:51,390 --> 00:03:54,670
+They're the person who makes this. This is the reason why this is expensive.
+
+39
+00:03:55,270 --> 00:03:58,550
+Now, let's skip on to this. Okay.
+
+40
+00:03:59,150 --> 00:04:03,350
+This is I don't mean this particular model again, but generically expensive.
+
+41
+00:04:04,310 --> 00:04:08,270
+Watch. Okay. Um, we'll ask the same questions.
+
+42
+00:04:09,030 --> 00:04:14,390
+What do you do if you break it? Can you answer again?
+
+43
+00:04:14,950 --> 00:04:19,630
+What would you do now? And, uh, these are those by the movies?
+
+44
+00:04:20,070 --> 00:04:26,270
+Yep. And they fixed the problem by being a quote or making an exception.
+
+45
+00:04:26,710 --> 00:04:29,790
+Yeah. Yeah. They now don't make the new part, right?
+
+46
+00:04:30,110 --> 00:04:35,910
+That's the thing. They can now just get the part because these things are standardised, right?
+
+47
+00:04:36,350 --> 00:04:39,950
+They're made with sufficient precision by machines. Okay.
+
+48
+00:04:40,510 --> 00:04:44,110
+That it's just a case of oh yeah, I need to order this part or I've got this part.
+
+49
+00:04:44,390 --> 00:04:49,510
+Yeah. So that's the key difference we've got here. Okay. So all these questions are fundamentally the same.
+
+50
+00:04:49,710 --> 00:04:53,430
+In fact still often called watchmakers. They don't really make watches. They fix them.
+
+51
+00:04:54,870 --> 00:04:58,630
+Now of course, the other end of the scale, this means we can also have things like this.
+
+52
+00:04:59,150 --> 00:05:06,470
+Okay. So what do you do if you break this? This is meant to be the cheapest possible thing you can buy.
+
+53
+00:05:06,750 --> 00:05:13,470
+That's what the image represents. In this case, you probably get a new one.
+
+54
+00:05:13,750 --> 00:05:17,910
+Exactly. You've been here, right? Okay, so we're not really talking about them here.
+
+55
+00:05:18,390 --> 00:05:22,390
+Now what? Now moving on again generically.
+
+56
+00:05:23,350 --> 00:05:29,870
+Who's got one of these? By one of these I mean smartphone I don't mean specifically iPhone or iPhone 17 or whatever model this is.
+
+57
+00:05:30,390 --> 00:05:33,470
+Anyone not got one? It's probably easier to ask if anyone hasn't got one.
+
+58
+00:05:36,150 --> 00:05:47,270
+Okay, quite often there is someone, but usually not how many people think their smartphone is absolutely perfect for them.
+
+59
+00:05:48,430 --> 00:05:55,070
+Absolutely could not be improved at all. Didn't think so.
+
+60
+00:05:56,710 --> 00:06:02,820
+So why didn't you buy one that was absolutely perfect for you in every way?
+
+61
+00:06:07,940 --> 00:06:12,780
+Yeah. And so they used to be perfect.
+
+62
+00:06:14,460 --> 00:06:18,300
+Okay. You mean it was really, really perfect? No.
+
+63
+00:06:19,220 --> 00:06:24,900
+Okay. I must admit, that's a bit of a strange reason to give the usual reason people to give.
+
+64
+00:06:25,460 --> 00:06:33,740
+Give is that. Well, they don't make the one that's perfect for me, because the combination of things I want in a phone is not available.
+
+65
+00:06:34,660 --> 00:06:38,780
+Okay, it's not out there. I have to compromise. That's usually the case.
+
+66
+00:06:40,700 --> 00:06:44,060
+So the reason you don't buy one of those is you can't afford it.
+
+67
+00:06:44,420 --> 00:06:47,900
+Because the only way you get one is to have one made for you.
+
+68
+00:06:48,300 --> 00:06:53,140
+Right. I mean, can you imagine the cost of having your own custom made smartphone?
+
+69
+00:06:53,740 --> 00:06:58,100
+Nobody on the planet does that. Not one single person, to the best of my knowledge, does that.
+
+70
+00:06:58,540 --> 00:07:03,700
+Even the very richest people and says almost nobody can afford it, I think,
+
+71
+00:07:03,940 --> 00:07:10,180
+well, yes, some people can't afford it, but they probably don't care enough. So this is down to what we call mass production.
+
+72
+00:07:10,660 --> 00:07:14,980
+Now, mass production has got a bad name and a bad rep these days because we talk about
+
+73
+00:07:15,180 --> 00:07:18,580
+things being mass produced as if they're as if they're somehow rubbish quite often.
+
+74
+00:07:18,980 --> 00:07:24,900
+But this is just completely not true. Okay? This means we can have interchangeable parts.
+
+75
+00:07:25,260 --> 00:07:30,420
+We have things that are standardised. They're made with sufficient precision that you don't have to say, oh, okay, you've broken that bit.
+
+76
+00:07:30,900 --> 00:07:34,780
+That means I've got to make a bit that fits in that space. Does that what that did okay.
+
+77
+00:07:35,020 --> 00:07:39,700
+Which is outrageously expensive and difficult and slow. You just go and buy a new bit and you put it in, okay.
+
+78
+00:07:40,740 --> 00:07:45,620
+They're cheap enough to be disposable, which I would say is not a good thing, but they're also cheap enough to be accessible.
+
+79
+00:07:46,300 --> 00:07:53,780
+The kind of quality you get for the price you're paying is amazing compared with back in the day of.
+
+80
+00:07:57,340 --> 00:08:06,580
+This. Too many animations have got to skip through here. Okay. So it's very, very, very you know, it's revolutionised lives.
+
+81
+00:08:07,580 --> 00:08:13,980
+Okay. And it's so ingrained in yours that you don't really even realise that this wasn't really ever the case.
+
+82
+00:08:14,620 --> 00:08:19,020
+Not surprisingly. Okay, given that it's been the case for like, many generations now.
+
+83
+00:08:20,820 --> 00:08:23,860
+The thing is, though, you do have to buy what they make.
+
+84
+00:08:24,420 --> 00:08:33,140
+Okay. That's the slight downside, because the only way things are affordable is you make enough of them that they're all essentially standardised.
+
+85
+00:08:35,180 --> 00:08:38,980
+On the other hand, it does mean that the people who are making this stuff have to make what you will,
+
+86
+00:08:39,260 --> 00:08:47,780
+by which means they have to essentially match what you want with what they make in sufficient numbers to make it worth everyone's while.
+
+87
+00:08:49,500 --> 00:08:57,130
+So what we need is we we need some way to make these things flexible enough that people Accept the fact that they're not perfect,
+
+88
+00:08:57,730 --> 00:09:00,530
+but they get something fantastic for the price, okay?
+
+89
+00:09:02,730 --> 00:09:07,170
+And also, the people have to be like, not so super picky that they say, well, that doesn't do that.
+
+90
+00:09:07,290 --> 00:09:12,010
+One minor fiddly thing that I, I'm the only person in the world once and therefore I'm not going to buy it.
+
+91
+00:09:12,250 --> 00:09:14,930
+Okay. That that, you know, you can't have that either.
+
+92
+00:09:16,250 --> 00:09:23,770
+Now the problem is software as until object oriented programming became the mainstream way of doing it is it was not mass produced.
+
+93
+00:09:24,490 --> 00:09:29,890
+Everything was handmade. Okay. So you've been doing examples I think with array lists.
+
+94
+00:09:30,330 --> 00:09:36,610
+Okay. In the labs. Yeah. Well go back. Previous prior to, um, the object oriented programming transition.
+
+95
+00:09:37,330 --> 00:09:41,530
+And you would have had to have written the low level code to do that for you.
+
+96
+00:09:41,970 --> 00:09:48,930
+You'd have had to program what we would call a linked list. And that was a standard part of the education of a computer scientist to do a data
+
+97
+00:09:49,210 --> 00:09:53,810
+structures course where you learned how to program from really quite basic components,
+
+98
+00:09:54,450 --> 00:10:02,170
+how to do stuff like that. Now, it may seem silly because, well, when someone's done it once, surely that's going to be enough for ever.
+
+99
+00:10:02,690 --> 00:10:07,330
+But in practice there was always something a bit wrong with it, a bit not flexible enough with it.
+
+100
+00:10:07,690 --> 00:10:10,130
+That meant it didn't actually in practice work.
+
+101
+00:10:12,170 --> 00:10:18,450
+So we were writing nearly everything from scratch, which was massively expensive and not cost effective.
+
+102
+00:10:21,290 --> 00:10:27,610
+And that's what's fixed by our programming. Now, I'm not expecting at the end of this lecture, or even at the end of this module,
+
+103
+00:10:27,930 --> 00:10:30,930
+even in this course, it's going to be completely apparent to you in all aspects.
+
+104
+00:10:31,530 --> 00:10:31,530
+Why?
+
+105
+00:10:32,170 --> 00:10:39,730
+But progressively, as you go through your career with us and you learn more about programming and do more programming, it should become apparent why.
+
+106
+00:10:39,890 --> 00:10:42,010
+Now I'm going to kind of explain some of the bits here,
+
+107
+00:10:42,410 --> 00:10:48,090
+but I'm mostly going to get on to the basics of objects and classes, and we're going to address one specific issue.
+
+108
+00:10:49,770 --> 00:10:52,850
+Okay. So how right. First of all we're going to have a timeline. Okay.
+
+109
+00:10:53,050 --> 00:10:56,410
+So this has been going on for a long time now. None of this stuff leaps into.
+
+110
+00:10:56,770 --> 00:11:02,330
+Into into existence perfectly. It progressively ideas develop over time.
+
+111
+00:11:02,730 --> 00:11:06,330
+Okay, so it started nearly 60 years ago now.
+
+112
+00:11:06,730 --> 00:11:13,290
+Okay. When a bunch of Norwegians in the Oslo data centre invented a language for simulating things.
+
+113
+00:11:13,690 --> 00:11:16,730
+Okay. And this was the first concept appeared there.
+
+114
+00:11:17,730 --> 00:11:21,250
+Then came some more significant languages, which were very,
+
+115
+00:11:21,570 --> 00:11:28,090
+very high profile in research but weren't used in practical software production, much particularly small talk and Eiffel.
+
+116
+00:11:28,690 --> 00:11:31,450
+And then along came the mainstream languages, C++,
+
+117
+00:11:32,290 --> 00:11:37,490
+which was basically taking an existing language called C and bolting a bunch of object oriented stuff onto it.
+
+118
+00:11:38,370 --> 00:11:41,450
+Java, which is what we're doing. C sharp, okay.
+
+119
+00:11:41,890 --> 00:11:47,810
+And all these are in a similar family, as are newer languages like Swift, which is used by a Microsoft.
+
+120
+00:11:48,650 --> 00:11:53,450
+Are languages like rust and all and go and all those ones, um,
+
+121
+00:11:53,890 --> 00:11:57,970
+older languages now which were used heavily in the past, like Objective-C, that aren't so much now.
+
+122
+00:11:58,410 --> 00:12:06,730
+They became the mainstream and they are what we do now. So let's have a look at some of the key concepts as to why this works.
+
+123
+00:12:08,170 --> 00:12:11,530
+So first of all we're going to introduce the the concept of a class.
+
+124
+00:12:12,450 --> 00:12:15,450
+And a class is basically the template for an object.
+
+125
+00:12:15,730 --> 00:12:20,730
+It's essentially a blueprint. It's this is how you make something okay.
+
+126
+00:12:21,010 --> 00:12:24,890
+It's essentially the plan. Okay. So all engineering has this.
+
+127
+00:12:25,450 --> 00:12:28,810
+Everything is created from plans that are expressed in one way or another.
+
+128
+00:12:29,370 --> 00:12:35,730
+The plan is not the actual thing. It's just what the thing can do and to some extent how to make it.
+
+129
+00:12:37,490 --> 00:12:41,170
+Objects are going to be the things we're actually going to make from those templates.
+
+130
+00:12:41,810 --> 00:12:46,650
+They're going to be the real in terms of software, the real things we're actually going to be working with.
+
+131
+00:12:49,370 --> 00:12:50,530
+What we're not going to do.
+
+132
+00:12:50,690 --> 00:12:57,120
+But I'm going to give you an example of what it means is that there's the concept of inheritance, which allows you to say, all right, okay,
+
+133
+00:12:57,440 --> 00:13:00,480
+I've written this class here and I want another one that's a bit different,
+
+134
+00:13:01,040 --> 00:13:04,760
+rather than copying it all because it's fundamentally the same, except for these bits.
+
+135
+00:13:05,240 --> 00:13:09,680
+We can say this one is like that one, but with these extra bits or with these bits replaced.
+
+136
+00:13:11,800 --> 00:13:18,080
+So obviously that allows you to reuse things. Encapsulation, that is what we are going to mainly do here.
+
+137
+00:13:18,320 --> 00:13:26,080
+Encapsulation is hiding how things work, focusing on what they do and not really getting into how they do it,
+
+138
+00:13:26,440 --> 00:13:31,120
+or mainly not letting other people, other programmers mess with how we do it.
+
+139
+00:13:31,320 --> 00:13:34,960
+Okay, that's the fundamental building block here that we're going to get to,
+
+140
+00:13:35,120 --> 00:13:40,520
+and we're going to spend most of the next couple of lectures on possibly going into next week, depending on how fast things go.
+
+141
+00:13:43,000 --> 00:13:51,200
+Interfaces are another thing. Okay. These are essentially descriptions of what something can do or what it needs to be able to do.
+
+142
+00:13:53,680 --> 00:14:00,680
+And generics. Okay. This is where we're saying, all right, this is a piece of code, but it can do stuff with multiple different kinds of data.
+
+143
+00:14:01,400 --> 00:14:08,080
+You've already seen that with array lists, because when you've put something like integer or string in the angle brackets, you're using generics.
+
+144
+00:14:08,520 --> 00:14:15,560
+Now we're not going to go into how to write that. But these other things inheritance interfaces, generics also something I've left off of it.
+
+145
+00:14:15,760 --> 00:14:20,960
+Abstract classes. These would be things you will do after Christmas because they are more advanced than this.
+
+146
+00:14:21,480 --> 00:14:24,880
+We're going to focus on encapsulation but having yeah.
+
+147
+00:14:25,200 --> 00:14:25,720
+So here we are.
+
+148
+00:14:26,000 --> 00:14:34,240
+That's the thing we're going to do classes objects and particularly encapsulation to give you a kind of like preview of what the other things are.
+
+149
+00:14:35,880 --> 00:14:37,720
+So inheritance is essentially.
+
+150
+00:14:38,320 --> 00:14:45,400
+Well suppose you've got a class of some code representing a bank account, and you want one representing a savings account that pays interest.
+
+151
+00:14:46,160 --> 00:14:49,360
+Fundamentally, it's all the same. You put money in, you take money out, you check the balance.
+
+152
+00:14:49,720 --> 00:14:53,160
+But you have this additional capability. You can pay interest on it.
+
+153
+00:14:53,360 --> 00:14:56,920
+Okay. There's a different example there. You might have code representing a triangle.
+
+154
+00:14:57,600 --> 00:15:00,600
+And you want to specifically say well some triangles have particular properties.
+
+155
+00:15:01,280 --> 00:15:04,280
+Extra properties. Isosceles triangles have two sides.
+
+156
+00:15:04,680 --> 00:15:08,280
+You know the same eight equilateral triangles have a right angle in them.
+
+157
+00:15:08,600 --> 00:15:12,760
+So we might have extra functionality or extra constraints for those.
+
+158
+00:15:13,240 --> 00:15:17,120
+We don't want to repeat all the triangle code, we just want to add in the bits that are different.
+
+159
+00:15:18,880 --> 00:15:23,640
+You'll do that after Christmas. Something else you'll do after Christmas is interfaces.
+
+160
+00:15:24,760 --> 00:15:27,920
+So you've all seen this kind of loop. I'm pretty sure.
+
+161
+00:15:28,520 --> 00:15:32,720
+Uh, J Paul showed you the for each loop for iterating over arrays and array lists.
+
+162
+00:15:33,120 --> 00:15:37,080
+Right? Yeah. Hello.
+
+163
+00:15:38,160 --> 00:15:43,200
+I've got one person nodding right. So I'm taking that as meaning everyone believes that they saw this.
+
+164
+00:15:43,480 --> 00:15:45,040
+Yeah. Right. Okay.
+
+165
+00:15:45,360 --> 00:15:51,830
+So what happens then if you want to iterate over something that's not an array list or an array, suppose you've got some other data type.
+
+166
+00:15:53,190 --> 00:15:58,110
+Is our array list somehow embedded in the language? And the answer is no, they're not.
+
+167
+00:15:58,470 --> 00:16:05,070
+Okay, you can make this work with anything that basically implements something called an interface.
+
+168
+00:16:06,150 --> 00:16:09,950
+Uh, in this particular case, one called the collection interface.
+
+169
+00:16:10,870 --> 00:16:14,990
+If you write code that has the things in it that that interface says you have to have,
+
+170
+00:16:15,510 --> 00:16:19,110
+you can use this language feature with your code, and it'll work perfectly well.
+
+171
+00:16:19,350 --> 00:16:24,710
+So you can kind of extend the language almost using interfaces and generics.
+
+172
+00:16:25,310 --> 00:16:31,510
+Well, you've seen those. You've seen the fact that you can now create these array lists, and they can contain whatever kind of data you want.
+
+173
+00:16:31,750 --> 00:16:35,870
+If you want them to contain strings, they contain strings. You want to contain integers, they can contain integers.
+
+174
+00:16:36,350 --> 00:16:40,830
+Okay. And there's a little bit of an example of how to write it down there. But we're not doing that in this module.
+
+175
+00:16:41,230 --> 00:16:43,470
+To be clear, that's not something I'm teaching you.
+
+176
+00:16:44,350 --> 00:16:49,870
+So when it comes to the coursework, by all means you need to use it as you've been taught it in chapter eight.
+
+177
+00:16:50,190 --> 00:16:54,230
+But please don't write anything new that has generics in it.
+
+178
+00:16:55,470 --> 00:16:58,470
+Okay, so there's another important thing about object oriented programming languages.
+
+179
+00:16:58,910 --> 00:17:04,070
+And this is computer science. And everyone has very, very different opinions about things and how things should work.
+
+180
+00:17:04,470 --> 00:17:08,030
+And there's a kind of range of purity, if you like, of object oriented languages,
+
+181
+00:17:08,590 --> 00:17:11,750
+because when people invented them and start to get serious about them,
+
+182
+00:17:12,150 --> 00:17:18,870
+they basically went into their, oh, look, actually, absolutely everything can be represented as an object or an and a class.
+
+183
+00:17:19,270 --> 00:17:25,670
+And they were right. You can do that. You can show that you do not need anything other than objects and classes.
+
+184
+00:17:26,270 --> 00:17:28,950
+So the newer languages that started to come out,
+
+185
+00:17:29,550 --> 00:17:35,350
+particularly ones like Smalltalk and I fool the ones that I said were most significant in research, they took that approach.
+
+186
+00:17:35,990 --> 00:17:39,110
+Everything was an object, numbers, characters, everything.
+
+187
+00:17:41,430 --> 00:17:48,310
+At the other end of the spectrum, there are organisations that were much more commercial and they took a rather more pragmatic approach and said,
+
+188
+00:17:48,710 --> 00:17:52,150
+this is great, it's really useful, but not absolutely everything has to be done like that.
+
+189
+00:17:52,510 --> 00:17:57,670
+There are some things that can be simplified and made more efficient, is the major point here.
+
+190
+00:17:58,070 --> 00:18:07,110
+By essentially not forcing people to do object oriented, absolutely everything, not forcing a single integer to actually always be an object.
+
+191
+00:18:07,710 --> 00:18:13,870
+So at the other end we've got like the C++ and the C-sharp. Now, when it started off, Java was quite near the purist end.
+
+192
+00:18:14,150 --> 00:18:18,710
+But over the years, sort of less purist things have come in as they've kind of said,
+
+193
+00:18:18,950 --> 00:18:22,150
+all right, then, you know, because programmers say, look, we want to be able to do this, okay?
+
+194
+00:18:22,430 --> 00:18:26,630
+And they said, right, fine, okay. And progressively more other things have come into it.
+
+195
+00:18:27,070 --> 00:18:30,070
+We are, though, mostly going to be sticking to the original stuff,
+
+196
+00:18:30,510 --> 00:18:35,230
+mostly because I want to illustrate the key concepts of object oriented programming.
+
+197
+00:18:35,630 --> 00:18:42,350
+But I will mention some of the other things that you can do. And in my second year course, I tend to go into a bit more detail in some of that.
+
+198
+00:18:43,430 --> 00:18:47,550
+Okay, for now though, anyone know what this thing is?
+
+199
+00:18:48,070 --> 00:18:56,500
+What's called? Yeah. It's a testament to freedom to make sure that whatever happens in something or whatever.
+
+200
+00:18:57,460 --> 00:19:00,660
+Yeah. It's basically a test article for 3D printers.
+
+201
+00:19:01,420 --> 00:19:04,420
+So how fast is it going to print it? How accurately is it going to print?
+
+202
+00:19:04,660 --> 00:19:09,500
+Because these things have defined dimensions. It's called a benchmark. It comes from the short for benchmark.
+
+203
+00:19:10,500 --> 00:19:15,380
+Benchmark is a term we use for measuring things in computer science. And again, it's a term that has a history.
+
+204
+00:19:15,780 --> 00:19:22,820
+It comes from the past back from engineering, where measuring things literally meant comparing them against marks on a bench.
+
+205
+00:19:23,260 --> 00:19:26,260
+Okay. That's why we use the term. So there's two pictures here.
+
+206
+00:19:26,460 --> 00:19:34,860
+One is an actual picture of an actual bench that's been printed. And this one here is actually a visualisation of the design file for that.
+
+207
+00:19:35,340 --> 00:19:39,260
+And if I can kind of this one should be a I doesn't work in 3D but you can actually
+
+208
+00:19:39,500 --> 00:19:42,900
+move this one around because this is actually a representation of the design. Okay.
+
+209
+00:19:44,220 --> 00:19:48,980
+Um, this is the class because this describes how to make it.
+
+210
+00:19:49,540 --> 00:19:52,900
+This is an object created from that class. That's the way to think about this.
+
+211
+00:19:53,180 --> 00:19:54,420
+Okay. These can have different colours.
+
+212
+00:19:54,700 --> 00:19:59,140
+You can actually make them in different sizes because they can have variations, but fundamentally they're the same pattern.
+
+213
+00:20:00,380 --> 00:20:04,980
+Similarly here's another few pictures. Okay. So let's look at the one in the top corner.
+
+214
+00:20:05,260 --> 00:20:12,740
+Anyone know what that is a picture of. Yeah it's a picture of the way.
+
+215
+00:20:13,300 --> 00:20:17,740
+Yeah. In fact it's the picture of the inside of the Amazon warehouse over the road.
+
+216
+00:20:18,300 --> 00:20:21,340
+Okay. Were you going to say that? No.
+
+217
+00:20:23,020 --> 00:20:26,300
+Okay. At least that's what I'm told. I haven't been in.
+
+218
+00:20:26,500 --> 00:20:29,660
+I've been given the photo and told that's what it is. So that's, you know. Okay.
+
+219
+00:20:30,820 --> 00:20:36,860
+So this is obviously related to online shopping. Now suppose that they reorganise that entire workshop internally.
+
+220
+00:20:37,460 --> 00:20:43,780
+They move everything around. Okay. What effect does that have on you as an online shopper?
+
+221
+00:20:48,780 --> 00:20:59,100
+Yeah. No effect at all. Right. It doesn't affect you in the least bit, provided they don't change the way that you access this at their website.
+
+222
+00:20:59,900 --> 00:21:04,220
+Then they can reorganise this as long as they want and it's fine with you.
+
+223
+00:21:05,220 --> 00:21:09,420
+Now the other two pictures are a picture of an actual real shop.
+
+224
+00:21:10,420 --> 00:21:13,700
+Um, two versions of the same real shop. And I've got two points to make about this.
+
+225
+00:21:13,860 --> 00:21:17,180
+The first one is what happens when they reorganise things inside an actual shop.
+
+226
+00:21:17,500 --> 00:21:20,860
+You actually walk around anyone?
+
+227
+00:21:22,380 --> 00:21:25,940
+It will take us longer to find what we need. Yeah, it takes you longer to find it.
+
+228
+00:21:26,300 --> 00:21:31,460
+It's mildly annoying. Allegedly. They occasionally do this on purpose to make you walk past things you don't normally walk by.
+
+229
+00:21:31,780 --> 00:21:34,820
+Discover you. I don't know whether that's true or not, but that's the conspiracy version.
+
+230
+00:21:35,860 --> 00:21:43,300
+Okay, there's another reason I'm showing you this. And that's because this particular shop and its two particular branches here.
+
+231
+00:21:43,580 --> 00:21:51,340
+First of all, the one of the pictures, this one here is now slightly old because this is the branch One of the branches near here in near Gorseinon.
+
+232
+00:21:52,220 --> 00:21:56,220
+Actually, this bank now has been demolished. And this is where the new Lidl is.
+
+233
+00:21:56,700 --> 00:22:03,860
+This one is now the Salvation Army. But you get the point. This one is just north of a town in southwest Greece called Cappadocia.
+
+234
+00:22:05,020 --> 00:22:10,460
+So those people who've been to Lidl's in multiple countries, what's the what's your overriding impression?
+
+235
+00:22:13,060 --> 00:22:16,780
+Yeah, it's mostly the same inside.
+
+236
+00:22:17,340 --> 00:22:21,540
+Okay. They're built from a template. Now they're not exactly the same. They don't have exactly the same things.
+
+237
+00:22:21,820 --> 00:22:27,340
+But once you know one and you know and you're pretty sure what you need to know to find the bakery and where to find the fruit and veg,
+
+238
+00:22:27,660 --> 00:22:34,900
+and, you know, the layout is generally the same. Okay. So again, there's a pattern here from which we are creating actual shops.
+
+239
+00:22:35,420 --> 00:22:40,420
+Okay. So these are things I want you to bear in mind as we progress through this.
+
+240
+00:22:40,900 --> 00:22:45,700
+Okay. And now I'm going to start doing this I'm going to introduce this in in in stages.
+
+241
+00:22:47,620 --> 00:22:51,010
+So we'll get rid of that and we'll get on to some code. All right.
+
+242
+00:22:51,570 --> 00:22:56,930
+So this is a similar example to one that you've done about planets in the labs.
+
+243
+00:22:57,290 --> 00:23:04,450
+And to a couple of people I've had a conversation with them about the drawback of this approach of how we structure data.
+
+244
+00:23:04,930 --> 00:23:10,450
+But this is essentially a a program that is about books.
+
+245
+00:23:11,010 --> 00:23:16,770
+And at the top I've got some lists of authors, some lists of titles, lists of years of publication,
+
+246
+00:23:17,730 --> 00:23:21,810
+and I've got some other things I've commented out which I will get to as we progress with this.
+
+247
+00:23:23,010 --> 00:23:26,450
+And down here I've got some code that prints out all of these things.
+
+248
+00:23:27,130 --> 00:23:33,890
+Well, the titles, authors and years so we can run this and it goes away and it'll print it out, work perfectly well.
+
+249
+00:23:34,090 --> 00:23:37,970
+And there's a large number of check style errors. And that's because it's complaining about all the magic numbers.
+
+250
+00:23:38,330 --> 00:23:43,850
+But anyway cannot come. Oh. All right.
+
+251
+00:23:44,410 --> 00:23:47,450
+Okay. Sorry. This is a particular bug.
+
+252
+00:23:47,730 --> 00:23:48,210
+That takes a while.
+
+253
+00:23:48,668 --> 00:23:54,068
+Give me a minute and I'll do that. It's not the standard wrong API one.
+
+254
+00:23:54,308 --> 00:25:03,148
+Unfortunately, it's a different one. Okay.
+
+255
+00:25:09,848 --> 00:25:11,768
+Irritatingly, it only seems to happen on this machine,
+
+256
+00:25:12,248 --> 00:25:17,488
+but so we can actually go and we can print out the various books down here, and I've picked some fairly obscure ones.
+
+257
+00:25:17,808 --> 00:25:21,728
+Okay. For no particularly good reason. Okay. But I did want a range of dates.
+
+258
+00:25:22,568 --> 00:25:27,328
+Okay. So what's wrong with the way we've organised this data?
+
+259
+00:25:30,368 --> 00:25:33,648
+Hmm. We have different kinds of data in different rates.
+
+260
+00:25:34,128 --> 00:25:40,608
+Not like data about all the information. About what object exactly that.
+
+261
+00:25:40,848 --> 00:25:43,928
+Okay, we've split the data across multiple separate lists.
+
+262
+00:25:44,248 --> 00:25:51,328
+Okay. So let's think about how this would how this would work if, say we represented student information like this.
+
+263
+00:25:51,568 --> 00:25:56,528
+Okay. When you go to your own student information, you're looking at essentially what we would call the record.
+
+264
+00:25:56,968 --> 00:26:00,288
+And I'll use that term again in it, which contains all of your student information.
+
+265
+00:26:00,728 --> 00:26:03,728
+And that's stored together. That's the way we would store that in the university.
+
+266
+00:26:04,568 --> 00:26:10,548
+We don't have one separate list with all your names on and another separate list with all your courses on,
+
+267
+00:26:10,828 --> 00:26:16,508
+and another separate list with the dates of birth on. Where we rely on the fact that all these things are in the correct order.
+
+268
+00:26:16,988 --> 00:26:20,388
+To make sure that we can extract the information about an individual student. Okay.
+
+269
+00:26:20,748 --> 00:26:23,668
+We want essentially what we would call compound data.
+
+270
+00:26:24,308 --> 00:26:29,788
+We want to be able to collect together data that represents different things in this case about books okay.
+
+271
+00:26:29,948 --> 00:26:32,788
+And there's lots of information you could put in about books, about people,
+
+272
+00:26:33,308 --> 00:26:38,788
+about pretty much everything we deal with in real life isn't just a single number or a single string.
+
+273
+00:26:39,228 --> 00:26:44,308
+It's a collection of stuff. Now, it's not as if this is a new idea.
+
+274
+00:26:44,868 --> 00:26:49,428
+Okay, this was obvious to the people who were writing the first nut programming languages in the 1950s,
+
+275
+00:26:50,468 --> 00:26:53,948
+and we've had a mechanism for this, which is normally something called a record.
+
+276
+00:26:54,788 --> 00:26:59,148
+Or alternatively, you sometimes used the term in some programming language struct, which is short for structure.
+
+277
+00:27:00,148 --> 00:27:06,028
+That's been around for ages. The thing is that it's essentially all it is, is just a list of actual.
+
+278
+00:27:06,588 --> 00:27:14,048
+Here is the data and anything you want to do to that data has to be done separately and externally, and that's what we want to stop.
+
+279
+00:27:14,248 --> 00:27:20,008
+We want to kind of invert that. We want to collect the data and the code that works on the data together,
+
+280
+00:27:20,608 --> 00:27:29,208
+and we want to then be able to ask the code to do stuff or check stuff for us, and not have the separation between data and code.
+
+281
+00:27:29,488 --> 00:27:34,008
+We want to collect them in a more meaningful way, and that's what we're going to do to start this.
+
+282
+00:27:35,688 --> 00:27:39,488
+So the first thing I'm going to do here is I'm going to type down here and I'm
+
+283
+00:27:39,688 --> 00:27:44,288
+first of all the time I'm going to do I'm going to do it in the same file. But after this I'm going to do it in separate files.
+
+284
+00:27:44,648 --> 00:27:58,048
+Okay. We are going to have I'm going to write down here class book and I'm going to say string author string title int year.
+
+285
+00:27:58,568 --> 00:28:07,988
+So we've created a book class okay down here that has three bits of data in it the author the title and the year Okay.
+
+286
+00:28:09,428 --> 00:28:16,588
+That's essentially what these records and structs were and are and have been from the dawn of programming time.
+
+287
+00:28:16,948 --> 00:28:19,948
+Okay. But this is not just that.
+
+288
+00:28:20,548 --> 00:28:26,428
+This is something to which we can add more. Now, at this point, I can then start doing other things in here.
+
+289
+00:28:26,708 --> 00:28:42,708
+I could say, um. When we do this, what we're saying is create a new object called New Book of the book class here.
+
+290
+00:28:43,268 --> 00:28:47,268
+We say book here and book here. It might seem odd that we have to say book twice.
+
+291
+00:28:47,828 --> 00:28:52,148
+That's because when you get on to more advanced stuff, you can actually put different things here and here.
+
+292
+00:28:52,428 --> 00:28:56,748
+We won't though. Okay, so this says create me a new empty book.
+
+293
+00:29:00,348 --> 00:29:04,228
+And then I can say title the title as I.
+
+294
+00:29:05,268 --> 00:29:08,608
+And luckily it's doing this. So this essentially.
+
+295
+00:29:09,288 --> 00:29:18,008
+Oops. This essentially is how we populate this book object here.
+
+296
+00:29:18,248 --> 00:29:26,208
+We basically will say, right okay, go away and set the title field to whatever's in this array at location I.
+
+297
+00:29:26,488 --> 00:29:33,448
+Okay. Now I'm going to slightly simplify this because I don't want to deal with this loop at the moment.
+
+298
+00:29:33,728 --> 00:29:37,448
+I want to just look and concentrate on this, this this book class.
+
+299
+00:29:37,768 --> 00:29:47,288
+So I'm going to take away the loop. And I'm going to just stick in titles zero.
+
+300
+00:29:47,888 --> 00:29:54,088
+Okay. The only reason I'm doing this is because I've already created these arrays up here.
+
+301
+00:29:54,688 --> 00:30:00,728
+And I don't want to have to like just copy Nikos Kazantzakis, Zorba the Greek and 1946.
+
+302
+00:30:01,728 --> 00:30:04,728
+But I could just put them here. I could just directly put these values here.
+
+303
+00:30:04,928 --> 00:30:14,268
+There's no problem. What I'm saying is set the the string called title in here to or to a particular value.
+
+304
+00:30:14,908 --> 00:30:23,868
+Okay. And once we have done this, we've now created a book object which contains the three kinds of data we want together.
+
+305
+00:30:24,668 --> 00:30:33,228
+Okay. If we want to we can actually then say we can create an array list not containing strings,
+
+306
+00:30:33,788 --> 00:30:38,348
+not containing, uh, integers representing titles, authors and years.
+
+307
+00:30:38,788 --> 00:30:46,788
+We can create one of the book class that actually stores the book objects, and it collects together all the information about a book together.
+
+308
+00:30:47,788 --> 00:30:54,468
+Right. So that's fundamentally so far, what we've done is recreated this concept of a record.
+
+309
+00:30:54,988 --> 00:30:59,788
+That's all we have. Okay. And in fact, even the syntax is pretty much the same in many languages.
+
+310
+00:31:00,388 --> 00:31:05,508
+You'd write record name dot field where field is the element of the record.
+
+311
+00:31:05,948 --> 00:31:09,128
+You wanted to access this. Okay. Yeah.
+
+312
+00:31:10,488 --> 00:31:16,888
+So we call them compound data types or compound data structures because they're collections of multiple bits of data.
+
+313
+00:31:18,888 --> 00:31:26,288
+Now I can actually make myself another one. And then with any luck, it's going to.
+
+314
+00:31:26,408 --> 00:31:31,008
+Yeah I love this bit where I don't have to type all this stuff in and get it wrong.
+
+315
+00:31:31,168 --> 00:31:39,448
+So this now says right, I've created another separate book and that's taken it from the, uh, second one in the list.
+
+316
+00:31:39,688 --> 00:31:46,248
+In this case, this is Joshua Bloch's book on effective Java, which is a really good book, but probably not right now.
+
+317
+00:31:47,208 --> 00:31:50,528
+Um, from 2001, there's a much later edition. Okay.
+
+318
+00:31:50,968 --> 00:31:59,928
+But this is I put the first edition one in here. Okay. So these are now separate objects and they are they've got separate kinds of data in them.
+
+319
+00:32:00,088 --> 00:32:04,248
+So another book's got different data in to this book.
+
+320
+00:32:04,408 --> 00:32:08,868
+And I can actually start printing these things out. System.out.println. Line.
+
+321
+00:32:09,908 --> 00:32:16,188
+Uh, no. No. Not print. We'll do print f and we'll do the same kind of thing we did before.
+
+322
+00:32:18,308 --> 00:32:23,428
+S and S sent D so I could then do.
+
+323
+00:32:26,948 --> 00:32:31,748
+Let's put backslash n in and I'm going to put those on a new line.
+
+324
+00:32:33,508 --> 00:32:41,788
+And with any luck it's going to actually suggest to me. Yep.
+
+325
+00:32:42,308 --> 00:32:53,268
+Great. Okay. So at this point we're basically saying let's print out one book by accessing its title or third year,
+
+326
+00:32:53,388 --> 00:33:00,228
+and then we're going to do the same with another book. And if I run this now, then it should print out the information about these two books.
+
+327
+00:33:01,548 --> 00:33:04,628
+Okay. And it does. Okay. They're both here.
+
+328
+00:33:05,188 --> 00:33:09,688
+Okay. All right. So this allows us to collect data in a more meaningful way.
+
+329
+00:33:09,808 --> 00:33:14,608
+But obviously at the moment it's a little bit primitive. You might think, well actually why can't I just do this?
+
+330
+00:33:20,048 --> 00:33:21,048
+Why can't I just print the book?
+
+331
+00:33:22,168 --> 00:33:26,208
+I'm just going to get rid of that array list, because we're going to get back to that in a later lecture in a bit more detail.
+
+332
+00:33:28,328 --> 00:33:34,008
+And the answer is you can but it's not very helpful. Okay.
+
+333
+00:33:34,288 --> 00:33:40,568
+You just get this utter gibberish down here. Okay. We get back to what that is what you can do about it later on.
+
+334
+00:33:40,888 --> 00:33:48,568
+Okay. This will be the first example and the only example that comes close to this inheritance concept that I've talked about, but not for now.
+
+335
+00:33:49,368 --> 00:33:59,688
+All right. Okay. So this is fine, but, um, what about if I start doing things like setting the year of publication to nought?
+
+336
+00:34:04,968 --> 00:34:09,228
+Um, I mean, I've got books up here with negative publication dates.
+
+337
+00:34:09,708 --> 00:34:16,228
+These are like, you know, these are. So basically these are key dates and these are BCE dates, but there was no year zero.
+
+338
+00:34:16,668 --> 00:34:20,548
+So that's wrong. Okay. We'd like to do something about that.
+
+339
+00:34:22,108 --> 00:34:29,068
+Similarly, I've got another uncommitted thing up here that's got the pages in the latest edition.
+
+340
+00:34:29,468 --> 00:34:35,228
+And I could extend this to have another field pages.
+
+341
+00:34:36,988 --> 00:34:51,948
+And at that point here I could add in. What's it complaining about?
+
+342
+00:35:00,668 --> 00:35:11,928
+Okay. We could add the pages in. But again If I wanted to, I could override these and I could make them negative.
+
+343
+00:35:12,648 --> 00:35:15,808
+Right. So this is a book that's published now in year zero. There was no year zero.
+
+344
+00:35:16,368 --> 00:35:19,808
+This is a book that was published that has -15 pages. Okay.
+
+345
+00:35:21,088 --> 00:35:25,848
+We'd like to be able to stop stuff like that happening. We'd like to be able to prevent it.
+
+346
+00:35:26,168 --> 00:35:33,288
+Okay. And one of the things we can do with this class concept is we can add in code to help us do that.
+
+347
+00:35:34,008 --> 00:35:40,368
+Now, before I do that, I'm going to make some changes to this because here I've done something I absolutely do not want you to do.
+
+348
+00:35:40,688 --> 00:35:44,968
+Okay. And that is I've put this extra class in the same file as book test.
+
+349
+00:35:45,488 --> 00:35:49,048
+And it's allowed me to do it because I've left off the word public. Okay.
+
+350
+00:35:49,568 --> 00:35:53,368
+Now, commonly people do this in the coursework. Do not do this in the coursework.
+
+351
+00:35:53,928 --> 00:35:58,448
+Okay. Leaving the word public off here does mean I can put more than one class in the same file.
+
+352
+00:35:58,688 --> 00:36:04,968
+And that might seem to be convenient, but leaving the word public off also means something else in relation to things called packages,
+
+353
+00:36:05,728 --> 00:36:08,108
+which we're not doing in this module. Okay.
+
+354
+00:36:09,428 --> 00:36:15,868
+The other reason for not putting it in here is that there are things to do with how we can access data that will break and change.
+
+355
+00:36:17,068 --> 00:36:21,948
+Another thing I could have done is I could have actually put this class book inside this book test.
+
+356
+00:36:22,868 --> 00:36:26,988
+Again, do not do that, okay? That is not something we're teaching as part of this module.
+
+357
+00:36:27,948 --> 00:36:34,548
+Uh, it comes in two different versions, neither of which are completely obvious to understand at this stage, so please skip it.
+
+358
+00:36:34,708 --> 00:36:40,948
+So what I want you to do is what I'm going to do from now on, which is put it in a separate file.
+
+359
+00:36:42,348 --> 00:36:51,588
+And there's another reason I want to do, apart from the fact that it avoids things that we haven't been, uh, haven't done, is that it allows us to.
+
+360
+00:36:55,748 --> 00:37:00,108
+Start working with multiple files, which is more realistic? Okay, so in reality.
+
+361
+00:37:03,788 --> 00:37:07,638
+Real actual applications don't have one file.
+
+362
+00:37:08,118 --> 00:37:13,718
+They have lots. Okay. And I'm starting to get to start to get to the point where you're actually dealing with at least more than one.
+
+363
+00:37:14,278 --> 00:37:18,278
+For those people who haven't yet moved on to something like IntelliJ. Hopefully there aren't any of you here.
+
+364
+00:37:18,838 --> 00:37:22,958
+Then you'll need to manage that yourself. You'll need to actually create separate files yourself.
+
+365
+00:37:23,598 --> 00:37:29,918
+It's much easier in some kind of tool and development environment that allows you to just create a new one, and it collects them together for you.
+
+366
+00:37:30,078 --> 00:37:35,158
+Okay, so now we've got two separate book classes, one here and one here.
+
+367
+00:37:35,918 --> 00:37:39,318
+I'm sorry, two separate classes, one called Book Test and one called book.
+
+368
+00:37:39,718 --> 00:37:48,478
+Okay. Now what we're going to do in here is we're going to start adding a couple of methods that allow us to check that when we create these actual,
+
+369
+00:37:49,278 --> 00:37:54,878
+um, objects to these classes that we're not sticking in, uh, data.
+
+370
+00:37:55,478 --> 00:37:57,318
+That is wrong. Okay.
+
+371
+00:37:57,798 --> 00:38:04,318
+Now, we haven't got a very nice solution to this problem at the moment, but we will start to get and see better solutions as we progress.
+
+372
+00:38:04,958 --> 00:38:07,498
+Not today, because we've only got like ten minutes to go.
+
+373
+00:38:07,818 --> 00:38:12,978
+But certainly by the time we get to tomorrow, we'll be seeing things that are a little bit more sophisticated.
+
+374
+00:38:13,978 --> 00:38:18,818
+So I'm going to add in here a method and I'm going to write in public.
+
+375
+00:38:19,818 --> 00:38:24,178
+Um set. Year into year.
+
+376
+00:38:25,978 --> 00:38:30,178
+Now. That's not so helpful.
+
+377
+00:38:30,698 --> 00:38:34,178
+Actually I'm going to change that to my year.
+
+378
+00:38:36,818 --> 00:38:41,218
+If my year equals equals nought.
+
+379
+00:38:43,778 --> 00:38:52,978
+Illegal. Yeah. Uh, year equals I'm going to say -1 million because I know there were no books published then.
+
+380
+00:38:59,978 --> 00:39:03,898
+Void. Right. Okay. So this is now a method that says right.
+
+381
+00:39:04,218 --> 00:39:06,278
+Pass me a parameter here representing the year,
+
+382
+00:39:06,838 --> 00:39:11,438
+and I'm going to check to see if that's actually a legal year, which is any year except zero in practice.
+
+383
+00:39:11,878 --> 00:39:16,118
+Okay. Now, in reality, you know, I haven't checked that someone hasn't passed in -1,000,000.
+
+384
+00:39:16,998 --> 00:39:24,038
+But, you know, one step at a time. And at this point, using -1,000,000 to represent some kind of error value.
+
+385
+00:39:24,478 --> 00:39:28,678
+Now, it's not a nice way to do this. Like I say, we'll get to better ways in a minute.
+
+386
+00:39:29,078 --> 00:39:38,158
+Okay. But now it does mean that at this point here, if I extend this program so that actually I don't need to extend it,
+
+387
+00:39:38,238 --> 00:39:45,158
+I can just leave it as it is because I fixed the problem with the year one if I can, if I run it now.
+
+388
+00:39:48,118 --> 00:39:55,038
+Then because I've set new book Year equals zero, it says that Zorba the Greek was published in year zero.
+
+389
+00:39:55,518 --> 00:40:01,478
+Okay, but suppose instead of typing new book dot zero, I type in this.
+
+390
+00:40:08,578 --> 00:40:14,698
+I try and directly set it to zero using the set method and lets for consistently do the same down here.
+
+391
+00:40:18,698 --> 00:40:22,298
+But we're going to use. In this case. It's great this AI isn't it?
+
+392
+00:40:22,418 --> 00:40:26,698
+It's just like an idiot sometimes. Sometimes it isn't. Uh, yeah.
+
+393
+00:40:28,418 --> 00:40:38,298
+Yeah one. Okay, so the difference now is, rather than directly setting the variables or the fields, we should call them to whatever data we want.
+
+394
+00:40:38,938 --> 00:40:44,418
+We're setting them via this method. Okay. So if I now run this.
+
+395
+00:40:47,658 --> 00:40:50,138
+I get -1,000,000. Now that's not hugely helpful.
+
+396
+00:40:50,458 --> 00:40:58,738
+But if we're if we're writing this code under the understanding that the convention -1,000,000 means error, it's told us we've done something wrong.
+
+397
+00:40:59,218 --> 00:41:05,918
+Now, obviously it would be better not to have something as clunky as this and to actually be able to check that this is a problem in some other way.
+
+398
+00:41:06,358 --> 00:41:19,558
+Like I keep saying, we will get to that. But this doing this allows us to put in to the code for the class A mechanism to actually check,
+
+399
+00:41:20,358 --> 00:41:27,358
+as we're creating the object of a class, that the data is consistent with whatever rules we want.
+
+400
+00:41:28,118 --> 00:41:42,478
+Similarly, I can have another method called. I'm going to I'm going to put pages there because I just explained something else in a minute.
+
+401
+00:41:43,598 --> 00:41:50,198
+If pages less than or equal less than or equal to zero, I think zero pages probably also doesn't count.
+
+402
+00:41:51,118 --> 00:41:56,058
+Then we might say pages equals -1 million.
+
+403
+00:42:04,698 --> 00:42:10,258
+Okay, I've changed this slightly deliberately. This because I wanted to.
+
+404
+00:42:11,298 --> 00:42:14,658
+The first time we did this, the autocorrect introduced this, keyword this.
+
+405
+00:42:14,818 --> 00:42:17,898
+And I wanted to not get to that quite so soon. But now we'll do that.
+
+406
+00:42:18,058 --> 00:42:26,418
+So fundamentally this is doing the same thing. It's saying if the page is are less than zero, then set it to be equal to this -1,000,000 thing,
+
+407
+00:42:26,938 --> 00:42:34,098
+which is going to be something which will make a constant, but will be doing that in the start of the next lecture.
+
+408
+00:42:35,098 --> 00:42:38,938
+Um, otherwise set it equal to whatever you've passed in.
+
+409
+00:42:39,178 --> 00:42:46,178
+So now when I go back to book test if I run this again, but I set the pages here are set to -15,
+
+410
+00:42:46,978 --> 00:42:51,178
+I need to change the printout to actually include the pages, which I haven't got at the moment.
+
+411
+00:42:52,738 --> 00:42:58,258
+Uh, pages set D and I'm going to put in there comma.
+
+412
+00:43:01,018 --> 00:43:04,038
+New book dot pages and I'll do the same here. That's.
+
+413
+00:43:05,678 --> 00:43:11,118
+Obviously we should really make things like this constants. But we're progressing this in stages at the moment.
+
+414
+00:43:12,438 --> 00:43:16,118
+Under. Control c.
+
+415
+00:43:19,838 --> 00:43:25,078
+Control v. Another page.
+
+416
+00:43:25,358 --> 00:43:40,238
+So if I run this now as it is. Then we've got the -15 pages because we're just directly we're just directly setting another book's page to 15.
+
+417
+00:43:40,958 --> 00:43:47,838
+But if I go and I do what I did before, which as I use this method called set pages.
+
+418
+00:43:59,478 --> 00:44:16,498
+I do the -15 version down here. At this point.
+
+419
+00:44:16,778 --> 00:44:20,858
+Now it should be saying, well, okay, you've set it to -15.
+
+420
+00:44:21,538 --> 00:44:24,658
+That's not legal. I'll set it to my made up error value of -1,000,000.
+
+421
+00:44:29,098 --> 00:44:39,698
+And again it's done that. It's made it -1,000,000. Okay. Um, but what has it done with that one set here?
+
+422
+00:44:40,018 --> 00:44:43,818
+Zero. Have I broken the other one?
+
+423
+00:44:46,178 --> 00:44:54,418
+No. So why is it said that's over? Some years.
+
+424
+00:44:56,098 --> 00:45:02,538
+Oh, is that the year? Twice. That's what I've done.
+
+425
+00:45:03,998 --> 00:45:12,638
+That explains it. Okay, so at this point now we've got an illegal year for Zorba the Greek because we've set it to
+
+426
+00:45:12,758 --> 00:45:18,398
+be zero and we've got an illegal page count for effective Java because we set it to be -15.
+
+427
+00:45:19,038 --> 00:45:25,518
+So we've got some mechanism for saying, hang on, hang on, hang on. That's wrong. We've got we can put some code to check and validate data.
+
+428
+00:45:26,638 --> 00:45:31,678
+Okay. There's a fairly obvious problem with this, which we'll get to at the start of the next lecture.
+
+429
+00:45:31,918 --> 00:45:35,318
+But I just want to explain that keyword that the AI put in.
+
+430
+00:45:35,558 --> 00:45:40,878
+And I was going to explain this later, but I can explain it now. That's this thing you haven't seen before called this.
+
+431
+00:45:41,558 --> 00:45:46,158
+Okay. So this is a key word in Java which means the current thing okay.
+
+432
+00:45:46,638 --> 00:45:53,198
+So using it inside book basically means the current object that you're running this code for.
+
+433
+00:45:53,718 --> 00:46:04,018
+So writing this dot pages means we mean this variable up here, the one that belongs to the class.
+
+434
+00:46:04,618 --> 00:46:09,578
+Okay, so we can put this in front of year as well if we wanted to.
+
+435
+00:46:10,018 --> 00:46:19,178
+And it would mean this one here. Okay. The reason we've used it here is because I've also called the parameter here pages two.
+
+436
+00:46:19,738 --> 00:46:24,938
+And I need some way of telling this pages apart from this pages.
+
+437
+00:46:25,978 --> 00:46:29,898
+And that's how we do that. We can put this dot in front of it.
+
+438
+00:46:31,138 --> 00:46:35,818
+So if you use the same name here, and sometimes it's convenient to do that because you're thinking, well, that's actually a good name.
+
+439
+00:46:36,098 --> 00:46:39,218
+That's the name I want to use for the parameter, then you need to use this dot.
+
+440
+00:46:39,778 --> 00:46:45,218
+Some people always do this even when they don't have to. Some people hate it and avoid it like a passion.
+
+441
+00:46:45,618 --> 00:46:52,698
+It's kind of up to you either way. You can also occasionally just use the word this on its own, but that's a bit beyond the scope of this module.
+
+442
+00:46:53,058 --> 00:46:58,698
+But essentially it's a way of in this case, telling. This page is apart from this pages.
+
+443
+00:46:59,218 --> 00:47:06,998
+And if we didn't do it, if we left that off, it would actually just set this, which is already -1,000,000 to minus.
+
+444
+00:47:07,598 --> 00:47:11,398
+It's already whatever it is to to just to -1,000,000. And this would just be lost.
+
+445
+00:47:11,958 --> 00:47:15,998
+This is just a local variable. Okay. I can show you what I mean. If I put final in here.
+
+446
+00:47:16,278 --> 00:47:24,998
+Meaning we're never going to change this pages here. So final int pages means I am saying that this code does not change pages immediately.
+
+447
+00:47:25,718 --> 00:47:29,878
+An error appears here. Say hang on, hang on. You've said that's final and you've changed it.
+
+448
+00:47:29,958 --> 00:47:36,638
+But if I put this back in that now says, right, that's fine because that means this one up here.
+
+449
+00:47:37,398 --> 00:47:39,478
+Okay. All right. Okay.
+
+450
+00:47:39,998 --> 00:47:49,518
+We're moving on to the next bit of this, which is how we stop us having written these methods, then just ignoring them by overriding the data.
+
+451
+00:47:50,038 --> 00:47:56,478
+We'll get back to that tomorrow. And that's really the fundamental key part of this, the key part known as encapsulation.
+
+452
+00:47:57,678 --> 00:47:58,598
+All right. So I'll see you tomorrow.
+

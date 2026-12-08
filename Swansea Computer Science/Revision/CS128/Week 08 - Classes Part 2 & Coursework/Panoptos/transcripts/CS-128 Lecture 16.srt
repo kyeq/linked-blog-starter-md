@@ -1,0 +1,1005 @@
+1
+00:00:00,160 --> 00:00:06,200
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Behind. All right, so basically what I did yesterday, uh oh.
+
+2
+00:00:06,360 --> 00:00:12,800
+First of all, for a guy anymore. Then I mentioned that hold off on submitting, uh, coursework uh, to auto grader yesterday.
+
+3
+00:00:13,600 --> 00:00:17,360
+That's okay. Okay. There wasn't anything wrong with it. So you're fine to go ahead with that?
+
+4
+00:00:18,040 --> 00:00:23,320
+Okay. So what I've done is I've essentially gone through and I've made some changes to this book class that we did last time,
+
+5
+00:00:23,800 --> 00:00:26,280
+both to fix a few things and to kind of make things a bit more,
+
+6
+00:00:26,720 --> 00:00:32,480
+you know, good practice, but also to leave some questions to develop and do some things that we can answer and look at here.
+
+7
+00:00:32,600 --> 00:00:34,320
+So I'm going to go through this now.
+
+8
+00:00:35,120 --> 00:00:41,360
+I'm probably not going to get to much of the actual things I wanted to change now, because obviously we've lost quite a lot of time.
+
+9
+00:00:42,200 --> 00:00:48,400
+Uh, the first thing I've done is I've made sure that any kind of strings that are output are, are constants.
+
+10
+00:00:48,880 --> 00:00:54,840
+I personally think that is good practice. It makes it a lot easier to change anything that your code is generating.
+
+11
+00:00:55,800 --> 00:00:59,390
+The most obvious thing to do is if you want the output in a different language. For example.
+
+12
+00:01:00,550 --> 00:01:02,870
+I've also slightly changed the reading speed thing.
+
+13
+00:01:03,230 --> 00:01:07,590
+So now we've got something called default reading speed, because I want to be able to change the reading speed.
+
+14
+00:01:07,990 --> 00:01:14,590
+That's what I, what I'm what I have done that we've got the same fields we had before.
+
+15
+00:01:15,910 --> 00:01:19,310
+We might not today get round to adding another couple. Okay.
+
+16
+00:01:19,590 --> 00:01:24,630
+But I've said here, will we ever change these? And that's one thing I left you with at the end of yesterday's lecture.
+
+17
+00:01:25,070 --> 00:01:30,270
+Are there some things that when we create these objects we're in practice never ever going to change?
+
+18
+00:01:30,670 --> 00:01:36,470
+Okay. And not necessarily we're never going to change them, but where it would be easier if we did change them,
+
+19
+00:01:36,670 --> 00:01:40,870
+because we would do so rarely to simply make a new one rather than change them.
+
+20
+00:01:41,150 --> 00:01:46,670
+Because if we can say that these are final, we're telling the compiler stuff, which helps it find errors.
+
+21
+00:01:46,990 --> 00:01:51,790
+We're also telling it stuff, which makes it make the code more efficient. So when we can do that, it's good.
+
+22
+00:01:52,470 --> 00:02:00,740
+Okay, I've introduced now another variable here called a reading speed which is initially is set to the default reading speed.
+
+23
+00:02:01,260 --> 00:02:02,420
+I've made this one static.
+
+24
+00:02:03,180 --> 00:02:10,900
+If you were here yesterday, you remember that we had, um, an example of a static variable, which was essentially the number of books created.
+
+25
+00:02:12,140 --> 00:02:15,540
+Uh, that was a kind of like made up silly, kind of like pointless thing to have.
+
+26
+00:02:15,980 --> 00:02:23,260
+But this is a bit of a more reasonable thing. You can reasonably expect that the reading speed will not be per book.
+
+27
+00:02:23,700 --> 00:02:28,700
+It will be for all books. I mean, you can argue that either way, some books you might be slower reads than others,
+
+28
+00:02:28,940 --> 00:02:34,300
+but generally speaking, the number of pages someone reads, uh, will be the same regardless of the book.
+
+29
+00:02:34,860 --> 00:02:40,140
+Therefore, we've made it static so that there's only one copy of this that is shared by all books.
+
+30
+00:02:42,540 --> 00:02:49,660
+Then I've got the constructor that I had before, which says, okay, take me an author, a title, a year and a number of pages and make me a book.
+
+31
+00:02:50,140 --> 00:02:53,540
+Okay, uh, I'm just directly setting the author and title field,
+
+32
+00:02:53,780 --> 00:02:57,850
+but I've got set here and set page count methods which allow me to do a bit of error detection.
+
+33
+00:02:58,690 --> 00:03:02,650
+You'll notice that that -1 million error thing message has gone.
+
+34
+00:03:02,810 --> 00:03:07,890
+That's just not because it's really gone. I've just moved it. I've got another constructor here now.
+
+35
+00:03:08,090 --> 00:03:12,090
+So now we have three. We have the one that creates a book with all the data we can have.
+
+36
+00:03:12,450 --> 00:03:14,810
+And this is another one that just creates it with an author and a title.
+
+37
+00:03:15,450 --> 00:03:23,010
+That's because I've decided that in this example, for one book to be the same as another book, it's got the same author and the same title.
+
+38
+00:03:23,530 --> 00:03:27,090
+Now you can argue that as well. And that's why real books have ISBN numbers.
+
+39
+00:03:27,570 --> 00:03:34,170
+But these are real books. This is a simple example. So we want something that allows us to create books which have a title and an author,
+
+40
+00:03:34,650 --> 00:03:37,690
+which are going to allow us to then check if they're equal to other books.
+
+41
+00:03:38,690 --> 00:03:46,250
+And we get how we do that in a minute. We've got this, the one that we has no arguments at all, which just creates an empty book.
+
+42
+00:03:46,650 --> 00:03:55,210
+And therefore to deal with a new book here, once we've created it, we have to use the the set methods to set the author title and so on.
+
+43
+00:03:55,890 --> 00:04:00,250
+I've only really left that in as an example of if you don't, um,
+
+44
+00:04:00,810 --> 00:04:05,090
+if you don't write any of these constructors, you get this automatically and you don't have to write it.
+
+45
+00:04:05,170 --> 00:04:09,250
+But as soon as you write one of these, if you need this one as well, you have to write it.
+
+46
+00:04:10,850 --> 00:04:16,410
+We've got the two string method, okay. Which we had before, which essentially formats a book object as a string.
+
+47
+00:04:16,970 --> 00:04:20,890
+And we've said override because remember it overrides one that exists already.
+
+48
+00:04:21,170 --> 00:04:29,530
+You can leave that out. It's not a big deal. Uh, we've got a method to essentially return the reading time for this book.
+
+49
+00:04:29,930 --> 00:04:37,050
+Okay. And now I've changed it back to the previous version. So rather than storing the reading time, we're calculating it when we're asked for it.
+
+50
+00:04:37,170 --> 00:04:42,810
+So when someone calls the get reading time method, it returns the number of pages divided by the reading speed.
+
+51
+00:04:44,370 --> 00:04:49,690
+We've got a set reading speed method, which basically it will set that static variable.
+
+52
+00:04:50,410 --> 00:04:54,530
+And because the variable static I have made the method static as well.
+
+53
+00:04:54,690 --> 00:04:59,360
+So this basically globally allows us to change the reading speed for all books in one go.
+
+54
+00:05:00,600 --> 00:05:04,840
+And then we've got a bunch of get methods, get uh, reading speed get yea get pages.
+
+55
+00:05:05,640 --> 00:05:09,720
+Then we've got a set year method which essentially checks to make sure the year is not zero.
+
+56
+00:05:10,040 --> 00:05:15,640
+Because remember there is no year zero, so we can't have that. And that's now setting this error value before.
+
+57
+00:05:16,640 --> 00:05:20,560
+But we've moved it to a different class. So there's a class called library.
+
+58
+00:05:21,360 --> 00:05:25,600
+So library dot arrival. Is that that particular constant.
+
+59
+00:05:26,200 --> 00:05:29,400
+Now we are ultimately it was going to be today but now it isn't.
+
+60
+00:05:29,760 --> 00:05:34,520
+We are going to get rid of this because we don't like this nasty -1 million horrible error thing.
+
+61
+00:05:34,680 --> 00:05:37,320
+Okay. We've got a better way of doing that which we will get to.
+
+62
+00:05:39,280 --> 00:05:46,720
+I've changed the method to set the page count, and I think probably it would be better to rewrite the set year one like this.
+
+63
+00:05:47,040 --> 00:05:54,030
+Remember that there's this tertiary operator that you can say, okay, if a condition is true, question mark.
+
+64
+00:05:54,990 --> 00:05:58,470
+If it's true. Set it to the first thing before the colon.
+
+65
+00:05:59,390 --> 00:06:03,430
+Otherwise, set it to the thing after the colon. This is in chapter four. Okay. We call this a tertiary operator.
+
+66
+00:06:04,070 --> 00:06:07,390
+This is obviously a nice, simple, short thing to do this. Okay.
+
+67
+00:06:08,230 --> 00:06:12,310
+Indenting. Ah. The indenting is a bit wrong.
+
+68
+00:06:15,670 --> 00:06:19,030
+We could rewrite this one in the same form. It's not a big deal, you know.
+
+69
+00:06:19,230 --> 00:06:23,910
+Either way. Okay. But it's possible. Then we got some get and set methods.
+
+70
+00:06:24,310 --> 00:06:27,110
+Now, one of the things I haven't done here is I haven't put them in a consistent order.
+
+71
+00:06:27,390 --> 00:06:31,110
+I think if you've got like, lots of get and set methods, you should be saying, right,
+
+72
+00:06:31,430 --> 00:06:35,790
+okay, either you put the get and then the set or the set and then the get for each pair,
+
+73
+00:06:36,230 --> 00:06:40,910
+or you put all the gets and then all the sets, but don't sort of randomly mix them up like it's done here.
+
+74
+00:06:41,070 --> 00:06:43,110
+That's partly because some of these have been automatically generated.
+
+75
+00:06:43,790 --> 00:06:48,510
+So the next thing to do would be to tidy those up and decide systematically what order to put them in.
+
+76
+00:06:50,430 --> 00:07:00,540
+Okay. So that's it. Okay. Now. we've got a new class here called library, which we started yesterday and which I have now written more of.
+
+77
+00:07:01,380 --> 00:07:04,420
+I'm glad I did write more of it, otherwise it'd be writing it now and we'd be really behind.
+
+78
+00:07:05,580 --> 00:07:09,900
+So this has got some things to add and I've written up here equals hashCode factory methods.
+
+79
+00:07:10,180 --> 00:07:12,100
+And now that will be complete gibberish to you at the moment.
+
+80
+00:07:12,540 --> 00:07:17,940
+But progressively as we go over the next couple of lectures, then I will kind of explain what these things are.
+
+81
+00:07:18,420 --> 00:07:26,300
+Okay, so this is now a library class which is going to contain an array list of books and which will have a name.
+
+82
+00:07:26,780 --> 00:07:30,300
+Now if you look at the bank and the bank account example, it's like this.
+
+83
+00:07:30,460 --> 00:07:32,340
+If you look at the little example it's like this.
+
+84
+00:07:32,780 --> 00:07:40,020
+This is the standard template of, you know, model of classes that I'm doing as examples of classes and objects in this,
+
+85
+00:07:40,620 --> 00:07:45,180
+um, in this course, we'll have a little look at a slightly different one called Bank menu next week.
+
+86
+00:07:45,540 --> 00:07:50,220
+But more different stuff, more different patterns, more different ways of doing this is for after Christmas.
+
+87
+00:07:50,580 --> 00:07:58,250
+Okay. This is just introductory. So we have decided that we're going to put this, um, error value in here, okay.
+
+88
+00:07:58,930 --> 00:08:03,530
+For no particularly good reason. It could he could equally go, well, go in the book class.
+
+89
+00:08:03,770 --> 00:08:11,210
+But like I said, we want to get rid of this. We're also, again putting in a static string that's going to be output.
+
+90
+00:08:11,730 --> 00:08:15,010
+Again, as I said, I think this is good practice to make these strings constants.
+
+91
+00:08:17,330 --> 00:08:20,610
+Then we've said that the library name is final. Okay.
+
+92
+00:08:20,930 --> 00:08:24,210
+That means that once we've created a library, we can't change it.
+
+93
+00:08:24,850 --> 00:08:28,490
+Like I said yesterday, that doesn't mean to say that we never, never, ever want to change this.
+
+94
+00:08:28,730 --> 00:08:34,610
+It just means that it's infrequent enough that the extra effort needed to change it, in this case,
+
+95
+00:08:35,250 --> 00:08:39,930
+is worth the trade off of the fact that we've told the compiler we're never changing it.
+
+96
+00:08:40,090 --> 00:08:44,530
+That allows us to check whether it's we're changing it. It also allows us to do more code optimisation.
+
+97
+00:08:45,730 --> 00:08:53,160
+That's not a big deal in this example, but it could be okay. I've also made the ArrayList of books final.
+
+98
+00:08:53,560 --> 00:08:58,160
+Now the face of it, that looks like ridiculous because it says well, okay, how can you ever change the array list of books?
+
+99
+00:08:58,520 --> 00:09:06,240
+But with complex things like array lists, making them final just means I can't just delete the whole thing and replace it with a new one.
+
+100
+00:09:06,640 --> 00:09:11,960
+It doesn't mean to say I can't put books in and out of the list. I can still add things, take things out, look things up.
+
+101
+00:09:12,360 --> 00:09:18,120
+I just can't later on say, okay, just delete that complete array list and create a new one.
+
+102
+00:09:18,520 --> 00:09:21,200
+Okay? So usually this is an all right thing to do.
+
+103
+00:09:21,800 --> 00:09:27,240
+And you'll notice I've gone through and I put final in front of pretty much every single parameter name too.
+
+104
+00:09:27,440 --> 00:09:27,680
+Because again,
+
+105
+00:09:28,280 --> 00:09:36,560
+the way I write code and the way most people write code is they don't actually treat the parameters to methods and constructors as variables,
+
+106
+00:09:37,000 --> 00:09:41,960
+which they then try and change. That's very rare. So normally you can say this is final.
+
+107
+00:09:42,520 --> 00:09:47,840
+And again, if you're wrong about that, the compiler will say, whoa, you know, you've said this is final, but you're trying to change it.
+
+108
+00:09:47,920 --> 00:09:53,150
+So it's a helpful check. So we're just going to create a new library with the name given.
+
+109
+00:09:53,830 --> 00:09:59,310
+And we're going to create an empty array list. Now slightly advanced thing.
+
+110
+00:09:59,630 --> 00:10:04,270
+And if you want to kind of like, you know, zone out, this bit's fine because it's a relatively nice thing.
+
+111
+00:10:04,510 --> 00:10:07,670
+Suppose we did want to change the library name. Okay.
+
+112
+00:10:08,030 --> 00:10:14,470
+At some point we haven't got a set name method. If I try writing a set name method, I'll say, sorry mate, it's final.
+
+113
+00:10:14,830 --> 00:10:15,590
+You can't change it.
+
+114
+00:10:15,990 --> 00:10:24,150
+So what you have to do is you have to make a new library with the new name and the old list of books, so you can construct yourself a new constructor.
+
+115
+00:10:24,830 --> 00:10:30,950
+Like this. This has made me a new library. Here's my new name, and here's the library I'm making it from.
+
+116
+00:10:31,230 --> 00:10:42,710
+So you pass it the old library as a parameter. You set the name of the new one to the new name, and you just set the list of books to the old one.
+
+117
+00:10:43,270 --> 00:10:52,300
+Okay? Because the book list is inside the library class, and we've written this library constructor inside the library class.
+
+118
+00:10:52,900 --> 00:10:58,020
+We can directly access this, but you could always write a get Booklist method.
+
+119
+00:10:58,500 --> 00:11:03,700
+Okay. One of the things I have written here is a get name which returns the name of the library.
+
+120
+00:11:04,380 --> 00:11:12,860
+And I've said here no method to return the array list of books, but I could write public array list, arrows book get books, return book list.
+
+121
+00:11:13,140 --> 00:11:18,020
+I could write that, but I haven't done it. Mostly because you wouldn't do that.
+
+122
+00:11:18,260 --> 00:11:23,540
+Really. You would actually do something a bit more sophisticated using things called collections beyond this module.
+
+123
+00:11:23,900 --> 00:11:29,540
+Okay, you wouldn't, because that way you don't tell the person who's looking at the books how your books are stored.
+
+124
+00:11:30,020 --> 00:11:34,580
+You tend to not want to be releasing details about how things are actually done.
+
+125
+00:11:35,140 --> 00:11:41,820
+It's just a case of here's the data. You don't have to worry about that, but it's something we can't do with what we're teaching in this module.
+
+126
+00:11:43,340 --> 00:11:51,100
+Then I've got a couple of add book methods. Okay. This one here just takes an already existing book object.
+
+127
+00:11:51,540 --> 00:11:56,660
+So someone's gone book blah new book, you know, title da da da da da.
+
+128
+00:11:56,940 --> 00:11:59,780
+And then then they've passed that in as an argument to this ad book.
+
+129
+00:12:01,060 --> 00:12:07,060
+The alternative way we can do it is to say, okay, rather than passing in a whole book, I'll pass in the bits of the book,
+
+130
+00:12:07,380 --> 00:12:14,620
+the title, the author, the pages, the year, and I'll then create the book as I add it in here.
+
+131
+00:12:14,980 --> 00:12:18,060
+Okay. That's another thing I can do instead. Okay.
+
+132
+00:12:18,300 --> 00:12:24,380
+Or as well notice that they've got the same name. This is called add Book and this is called Add Book.
+
+133
+00:12:25,020 --> 00:12:28,220
+That's okay because they have different parameters okay.
+
+134
+00:12:28,900 --> 00:12:35,420
+Provided the parameters are different. What we call the signature is different and therefore the compiler can tell them apart.
+
+135
+00:12:35,820 --> 00:12:37,660
+We can tell whether we're doing one with the other.
+
+136
+00:12:38,180 --> 00:12:43,660
+If we try to write another public void add book, you know, book book, it would say, hang on, you can't have another one of them.
+
+137
+00:12:43,780 --> 00:12:46,850
+You've already got one exactly like that. We call this overloading?
+
+138
+00:12:47,890 --> 00:12:51,490
+You know, we're overloading the name. We're reusing it. Okay. And we're allowed to.
+
+139
+00:12:52,490 --> 00:12:55,850
+And notice I've put in here a comment that said, should this be void?
+
+140
+00:12:56,410 --> 00:13:01,170
+Because at the moment this is just saying fine, we'll add that book in. But you might want to have some rules.
+
+141
+00:13:01,530 --> 00:13:06,770
+Like is that book already in there? Okay. Now obviously real libraries have multiple copies of the same book,
+
+142
+00:13:07,010 --> 00:13:11,730
+but this kind of might be some, you know, fake made up computer library for an example.
+
+143
+00:13:12,210 --> 00:13:16,970
+And we might want to say, well, actually, if the book's already in there, I don't want you to add a new one.
+
+144
+00:13:17,290 --> 00:13:23,210
+So maybe I want you to check that first and then maybe return something different, maybe return a boolean.
+
+145
+00:13:23,810 --> 00:13:27,890
+Okay. True for success. False for failure. We'll get back to that.
+
+146
+00:13:28,290 --> 00:13:37,810
+Okay. All right. Previously, if you remember, yesterday, I had that, you know, count of the number of books that were created as my,
+
+147
+00:13:38,090 --> 00:13:42,330
+like, slightly fake example of something that's static, something that's shared with all books.
+
+148
+00:13:43,370 --> 00:13:49,440
+It kind of doesn't make sense to this library example, because we can just simply return the size of the array list.
+
+149
+00:13:49,760 --> 00:13:54,720
+So the number of books in the library is just the booklist size that tells us how many books we've added.
+
+150
+00:13:56,680 --> 00:14:02,640
+One thing I haven't got here, but is an exercise to have a go at I will share this code is how do you delete books from the library?
+
+151
+00:14:03,080 --> 00:14:07,480
+You know, you know that there are like there are methods for removing things from array lists.
+
+152
+00:14:08,040 --> 00:14:11,560
+You could write a delete books method to like get rid of it again.
+
+153
+00:14:12,080 --> 00:14:15,080
+Then there's the question of is the book actually in there that you're trying to delete?
+
+154
+00:14:15,760 --> 00:14:21,480
+And, you know, do you perhaps want to return some kind of, you know, failure method message or not a failure message?
+
+155
+00:14:21,920 --> 00:14:23,440
+That's one thing. Don't do don't write.
+
+156
+00:14:23,720 --> 00:14:29,080
+You know, if you if you write a method, if you change the method add book so that it checks to see whether the book is,
+
+157
+00:14:29,520 --> 00:14:34,280
+um, are in there or not, please don't put in print out a message that's not in the book.
+
+158
+00:14:34,480 --> 00:14:37,800
+This is an error, okay? Or return a string, not book not found.
+
+159
+00:14:38,520 --> 00:14:41,840
+You let the code that does the calling decide what it's going to do.
+
+160
+00:14:42,000 --> 00:14:45,430
+Okay. You're just saying I'm going to try and add a book if it didn't work.
+
+161
+00:14:46,230 --> 00:14:54,190
+What do I do about it? Don't force that decision on people by putting printing methods in here or returning strings.
+
+162
+00:14:54,870 --> 00:14:57,710
+Okay, just return. In this case, it either worked or it didn't.
+
+163
+00:14:58,030 --> 00:15:02,110
+Okay, if the calling code wants to print something out or do something, it can decide to do that.
+
+164
+00:15:02,670 --> 00:15:10,470
+Because remember, methods do one thing. And as soon as you start doing something, if it didn't work, then you're not doing one thing.
+
+165
+00:15:13,670 --> 00:15:21,630
+Okay. Get book by name. This is something you probably want to do, given the title of the book.
+
+166
+00:15:22,550 --> 00:15:26,710
+What are we going to do? Well, in this case, we haven't really got much choice.
+
+167
+00:15:27,110 --> 00:15:36,510
+Okay, um, we've basically got to loop through the list of books. We've got to find the one with the title equal to the book we're looking for.
+
+168
+00:15:37,470 --> 00:15:40,950
+And when if we find it, we return the book.
+
+169
+00:15:41,510 --> 00:15:46,740
+Okay. And if we get to the end and we haven't returned the book, that means we didn't find it.
+
+170
+00:15:47,100 --> 00:15:52,140
+And so we return null. Okay. Increasingly we're moving away from null for this.
+
+171
+00:15:52,420 --> 00:15:57,380
+But again, that's a more advanced thing. It's in my second year course, but it's not for now.
+
+172
+00:15:57,660 --> 00:16:00,660
+Okay. For now null is fine. And lots of people still do that.
+
+173
+00:16:00,820 --> 00:16:07,180
+Yeah. Is it not possible to use the internet so you could use the index of the book?
+
+174
+00:16:07,540 --> 00:16:13,700
+Yeah. You could return where the book is in the list. But then you're basically saying, here's how the list, here's how the book list is organised.
+
+175
+00:16:14,220 --> 00:16:18,620
+Okay. I would say it would be better to return the actual book because if you return,
+
+176
+00:16:19,300 --> 00:16:27,420
+say it's the ith book in the list, then you still don't have direct access to the list of books you've just got.
+
+177
+00:16:27,660 --> 00:16:32,620
+Oh, the book I'm finding is there. It's number five, but you're not getting the actual book information back.
+
+178
+00:16:33,580 --> 00:16:42,010
+Yeah. I just take the book. Confirm confirming the book is in the list of getting ready to get it out of the list, instead of being four.
+
+179
+00:16:44,610 --> 00:16:51,490
+Um, I'm not quite sure what you mean. Okay. If you wanted to, if you want to just basically say, does the list contain this book?
+
+180
+00:16:52,610 --> 00:16:57,450
+At the moment, we've got no way of checking whether something whether it contains a book.
+
+181
+00:16:57,730 --> 00:17:01,850
+Okay. That's one thing I'm going to get to ultimately here.
+
+182
+00:17:02,330 --> 00:17:07,570
+Okay. We need this first. Okay. We need some way of deciding whether one book is equal to another book.
+
+183
+00:17:07,770 --> 00:17:13,570
+We will get to it. But in practice at the moment, without that, this is more or less the best we can do.
+
+184
+00:17:15,170 --> 00:17:18,650
+Okay. This is a slightly more advanced thing.
+
+185
+00:17:19,010 --> 00:17:21,170
+And again, if you wish to zone out at this point, that's fine.
+
+186
+00:17:21,570 --> 00:17:27,490
+But bear in mind that this style of programming is the style of programming expected by those companies that you really want to work for.
+
+187
+00:17:27,770 --> 00:17:31,090
+You know, because this is the what people will be doing now. Okay.
+
+188
+00:17:31,730 --> 00:17:35,770
+This is okay. There could be multiple books by the same author.
+
+189
+00:17:36,330 --> 00:17:39,850
+Okay. So how do I get all the books? By the by by the same author?
+
+190
+00:17:40,210 --> 00:17:44,120
+Well, what I'm going to do is I want to return a list of them. Okay. Because there could be more than one.
+
+191
+00:17:44,440 --> 00:17:49,640
+There may be none, in which case the list is empty. There may be only one, in which case the list will only have one thing in it.
+
+192
+00:17:49,800 --> 00:17:56,720
+But there could be more than one. Okay. This is the functional style of programming in Java.
+
+193
+00:17:57,080 --> 00:18:01,080
+It is in the notes it is worth looking at. I'm not expecting people to be a big expert,
+
+194
+00:18:01,480 --> 00:18:08,440
+but fundamentally what we're saying is we want to return a new ArrayList and we're going to create the array list from this gibberish here.
+
+195
+00:18:08,960 --> 00:18:14,760
+Okay. So what do we do? Well, first of all we take our list of books and then we what's called stream it.
+
+196
+00:18:15,200 --> 00:18:16,040
+That is we say write.
+
+197
+00:18:16,400 --> 00:18:22,880
+Essentially what we're doing is we're saying take the book, take the books and and fire the books one at a time, through the code that follows.
+
+198
+00:18:23,320 --> 00:18:27,080
+Write. Send it through a pipeline of things that we have stuck on here.
+
+199
+00:18:27,320 --> 00:18:31,360
+Okay, so once we've streamed it, then we send them through this thing called filter,
+
+200
+00:18:32,200 --> 00:18:38,160
+which basically says, all right, find the ones for which this is true.
+
+201
+00:18:38,640 --> 00:18:47,230
+Okay. This is this style B arrow is something which, you know, we call the the functional style or the anonymous style.
+
+202
+00:18:47,910 --> 00:18:51,990
+And theoreticians and mathematicians call it the lambda calculus. But don't worry about that.
+
+203
+00:18:52,470 --> 00:19:02,110
+What we're saying is filter out the books for which this is true, i.e. the ones the books B for which the author is the one we're looking for.
+
+204
+00:19:02,470 --> 00:19:08,710
+Okay? And just ignore all the rest and take the ones that make it through this filter and put them in a list.
+
+205
+00:19:09,110 --> 00:19:12,510
+Okay, this is a very flexible way of programming.
+
+206
+00:19:12,990 --> 00:19:19,070
+It allows us to program very efficiently. It also allows us to, to, to, to use machines that can do stuff in parallel more easily.
+
+207
+00:19:19,390 --> 00:19:22,470
+Okay. But for now I'm just telling you this because it's something that's in the notes.
+
+208
+00:19:22,830 --> 00:19:25,350
+And bear in mind, this is a style to start thinking about.
+
+209
+00:19:25,670 --> 00:19:29,510
+And if you're like interested in programming, working out how to do this stuff would be good.
+
+210
+00:19:32,390 --> 00:19:39,550
+Returning to the point you're making about indexing, I would say here's how we currently have find out if a book is in the library.
+
+211
+00:19:39,910 --> 00:19:48,070
+Now remember we decided that a book was essentially if a book to be equal to another book, it's got the same title, it's got the same author.
+
+212
+00:19:48,430 --> 00:19:52,270
+We decided that in the book class. Okay. That's what our view is, right?
+
+213
+00:19:52,710 --> 00:19:58,830
+So we're going to be saying again, if I want to find out if a book's in the library, I'm going to loop through my list of books.
+
+214
+00:19:59,750 --> 00:20:03,430
+I'm going to call this Funny Method Books Match, which is below.
+
+215
+00:20:04,070 --> 00:20:08,310
+And if it's true, I'm going to return true that I have found that book.
+
+216
+00:20:09,110 --> 00:20:12,470
+Otherwise, when I get to the end here, I'm going to return false. Okay.
+
+217
+00:20:12,750 --> 00:20:21,870
+Which means I haven't found it. This basically this style here, this little loop where we're doing this return here and return here.
+
+218
+00:20:22,150 --> 00:20:28,150
+This is kind of like using a break statement. And this is kind of the only time where it's reasonable to, to use a break statement.
+
+219
+00:20:28,590 --> 00:20:35,750
+So if this was a little loop like this inside a piece of code, and I wanted to leave the loop early, I find I think that's okay.
+
+220
+00:20:36,190 --> 00:20:38,220
+It needed to put break at that point. Okay.
+
+221
+00:20:38,420 --> 00:20:44,700
+Because otherwise you'd have to write some while loop that basically checked whether it got to the end of the list and has it found it or not.
+
+222
+00:20:44,820 --> 00:20:46,300
+And there's booleans and it's more complicated.
+
+223
+00:20:46,980 --> 00:20:53,540
+But in practice, this is pretty much the only case you're going to come across, except in this case we're returning rather than breaking.
+
+224
+00:20:56,100 --> 00:20:59,340
+All right. Okay, I've put a comment at the top.
+
+225
+00:20:59,580 --> 00:21:03,900
+Here is a book in the library. Is this the best we can do?
+
+226
+00:21:04,420 --> 00:21:08,820
+No it isn't. We can do a much nicer job with this. And I'll do that at the start of the next lecture.
+
+227
+00:21:11,260 --> 00:21:16,380
+Books match. This is the method that we called up here to check whether one book matched another book.
+
+228
+00:21:17,260 --> 00:21:25,020
+And the only reason I've made this one, rather than put this directly in here, is to show that we can have private methods in classes if we want.
+
+229
+00:21:25,220 --> 00:21:30,860
+If we think, oh, I need a method to just do this, and you can think, oh, this is something that people will want to call outside this class,
+
+230
+00:21:31,500 --> 00:21:36,650
+or is it only something that I'm writing to make my life easier and simpler and make the code easier to read in here.
+
+231
+00:21:37,130 --> 00:21:40,170
+If it is, you can make it private and then it's not accessible outside.
+
+232
+00:21:40,770 --> 00:21:47,530
+And that is basically what I've decided to do with this one. Okay. And then we've got a two string method down here.
+
+233
+00:21:48,210 --> 00:21:53,930
+And the two string method for library uses the two string method for book.
+
+234
+00:21:54,250 --> 00:21:58,730
+A common mistake is to essentially put the whole thing in here to say, okay,
+
+235
+00:21:59,450 --> 00:22:07,210
+I've got to create a string basically consisting of the name of the library at the top, uh, followed by one line per book.
+
+236
+00:22:07,490 --> 00:22:13,010
+Okay. I'll put in here result plus equal book get title book dot dot dot dot dot dot.
+
+237
+00:22:13,370 --> 00:22:19,130
+But you don't need to do that. If you've written a two string method for book you can just put that in there.
+
+238
+00:22:19,530 --> 00:22:22,730
+And that's exactly the same as calling book dot two string. Okay.
+
+239
+00:22:23,290 --> 00:22:28,890
+Let the book class decide what it looks like as a string. Don't get the library class to do it for you.
+
+240
+00:22:29,130 --> 00:22:36,120
+Okay. You'll notice it's quite happy for me to put that in. Okay, it doesn't mind that, but it's essentially exactly the same as leaving it out.
+
+241
+00:22:37,280 --> 00:22:44,880
+Now, I've got some commented out code here, and the only reason I put that in is because some people will not want to do this string plus sequel.
+
+242
+00:22:45,760 --> 00:22:53,320
+It's not a very efficient, because what happens every time you you join one string to another string is you make a whole new string.
+
+243
+00:22:54,000 --> 00:22:56,640
+Imagine if this was a really big, long list of books.
+
+244
+00:22:56,960 --> 00:23:02,440
+You know, we're creating string strings, string strings, string strings, string, all of which is a lot of effort and trouble.
+
+245
+00:23:02,960 --> 00:23:07,560
+And there are things called string builders. But I'm not going to uncomment this code and show you.
+
+246
+00:23:07,840 --> 00:23:12,480
+All right. Okay. I've got some test code here. Okay. Which I'll run at the start of the next lecture.
+
+247
+00:23:13,440 --> 00:23:16,440
+Um, and I'll go through what it does to show how it calls these things.
+
+248
+00:23:16,840 --> 00:23:22,760
+And then after that, we get back to addressing these things, the last things we really want to talk about.
+
+249
+00:23:23,520 --> 00:23:26,880
+This equals hashCode and factory methods. Okay.
+
+250
+00:23:27,400 --> 00:23:30,440
+Right. So sorry about the delay. And I'll see you tomorrow.
+
+251
+00:23:31,080 --> 00:23:31,080
+Okay.
+

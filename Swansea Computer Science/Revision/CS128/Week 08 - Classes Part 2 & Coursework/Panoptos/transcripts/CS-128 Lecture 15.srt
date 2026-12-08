@@ -1,0 +1,1877 @@
+1
+00:00:02,560 --> 00:00:09,600
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So first of all, I want to talk about the coursework, which is now available has been for the last couple of hours.
+
+2
+00:00:10,720 --> 00:00:16,160
+Um, it's basically based upon the kinds of things you've been doing in the lab,
+
+3
+00:00:16,560 --> 00:00:20,240
+and if you've been keeping up with the labs, you've probably found you've written quite a lot of the code already.
+
+4
+00:00:20,920 --> 00:00:28,360
+Okay. Um, okay. So one thing to point out first is I can't put this in student view because if it does, it messes up the lecture recording.
+
+5
+00:00:29,560 --> 00:00:34,240
+Um, so you won't see all these things. But one of the things it says here is available until 11.
+
+6
+00:00:35,120 --> 00:00:38,680
+Do the fourth. Okay. And this is a source of occasional confusion.
+
+7
+00:00:39,680 --> 00:00:43,440
+It's available for an additional week because some people have extenuating circumstances.
+
+8
+00:00:44,080 --> 00:00:49,240
+And we'll get a five working day extension. Don't please think that the 11th of December is the deadline.
+
+9
+00:00:49,720 --> 00:00:52,920
+It is the 4th of December. Okay. Right.
+
+10
+00:00:53,440 --> 00:00:59,330
+So if I get rid of that, I'm just going to talk through it a bit. Now the first thing to note about the coursework description is very long.
+
+11
+00:01:00,490 --> 00:01:02,090
+I'm sorry about that, but that is realistic.
+
+12
+00:01:03,010 --> 00:01:11,130
+You will be faced with quite long, detailed descriptions of what you need to do and what you are doing, so it's something to become.
+
+13
+00:01:11,610 --> 00:01:14,130
+Attention to detail is important skill to develop here.
+
+14
+00:01:14,650 --> 00:01:20,930
+Now I'm going to walk through this briefly in sections, but I'm not going to go through it line by line.
+
+15
+00:01:21,250 --> 00:01:27,210
+Okay. So the first thing is to note that a significant part of the marking is automated via auto grader,
+
+16
+00:01:27,970 --> 00:01:33,090
+which is one of the reasons why I got people to have a go at it for lab four to get used to it.
+
+17
+00:01:33,330 --> 00:01:36,490
+Also, you're going to be using that for the exam as well.
+
+18
+00:01:37,970 --> 00:01:41,210
+Sorry about that. Are you going to be using that for the exam as well?
+
+19
+00:01:41,850 --> 00:01:46,330
+So it is important to be comfortable with using auto grader.
+
+20
+00:01:48,690 --> 00:01:55,650
+I've written again in red here that the available to date is a week later than the deadline, just to really try and be aware of that.
+
+21
+00:01:56,010 --> 00:02:01,100
+Okay, um, now you're not going to be submitting a main method for this.
+
+22
+00:02:01,420 --> 00:02:07,020
+You're going to be submitting object oriented code in the style we've been doing over the past couple of lectures.
+
+23
+00:02:07,660 --> 00:02:10,180
+You will obviously be using the other bits of Java we've been doing too,
+
+24
+00:02:10,540 --> 00:02:17,460
+but the main method that we'll test and check that your code works is provided by me and is on Auto Grader.
+
+25
+00:02:17,980 --> 00:02:22,540
+I'm also providing you a copy of that for a couple of reasons, and I'll get to that in a second.
+
+26
+00:02:24,660 --> 00:02:35,100
+Now, the material you really need to do this is in the chapters up to chapter 11 and really up to the lectures up to realistically this week,
+
+27
+00:02:35,940 --> 00:02:42,780
+a couple of the later chapters, 12, 13, 14 will potentially be handy too, so it is worth looking ahead at them.
+
+28
+00:02:43,180 --> 00:02:47,860
+We will obviously be going over that material, uh, after we finish the stuff we got to.
+
+29
+00:02:48,100 --> 00:02:51,780
+Anyway. It's not that I'm not going to lecture that, but please feel free to look ahead.
+
+30
+00:02:52,860 --> 00:02:59,950
+Um, I'm not really seeing people looking at the course material enough to be successful at the moment.
+
+31
+00:03:00,350 --> 00:03:03,630
+Okay, that's one thing to bear in mind. Canvas access is quite low.
+
+32
+00:03:04,190 --> 00:03:08,790
+So just be aware that there's quite a lot of material that probably you should be looking at.
+
+33
+00:03:10,310 --> 00:03:14,630
+Um, okay. So you can download something called two pack.
+
+34
+00:03:14,870 --> 00:03:20,390
+And I don't think you've missed quarter one. This is just historical because of changes we've made to the way these modules work.
+
+35
+00:03:20,630 --> 00:03:24,870
+This is the only coursework like this for this. This contains the test code.
+
+36
+00:03:25,510 --> 00:03:31,430
+There's also a couple of other things you can download, which are examples of things to play about with using auto grade or essentially.
+
+37
+00:03:32,150 --> 00:03:36,110
+And there's some videos showing them later on. It's something called triangle and something called edible plants.
+
+38
+00:03:37,350 --> 00:03:41,590
+Now there's multiple levels here. So there's a level one solution level two level solution.
+
+39
+00:03:41,990 --> 00:03:46,350
+Level three solution. And the reason for that is well twofold really.
+
+40
+00:03:46,910 --> 00:03:50,390
+One is that people have various experience of programming coming into this module.
+
+41
+00:03:50,910 --> 00:03:54,110
+Some people know a lot, uh, some people don't know anything.
+
+42
+00:03:54,560 --> 00:03:57,040
+And they might want to, like, balance the kinds of things they do.
+
+43
+00:03:57,480 --> 00:04:03,040
+Now, only a proportion of the marks is actually available for whether it passes the test or not.
+
+44
+00:04:03,240 --> 00:04:05,920
+There's all sorts of other marks as well, and I'll get to those in a minute.
+
+45
+00:04:06,320 --> 00:04:14,200
+So it doesn't massively penalise those people who have relatively little background and don't feel comfortable with going for the higher levels.
+
+46
+00:04:15,160 --> 00:04:19,280
+In practice, most people, regardless of their background, do end up trying to go for the higher levels.
+
+47
+00:04:19,880 --> 00:04:24,560
+But if you do, I strongly suggest you do them. Level one, level two, level three.
+
+48
+00:04:24,920 --> 00:04:29,720
+And I strongly suggest you do that regardless of whether you have programming experience or not.
+
+49
+00:04:30,360 --> 00:04:36,240
+For a number of reasons that I'll get to as I go through here, there are similar examples.
+
+50
+00:04:36,840 --> 00:04:43,480
+There's the bank account example which is in the notes. I'm going to be building a kind of sort of similar ish example over, you know,
+
+51
+00:04:43,760 --> 00:04:48,200
+starting from last week with the book example coming through the rest of this week,
+
+52
+00:04:48,680 --> 00:04:51,800
+you know, maybe running into early next week, depending on how things go.
+
+53
+00:04:52,320 --> 00:04:56,930
+There's also the little examples. There's a number of examples of the same pattern you need to follow.
+
+54
+00:04:57,450 --> 00:05:04,850
+And you may well have been doing the same kind of pattern if you've been if you've got up to addressing lab seven in the actual labs.
+
+55
+00:05:06,450 --> 00:05:10,730
+Okay. Academic integrity. You do have to do this on your own.
+
+56
+00:05:11,290 --> 00:05:16,810
+Okay. Now, as well as the now, you know, infamous getting the AI to do it,
+
+57
+00:05:17,010 --> 00:05:21,290
+there are the old fashioned ways of not doing it on your own that we've had for years.
+
+58
+00:05:21,970 --> 00:05:26,010
+Copying it off your mate are getting someone else to just do it for you.
+
+59
+00:05:26,810 --> 00:05:32,530
+All of those things are academic misconduct. And incidentally, if someone asks you all kind of look at your coursework to see what you've done,
+
+60
+00:05:32,930 --> 00:05:36,810
+the answer to that should be no, because it's academic misconduct for you too.
+
+61
+00:05:37,210 --> 00:05:40,850
+If you hand your work to someone and they later submit it. So please be careful.
+
+62
+00:05:43,130 --> 00:05:48,610
+Okay, so you're essentially by submitting this work saying you haven't committed academic misconduct,
+
+63
+00:05:49,210 --> 00:05:55,060
+and you will actually have to sort of sign this honour pledge thing on auto grade, you'd have to type in your username.
+
+64
+00:05:55,780 --> 00:05:59,260
+I think it comes out you have to type in your student number to essentially say, yes, I agree, I'm not cheating.
+
+65
+00:06:00,300 --> 00:06:05,820
+Now, having said that, there are things you can use AI for if you want to use AI,
+
+66
+00:06:06,460 --> 00:06:09,780
+the stuff that comes for free in IntelliJ that kind of like auto suggests things.
+
+67
+00:06:10,220 --> 00:06:14,780
+No problem. If you want it to create test code or explain things to you.
+
+68
+00:06:15,100 --> 00:06:21,060
+No problem please though do not use it to write the code you actually submit that isn't allowed here.
+
+69
+00:06:21,420 --> 00:06:27,580
+Okay, and one of the reasons I base this this year very much on the stuff that you should be doing in the labs is,
+
+70
+00:06:27,740 --> 00:06:30,820
+as I said, a lot of you probably actually gone away and written a lot of that already. Okay.
+
+71
+00:06:31,180 --> 00:06:37,300
+Which means, you know, hopefully you have actually written it already. So you can legitimately submit that with no problem.
+
+72
+00:06:38,220 --> 00:06:42,900
+We'll ignore the spoilt stuff because unless you've got one, then it's not relevant to you.
+
+73
+00:06:43,180 --> 00:06:48,940
+And if you have got one, you know all about that. Auto grade uses Java 17.
+
+74
+00:06:50,150 --> 00:06:56,310
+I think you should have no problem using any of the long term release versions of Java that I've recommended.
+
+75
+00:06:56,910 --> 00:07:02,270
+So 1721, 25. Those should all be okay because I haven't taught you anything that's not in 17.
+
+76
+00:07:02,990 --> 00:07:10,710
+So the code you submit should not, um, fall, you know, shouldn't like, end up with auto grade saying, I don't know what this is.
+
+77
+00:07:12,350 --> 00:07:16,150
+Bear in mind, though, that you cannot use features of Java that I have not taught you.
+
+78
+00:07:16,270 --> 00:07:17,630
+I don't mean like library functions.
+
+79
+00:07:18,070 --> 00:07:22,910
+You find everything things like in the math library, which if you go and look up, you might find some useful stuff in there.
+
+80
+00:07:23,230 --> 00:07:28,470
+There's an example of that in one of the formulas coming up. I don't mean that stuff, I mean actual features of the language.
+
+81
+00:07:29,150 --> 00:07:34,150
+Now, I know some people don't like the fact that they can't just go and find out other features of Java and use it,
+
+82
+00:07:34,390 --> 00:07:37,390
+but unfortunately, it's a big marker for academic misconduct.
+
+83
+00:07:38,030 --> 00:07:41,390
+And that means we've had to essentially say, no, sorry, you can't do it.
+
+84
+00:07:41,630 --> 00:07:50,000
+Okay? Right. The deadline is the time by which you needed to have uploaded your code to both auto grader and canvas.
+
+85
+00:07:50,680 --> 00:07:55,120
+Okay. And you know, it's up to you.
+
+86
+00:07:55,520 --> 00:08:00,800
+You need to be submitting early enough so that if there's any like technical hitches, delay this, this,
+
+87
+00:08:01,040 --> 00:08:05,640
+that, or the others happening, then you haven't, you know, you're not doing it right at the last minute.
+
+88
+00:08:05,920 --> 00:08:10,680
+Essentially, this is no different to the old situation where if you had to physically come in
+
+89
+00:08:10,960 --> 00:08:14,720
+and submit your coursework and the bus was late and you said the bus was late,
+
+90
+00:08:15,000 --> 00:08:20,480
+we said, well, you should have thought of that. Okay. So you do need to be bearing in mind that the deadline is when it all has to be in,
+
+91
+00:08:20,760 --> 00:08:27,280
+done and ticked off, and you must submit it to both auto grade and canvas, and it must be the same.
+
+92
+00:08:27,680 --> 00:08:33,160
+And we will check this. We've got software that will download them and will I will I have and it will actually compare them.
+
+93
+00:08:33,320 --> 00:08:41,520
+So please make sure you don't try and work past some things that are causing you problems by submitting different versions to canvas,
+
+94
+00:08:41,920 --> 00:08:48,370
+which will be read by me and to auto grader, I am expecting multiple files in this submission.
+
+95
+00:08:49,010 --> 00:08:53,450
+Okay, so if you're submitting one file then you probably not have got a great one.
+
+96
+00:08:53,610 --> 00:08:59,250
+You definitely haven't got a great solution. So bear that in mind. And that's some of the stuff we'll be looking at in the next lectures.
+
+97
+00:08:59,690 --> 00:09:07,410
+And you can see in the examples in the notes too. Um, every year I get a couple of emails saying I think auto grade is wrong.
+
+98
+00:09:08,010 --> 00:09:11,610
+It's not okay. Auto grader is definitive. Okay.
+
+99
+00:09:11,890 --> 00:09:19,490
+What auto Grader says is correct is correct. Okay. If it disagrees with something that you might have found in the text, then the text is wrong.
+
+100
+00:09:19,970 --> 00:09:21,450
+That's the way we operate these things.
+
+101
+00:09:21,730 --> 00:09:28,490
+It's essentially something which in theory we would call operational semantics is whatever the system does is correct.
+
+102
+00:09:29,290 --> 00:09:34,650
+Having said that, I have thought of a possible issue with it. So please don't run away and submit stuff later on today, okay?
+
+103
+00:09:35,050 --> 00:09:38,250
+Please don't try and submit to auto grade today. Think it's okay?
+
+104
+00:09:38,530 --> 00:09:43,850
+Just want to check something to do with line endings okay. So this is going to be based upon the solar system model again.
+
+105
+00:09:44,130 --> 00:09:50,340
+So you're going to be dealing with solar systems with names and luminosities and planets with names and distances and other stuff, potentially.
+
+106
+00:09:51,020 --> 00:09:54,380
+And so you should be familiar with these kinds of things from the labs.
+
+107
+00:09:54,940 --> 00:10:01,420
+Okay. Right. New thing. This year you must submit a development log.
+
+108
+00:10:01,980 --> 00:10:06,860
+Okay. And a development log essentially is a basically a diary of what you did.
+
+109
+00:10:07,260 --> 00:10:11,060
+Okay. So there's an example of the kind of entry we would expect here.
+
+110
+00:10:11,740 --> 00:10:16,540
+Date, time some text saying what you did. Okay. Now there's no need to get too long.
+
+111
+00:10:16,780 --> 00:10:18,860
+There's no need to get, like, you know, philosophical or chatty.
+
+112
+00:10:19,540 --> 00:10:24,900
+Just basically what you did, what problems you faced, what you attempted to fix from last time, those kinds of things.
+
+113
+00:10:25,260 --> 00:10:28,580
+Okay. Doesn't have to be like every single time you run the program.
+
+114
+00:10:29,220 --> 00:10:34,180
+It could be like, you know, every few times it could be like, okay, I do this every hour.
+
+115
+00:10:34,620 --> 00:10:37,540
+I've worked on this for an hour. I'm going to stop now. I'll write a development log entry.
+
+116
+00:10:38,180 --> 00:10:43,710
+The idea is to essentially demonstrate a track record of working on the actual solution.
+
+117
+00:10:44,550 --> 00:10:48,270
+This is another reason why it's a really good idea to start with level one,
+
+118
+00:10:48,550 --> 00:10:51,790
+and then do two and three, because it will give you more to write about in this.
+
+119
+00:10:52,070 --> 00:10:58,390
+Okay? The other thing is that you need to be submitting your work to auto grade as part of this process as well.
+
+120
+00:10:58,830 --> 00:11:06,430
+It's not a case of you submit it. Once that's it, you can submit up to 20 times a day and the time will reset at 8:00 in the morning.
+
+121
+00:11:07,790 --> 00:11:12,070
+So you've got multiple chances to do this during the day. I have supplied you with the test code.
+
+122
+00:11:12,670 --> 00:11:16,110
+You can run the test code and you can run the test locally or on on your own machine.
+
+123
+00:11:16,710 --> 00:11:23,270
+But if you only do that, then suddenly appearing on auto grade is one perfect solution you've submitted.
+
+124
+00:11:23,670 --> 00:11:32,310
+Once it worked perfectly. And what do you think we will think about that in terms of, you know, potentially did this person do this themselves?
+
+125
+00:11:33,030 --> 00:11:41,470
+So make sure you have a development track record of both writing the development log as you go along and of submitting to Auto Grader.
+
+126
+00:11:41,750 --> 00:11:44,000
+And we will kind of like see if these things basically align.
+
+127
+00:11:44,400 --> 00:11:48,800
+I'm not going to be doing date stamp checking of, oh, they went to this here and it's a minute later on Auto Grader.
+
+128
+00:11:49,240 --> 00:11:57,760
+It's not like that. It's just essentially does the development log broadly correspond with their track record of submitting to auto Grader?
+
+129
+00:11:58,440 --> 00:12:03,520
+That's the way to think about this okay. Development log is a realistic thing to have.
+
+130
+00:12:03,960 --> 00:12:07,640
+Okay. It's something that you would have if you used version control systems, for example.
+
+131
+00:12:08,080 --> 00:12:11,400
+Normally they insist you say, okay, right, you're submitting a new version. What have you done?
+
+132
+00:12:11,640 --> 00:12:14,760
+Okay, have some text please. So it is a kind of realistic thing to do.
+
+133
+00:12:15,240 --> 00:12:18,600
+If you just do this as you go along then you will be fine.
+
+134
+00:12:18,960 --> 00:12:25,600
+You won't have any problem with it. Don't try and fix it afterwards or you know, because it's never even if you try and do it honestly,
+
+135
+00:12:26,120 --> 00:12:30,640
+even if you're not thinking it will better make some app development log then even if you try to think, oh well, what did I do?
+
+136
+00:12:30,840 --> 00:12:35,720
+It's never quite as you know. True. Okay, so please try and do it as you go.
+
+137
+00:12:36,160 --> 00:12:41,410
+That's a more realistic thing to do. And also it will mean you don't have any issues with this.
+
+138
+00:12:42,170 --> 00:12:46,490
+If you leave out, you get nought. Okay, so I'm really deadly serious about this.
+
+139
+00:12:46,770 --> 00:12:51,730
+Okay. So you have to do it. So even a really, really bad one is better than none.
+
+140
+00:12:52,450 --> 00:12:59,690
+Yeah. And please make sure it's a comment at the top of your solar system class, which is something that you will have to submit, obviously.
+
+141
+00:13:00,170 --> 00:13:08,330
+Ask me any questions you have about this. There's no problem. But essentially this is something which I do require you to do, right?
+
+142
+00:13:09,050 --> 00:13:11,930
+So then there's three levels that you have to address here.
+
+143
+00:13:12,370 --> 00:13:17,090
+Reality level two is the one that covers stuff that hasn't really been covered so much in the labs.
+
+144
+00:13:17,410 --> 00:13:22,290
+Although I am going to talk about what you need to do in the lectures. So level one is your basic solar system okay.
+
+145
+00:13:22,690 --> 00:13:28,850
+And you've got to write something to represent a solar system and planets going around it with some basic properties.
+
+146
+00:13:29,490 --> 00:13:37,170
+And those are, you know, its name and its distance, and therefore you can work out how long its orbit is.
+
+147
+00:13:37,330 --> 00:13:47,580
+So you've done that in the labs, most of you. Level two is to add in some extra methods to do things like check whether planets are equal or not.
+
+148
+00:13:47,940 --> 00:13:52,260
+Okay, now this is something we're going to be looking at probably this week in lectures how to do that.
+
+149
+00:13:53,380 --> 00:13:57,500
+It's not as simple as saying planet one equals equals planet two. That won't work.
+
+150
+00:13:57,820 --> 00:14:01,700
+It's like strings. It's deliberately not intended to work like that.
+
+151
+00:14:02,100 --> 00:14:06,420
+But there are some other things you need to add as well. Which is the closest planet, which is the furthest planet?
+
+152
+00:14:06,820 --> 00:14:10,140
+And they're not added in order of closest to furthest in the test code.
+
+153
+00:14:10,380 --> 00:14:14,660
+So you do need to have a way of actually working this out. Okay. So that's more complicated thing.
+
+154
+00:14:15,340 --> 00:14:20,020
+And then level three is again related to some of the stuff you will have seen in the
+
+155
+00:14:20,940 --> 00:14:24,660
+labs where you add in things to do with habitability and gravity and stuff like that.
+
+156
+00:14:24,980 --> 00:14:30,140
+Okay. All right. So you can manually test your code.
+
+157
+00:14:30,500 --> 00:14:38,510
+And it kind of talks about how you might want to do that. You can obviously get this stuff into um uh IntelliJ or some tool like IntelliJ.
+
+158
+00:14:39,150 --> 00:14:44,350
+But bear in mind that one of the things IntelliJ is a bit bad at is telling you whether you have compiler warnings,
+
+159
+00:14:44,830 --> 00:14:48,710
+and now it comes up with all those nice suggestions. Oh, you know, you should do this, do that.
+
+160
+00:14:49,070 --> 00:14:55,470
+That's not really what I'm talking about. I'm talking about things which the actual compiler thinks is a potential problem, but isn't strictly wrong.
+
+161
+00:14:55,870 --> 00:15:02,310
+So, um, Auto Grader will tell you this, but also you can try and run your code directly from the command line.
+
+162
+00:15:02,550 --> 00:15:05,990
+That will also tell you this. Okay? Because this is a part of the marking scheme.
+
+163
+00:15:06,470 --> 00:15:12,790
+Not a massive part, but an important part. But don't do nothing but run your code locally, okay?
+
+164
+00:15:13,110 --> 00:15:19,590
+Don't just run. As I said, you do need this track record of submission to Auto Grader, right?
+
+165
+00:15:19,910 --> 00:15:23,670
+Auto grader is a shared resource, okay? It's used widely through the department.
+
+166
+00:15:24,630 --> 00:15:28,390
+Uh, lots of courses will be using it now. It's not an infinite resource.
+
+167
+00:15:28,950 --> 00:15:32,430
+Okay, so that means that when there are periods of heavy load, it does slow down.
+
+168
+00:15:32,710 --> 00:15:41,160
+Now it does stand up remarkably well to really quite large numbers of submissions, but it will take longer to tell you whether things are okay or not.
+
+169
+00:15:41,360 --> 00:15:44,960
+And if they're not okay, why when it's busy. So please bear that in mind.
+
+170
+00:15:45,280 --> 00:15:48,480
+Okay, that you do need to give it a little bit of time to come up with an answer.
+
+171
+00:15:50,600 --> 00:15:54,520
+Then there's a long list of guidance notes of the kinds of things that people do wrong.
+
+172
+00:15:54,960 --> 00:15:58,800
+Okay. Um, again, I've mentioned start with level one, work your way up.
+
+173
+00:15:59,040 --> 00:16:04,880
+Another reason that's an important idea is that actually in the marking scheme, if you've got code for level three,
+
+174
+00:16:05,520 --> 00:16:12,080
+but your code only your solution only works to level one, say that does negatively affect your mark.
+
+175
+00:16:12,400 --> 00:16:20,120
+Okay. So it's important if you're submitting something that the code that's in it works to the level that your solution passes.
+
+176
+00:16:20,840 --> 00:16:28,480
+So if you're for example, working, you've got level two working and you're working on level three and you don't get it working in time,
+
+177
+00:16:28,680 --> 00:16:32,240
+you think, well, I've got to submit it anyway. It's still part of level two.
+
+178
+00:16:32,440 --> 00:16:39,210
+That's fine. It would be better to go back to a previous level two, which didn't have the level three code in it and submit that instead.
+
+179
+00:16:39,770 --> 00:16:44,210
+Okay, so another reason to basically develop level one. Keep it, make a copy of it.
+
+180
+00:16:44,730 --> 00:16:48,170
+You don't have to do like version control systems. You can just copy the code.
+
+181
+00:16:48,770 --> 00:16:53,450
+Right okay. That's my fallback. If necessary I can go and do that. Okay.
+
+182
+00:16:54,090 --> 00:16:59,810
+Right. So there's lots of things to suggest down here. And one of the important one is if if in doubt, ask questions.
+
+183
+00:17:00,290 --> 00:17:04,250
+We're not going to come back and say, oh, well, actually they did really well, but they had to ask me a question about that.
+
+184
+00:17:04,610 --> 00:17:10,410
+Doesn't work like that. You can also ask questions in labs. Okay. You know, the Tas haven't been told don't answer questions about coursework.
+
+185
+00:17:11,010 --> 00:17:14,570
+So that's okay. If they do say that, then you can tell them, well,
+
+186
+00:17:14,810 --> 00:17:19,130
+I said they could answer the questions about the coursework, although bear in mind they're not marking it.
+
+187
+00:17:21,170 --> 00:17:24,970
+Oh yeah. To be clear, apart from the automatic stuff, I'm doing all the marking right.
+
+188
+00:17:25,370 --> 00:17:28,450
+Okay, so now there's the formulas which you've seen before. Okay.
+
+189
+00:17:29,570 --> 00:17:36,660
+And down here there's some, uh, they tell us about assessment and we talked about the marking rubric, and I'll get to that in a minute.
+
+190
+00:17:37,180 --> 00:17:43,380
+And there's the files you can download, and there's a couple of videos demonstrating how the triangle and edible plants thing work.
+
+191
+00:17:43,820 --> 00:17:48,460
+Okay, a bit of stuff on how to get your code into IntelliJ. There's a couple of ways of doing that.
+
+192
+00:17:49,380 --> 00:17:54,620
+One thing to note is that you are going to be marked on style using a check style.
+
+193
+00:17:55,020 --> 00:18:02,020
+So you can you look at the material in chapter zero to how to get that to work in IntelliJ, or you can run it separately on the command line.
+
+194
+00:18:02,580 --> 00:18:04,300
+Auto grader will do it for you,
+
+195
+00:18:04,620 --> 00:18:10,780
+but bear in mind that you probably want to have this integrated because you want to be checking style things as you go along.
+
+196
+00:18:11,700 --> 00:18:15,860
+Right? There's a big marking grid at the bottom. Okay. So it's divided into rows.
+
+197
+00:18:16,540 --> 00:18:19,900
+Okay. So there's five marks whether your code compiles or not.
+
+198
+00:18:20,340 --> 00:18:24,980
+Okay. So does it compile with warnings. Does it compile without warnings. Does it not compile.
+
+199
+00:18:25,620 --> 00:18:31,990
+Okay. And notice there's these or files on auto grader and canvas are different or development lock is missing.
+
+200
+00:18:32,430 --> 00:18:33,550
+Those are true for all of them.
+
+201
+00:18:33,750 --> 00:18:41,510
+So if you submit code that's different on auto grade or in canvas, or you don't put the development log in, it is not for all things, okay.
+
+202
+00:18:42,150 --> 00:18:47,790
+When it comes to the submitting things on canvas, I would suggest you kind of definitively towards the end,
+
+203
+00:18:48,070 --> 00:18:54,430
+you know, say, okay, it's half an hour to the deadline. I will now make one final submission on Auto Grader and one final submission on canvas.
+
+204
+00:18:55,150 --> 00:19:01,550
+That way I am sure they are the same. Okay, right 25 marks where the code runs correctly.
+
+205
+00:19:01,910 --> 00:19:05,630
+So it's not a huge amount to whether the thing passes the actual test or not.
+
+206
+00:19:06,670 --> 00:19:12,710
+Then you've got another ten marks for the style, checking for auto grade, and all those three things will be done automatically.
+
+207
+00:19:13,710 --> 00:19:17,350
+Okay. And the marks in this part will be populated by some code.
+
+208
+00:19:18,070 --> 00:19:23,030
+If you look on auto grade, it looks like it's giving you marks for like compiling, parsing things.
+
+209
+00:19:23,870 --> 00:19:29,480
+Those are purely there. Those numbers are purely there. To make it easy for me to create a file to upload to canvas.
+
+210
+00:19:29,880 --> 00:19:33,640
+Okay. The marks you get are going to be defined by this marking grid.
+
+211
+00:19:35,200 --> 00:19:39,640
+Then the next bit is essentially. Are you doing this in an object oriented way.
+
+212
+00:19:39,880 --> 00:19:44,560
+Now these descriptions are quite long because I have tried to be quite precise about what you have to do.
+
+213
+00:19:44,960 --> 00:19:49,840
+I do try and avoid these marking lines where the top one says it's brilliant and the
+
+214
+00:19:49,920 --> 00:19:54,000
+bottom one says it's rubbish with no definition of what brilliant or rubbish is.
+
+215
+00:19:54,240 --> 00:19:59,520
+We're try and be concrete about this. This one and one of the other ones has got a surprise me category.
+
+216
+00:20:00,360 --> 00:20:02,600
+In other words, I want you to do something exceptional for that.
+
+217
+00:20:03,480 --> 00:20:09,280
+The problem with being really specific about the marking scheme is that that way, people could just get 100% by following the marking scheme.
+
+218
+00:20:09,800 --> 00:20:13,120
+There has to be some scope for someone to be going a bit above and beyond.
+
+219
+00:20:13,480 --> 00:20:19,600
+Okay, so I won't answer questions about that. I kind of know what kind of things you need to do, but you know those.
+
+220
+00:20:20,000 --> 00:20:29,170
+That's this category here is there for those people who can do something, you know, above and beyond what it says in these categories here.
+
+221
+00:20:29,730 --> 00:20:35,970
+Okay. 20 marks for this how object oriented it is. Design choices and attention to detail.
+
+222
+00:20:36,250 --> 00:20:40,170
+This is how much you pay attention to the stuff we've been talking about in the module.
+
+223
+00:20:40,570 --> 00:20:47,290
+About style. What kind of features of Java you can use, what kind of approaches you're supposed to use, what what you shouldn't use?
+
+224
+00:20:48,250 --> 00:20:50,530
+Um, that's essentially what this one is for.
+
+225
+00:20:50,770 --> 00:20:55,450
+And again, there's quite a long list, mostly of things you should be careful about not doing, to be honest.
+
+226
+00:20:57,690 --> 00:21:05,210
+The development log okay. And this is I need to update that missing will mean a mark of zero.
+
+227
+00:21:05,610 --> 00:21:10,650
+Also it's it's also I'm going to put in here if essentially it's not realistic attempt to this okay.
+
+228
+00:21:11,850 --> 00:21:15,210
+So again there are descriptions of what this means okay.
+
+229
+00:21:15,450 --> 00:21:21,330
+Now I'm not expecting those people who do this work, you know, in a straightforward way, in the way you should do it,
+
+230
+00:21:21,490 --> 00:21:27,740
+which is I not try and cram the whole thing in the last half an hour to try and do it in stages over a period of time.
+
+231
+00:21:27,900 --> 00:21:30,860
+I don't expect any problems with people getting the marks for this.
+
+232
+00:21:31,260 --> 00:21:36,780
+Just to be clear, and I am going to be fairly relaxed with what consists of a development lock,
+
+233
+00:21:37,100 --> 00:21:39,180
+but I am going to be looking for ones which don't line,
+
+234
+00:21:39,580 --> 00:21:44,780
+you know, which basically don't in any way align with what's on AutoTrader or just aren't really realistic.
+
+235
+00:21:46,860 --> 00:21:49,300
+And the final one is just to do is nothing to do with the marking.
+
+236
+00:21:49,620 --> 00:21:53,060
+It's just to do with if you've got an spelled and you've said you want it taken into account,
+
+237
+00:21:53,460 --> 00:21:57,820
+then it's me acknowledging, yes, I've taken it into account. Okay, so that's it basically.
+
+238
+00:21:58,500 --> 00:22:03,020
+Okay, so it's quite a lot to read and look through, but it is important to read and look through it okay.
+
+239
+00:22:03,780 --> 00:22:07,940
+To not skip the details okay.
+
+240
+00:22:08,460 --> 00:22:13,940
+At that point I'm going to move back on to the actual programming okay.
+
+241
+00:22:14,420 --> 00:22:25,350
+So we were doing the book class, and we got to the point where we'd created a constructor that allowed us to make books.
+
+242
+00:22:26,590 --> 00:22:30,830
+We'd had a two string method that allowed her to print out books in a readable way,
+
+243
+00:22:31,270 --> 00:22:38,630
+and we got various get and set methods that get the values stored in the various fields up here.
+
+244
+00:22:39,070 --> 00:22:42,350
+Okay. The author titled Year Pages and so on.
+
+245
+00:22:42,590 --> 00:22:49,310
+And also allow us to set these values. Uh, and in particular, when there are rules about what they're set to.
+
+246
+00:22:49,750 --> 00:22:53,070
+Then this one here, for example, set here. Well, year can't be zero.
+
+247
+00:22:53,790 --> 00:23:00,350
+Set page count. What pages can't be negative. We also showed that I could change how things work.
+
+248
+00:23:00,630 --> 00:23:06,390
+So the first version I had this I had a method called Get reading time down here.
+
+249
+00:23:06,870 --> 00:23:10,270
+And the first version of this actually calculated the reading time.
+
+250
+00:23:10,550 --> 00:23:22,430
+It basically took the number of pages and divided it by the um, set page count where set divided it by 60 on the assumption you could read 60 pages.
+
+251
+00:23:22,800 --> 00:23:30,640
+now. It's just a guess, right? So this particular version here sets that whenever you set the number of pages.
+
+252
+00:23:31,560 --> 00:23:37,000
+The previous version didn't set that. It just calculated it when it was asked for.
+
+253
+00:23:37,200 --> 00:23:40,960
+So the current version stores in a variable. The previous one didn't store it in a variable.
+
+254
+00:23:41,560 --> 00:23:44,760
+It calculated it when you asked for it, and I changed from one to the other.
+
+255
+00:23:45,480 --> 00:23:49,080
+And I showed that book test didn't change. Okay. And that's really the point here.
+
+256
+00:23:49,560 --> 00:23:58,360
+If you don't change the interface, the publicly available methods and stuff, then you can change how the code works and not break stuff.
+
+257
+00:23:59,120 --> 00:24:03,720
+That's a key point of object oriented programming. Not the only key point, but the key one for now.
+
+258
+00:24:05,720 --> 00:24:10,080
+Okay, so if we go back to this, then we've got all these minus one thousands all over the place.
+
+259
+00:24:10,760 --> 00:24:15,520
+So these should be what. Anyone.
+
+260
+00:24:17,760 --> 00:24:21,920
+So if you look at what have I, what term have I used with for numbers like this appearing in the code.
+
+261
+00:24:26,480 --> 00:24:33,440
+Yeah, this one represents an error. But generally, if a number suddenly appears in the code, we generally call it a.
+
+262
+00:24:33,920 --> 00:24:37,720
+Yeah, magic number because it appears by magic and we have no idea what it means.
+
+263
+00:24:38,080 --> 00:24:44,280
+Okay. So these are things we need to make constants. So there's obviously this one here and there's this one here.
+
+264
+00:24:44,600 --> 00:24:51,240
+So I'm going to now put these in as constants. So I'm going to refactor introduce constant.
+
+265
+00:24:52,520 --> 00:24:59,600
+And I'm just going to call this error. I am going to call this.
+
+266
+00:25:02,560 --> 00:25:10,200
+Error. Well remember that style for constants is all capitals with underscores where there should be spaces.
+
+267
+00:25:11,120 --> 00:25:14,440
+The only time we use underscores okay. And it will.
+
+268
+00:25:14,800 --> 00:25:18,960
+Or it should do. Slightly.
+
+269
+00:25:19,570 --> 00:25:23,050
+unhelpfully, hasn't made the other one's constants either.
+
+270
+00:25:23,410 --> 00:25:30,170
+I know why that is. Should normally do that, but we'd do this one as well. We'll do this, introduce constant, and we're going to call this one pages.
+
+271
+00:25:33,290 --> 00:25:40,170
+Per hour okay. Right okay I've got one more zero there have I.
+
+272
+00:25:44,490 --> 00:25:50,930
+1234561234461. No.
+
+273
+00:25:51,250 --> 00:25:58,810
+Okay. Odd. Okay. Um, there is some reason for that because it should normally the whole point of having this introduces it.
+
+274
+00:25:58,930 --> 00:26:02,170
+It does it for all of them, not just for some of them. But anyway, don't worry about it okay?
+
+275
+00:26:02,690 --> 00:26:10,490
+So it's putting these at the top here. And I'm going to put a and it's put these in as similar to these fields.
+
+276
+00:26:10,930 --> 00:26:15,210
+These are looking similar to these things here. So these things here are the fields.
+
+277
+00:26:15,690 --> 00:26:21,460
+This is these are the data items that form the data for an object of the book class.
+
+278
+00:26:21,900 --> 00:26:25,340
+Okay books have authors, titles, year pages, reading times.
+
+279
+00:26:25,660 --> 00:26:31,540
+Okay. And if we look back over here, you can see if we create a book called New Book and we give it,
+
+280
+00:26:31,660 --> 00:26:36,380
+in this case a title, an author a year and pages, then we can.
+
+281
+00:26:36,860 --> 00:26:44,660
+Later on we can go and do things like, um, look up its reading time by calling its reading time method,
+
+282
+00:26:45,100 --> 00:26:51,180
+and that will go and look at the particular data for the particular object new book and look at in this case,
+
+283
+00:26:51,420 --> 00:26:55,620
+well, what's the value of pages or what's the value of reading time depending on how this is written.
+
+284
+00:26:56,060 --> 00:27:00,580
+And it will calculate and return that based upon this particular, uh, book.
+
+285
+00:27:01,020 --> 00:27:06,860
+Okay. These ones, however, are different. And they've got this magic word static, okay, at the top of them.
+
+286
+00:27:07,060 --> 00:27:10,780
+Okay. Now I did promise I would explain everything and I will.
+
+287
+00:27:11,500 --> 00:27:14,860
+Static is one of the trickiest things to get across, to be honest.
+
+288
+00:27:15,300 --> 00:27:18,310
+Okay. And it takes a while.
+
+289
+00:27:18,830 --> 00:27:23,030
+So I'm going to try and go carefully. Okay. Um, okay.
+
+290
+00:27:23,470 --> 00:27:33,070
+If we look in here. Then we've got a line like this book, new book equals new book with some parameters.
+
+291
+00:27:33,630 --> 00:27:43,070
+Okay. Now, what I said last week was essentially, this is what turns the kind of template, the model of,
+
+292
+00:27:44,070 --> 00:27:50,750
+uh, um, what we want to do, which is written here in this class file into some actual code we run.
+
+293
+00:27:51,350 --> 00:27:59,910
+And in a sense, the methods we have here, like for example, get reading time, kind of don't exist.
+
+294
+00:28:00,670 --> 00:28:02,310
+They don't exist in a runnable way.
+
+295
+00:28:02,550 --> 00:28:12,390
+You can't run them until you've created at least one object of the particular class that they are in because they're just like,
+
+296
+00:28:12,630 --> 00:28:17,360
+you know, it's like manufacturing something. like that. The description in the book is essentially the blueprint.
+
+297
+00:28:17,920 --> 00:28:21,440
+It's here's what you're going to make. Until you've made it, you can't actually do anything.
+
+298
+00:28:21,920 --> 00:28:30,080
+Okay, so I cannot run this get reading time method outside the book class until I've done something like this,
+
+299
+00:28:30,320 --> 00:28:38,480
+which has new book which makes me a book. Okay. Suppose everything is like that, okay.
+
+300
+00:28:40,560 --> 00:28:47,320
+Nothing exists and nothing is runnable until we've done this new thing.
+
+301
+00:28:47,880 --> 00:28:51,440
+Okay. Because that's fundamentally what is true of object oriented programming.
+
+302
+00:28:52,240 --> 00:28:56,560
+Kind of. None of this stuff exists. None of this stuff is usable, with a couple of exceptions.
+
+303
+00:28:57,240 --> 00:29:02,320
+I'll get to in a minute. None of this stuff is usable until we've done that new book thing.
+
+304
+00:29:05,280 --> 00:29:10,280
+So how do we get it all started in the first place? How do you start something in the first place?
+
+305
+00:29:11,080 --> 00:29:15,490
+If nothing is runnable until you've done new, okay? Nothing's runnable until you've done new.
+
+306
+00:29:15,930 --> 00:29:24,050
+How do you do the new thing in the first place? So you have to have some slightly different concept, which is okay, all that stuff there,
+
+307
+00:29:24,250 --> 00:29:30,250
+all that code there that only actually gets to be runnable once you've created objects of the classes therein.
+
+308
+00:29:30,770 --> 00:29:37,370
+But we need some stuff to get it started. Oh, and by the way, there's some other stuff for which that doesn't kind of fit as an idea too well.
+
+309
+00:29:37,570 --> 00:29:43,090
+So we need it. Need something for some other stuff too. Okay. And that's where static comes in okay.
+
+310
+00:29:43,730 --> 00:29:49,490
+Static is saying okay. Right. This does exist at the start of the program.
+
+311
+00:29:50,010 --> 00:29:54,250
+If it's labelled static, you don't have to go away and do a new thing to create it.
+
+312
+00:29:54,650 --> 00:29:56,130
+It is there already okay.
+
+313
+00:29:56,650 --> 00:30:05,530
+And that's why we've written public static void main because we need this main method to be static to exist when we start running the program,
+
+314
+00:30:06,290 --> 00:30:08,690
+because otherwise we can't start running the program.
+
+315
+00:30:09,130 --> 00:30:13,540
+It's not if it's not there to run, you know, the code isn't runnable because we haven't done a new.
+
+316
+00:30:14,180 --> 00:30:18,060
+Then how do we get it started? Okay, it's the bootstrap problem.
+
+317
+00:30:18,540 --> 00:30:22,820
+This is normally known as. How do you get things started in the first place? Well, you've got to have some basic thing to get it all going.
+
+318
+00:30:23,340 --> 00:30:27,620
+And that's what's this static void main method is for.
+
+319
+00:30:27,940 --> 00:30:31,060
+Okay. And that's what the static keyword means. Okay.
+
+320
+00:30:31,500 --> 00:30:35,420
+You can think of it not being there as meaning like dynamic okay.
+
+321
+00:30:35,940 --> 00:30:39,940
+It's dynamically created when you create it by doing new okay.
+
+322
+00:30:40,260 --> 00:30:43,420
+But if it's static then no, it's there from the start.
+
+323
+00:30:44,140 --> 00:30:55,900
+It exists from the start. And um, that is why up until when I started doing the object oriented part, every time we wrote a method,
+
+324
+00:30:56,180 --> 00:30:58,540
+if you look in the examples in the notes, you look at the examples and the lectures.
+
+325
+00:30:58,980 --> 00:31:05,540
+Until we got to this part, I always had the word static in front of the methods, because we hadn't done this object oriented stuff,
+
+326
+00:31:06,060 --> 00:31:13,150
+we hadn't done this new business, but now we have And magically I've stopped putting the word static in there.
+
+327
+00:31:13,510 --> 00:31:19,150
+I haven't done that because now most of the things we're doing don't have that static property.
+
+328
+00:31:19,950 --> 00:31:25,790
+They have the property that we only want them to exist. Once we've created an object to the class.
+
+329
+00:31:26,230 --> 00:31:29,390
+Okay. Told you it wasn't so obvious. Right.
+
+330
+00:31:29,750 --> 00:31:33,350
+So we can use that for. And we have to use it to get the program started.
+
+331
+00:31:33,710 --> 00:31:35,830
+The first point to essentially say, here's a starting point.
+
+332
+00:31:36,150 --> 00:31:41,990
+Here's something that you can actually start off with that can then start doing new this, new that, new the other.
+
+333
+00:31:42,310 --> 00:31:46,990
+But this is the starting point. But we tend to use it for other reasons too.
+
+334
+00:31:47,790 --> 00:31:51,470
+And one of them we use it for is when we write down constants.
+
+335
+00:31:53,150 --> 00:32:00,990
+Because as another important property as well as the fact that it is, um, there from the beginning of running the program.
+
+336
+00:32:01,510 --> 00:32:09,120
+So by putting this word, this keyword static in, we're saying that this error val constant of -1,000,000 exists when we start the program.
+
+337
+00:32:09,480 --> 00:32:16,960
+We don't have to wait until we've done new something for it to exist, but it has the other property that there's only one copy of them.
+
+338
+00:32:17,480 --> 00:32:22,560
+Okay. All these other things here which we haven't put static in front of.
+
+339
+00:32:23,040 --> 00:32:26,720
+Every time we make a new object, we make a new one of these.
+
+340
+00:32:27,440 --> 00:32:34,600
+Okay. So if I look back in the example here, my first book, new book, the author field is sorry.
+
+341
+00:32:35,000 --> 00:32:42,360
+The title field is Zorba the Greek. I've obviously switched these. Oops. Whereas the title field of another book is effective Java.
+
+342
+00:32:43,040 --> 00:32:50,160
+So there's two title variables fields in two different objects with two different values okay.
+
+343
+00:32:50,920 --> 00:32:56,040
+But for the static constants there's only the one okay.
+
+344
+00:32:56,800 --> 00:33:02,960
+Just the one. So static means two things. One is it's there from the start of running the program.
+
+345
+00:33:03,520 --> 00:33:09,250
+And you don't have to go and create it with new. And secondly, there is only one copy of it.
+
+346
+00:33:11,730 --> 00:33:18,930
+We can actually use this for things other than, um, uh, other than, um, uh, constants.
+
+347
+00:33:19,770 --> 00:33:32,450
+We could use it for something like this. Suppose we want to keep track of how many books we've created.
+
+348
+00:33:33,290 --> 00:33:37,130
+Okay. Now, if I just make a variable called num books.
+
+349
+00:33:37,810 --> 00:33:42,210
+Okay. And I put that num books in this class. This isn't going to be a great place to put it.
+
+350
+00:33:42,330 --> 00:33:45,290
+By the way, when we develop this example more, I'll end up moving this.
+
+351
+00:33:45,570 --> 00:33:52,090
+Probably then that means that every single book object has its own copy of this variable num books.
+
+352
+00:33:53,130 --> 00:33:57,090
+But we only really want one variable to keep count of the number of books.
+
+353
+00:33:57,570 --> 00:34:08,740
+And we can do that by making it static. And I can make myself a new Ahead public int get num books.
+
+354
+00:34:17,700 --> 00:34:23,540
+Okay, I can get myself a method to return here. And I can say, well, every time I create a book, a um.
+
+355
+00:34:25,940 --> 00:34:33,500
+Every time I create a book, I'll increase the book count. Okay, so over here, after I've created my first.
+
+356
+00:34:33,900 --> 00:34:41,260
+Oops, I need to put that in here too. Okay. Because I've got two ways of creating books.
+
+357
+00:34:41,500 --> 00:34:45,820
+Remember? I've got the one where I tell it all the information to start with, and the one where I don't tell it anything.
+
+358
+00:34:46,220 --> 00:34:52,620
+And then I call my set methods later on. Okay. But in both of them I have to increment this because I've got I'm calling both of them here.
+
+359
+00:34:53,060 --> 00:35:04,270
+So if I now basically say all right. Get some books.
+
+360
+00:35:06,230 --> 00:35:10,150
+After I've created one book. There's one. And if I do the same thing again.
+
+361
+00:35:11,230 --> 00:35:29,550
+Uh. So now it says one, and then it says two.
+
+362
+00:35:29,910 --> 00:35:35,070
+Okay. Because first of all, I've created one book, and then I've created two books, and I've got a single variable keeping count of them.
+
+363
+00:35:35,310 --> 00:35:41,430
+Okay. All right. Okay. Slight.
+
+364
+00:35:41,870 --> 00:35:48,990
+Another slightly complicated and tricky to get across concept, which is that we don't.
+
+365
+00:35:50,790 --> 00:35:57,030
+I've said that this number six exists from a once the actual, um,
+
+366
+00:35:57,750 --> 00:36:05,480
+rather this number variable exists regardless of whether we've created any objects of the book class or not.
+
+367
+00:36:06,640 --> 00:36:11,600
+So until we've created a book, how do we actually read that?
+
+368
+00:36:11,960 --> 00:36:15,280
+How do we actually get access to that particular variable?
+
+369
+00:36:16,480 --> 00:36:21,080
+Given that it's private, it's inside the book class.
+
+370
+00:36:22,320 --> 00:36:25,800
+And we've got this method called get num books.
+
+371
+00:36:26,640 --> 00:36:32,000
+And this Get num books method is not actually static itself.
+
+372
+00:36:32,520 --> 00:36:36,200
+We can't call this method until we've created a book object.
+
+373
+00:36:36,720 --> 00:36:44,880
+Okay. Which means when I go over to here, I can't call get num books before I've created at least one book.
+
+374
+00:36:45,240 --> 00:36:49,920
+Okay? I can never get the value zero out of that. Now, you might think, well, so what?
+
+375
+00:36:50,520 --> 00:36:53,560
+Big deal. But there are things which that is potentially a big deal.
+
+376
+00:36:54,040 --> 00:36:58,880
+Just not this specific example. So what I can do is I can actually make this method.
+
+377
+00:37:02,690 --> 00:37:07,330
+I can make the method static. And then everything continues to work over here.
+
+378
+00:37:08,130 --> 00:37:11,690
+And you think, well, what's that gained me? I've still got to to call get numbers.
+
+379
+00:37:12,170 --> 00:37:16,890
+I've still got to put the name of an object in front of it to call it.
+
+380
+00:37:17,010 --> 00:37:24,250
+I can't call it on its own. And until I've created an object, a book object, I haven't got an object to put in front of it.
+
+381
+00:37:24,370 --> 00:37:27,490
+I mean, how do I what do I what do I write here if I wanted to do.
+
+382
+00:37:31,970 --> 00:37:43,490
+What do I write? Okay, it's not obvious, but it turns out that as well as writing the name of an object,
+
+383
+00:37:44,330 --> 00:37:48,730
+if it's static, I can actually put the name of the class in there.
+
+384
+00:37:49,650 --> 00:37:51,730
+So I can actually put book Dot. Okay.
+
+385
+00:37:52,410 --> 00:37:59,460
+Now you can normally tell when something is static, because it'll start with the name of a class, which will start with a capital letter.
+
+386
+00:38:00,140 --> 00:38:03,300
+If the person writing the code has followed the naming convention properly.
+
+387
+00:38:03,980 --> 00:38:07,220
+So I can tell that this is an object because it starts with a lowercase letter.
+
+388
+00:38:07,820 --> 00:38:10,860
+I can tell that this is a class because it starts with an uppercase letter.
+
+389
+00:38:11,340 --> 00:38:17,020
+And now if I run this, it should actually print zero to start with.
+
+390
+00:38:17,340 --> 00:38:21,860
+Yeah okay. So I told you it was tricky right?
+
+391
+00:38:22,140 --> 00:38:24,980
+It is tricky to get your head around but it is important in there.
+
+392
+00:38:25,300 --> 00:38:29,060
+Now one thing people often do stylistically when they're used to non object oriented
+
+393
+00:38:29,380 --> 00:38:32,740
+programming and they move to it is they end up using this keyword static all over the place.
+
+394
+00:38:33,060 --> 00:38:36,060
+So it's worth having a look at the code you're writing thinking am I using static a lot?
+
+395
+00:38:36,420 --> 00:38:39,100
+In practice you shouldn't really be using it very much. Choice. You're using it for constants.
+
+396
+00:38:39,900 --> 00:38:50,260
+Maybe the odd method, maybe the odd thing like, you know, num books where it's essentially something that is not related to a particular object.
+
+397
+00:38:50,820 --> 00:38:55,100
+It's like in this case, the count of how many objects of this class there are.
+
+398
+00:38:55,580 --> 00:39:00,630
+Then those are the kind of things you use it for. Not normally. Having said that.
+
+399
+00:39:01,630 --> 00:39:04,910
+Uh oh, by the way, that means that I can actually replace new book in another book.
+
+400
+00:39:05,070 --> 00:39:08,950
+I could put a book in there too. Okay, either is fine. Okay.
+
+401
+00:39:09,230 --> 00:39:12,430
+And it will still work. Right?
+
+402
+00:39:13,390 --> 00:39:21,670
+Okay. So the other place this gets used quite a lot is for those things which don't naturally fall into the object oriented model.
+
+403
+00:39:23,110 --> 00:39:26,350
+And I don't know whether we've seen this I think we probably have.
+
+404
+00:39:26,870 --> 00:39:32,950
+Okay. Math dot pi. Okay.
+
+405
+00:39:33,950 --> 00:39:42,030
+So there's a predefined constant for pi. It's a public static final variable which is why it's all in Caps.
+
+406
+00:39:42,710 --> 00:39:45,750
+It's in the math class which is provided for you.
+
+407
+00:39:46,430 --> 00:39:52,950
+Now mathematical operations are the kinds of things that typically they're not really very object oriented.
+
+408
+00:39:53,550 --> 00:39:56,920
+You know, there's no, you know, select the maximum of two numbers.
+
+409
+00:39:57,360 --> 00:40:00,520
+It's just where you've got this number and that number, which is the biggest, uh, cosine.
+
+410
+00:40:01,360 --> 00:40:09,320
+You know, they're not they don't fit in within it. So you'll find that these static operations, uh, are present.
+
+411
+00:40:10,880 --> 00:40:15,920
+Let's do int expel equals max.
+
+412
+00:40:17,840 --> 00:40:26,120
+Okay. So you'll find that anything that begins with an uppercase letter, something dot, which is pretty much everything in the mathematical library.
+
+413
+00:40:26,560 --> 00:40:33,760
+Okay. So math dot stuff is almost always static because it doesn't make sense for it to be object oriented.
+
+414
+00:40:34,280 --> 00:40:40,080
+You know, there's no point in which to say, oh, I better make an object to to work out what the the maximum of two integers is.
+
+415
+00:40:40,440 --> 00:40:40,440
+Okay.
+
+416
+00:40:40,880 --> 00:40:48,640
+But most of the time most of the things you'll be writing will not be static, but you're always going to have to have it for this starting point.
+
+417
+00:40:49,040 --> 00:40:53,320
+I'm just going to get rid of that now because that won't compile. You're always going to have it with this starting point.
+
+418
+00:40:54,410 --> 00:41:00,010
+And I do know that Java 25 lets you leave it out, but other versions of Java don't.
+
+419
+00:41:00,530 --> 00:41:09,130
+You will need it for constants, and you will need it for the occasional field and the occasional method.
+
+420
+00:41:09,690 --> 00:41:18,410
+Okay, incidentally, it looks like it's a cunning way to do a cunning thing for the coursework to use static stuff.
+
+421
+00:41:19,210 --> 00:41:22,610
+It won't work, so don't try it. Okay. All right. Okay.
+
+422
+00:41:23,770 --> 00:41:27,570
+So what else can we do? Well, there's a number of other things we can go on and do.
+
+423
+00:41:27,970 --> 00:41:34,970
+And we are going to and we're going to look at some of the things that we can add to the book class to allow it to do more things.
+
+424
+00:41:35,450 --> 00:41:43,250
+But before we do that, I want to create a library class which essentially contains our book objects.
+
+425
+00:41:43,730 --> 00:42:01,420
+And so I'll just start that off now. Okay, so what are we going to have in a in our library.
+
+426
+00:42:02,100 --> 00:42:06,340
+We're going to have what's typically a library got.
+
+427
+00:42:10,340 --> 00:42:13,820
+No. Yeah. Probably name and location.
+
+428
+00:42:14,500 --> 00:42:17,620
+Okay I meant what's in it really more than anything. But yeah you're right.
+
+429
+00:42:17,900 --> 00:42:25,900
+Okay. Books. Yeah. But actually you're right. We can have private, uh, string lib name.
+
+430
+00:42:26,460 --> 00:42:32,460
+That's something we could have private, uh, array.
+
+431
+00:42:40,820 --> 00:42:44,620
+So we're going to start off with these things, and we're going to basically essentially say, right,
+
+432
+00:42:44,900 --> 00:42:50,910
+our library is going to consist of a name, and it's going to consist of a list of books and a list of books.
+
+433
+00:42:51,350 --> 00:42:54,950
+Pretty much the stack. Nearly all of the examples of object oriented programming.
+
+434
+00:42:55,390 --> 00:42:58,470
+I do follow this pattern. They are a thing containing a list of other things.
+
+435
+00:42:58,710 --> 00:43:03,070
+Okay, when we get on to the bank menu class, which are briefly due in a lecture,
+
+436
+00:43:03,710 --> 00:43:06,430
+that will show you that it's not the only kind of stuff you can do by any means.
+
+437
+00:43:06,670 --> 00:43:11,310
+You can do all sorts of things, but this is essentially what we're going to do now before we start getting into this,
+
+438
+00:43:11,470 --> 00:43:17,510
+then, well, what are we going to need? What are we going to need some kind of constructor public library.
+
+439
+00:43:18,910 --> 00:43:22,470
+And I'm going to suggest we have string lib name.
+
+440
+00:43:27,710 --> 00:43:32,670
+This stop. Okay.
+
+441
+00:43:33,230 --> 00:43:39,910
+Remember that the keyword this when I put this dot in something in front of something it means the one belonging to this class.
+
+442
+00:43:40,550 --> 00:43:43,750
+So this dot lib name is the lib name up here.
+
+443
+00:43:44,830 --> 00:43:47,550
+This lib name without in it is this one here. Okay.
+
+444
+00:43:48,510 --> 00:43:54,160
+Another thing I would typically do when I'm going to go back and tidy up the book one as well as we progress is I would typically say,
+
+445
+00:43:54,320 --> 00:43:57,520
+well, in practice I'm not changing Leben this one here.
+
+446
+00:43:57,760 --> 00:44:01,680
+So I would probably be putting the keyword final in there okay.
+
+447
+00:44:02,280 --> 00:44:10,280
+And also I would be saying okay, let's now set this list of books to be an empty list of books.
+
+448
+00:44:16,800 --> 00:44:22,440
+Okay. We can also suggest are some other things as well.
+
+449
+00:44:22,680 --> 00:44:29,400
+For example, once I've created the library with a name, will I want to change the name?
+
+450
+00:44:36,960 --> 00:44:41,840
+Maybe. Maybe not. I'm not going to do it now because we're very nearly out of time.
+
+451
+00:44:42,120 --> 00:44:48,330
+But one of the things I am going to be doing in the next lecture is I'm going to be going through and putting finally in the place.
+
+452
+00:44:48,730 --> 00:44:53,410
+And I'm going to be taking some of the things in the book class, and I'm going to be deleting them, and I'm going to be explaining why.
+
+453
+00:44:53,730 --> 00:44:59,730
+Okay. Um, when you get to things like Library and Book where you're modelling something that exists in a real world,
+
+454
+00:45:00,170 --> 00:45:03,850
+then you need to separate out in your mind the code and the thing.
+
+455
+00:45:04,170 --> 00:45:05,810
+Okay. Because we might say, oh, okay.
+
+456
+00:45:06,090 --> 00:45:13,050
+Well, I'm starting to develop an application here that will be useful to model libraries so that libraries can keep track of their lists of books,
+
+457
+00:45:13,450 --> 00:45:17,490
+and they can have a name, and then they could have a list of books.
+
+458
+00:45:18,330 --> 00:45:24,970
+Now you might think, well, okay, the library's got a name, you know,
+
+459
+00:45:25,170 --> 00:45:29,330
+but some famous local person dies and they decide to rename the library after them.
+
+460
+00:45:29,570 --> 00:45:31,330
+Okay. And then we change the name of the library.
+
+461
+00:45:32,650 --> 00:45:40,690
+Doesn't necessarily mean that we need to bear in mind all those kinds of detailed things in the code, and what we'll look at.
+
+462
+00:45:41,730 --> 00:45:48,020
+One of the things we'll look at tomorrow is how we can essentially take the view that, yeah, I'm not saying this would never,
+
+463
+00:45:48,300 --> 00:45:58,820
+ever change, but I am saying that it changes frequently, infrequently enough for me not to be worrying about it at this point here.
+
+464
+00:45:59,300 --> 00:46:09,140
+Okay. And to basically take the view that if the name of the library changes, I can always create a new library with a new name and the same books.
+
+465
+00:46:09,740 --> 00:46:13,940
+Okay. In software terms, obviously that's not the same as a real physical library.
+
+466
+00:46:14,300 --> 00:46:19,100
+You take the sign off the wall and you put a new one on you don't say, we've renamed it, we'll knock it down and make a new one.
+
+467
+00:46:19,500 --> 00:46:29,580
+But in software terms, then the efficiency gains and the the reduction of possible bugs you might gain by saying, I'm never going to change this.
+
+468
+00:46:30,060 --> 00:46:38,620
+If I ever do it, I've got to recreate all this data might outweigh the cost of being allowing you to change it.
+
+469
+00:46:39,020 --> 00:46:42,300
+We'll talk about that a bit more tomorrow, but we're out of time now, so I'll see you tomorrow.
+

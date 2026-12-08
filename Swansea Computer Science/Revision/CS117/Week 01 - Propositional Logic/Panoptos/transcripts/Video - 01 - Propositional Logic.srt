@@ -1,0 +1,324 @@
+1
+00:00:00,000 --> 00:00:19,840
+ consider the following argument either this man is dead or my watch has stopped my watch is still ticking therefore this man is dead here we deduce or infer the truth of a conclusion a particular proposition or statement namely that a man is dead
+
+2
+00:00:19,840 --> 00:00:31,160
+ under the assumption that two other propositions their premises are true this argument is logically valid even if it is based on a nonsense premise
+
+3
+00:00:31,160 --> 00:00:46,080
+ failures in such arguments underpin the majority of software system failures the role of propositional logic is to formalize such reasoning in order to ensure that only valid arguments can be made
+
+4
+00:00:46,080 --> 00:00:59,400
+ propositional logic is based on propositions or statements which are declarations which are either true or false so for example the following are propositions
+
+5
+00:00:59,400 --> 00:01:10,080
+ 2 plus 3 equals 5 this is a true proposition 2 plus 3 equals 6 this is a false proposition
+
+6
+00:01:11,760 --> 00:01:21,920
+ Joel didn't do his homework this is a proposition but i'd have to look at Joel's workbook to see if he did his homework or not i.e. if it's true or false
+
+7
+00:01:23,680 --> 00:01:31,920
+ what Felix says is false this is a proposition but i'd have to know what it is that Felix said to know if it is true or false
+
+8
+00:01:33,440 --> 00:01:40,720
+ however here are a few things which are not propositions 2 plus x equals 6 2 plus x equals 6
+
+9
+00:01:41,760 --> 00:01:47,920
+ well we don't know whether this is true or false as this is predicated on the value of x
+
+10
+00:01:50,080 --> 00:01:54,080
+ do your homework you will this is a command not a proposition
+
+11
+00:01:56,080 --> 00:02:05,280
+ is there life on Mars this is a question not a proposition what this sentence says is false
+
+12
+00:02:07,040 --> 00:02:12,800
+ well this is not a proposition as paradoxically we cannot assign it a truth value
+
+13
+00:02:13,840 --> 00:02:19,200
+ if if we were to say that it's true that it's true that what this statement says is false
+
+14
+00:02:20,400 --> 00:02:28,240
+ then it would be false and if we decide is false if it is false that what this statement says is false
+
+15
+00:02:28,240 --> 00:02:29,440
+ then it would be true
+
+16
+00:02:33,920 --> 00:02:40,720
+ a deduction or inference is when you deduce or infer one statement a conclusion from one or more other
+
+17
+00:02:40,720 --> 00:02:47,040
+ statements premises such arguments could be valid or they might be invalid
+
+18
+00:02:48,000 --> 00:02:54,880
+ as an example of a valid argument let's look at the first deduction suppose we assume that all men have
+
+19
+00:02:54,880 --> 00:03:03,200
+ green blood and we assume that Socrates is a man then clearly since Socrates is a man and that all men have
+
+20
+00:03:03,200 --> 00:03:11,200
+ green blood naturally we can infer that Socrates has green blood this is a perfectly valid deduction
+
+21
+00:03:11,200 --> 00:03:16,240
+ even if we might question the validity of the premise that all men have green blood
+
+22
+00:03:17,920 --> 00:03:24,000
+ as another example of a valid argument let's look at the second deduction we first assume that some
+
+23
+00:03:24,000 --> 00:03:32,000
+ animals are mammals okay that's fine then we assume that all mammals lay eggs well this is dubious given
+
+24
+00:03:32,000 --> 00:03:37,120
+ what we know about our natural world but this is irrelevant for the sake of this argument
+
+25
+00:03:37,120 --> 00:03:45,520
+ we will assume that all mammals lay eggs if it's the case then that some animals are mammals and that all
+
+26
+00:03:45,520 --> 00:03:51,360
+ mammals lay eggs then naturally we can infer that some animals lay eggs if some animals are mammals and
+
+27
+00:03:51,360 --> 00:03:58,400
+ all mammals lay eggs then those animals which are mammals would lay eggs so this is a valid deduction
+
+28
+00:03:58,960 --> 00:04:06,400
+ again even if we might question the validity of the premises if we assume that the premises are true
+
+29
+00:04:06,960 --> 00:04:15,920
+ then we can infer the truth of the conclusion now we consider a few arguments that are not valid as a first
+
+30
+00:04:15,920 --> 00:04:23,120
+ example of an invalid argument let's look at the third deduction suppose we assume that all men have green blood and
+
+31
+00:04:23,120 --> 00:04:30,720
+ that socrates has green blood well we cannot infer from this that socrates is a man socrates might for
+
+32
+00:04:30,720 --> 00:04:39,680
+ example be a green blooded lizard as another example of an invalid argument let's look at the fourth deduction
+
+33
+00:04:40,960 --> 00:04:49,760
+ suppose we assume that some animals are mammals and that some mammals lay eggs well we cannot infer from these two premises
+
+34
+00:04:50,400 --> 00:04:58,400
+ that some animals lay eggs suppose it were the case that the egg laying mammals were just not
+
+35
+00:04:58,400 --> 00:05:04,960
+ considered to be animals then the animals that are mammals would not be the egg-laying mammals
+
+36
+00:05:05,760 --> 00:05:13,040
+ so it's perfectly valid to assume that some animals are mammals and that some mammals lay eggs
+
+37
+00:05:13,040 --> 00:05:16,560
+ without there necessarily being any animals that lay eggs
+
+38
+00:05:21,360 --> 00:05:27,920
+ we're going to define a language reasoning about propositions propositions in this language will be
+
+39
+00:05:27,920 --> 00:05:36,560
+ like algebraic formulas such as x squared plus 2y minus 15. such algebraic formulas evaluate to numerical
+
+40
+00:05:36,560 --> 00:05:43,760
+ values based on the numerical values of the variables x and y if you give me values for x and y i could tell
+
+41
+00:05:43,760 --> 00:05:50,240
+ you the value of x squared plus 2y minus 15. propositional formulas will be very much like this
+
+42
+00:05:50,800 --> 00:05:56,800
+ but they will evaluate to truth values either true or false based on the truth values of the variables in
+
+43
+00:05:56,800 --> 00:06:03,040
+ the formula for propositional variables for propositional variables we are always going to use uppercase letters
+
+44
+00:06:03,040 --> 00:06:09,280
+ or more commonly meaningful words starting with an uppercase letter so for example we might define the
+
+45
+00:06:09,280 --> 00:06:19,280
+ propositional variable dead to stand for this man is dead algebraic formulas are built up using four basic
+
+46
+00:06:19,280 --> 00:06:26,960
+ numerical operations numerical operations addition subtraction multiplication and division propositional formulas
+
+47
+00:06:26,960 --> 00:06:36,320
+ will use five basic propositional operations not and or implies and is equivalent to
+
+48
+00:06:37,200 --> 00:06:41,040
+ we will introduce each of these operations one at a time
+
+49
+00:06:45,200 --> 00:06:52,080
+ if we have a proposition p we put a not symbol before it and say not p is true we might also say
+
+50
+00:06:52,080 --> 00:06:59,120
+ p is not true or it is not the case that p is true so for example if dead stands for this man is dead
+
+51
+00:06:59,920 --> 00:07:05,120
+ then not dead says this man is not dead or it is not the case that this man is dead
+
+52
+00:07:09,280 --> 00:07:25,520
+ if we have two propositions if we have two propositions p and q we have two propositions p and q we can put an and symbol between them and say p and q are both true or p is true but q is true as well or not only is p true but q is also true there will always be many ways of saying the same thing in english
+
+53
+00:07:26,160 --> 00:07:42,080
+ so for example if we have two propositions if we have two propositions if we have two propositions p and q
+
+54
+00:07:42,080 --> 00:07:50,080
+ if we have two propositions p and q we can put an or symbol between them and say either p or q is true
+
+55
+00:07:50,080 --> 00:07:58,240
+ so for example if dead stands for this man is dead and stopped stands for my watch has stopped then
+
+56
+00:07:58,240 --> 00:08:06,000
+ dead or stopped says either this man is dead or my watch has stopped in this case it might be the case
+
+57
+00:08:06,000 --> 00:08:08,800
+ that this man is dead and my watch has stopped
+
+58
+00:08:13,680 --> 00:08:17,440
+ so the disjunction disjunction operator is always used
+
+59
+00:08:18,000 --> 00:08:25,920
+ in an inclusive sense in that p or q is true if at least one of p and q is true so it is also true if
+
+60
+00:08:25,920 --> 00:08:35,280
+ they're both true so for example suppose we say Joel came in last place in the round round competition thus
+
+61
+00:08:35,280 --> 00:08:42,400
+ either Felix beat him or Oscar beat him it may well be the case that both Felix and Oscar beat him
+
+62
+00:08:43,200 --> 00:08:50,640
+ so we're using or in a disjunctive sense but sometimes an exclusive interpretation is
+
+63
+00:08:50,640 --> 00:08:58,240
+ intended when we use the word or so we have to be careful in this case we would be intending only one
+
+64
+00:08:58,240 --> 00:09:05,520
+ of the disjuncts to be true for example if we should note that the light is either on or off
+
+65
+00:09:06,640 --> 00:09:12,720
+ this would not be suggesting there is a possibility of it being both on and off
+
+66
+00:09:12,720 --> 00:09:20,000
+ similarly at a restaurant you might be offered either coffee or tea with your meal
+
+67
+00:09:20,880 --> 00:09:27,040
+ your waiter would be confused if you said yes I'll have both that would not be the intention of their
+
+68
+00:09:27,040 --> 00:09:32,160
+ offer this kind of disjunction is called exclusive or
+
+69
+00:09:36,160 --> 00:09:43,440
+ so if you have two propositions p and q we could put an imply symbol between them and say if p is true
+
+70
+00:09:43,440 --> 00:09:51,840
+ then q must also be true so for example if signal red stands for the signal shows red and train stop
+
+71
+00:09:51,840 --> 00:10:02,000
+ stands for the train stops then signal red implies train stops says if the signal shows red then the train stops
+
+72
+00:10:02,000 --> 00:10:10,160
+ the only scenario in which this statement is false the only scenario in which this statement is false is if the signal shows red but the train does not stop
+
+73
+00:10:10,160 --> 00:10:20,720
+ the statement does not contradict the situation in which the signal does not show red yet the train nevertheless stops the train might stop for some other reason
+
+74
+00:10:20,720 --> 00:10:35,600
+ if we have two propositions p and q we could put an equivalent symbol between them and say p is true if and only if q is true
+
+75
+00:10:36,320 --> 00:10:49,680
+ so for example if the train enters the tunnel and tunnel clear stands for the tunnel is clear then train entered is equivalent to tunnel clear says
+
+76
+00:10:50,400 --> 00:10:54,240
+ the train enters the tunnel if and only if the tunnel is clear
+
+77
+00:10:55,280 --> 00:11:05,680
+ this statement is false if either the train enters the tunnel when it is not clear or the train does not enter the tunnel despite it being clear
+
+78
+00:11:06,320 --> 00:11:13,440
+ propositions propositions propositions can be rewritten without changing their meaning
+
+79
+00:11:14,160 --> 00:11:18,560
+ so for example the statement p if and only if q is equivalent to the statement
+
+80
+00:11:19,200 --> 00:11:28,160
+ if p is true then q is true and if q is true then p is true as another example p implies q is equivalent to
+
+81
+00:11:28,720 --> 00:11:36,030
+ not p or q that is not p or q that is either p is false or q must be true
+

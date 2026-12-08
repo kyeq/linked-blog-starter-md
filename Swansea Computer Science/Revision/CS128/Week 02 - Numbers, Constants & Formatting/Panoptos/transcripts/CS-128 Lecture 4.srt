@@ -1,0 +1,2033 @@
+1
+00:00:03,000 --> 00:00:07,280
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So just at the beginning, you may have seen in the news. So Margaret Hamilton died a few days ago.
+
+2
+00:00:07,840 --> 00:00:13,520
+If you didn't know who she was, she was responsible for leading the development of the software for the Apollo moon landing program.
+
+3
+00:00:14,080 --> 00:00:18,480
+So this is, you know, quite a significant thing. Okay.
+
+4
+00:00:19,200 --> 00:00:25,200
+But other than that, let's carry on from where we were. So I was kind of working through building this example of a program.
+
+5
+00:00:25,880 --> 00:00:31,560
+And we're kind of constrained by the fact that we can't do anything complicated or we can do really simple arithmetic.
+
+6
+00:00:32,160 --> 00:00:33,640
+Do this, do this, do this, do this.
+
+7
+00:00:34,160 --> 00:00:39,360
+We can't do do this or that, and we can't do carry on doing this until something happens and then do something else.
+
+8
+00:00:39,880 --> 00:00:44,600
+We get to those things. So this does constrain the example a bit. But we've got to.
+
+9
+00:00:45,120 --> 00:00:49,200
+One of the first principles we've got here is break the problem into stages which what we've been doing.
+
+10
+00:00:49,560 --> 00:00:53,920
+Okay. So we've got we know we're going to have to read in input at some point,
+
+11
+00:00:54,800 --> 00:01:01,360
+but we've parked that for now because we don't want to be typing in a bunch of input all the time, possibly entering the wrong data.
+
+12
+00:01:02,080 --> 00:01:07,160
+It's unlikely to be an issue for this particular example, but as a general principle, and I see this quite a lot in the lab.
+
+13
+00:01:07,400 --> 00:01:10,480
+You know, people think, oh, you know, the first thing I'll do is create a scanner and read some input.
+
+14
+00:01:10,760 --> 00:01:19,440
+But no, don't do that. Get the logic right. First, look at the stages of the logic you need to solve and then break that down into parts.
+
+15
+00:01:19,760 --> 00:01:20,640
+And that's what we've done here.
+
+16
+00:01:20,960 --> 00:01:27,240
+First of all, we've got to work out information about a single tree, how much carbon it contains, how big an area it's going to cover in the forest.
+
+17
+00:01:28,000 --> 00:01:34,920
+Then we do the next stages. So what happens if we have lots of trees? And then how do we work out the total amount of carbon captured by this forest?
+
+18
+00:01:36,320 --> 00:01:44,440
+Okay. So we've kind of like done what I would normally suggest which is essentially introduce sensible placeholder values.
+
+19
+00:01:45,000 --> 00:01:48,240
+Okay. So I've already worked out what a range of reasonable tests are.
+
+20
+00:01:48,640 --> 00:01:53,360
+And I've picked one of those to say, right, okay. We'll start off with this. Any first test we do will be this.
+
+21
+00:01:53,920 --> 00:01:58,800
+Later on. We can try it with other values. And then we've got some calculations based upon that.
+
+22
+00:01:58,960 --> 00:02:02,600
+And this is just essentially just purely based on googling this stuff.
+
+23
+00:02:03,000 --> 00:02:04,400
+So I've essentially said, right, well, okay.
+
+24
+00:02:05,000 --> 00:02:11,720
+Turns out that the kind of tree you were talking about, typically, if you know its height, the total width of it's about 20% of its height, okay.
+
+25
+00:02:12,120 --> 00:02:16,200
+So that will be the area it covers. And then the trunk, which is going to contain most of the carbon.
+
+26
+00:02:16,880 --> 00:02:20,640
+Typically it's about 1% of the um height.
+
+27
+00:02:21,120 --> 00:02:28,240
+But because we've decided we want to calculate things based upon the radius, not the height, then we've essentially dividing this by two.
+
+28
+00:02:28,400 --> 00:02:32,680
+Now this calculation can be done in a bunch of ways. This is just just the way I have done it.
+
+29
+00:02:33,440 --> 00:02:39,320
+And we'll get back to these numbers in a bit. Then finally there's just the how you calculate the volume of a cylinder.
+
+30
+00:02:40,120 --> 00:02:44,880
+What. It's just the area of a circle which hopefully you know the formula for times the height.
+
+31
+00:02:45,240 --> 00:02:48,680
+And this is what we get. So the radius squared times pi.
+
+32
+00:02:49,000 --> 00:02:52,560
+And I've just randomly typed that in for now times the height.
+
+33
+00:02:52,840 --> 00:02:56,000
+Now at that point when we got to the end of the lecture yesterday, I said, well, okay,
+
+34
+00:02:56,200 --> 00:03:00,080
+perhaps we ought to start doing some sanity checking here, and that's the sensible thing to do.
+
+35
+00:03:00,240 --> 00:03:04,120
+Perhaps I ought to know what this value should be. So I've worked it out.
+
+36
+00:03:04,480 --> 00:03:10,400
+Okay. It should be about 2.12. So at this point, we can start running some very simple tests to see.
+
+37
+00:03:11,080 --> 00:03:14,200
+Is this right? Okay. So do this again in stages.
+
+38
+00:03:14,680 --> 00:03:20,600
+Write a few lines of code. Test it. Check. It's right. Okay. Rather than writing loads of stuff and then running it and it's wrong.
+
+39
+00:03:20,920 --> 00:03:26,320
+And you have no idea where in the potentially hundreds of lines of code you've just written where it's gone wrong.
+
+40
+00:03:26,560 --> 00:03:34,480
+Okay. Okay. So the simple thing I could do would just be to put a System.out.println line, print out trunk volume and print it out.
+
+41
+00:03:34,880 --> 00:03:39,600
+And that's an easy thing to do. But actually I'm going to do it in a slightly different way.
+
+42
+00:03:39,680 --> 00:03:46,800
+I'm going to show you how to use the debugger because first of all this is something that you'll need to use to work out why isn't my program working?
+
+43
+00:03:47,280 --> 00:03:53,960
+And secondly, particularly if you're new to this, being able to step through your code line at a time and seeing what it's doing is kind of handy.
+
+44
+00:03:54,400 --> 00:03:58,400
+If you see okay, then it's doing that, then it's doing that rather than it whizzing through it all,
+
+45
+00:03:58,640 --> 00:04:01,280
+and then the wrong answer appearing or something going wrong.
+
+46
+00:04:02,800 --> 00:04:07,320
+Before I do that, something I forgot to do yesterday, and that is that if you install IntelliJ,
+
+47
+00:04:08,000 --> 00:04:13,520
+I've said that it puts those import statements in automatically. Well, it does if you tell it to.
+
+48
+00:04:13,840 --> 00:04:16,360
+So I would suggest you go to settings okay.
+
+49
+00:04:16,680 --> 00:04:20,160
+Now exactly where this is on a mac is slightly different, but there's going to be something called settings.
+
+50
+00:04:20,800 --> 00:04:32,280
+And when you find it you want to look under Editor General Auto Import and click this add unambiguous imports on the fly that basically is telling it.
+
+51
+00:04:32,480 --> 00:04:38,960
+If I can work out for sure what this thing is that you're trying to use, I will stick in the import statement for it.
+
+52
+00:04:39,480 --> 00:04:44,320
+There are a few things it can't do because there's more than one thing of the same name, and they're just different imports.
+
+53
+00:04:45,040 --> 00:04:47,360
+But you're very, very unlikely to come across those.
+
+54
+00:04:47,680 --> 00:04:52,240
+And I would say the chances of you coming across those except, you know, if you're doing something weird and,
+
+55
+00:04:52,640 --> 00:04:57,600
+you know, sort of not really in line with what I'm asking you to in this module is essentially zero.
+
+56
+00:04:59,600 --> 00:05:04,440
+I don't tend to click this one, but you can. If you are this optimise inputs, this basically stops it.
+
+57
+00:05:04,560 --> 00:05:07,160
+Doing something where you've typed some code, put something in, it's put an input in,
+
+58
+00:05:07,320 --> 00:05:11,440
+and then you later change your mind and say, oh, actually I didn't need that. It will then take it out for you.
+
+59
+00:05:12,160 --> 00:05:16,160
+I tend to do that manually, but you know you can click that one as well if you want.
+
+60
+00:05:16,480 --> 00:05:22,160
+Okay. One of the reasons I don't do it is that sometimes you can you can use what's called wildcards.
+
+61
+00:05:22,720 --> 00:05:26,280
+If I say wildcard, do people know what I mean by wildcards? Anyone?
+
+62
+00:05:26,880 --> 00:05:31,800
+Anyone not know? Okay, a few people, probably a wildcard essentially.
+
+63
+00:05:32,280 --> 00:05:38,640
+Is it something which says this stands for all these things? And typically in computer science we use star symbol to stand for everything.
+
+64
+00:05:39,440 --> 00:05:47,080
+So sometimes you'll see something that says import Java dot dot dot star which basically says import everything that's in that group.
+
+65
+00:05:47,640 --> 00:05:54,200
+And that makes things shorter and simpler. But the style checker I'll ask you to use later on really doesn't like it.
+
+66
+00:05:54,400 --> 00:05:58,120
+Okay. It's considered to be a bad practice. So that's one of the reasons I don't tick that box.
+
+67
+00:05:58,480 --> 00:06:01,800
+But I would strongly suggest you take the other one. Okay.
+
+68
+00:06:02,280 --> 00:06:04,000
+All right. Okay. So how to use the debugger.
+
+69
+00:06:04,480 --> 00:06:09,840
+Well there's lots of things it can do that are quite powerful and sophisticated, and we're not going to get to them.
+
+70
+00:06:10,080 --> 00:06:15,880
+Realistically, the main thing we're going to get to is how to single step through your code, how to do things one line at a time.
+
+71
+00:06:16,400 --> 00:06:19,840
+And the first thing we're going to do is we're going to click on one of these line numbers.
+
+72
+00:06:20,080 --> 00:06:24,880
+I'm going to pick the first one. In this case we probably don't need to, but I'm going to click the first one there.
+
+73
+00:06:25,280 --> 00:06:27,400
+Then this is basically setting something called a breakpoint,
+
+74
+00:06:28,360 --> 00:06:39,280
+which means that when we run the program with the debugger enabled okay, then um, it will stop there and let you then do things.
+
+75
+00:06:39,640 --> 00:06:43,200
+And for us, the things we're going to do are go a line at a time.
+
+76
+00:06:43,640 --> 00:06:43,640
+Right.
+
+77
+00:06:44,160 --> 00:06:53,040
+So unlike before with, uh, Notepad++ or BBA or whatever you're using where you had to write the file, save the file, compile the file, run the file.
+
+78
+00:06:53,600 --> 00:06:57,680
+If you just want to run things in IntelliJ, there's all these little green arrows around the place.
+
+79
+00:06:58,320 --> 00:07:01,520
+You can click and you just go. And in this case we'll run the current file.
+
+80
+00:07:02,200 --> 00:07:06,080
+You can change that later on. You might want to, but not for a few weeks.
+
+81
+00:07:06,320 --> 00:07:10,800
+So we can kind of run our code directly here. It'll do all the saving, it'll do all the compiling.
+
+82
+00:07:11,520 --> 00:07:17,480
+And if there's any errors, it'll tell you. In fact, if there are any errors in here, it would have already told me that there were errors in here.
+
+83
+00:07:17,640 --> 00:07:22,000
+There would be little red circles up here. Okay. It wouldn't have even needed to go and separately compile it.
+
+84
+00:07:22,120 --> 00:07:28,480
+It tells you as you're going, um, but we're going to click this one here, the bug next to it, which obviously is the debugger.
+
+85
+00:07:29,120 --> 00:07:33,640
+Yeah. Why wouldn't it be. So if I click that it goes.
+
+86
+00:07:33,880 --> 00:07:39,920
+And does it say now the window here is a bit small on the laptop, mostly because I've made the font size big enough so you could see it at the back.
+
+87
+00:07:40,360 --> 00:07:46,040
+So that doesn't really help this, but rather than just going and running it, we got all this complicated stuff appearing at the bottom.
+
+88
+00:07:46,560 --> 00:07:50,280
+And there's two things to note to start with. One is this thing that says threads and variables.
+
+89
+00:07:51,320 --> 00:07:54,800
+Okay, we're not going to be doing threads, but we are going to be seeing our variables.
+
+90
+00:07:55,320 --> 00:07:59,600
+And the other one is console. And this is where the normal output would appear if I hadn't.
+
+91
+00:07:59,960 --> 00:08:05,720
+If I'd click the run button, we'd just get this window and the output generated by the program would appear here.
+
+92
+00:08:05,880 --> 00:08:09,400
+Now, this isn't actually printing anything or outputting anything, so this would be empty.
+
+93
+00:08:09,800 --> 00:08:14,000
+But for now we want this one. And there's these convenient little buttons here.
+
+94
+00:08:14,320 --> 00:08:18,920
+Okay. So this button here says just carry on to the next breakpoint if there is one.
+
+95
+00:08:19,120 --> 00:08:24,760
+Well we haven't set one. So this would just run the rest of the program. These though are the key ones okay.
+
+96
+00:08:25,280 --> 00:08:28,480
+These are the step buttons okay. And there's three of them.
+
+97
+00:08:28,840 --> 00:08:32,000
+And we only now want this one step over okay.
+
+98
+00:08:32,480 --> 00:08:36,200
+The reason we don't want the others is that if we put in something here like System.out.println.
+
+99
+00:08:38,000 --> 00:08:42,040
+And we click one of these other buttons here, we'll go into the system code.
+
+100
+00:08:42,680 --> 00:08:47,720
+And that's not what we want to do. We just want to look at what our own code is doing. So for now it's the step over okay.
+
+101
+00:08:48,280 --> 00:08:53,280
+Go to the next line we have written okay. And down here you'll start seeing things appear.
+
+102
+00:08:53,600 --> 00:08:57,160
+So if I click this again, suddenly tree height equals 30.
+
+103
+00:08:57,600 --> 00:09:02,400
+It not only appears next to your line of code here telling you that yes, you've now set tree height to 30.
+
+104
+00:09:03,120 --> 00:09:07,720
+It also appears down here too. Okay, then the next line again.
+
+105
+00:09:08,040 --> 00:09:14,080
+It's now setting tree diameter. And that will also appear down here to three diameter equals six as well as here.
+
+106
+00:09:14,440 --> 00:09:21,200
+And you get the idea. Now at the moment um it's gone to it's skipped over this comment here.
+
+107
+00:09:21,600 --> 00:09:31,040
+So it's set trunk radius to be 0.15. And now I can do the last line which is calculate trunk volume.
+
+108
+00:09:31,600 --> 00:09:34,800
+And it says it's here 2.12. Well it should be approx 2.12.
+
+109
+00:09:35,760 --> 00:09:41,320
+Well that's good. Right now if we had more complicated code that did one thing or another thing,
+
+110
+00:09:41,520 --> 00:09:46,200
+depending upon something, this would jump to the lines that it's actually doing okay.
+
+111
+00:09:46,480 --> 00:09:49,680
+You'd see okay, now it's doing this line, then it's jumped to that line.
+
+112
+00:09:50,000 --> 00:09:56,320
+Okay. Why has it done that? Well, because of this. So the fact that you can step through the code helps you understand it,
+
+113
+00:09:56,760 --> 00:10:01,080
+particularly if you're a bit new to this, as well as help you find out, well, why isn't it doing what I want?
+
+114
+00:10:01,680 --> 00:10:06,080
+Yeah. Now the tricky part is working out where to click this.
+
+115
+00:10:06,360 --> 00:10:11,200
+You've kind of got to have an idea of where abouts it's going wrong, because if you've got a very long program,
+
+116
+00:10:12,040 --> 00:10:15,560
+you know, you could in reality you could have thousands of lines click click click click.
+
+117
+00:10:15,800 --> 00:10:17,640
+You could just be there, you know, for a long time doing this.
+
+118
+00:10:17,840 --> 00:10:20,960
+You've got to have some idea of where it's getting to about here and then it's going wrong.
+
+119
+00:10:21,280 --> 00:10:29,360
+But usually you do okay. But particularly to start with with lab tasks and stuff where you're trying to get things going, you're very new to it.
+
+120
+00:10:29,560 --> 00:10:36,920
+Being able to use this to go through a line at a time and see what it's actually happening and have a tight enough time to look at it and work out.
+
+121
+00:10:37,080 --> 00:10:41,000
+Yeah, okay, I get that is very helpful. Okay.
+
+122
+00:10:41,480 --> 00:10:47,960
+But for now let's click the stop button okay. And get rid of that for now I'll get rid of that okay.
+
+123
+00:10:48,360 --> 00:10:51,480
+So we've now got the volume of the trunk.
+
+124
+00:10:52,000 --> 00:10:55,080
+And essentially we got here last time purely because we ran out of time.
+
+125
+00:10:55,600 --> 00:11:06,920
+So now we're going to work out how much carbon there is. Well, it turns out that we need to know how much the, uh, of the tree is carbon.
+
+126
+00:11:07,440 --> 00:11:11,280
+And we need to know how much carbon weighs. Okay. And we want this in kilograms.
+
+127
+00:11:12,400 --> 00:11:21,120
+So, uh, it turns out, uh, that the actual solid material here.
+
+128
+00:11:25,880 --> 00:11:30,480
+Equals, uh, trunk volume. And it's going to make suggestions for me.
+
+129
+00:11:32,600 --> 00:11:43,360
+Times nought. Uh, times 350. So each cubic metre of a tree, this kind of tree weighs roughly 340kg.
+
+130
+00:11:45,200 --> 00:11:47,560
+Okay, I just got that from the internet. Okay.
+
+131
+00:11:47,920 --> 00:11:51,920
+It also says, well, you know, it might, you know, you get different numbers, but they're round about that okay.
+
+132
+00:11:52,160 --> 00:11:58,320
+We're estimating. Now we can say well okay how much carbon is there.
+
+133
+00:12:12,040 --> 00:12:16,560
+About 47%. 0.47 of wood is carbon.
+
+134
+00:12:17,360 --> 00:12:20,680
+Some will say 50%. Some will say 45%. It's ish again.
+
+135
+00:12:21,120 --> 00:12:27,920
+Right. And then it turns out that, well, actually we're not interested in carbon.
+
+136
+00:12:28,200 --> 00:12:35,720
+We're interested in carbon dioxide. And carbon dioxide is one carbon atom and it's two oxygen atoms and two oxygen atoms.
+
+137
+00:12:36,520 --> 00:12:41,320
+What's the atomic weight of an oxygen atom? Anyone remember that it was on the slide yesterday.
+
+138
+00:12:41,800 --> 00:12:50,400
+But anyone remember any chemistry? Had anyone done any chemistry? Okay, well, it's 16 and carbon is 12.
+
+139
+00:12:51,040 --> 00:12:56,440
+So two. So one carbon atom binding two oxygen atoms is quite a lot okay.
+
+140
+00:12:56,680 --> 00:13:01,920
+It's quite a lot. The carbon dioxide, even though it's a gas it's quite a lot more than the carbon for the same number.
+
+141
+00:13:02,520 --> 00:13:06,480
+So uh. Uh.
+
+142
+00:13:14,040 --> 00:13:19,600
+Uh. It turns out it's that much more.
+
+143
+00:13:20,120 --> 00:13:28,400
+Okay, so that's how much carbon dioxide a tree will actually bind.
+
+144
+00:13:29,160 --> 00:13:33,920
+Okay, so now we need to work out how many trees have we got.
+
+145
+00:13:34,920 --> 00:13:37,760
+Well, again you go away and you Google and you start working out formula.
+
+146
+00:13:38,280 --> 00:13:43,800
+And because we've kind of estimated that a tree essentially takes up an area which is represented by a circle,
+
+147
+00:13:44,240 --> 00:13:48,200
+the circle its branch spread out to, then we're looking at how you know that.
+
+148
+00:13:48,560 --> 00:13:51,840
+Solving the problem. How many circles can we pack into a certain area?
+
+149
+00:13:52,400 --> 00:13:55,560
+And it turns out that there's a formula for this. If the area is a square.
+
+150
+00:13:56,920 --> 00:14:00,800
+But given that we've probably got quite a big area and quite a lot of trees,
+
+151
+00:14:01,480 --> 00:14:08,400
+then we can approximate any shape by a collection of squares, and probably we can approximate it just by one big square.
+
+152
+00:14:08,880 --> 00:14:13,480
+And that's what we're going to do. So we're going to essentially take the area of the actual forest.
+
+153
+00:14:14,680 --> 00:14:18,440
+And we're going to work out how long one of the sides of it would be if it was a square.
+
+154
+00:14:18,840 --> 00:14:27,520
+So how do I do that? The length of the side of a square is given the area of a square.
+
+155
+00:14:29,400 --> 00:14:32,520
+Sorry. No, that's the other way round.
+
+156
+00:14:33,280 --> 00:14:37,640
+If you know the side of the square, you can work out the area by squaring it. So how do you work out the side from the area?
+
+157
+00:14:38,840 --> 00:14:47,280
+Square root. Yeah. So now we're going to say out number of trees In forest.
+
+158
+00:14:49,040 --> 00:14:52,680
+All right. Okay. So at this point we've got another variable.
+
+159
+00:14:53,200 --> 00:14:57,840
+And this is another thing we're ultimately going to need to read in. But for now we're just going to pick a particular value.
+
+160
+00:14:58,480 --> 00:15:02,440
+And again the particular test values we had were around about a million.
+
+161
+00:15:02,800 --> 00:15:09,480
+Okay. That's what it suggested. So I'm going to say double. Equals.
+
+162
+00:15:12,040 --> 00:15:21,080
+And then I can start saying. We'll say width.
+
+163
+00:15:21,760 --> 00:15:30,480
+That's not great. Now at this point I've got to tell you there's, there's a whole library of mathematical operators in Java.
+
+164
+00:15:31,040 --> 00:15:38,720
+And they start with math with a capital M okay. Now some of this stuff, you're like, look, why are all these weird names, you know?
+
+165
+00:15:38,880 --> 00:15:43,280
+System.out.println. Math dot. Why the capitals. Why the lowercase? We'll get to that.
+
+166
+00:15:43,520 --> 00:15:51,000
+Okay. For now, just take it on trust. There's something called math got got square root and forest area.
+
+167
+00:15:52,400 --> 00:15:56,760
+Okay. This basically will say I'm going to assume the forest is a square.
+
+168
+00:15:57,120 --> 00:16:06,320
+Now at this point. I'm going to start putting a few comments in to explain what otherwise might be.
+
+169
+00:16:06,480 --> 00:16:10,120
+Cryptic stuff. And I'm going to explain my commenting strategy in a bit.
+
+170
+00:16:11,120 --> 00:16:35,600
+Okay. I'll explain that in a minute as well.
+
+171
+00:16:35,800 --> 00:16:39,480
+I'm going to basically say, well, again, I'm going to be doing something a little bit cryptic and weird and reality.
+
+172
+00:16:39,960 --> 00:16:41,680
+I'd perhaps want to explain what I meant there.
+
+173
+00:16:42,000 --> 00:16:46,880
+I just don't want to go to the bother and trouble at this point of typing out the actual formula, but I'll get this in a minute.
+
+174
+00:16:47,280 --> 00:16:53,560
+So at this point, double, uh, number of trees.
+
+175
+00:17:00,840 --> 00:17:11,000
+Right. So the actual formula is, um, the square root of the side of the.
+
+176
+00:17:11,960 --> 00:17:19,080
+Okay. Let's just type it out. Sorry.
+
+177
+00:17:19,400 --> 00:17:45,720
+Not the square root. The square. Okay.
+
+178
+00:17:46,560 --> 00:17:53,520
+Essentially you take the the width, you take the width, the side of the square of the forest.
+
+179
+00:17:54,520 --> 00:17:58,600
+You divide it by the diameter of the trees. You take the floor of that.
+
+180
+00:17:59,040 --> 00:18:04,240
+Okay. The floor is the integer that is the least below it. So if this comes out at 4.3, it's four.
+
+181
+00:18:04,720 --> 00:18:06,920
+Okay. That's what MassDOT floor does.
+
+182
+00:18:07,160 --> 00:18:13,720
+Its the floor operator in maths there's also a ceiling operator which means take the next means round up floor means always round down.
+
+183
+00:18:14,360 --> 00:18:17,480
+Ceiling would mean always round up. And then you square that. Okay.
+
+184
+00:18:17,800 --> 00:18:22,240
+And this is a standard formula for packing circles into a square shape.
+
+185
+00:18:22,640 --> 00:18:27,200
+Okay. It's an approximation. So at that point you can start saying.
+
+186
+00:18:30,920 --> 00:18:35,320
+Output amount. Of carbon.
+
+187
+00:18:42,520 --> 00:19:05,160
+And it would be. That's the amount of carbon in kilograms.
+
+188
+00:19:05,840 --> 00:19:12,160
+Okay, now at this point, really, I should run this and go back and check that it actually matches the expected amount on the actual,
+
+189
+00:19:12,960 --> 00:19:16,520
+um, PowerPoint slide for the tests. And I will at some point do that.
+
+190
+00:19:16,840 --> 00:19:22,240
+But for now, I want to tell you about some other things about this, because the main point here is the structure of this.
+
+191
+00:19:22,480 --> 00:19:28,000
+Okay. So I've kind of done this in stages okay. I haven't finished yet because at some point we've got to deal with this.
+
+192
+00:19:28,240 --> 00:19:37,280
+You reading the user input. But we've got to the point where we can test this because we can go and replace these values here with our test values and
+
+193
+00:19:37,520 --> 00:19:44,200
+check whether we're actually getting the answers we expected to get based upon the test data we created in the first place.
+
+194
+00:19:44,480 --> 00:19:49,960
+So really this is the key point here. Know what the answer should be coming out of your code to start with.
+
+195
+00:19:50,440 --> 00:19:54,360
+That's a key part about testing. And we'll get to more stuff about testing as we progress.
+
+196
+00:19:54,960 --> 00:19:58,400
+Okay. We've divided it into logical blocks okay.
+
+197
+00:19:58,840 --> 00:20:02,000
+So there's a logical block up here which we haven't done yet. Get user input.
+
+198
+00:20:02,720 --> 00:20:06,080
+There's a logical block here. Calculate information about a single tree.
+
+199
+00:20:06,640 --> 00:20:11,360
+And there's a logical block here. Calculate the number of trees in the forest. And probably here another one.
+
+200
+00:20:11,560 --> 00:20:17,560
+Output number amount of carbon okay. Generally speaking each of these blocks of code is a few lines.
+
+201
+00:20:17,960 --> 00:20:22,360
+They do some kind of task right. Sometimes though there might only be one.
+
+202
+00:20:22,520 --> 00:20:31,320
+But mostly they're a few in a few cases. So each of these logical blocks I put a comment in front of it to say what it does right.
+
+203
+00:20:32,960 --> 00:20:36,160
+I rarely ever comment single lines of code,
+
+204
+00:20:36,560 --> 00:20:42,880
+but I have done in a couple of places here because I've made an assumption about the shape of the forest And people might be thinking, well, what?
+
+205
+00:20:43,320 --> 00:20:45,560
+Why have you done that? Well, it's because I'm assuming it's a square.
+
+206
+00:20:46,240 --> 00:20:51,240
+Similarly, here I might want to explain what the formula for the number of circles in a square is.
+
+207
+00:20:51,400 --> 00:20:55,520
+But generally you don't put comments on each line of code, right?
+
+208
+00:20:55,720 --> 00:20:59,040
+If you do that, you'll just end up rewriting what the code says in words.
+
+209
+00:20:59,280 --> 00:21:04,720
+And that's not the point of this. The point is to basically tell someone reading this, right, okay, what does the next task do?
+
+210
+00:21:05,000 --> 00:21:10,400
+Oh, okay. It's this. Right. And that makes it a little bit easier, in my opinion, to explain to read what the code does.
+
+211
+00:21:10,880 --> 00:21:17,120
+I also put one at the top. Okay. Common mistake in the coursework, by the way, to leave out the comment at the top of the code.
+
+212
+00:21:18,320 --> 00:21:22,400
+All right. But I don't go mad, right? Don't write massive long lines of comment.
+
+213
+00:21:23,080 --> 00:21:30,120
+Just kind of keep it to the point. Right. And we will be looking at how you structure comments in a particular way towards the end of the module.
+
+214
+00:21:30,720 --> 00:21:33,840
+But mostly it's about break the problem into bits.
+
+215
+00:21:34,120 --> 00:21:37,520
+If you look at it and you think, I have no idea how to do all this, but can I do a bit of it right?
+
+216
+00:21:37,800 --> 00:21:42,440
+Do that bit right. Because then once you've done that bit, it might be okay. Now I can see how to do the next bit.
+
+217
+00:21:43,200 --> 00:21:46,800
+But let's break the problem into parts. And this does take practice.
+
+218
+00:21:47,360 --> 00:21:50,760
+So if you haven't done it before then don't be surprised if it's not immediately obvious.
+
+219
+00:21:51,560 --> 00:21:55,400
+Another thing is, it's not the case that there is only one way to do this.
+
+220
+00:21:55,760 --> 00:21:58,800
+It's not the case that okay, this is the only solution to this.
+
+221
+00:21:59,280 --> 00:22:02,480
+You could have perhaps come up with other solutions to this that are completely reasonable.
+
+222
+00:22:03,280 --> 00:22:09,840
+And it comes down to your judgement. And the more practice you get, the better your judgement will be as to what is a reasonable thing to do.
+
+223
+00:22:10,720 --> 00:22:16,600
+One thing I am going to do now is I'm going to delete that comment there, because that obviously applies only to that particular test example.
+
+224
+00:22:17,040 --> 00:22:20,240
+And I only put it in because I worked it out before the lecture, so I'd remember what it was.
+
+225
+00:22:20,760 --> 00:22:24,080
+Okay. All right. So we're nearly there.
+
+226
+00:22:24,920 --> 00:22:30,080
+But apart from this input there are still some things that are issues here.
+
+227
+00:22:30,440 --> 00:22:37,880
+Okay. So the next important thing and this is perhaps something that's not normally taught so early is we need to be looking at beyond that.
+
+228
+00:22:38,120 --> 00:22:44,360
+Does this work which I'm aware we haven't completely checked yet and we need to be looking at.
+
+229
+00:22:45,960 --> 00:22:49,560
+Is this a good solution to the problem? Are we doing this correctly?
+
+230
+00:22:51,320 --> 00:22:55,200
+So there's a term used for this. And that term is refactoring.
+
+231
+00:22:56,160 --> 00:23:00,160
+Okay. So the first thing you normally do is you normally get to the point where things work.
+
+232
+00:23:00,600 --> 00:23:07,160
+And then if you are a professional you look at this and you say, right, okay, how do I make this better?
+
+233
+00:23:07,400 --> 00:23:12,560
+How do I like take the rough edges off? How do I address the things that maybe a bit, you know, shonky and need to be fixed?
+
+234
+00:23:13,040 --> 00:23:22,720
+How do I make it more readable, more maintainable, more, um, you know, sort of resistant to problems, if you like, both now and in the future.
+
+235
+00:23:23,120 --> 00:23:28,800
+Now, some of those things would come from the fact that later on we'll learn how to if someone when requested,
+
+236
+00:23:29,400 --> 00:23:34,000
+when asked to type in the height of the tree types lemon, we managed to stop our program crashing.
+
+237
+00:23:34,680 --> 00:23:39,440
+We haven't got that yet, but there are things we can look at for the maintenance of this program.
+
+238
+00:23:40,360 --> 00:23:44,840
+That will make it a little bit easier. Okay. And I'm going to ask if anyone can see anything obvious.
+
+239
+00:23:49,120 --> 00:23:53,680
+To you. Sorry. You. One button on the two.
+
+240
+00:23:54,040 --> 00:23:56,960
+No, no, that's just part of the tool. That's nothing to do with the program. Okay.
+
+241
+00:23:57,440 --> 00:24:01,520
+Anything outside of this little area here is basically IntelliJ JS thing.
+
+242
+00:24:01,960 --> 00:24:05,680
+Yeah. Getting these in.
+
+243
+00:24:06,400 --> 00:24:10,200
+Yeah. We're going to do that. Well we might do that. I might, I might or might not get around to doing that.
+
+244
+00:24:10,400 --> 00:24:17,960
+Okay. Because that's really straightforward. Really. Okay. Okay.
+
+245
+00:24:18,640 --> 00:24:25,040
+Well I'm going to point a few things out. The first thing is that we've calculated the tree diameter here.
+
+246
+00:24:25,680 --> 00:24:29,840
+Okay. Because it seemed like an obvious thing to do. And actually, it seemed like an obvious thing to do to me, really,
+
+247
+00:24:30,080 --> 00:24:36,560
+because the first time I did this was like the day before yesterday when I did a test version and I kind of didn't finish it,
+
+248
+00:24:36,800 --> 00:24:40,320
+and it was only really yesterday. I was thinking, hang on. That's probably in the wrong place, okay?
+
+249
+00:24:40,480 --> 00:24:45,320
+Because although it's an obvious thing to do, saying, well, I've got the tree height now I can calculate the tree volume, but we need the tree.
+
+250
+00:24:45,640 --> 00:24:50,320
+We need that down here. Okay. So I'm going to suggest the first thing to do is to take that.
+
+251
+00:24:54,320 --> 00:24:55,640
+And stick it down here somewhere.
+
+252
+00:24:59,960 --> 00:25:07,480
+And notice when I've deleted it now deleted that thing which we're using here, it's lit this up in red saying hang on, hang on, hang on.
+
+253
+00:25:07,640 --> 00:25:12,160
+What's this? And it's put a little red thing up there saying something's wrong with your code. This means your code will not compile.
+
+254
+00:25:12,840 --> 00:25:16,720
+So it's doing this as you go along. It's not like that. I've written it, I've saved it, I've compiled it.
+
+255
+00:25:16,840 --> 00:25:21,560
+Oh, okay. It's wrong. But if I put that back in again, then those problems disappear.
+
+256
+00:25:22,040 --> 00:25:28,240
+Okay, so this is now structurally better okay. So it's just a case of looking at it and thinking, am I doing the things in the right place?
+
+257
+00:25:28,520 --> 00:25:32,320
+Do I need to move things around a bit? Do I need to reorganise stuff?
+
+258
+00:25:32,880 --> 00:25:38,800
+Okay, that's the first thing. The second thing I would say though, is there something that if you look at this,
+
+259
+00:25:39,160 --> 00:25:44,280
+there's a there's a property of this that you know what what is what is a common thing in this code?
+
+260
+00:25:48,360 --> 00:25:51,400
+I'll give you a clue. They're all in blue. Yeah. There's no explanation.
+
+261
+00:25:51,880 --> 00:25:56,120
+Numbers with no explanation. Right? They're just all over the place.
+
+262
+00:25:57,200 --> 00:26:00,200
+What is this? What is this?
+
+263
+00:26:00,400 --> 00:26:05,840
+Well, this one's an obvious one. Okay, this is an easy one, relatively speaking. But all these other numbers, what do they represent now?
+
+264
+00:26:06,000 --> 00:26:09,360
+The only exceptions to that, because they're just placeholders for us for now.
+
+265
+00:26:09,840 --> 00:26:16,120
+Because remember, we're going to read them in as user input eventually are the tree height and the forest area.
+
+266
+00:26:16,480 --> 00:26:19,600
+Those are sort of temporary things we put them in so we can test it. Right.
+
+267
+00:26:20,040 --> 00:26:26,160
+Okay. But the rest of them are numbers that just appear with absolutely no explanation as to what they are.
+
+268
+00:26:26,960 --> 00:26:30,040
+Okay, now, I could just do this.
+
+269
+00:26:36,200 --> 00:26:39,920
+Um, I could explain them like that.
+
+270
+00:26:40,440 --> 00:26:47,320
+Okay. I could just put a comment saying that's what that number is. Okay. Anyone got any problems with that?
+
+271
+00:26:47,760 --> 00:26:57,160
+There are several. We don't do that. Yeah. If you want to change it, it would be very hard if you use that specific value multiple times.
+
+272
+00:26:57,520 --> 00:27:00,560
+Yeah. And also then it would just let go. Yeah. That's the thing.
+
+273
+00:27:00,760 --> 00:27:04,160
+Okay. This example is a bit of a simplified example because it's only a short program.
+
+274
+00:27:04,680 --> 00:27:08,360
+And all these numbers only really appear once. Okay. They appear one time.
+
+275
+00:27:10,400 --> 00:27:16,480
+You can imagine that actually calculations would be that something more complicated where actually you use a number multiple times.
+
+276
+00:27:17,120 --> 00:27:21,600
+Okay. It's all through your code. Now, I've already said this is a bit of an estimate.
+
+277
+00:27:22,560 --> 00:27:26,320
+Okay. So given this a bit of an estimate, it's something that you might update or change.
+
+278
+00:27:26,800 --> 00:27:30,920
+You know, you might think oh, and also we've said this is a number for one particular kind of tree.
+
+279
+00:27:31,200 --> 00:27:35,400
+What about a different kind of tree. Well someone says well actually as an average globally that's okay for you.
+
+280
+00:27:35,520 --> 00:27:38,640
+You know what? Forests in Wales. But. But the global average is different, I don't know.
+
+281
+00:27:39,000 --> 00:27:45,400
+Okay. So if these are all over the place in your code, you've got to go and find them all and change them all.
+
+282
+00:27:45,680 --> 00:27:48,800
+And you've got to go and find and change all the comments. Okay.
+
+283
+00:27:49,480 --> 00:27:55,200
+Now there's an important principle we have in programming. It's called DRI and it stands for.
+
+284
+00:27:55,600 --> 00:28:00,840
+Don't repeat yourself. Okay. Things should appear one time and one time only.
+
+285
+00:28:01,600 --> 00:28:05,800
+That way if you need to change them, you get to change them in one place only.
+
+286
+00:28:06,520 --> 00:28:09,600
+Okay. This is a problem for two reasons.
+
+287
+00:28:10,040 --> 00:28:15,640
+One is this is immediately two things. Okay. Even though we've only got the number there once, we've separately got the comment.
+
+288
+00:28:16,040 --> 00:28:18,600
+And in this case the comment doesn't really could be left alone.
+
+289
+00:28:19,120 --> 00:28:24,400
+But in other examples you might find, well, the comments got the number in it as well and you end up not updating things.
+
+290
+00:28:25,120 --> 00:28:29,560
+The university has got a system for representing data about all the modules you study,
+
+291
+00:28:29,960 --> 00:28:34,400
+and for years it essentially encourages you to put the same number in twice.
+
+292
+00:28:34,960 --> 00:28:41,600
+Okay. And the net result was after a few years. The numbers were different because someone updated one and they didn't update the other.
+
+293
+00:28:41,840 --> 00:28:47,960
+Okay. Incidentally, if you ever wanted to make a complaint about something hunting through university systems for inconsistent data,
+
+294
+00:28:48,520 --> 00:28:55,000
+it's a good way of doing it because they're not very good at this. Right now they fix that, but they put another one in somewhere else because anyway.
+
+295
+00:28:55,640 --> 00:28:59,160
+Never mind. I could go on, but we don't like this.
+
+296
+00:28:59,600 --> 00:29:06,080
+Okay. Now, as well as your point about the fact that this could appear multiple times in the code and it's hard to change it.
+
+297
+00:29:06,680 --> 00:29:11,400
+Suppose there's more than one thing in here that has the value 350.
+
+298
+00:29:12,520 --> 00:29:20,350
+Okay. Now 350 is a bit of an obscure number, but you can imagine that quite often there's something that's got the value of 0 or 1.
+
+299
+00:29:21,000 --> 00:29:24,880
+Okay. There's lots of noughts. There's lots of one. But they don't all represent the same thing.
+
+300
+00:29:25,200 --> 00:29:28,720
+Some of them represent one thing. Some of them represent something else.
+
+301
+00:29:29,120 --> 00:29:32,120
+Okay. But they've all got the value of zero.
+
+302
+00:29:32,920 --> 00:29:41,560
+got to say. So. One example I often give is, um, suppose you're working for some like mega capitalist company where they basically say,
+
+303
+00:29:41,680 --> 00:29:44,800
+oh, as well as your salary, you're going to get an annual dividend and a bonus. Okay.
+
+304
+00:29:45,040 --> 00:29:49,600
+The bonus percentage is this and the dividend percentage this. Oh, but by the way, we're a new Start-Up and we're poor.
+
+305
+00:29:49,920 --> 00:29:54,000
+So to start with they're both zero okay. So they're both zero but they're two different things.
+
+306
+00:29:54,680 --> 00:29:58,560
+And after a few years things improve. And you say, well actually I want to give people a bonus,
+
+307
+00:29:59,080 --> 00:30:03,640
+but which zero is the bonus and which zero is the dividend you've got to hunt through and check everything, right.
+
+308
+00:30:03,840 --> 00:30:07,040
+So we don't like this. We want to do something about it.
+
+309
+00:30:08,560 --> 00:30:13,440
+So what we're going to do is we're going to introduce a named constants for these okay.
+
+310
+00:30:14,160 --> 00:30:18,560
+So rather than actually being a number we're going to give them a name.
+
+311
+00:30:19,200 --> 00:30:22,280
+And that name is going to explain what they mean.
+
+312
+00:30:23,120 --> 00:30:27,400
+The name will appear in one place with the value. If you ever want to change it.
+
+313
+00:30:27,520 --> 00:30:29,240
+You just change the value in one place.
+
+314
+00:30:29,960 --> 00:30:35,840
+Usually that one place is at the top of your code or in a separate file somewhere, and therefore this is easy to do.
+
+315
+00:30:36,200 --> 00:30:40,400
+I'm going on about this because the number of people who do the coursework and do not do this,
+
+316
+00:30:40,920 --> 00:30:46,360
+even though the style checker will say magic number error, magic number error, magic number, error all over the place is very high.
+
+317
+00:30:46,800 --> 00:30:52,120
+This is really important. And anyone used, say, an operating system in a language other than English.
+
+318
+00:30:54,840 --> 00:30:59,360
+Anyone? There's got to be some people who do. Surely. Any Welsh speakers?
+
+319
+00:31:01,600 --> 00:31:04,880
+Nope. None of you do this. Really?
+
+320
+00:31:05,760 --> 00:31:18,040
+Okay. Do you think, though, that when they create a lang a version of, say, windows in French or German or Greek or or Russian or Welsh or whatever,
+
+321
+00:31:18,560 --> 00:31:23,520
+that they actually recreate the whole code or anything or someone goes through and changes all the text.
+
+322
+00:31:24,600 --> 00:31:29,680
+They don't do that. Of course they don't. They've got a separate way of saying, here's all the things that you can say to windows,
+
+323
+00:31:30,120 --> 00:31:35,840
+and here's all the things that windows can say to you and you just basically translate those, okay, that's the way you do it.
+
+324
+00:31:36,240 --> 00:31:40,160
+It makes it a lot easier if you don't have all this stuff all the way through your code.
+
+325
+00:31:41,000 --> 00:31:44,360
+So how do we do this then? Well, we're going to put it up here right.
+
+326
+00:31:44,640 --> 00:31:49,000
+So this is the first time we're going to put something between these first two magic lines.
+
+327
+00:31:49,720 --> 00:31:55,160
+And I'm going to put in here static final. And I'm sorry for the gibberish, but I'll explain this in a minute.
+
+328
+00:31:55,600 --> 00:32:12,640
+Um, um. What's it complaining about.
+
+329
+00:32:14,840 --> 00:32:20,240
+Why is that not allowed there? Oh, that's because I haven't said int that's why.
+
+330
+00:32:20,800 --> 00:32:30,440
+Okay. All right. Okay. And now at this point I take that and I put that there and this comment goes away.
+
+331
+00:32:31,480 --> 00:32:35,880
+Oh, incidentally, another thing. Notice this line here. Okay, this is the hint to you.
+
+332
+00:32:36,200 --> 00:32:41,480
+Don't make the lines longer than that, okay? It's bad style. It's telling you break your lines before you get to that point.
+
+333
+00:32:41,880 --> 00:32:45,600
+Okay. Remember we can always break lines by putting them on.
+
+334
+00:32:45,920 --> 00:32:47,920
+Splitting them on to the line below. That's okay. Okay.
+
+335
+00:32:48,320 --> 00:32:56,160
+And unlike, uh, you know, Notepad++ and stuff, IntelliJ understands that it needs to indent this properly and it will reorganise it.
+
+336
+00:32:57,520 --> 00:33:01,040
+Uh, another thing you can do is suppose you mess up the layout all over the place.
+
+337
+00:33:01,600 --> 00:33:08,560
+Not that. Suppose you. Mess up the layout.
+
+338
+00:33:09,080 --> 00:33:17,720
+Then you can go to code, and you can then go to, uh, reformat code, and it will fix things for you.
+
+339
+00:33:17,840 --> 00:33:21,080
+Okay, so if you're kind of thinking, oh, how's this indenting things out lined up? It's not tidy, am I?
+
+340
+00:33:21,160 --> 00:33:24,440
+Got it right. You can click the thing and it will go away and fix it. It's not perfect.
+
+341
+00:33:25,160 --> 00:33:30,040
+Okay, so you do need to still need to know what it should look like, but it does do most of the things.
+
+342
+00:33:31,360 --> 00:33:34,960
+Okay. So this is better. This is much better. Right.
+
+343
+00:33:35,280 --> 00:33:40,600
+Right. And we really, really need to be doing this with all of these comments through this code.
+
+344
+00:33:41,440 --> 00:33:45,280
+Okay. And you might think, well okay. That's going to be a bit boring.
+
+345
+00:33:46,040 --> 00:33:50,200
+Um, but actually I can just select them and I can go right click.
+
+346
+00:33:50,840 --> 00:34:00,400
+And remember I pointed out to the refactor thing yesterday refactor I can type introduce constant and it says uh type in the name you want.
+
+347
+00:34:02,280 --> 00:34:08,040
+Um, so I'm going to call this carbon CO2.
+
+348
+00:34:10,840 --> 00:34:18,240
+Uh. Factor okay.
+
+349
+00:34:18,880 --> 00:34:24,480
+And it goes away and it puts it in for me at the top. Okay. Let's put this public word in the front.
+
+350
+00:34:24,840 --> 00:34:31,040
+Okay. And I know that's another word I haven't explained yet at this point, it's kind of irrelevant whether you put it in or not.
+
+351
+00:34:31,320 --> 00:34:33,040
+Okay. It will automatically stick it in for you.
+
+352
+00:34:33,200 --> 00:34:39,400
+I'm going to take it out, but if you find out that you're doing that and it's putting it in absolutely no problem okay.
+
+353
+00:34:39,800 --> 00:34:45,640
+That doesn't matter. All right. So I could obviously go through all of these and I could do all of them.
+
+354
+00:34:46,120 --> 00:34:50,680
+This one though is a bit of a special case because as you might imagine, pie is quite a common thing.
+
+355
+00:34:51,240 --> 00:34:54,960
+So I can just type math dot pie okay.
+
+356
+00:34:55,240 --> 00:35:00,320
+And it will automatically do that one. All right. So I've got some explaining to do about this though okay.
+
+357
+00:35:00,680 --> 00:35:06,000
+Because this is a bit weird. The first thing is to reiterate the point about names.
+
+358
+00:35:06,760 --> 00:35:13,400
+Okay. So these things here these names we make up this one for the name of the program and the file,
+
+359
+00:35:13,720 --> 00:35:17,760
+this one for the name of this constant, this one for this variable, a bunch of others.
+
+360
+00:35:18,080 --> 00:35:21,480
+These things called identifiers, they represent different things.
+
+361
+00:35:22,760 --> 00:35:26,520
+Java's got some rules built in as to how you're allowed to name them.
+
+362
+00:35:26,720 --> 00:35:31,960
+And there are things like you can only start with certain things. It can't have spaces in it, can't have certain characters in and stuff like that.
+
+363
+00:35:32,360 --> 00:35:40,160
+But we have a simpler system of naming based upon style that is accepted by Java programmers.
+
+364
+00:35:40,720 --> 00:35:42,600
+And again, the style checker will enforce this.
+
+365
+00:35:42,880 --> 00:35:48,880
+So I know I've said this before, but the name you pick for your program up here should start with a capital letter.
+
+366
+00:35:49,720 --> 00:35:55,840
+If it consists of more than one word like this one, the initial letters of those other words should be capitalised,
+
+367
+00:35:56,880 --> 00:36:01,880
+but you shouldn't be putting underscores in there. Okay, that would work, but it's not a good practice.
+
+368
+00:36:02,720 --> 00:36:05,920
+If you try putting a space in there, it won't work. It doesn't like that.
+
+369
+00:36:06,120 --> 00:36:10,200
+But don't put underscores in the things you create here.
+
+370
+00:36:10,600 --> 00:36:15,680
+Variables. The rule is similar except that you start them with a lowercase letter.
+
+371
+00:36:16,280 --> 00:36:21,120
+Okay, so in this case, that's why tree height starts with a lowercase letter, not an uppercase one.
+
+372
+00:36:22,360 --> 00:36:25,400
+This means we can look at something and know well this is a variable.
+
+373
+00:36:26,000 --> 00:36:28,600
+Now we're actually going to use this naming scheme for something else later on,
+
+374
+00:36:28,800 --> 00:36:32,040
+but there's going to be something else after it that will make it clear that it's something else.
+
+375
+00:36:32,400 --> 00:36:35,400
+Okay. So the fact that the name pattern is the same is okay.
+
+376
+00:36:36,680 --> 00:36:40,360
+This one, though, is how we name constants. Okay.
+
+377
+00:36:40,840 --> 00:36:46,800
+We write it in all uppercase. And we do put underscores between the words because otherwise it's really hard to read.
+
+378
+00:36:47,160 --> 00:36:52,680
+Okay. Now again the style checker will do its best to enforce these and tell you about them if you've made mistakes.
+
+379
+00:36:53,520 --> 00:36:57,280
+But unfortunately, although it can tell you that you haven't started on it with a capital letter,
+
+380
+00:36:57,800 --> 00:37:03,200
+it doesn't know that tree height all in one word is not a word. It doesn't realise that you know you've got to capitalise the H.
+
+381
+00:37:03,680 --> 00:37:08,880
+So you do have to pay some attention to this yourself. But this is good stylistic practice.
+
+382
+00:37:10,760 --> 00:37:14,240
+The other thing you might think is, well, why have we got this total gibberish here?
+
+383
+00:37:14,880 --> 00:37:19,600
+You know, what we're saying is this is a constant, right? This is something that's got a fixed value.
+
+384
+00:37:20,360 --> 00:37:24,880
+You can't change it. If I start writing things like, uh, carbon.
+
+385
+00:37:26,760 --> 00:37:30,440
+If I take that plus plus thing, remember it's saying, hang on, hang on.
+
+386
+00:37:30,720 --> 00:37:33,880
+You can't do that. This is a constant. You can't add one to it. You can't do it.
+
+387
+00:37:34,000 --> 00:37:38,520
+You can't change it. It's fixed. Right. So why can't we just right there.
+
+388
+00:37:40,160 --> 00:37:45,920
+Const or constant. And the answer is well that would be good. If we could do that would be handy.
+
+389
+00:37:47,080 --> 00:37:53,800
+And there is actually if you if you look at the specification of Java, you'll find that const is a reserved a word reserved for later use.
+
+390
+00:37:54,240 --> 00:37:58,240
+And it's been reserved for later use since 1996. Right.
+
+391
+00:37:58,520 --> 00:38:09,480
+So it's not happening. You just need to basically take the view that when you see the word static final that just mentally read in your head constant.
+
+392
+00:38:10,440 --> 00:38:18,760
+Okay. That's what it means. Okay. There is a slight difference because what I could do is I could do I'm going to comment that out.
+
+393
+00:38:19,240 --> 00:38:22,360
+I, I could actually do down here. Okay.
+
+394
+00:38:23,200 --> 00:38:26,600
+Uh, way. equals 350.
+
+395
+00:38:27,160 --> 00:38:31,760
+Okay. And that should be all right. Can't assign it.
+
+396
+00:38:31,960 --> 00:38:35,120
+Why not? Oh, because it's static over there. Okay. Right.
+
+397
+00:38:35,360 --> 00:38:38,920
+We'll get to that in a minute. Sorry. I thought that would work. Must have met. Okay.
+
+398
+00:38:40,000 --> 00:38:43,040
+So just treat that as meaning constant static followed by final.
+
+399
+00:38:43,320 --> 00:38:49,560
+And I know I haven't explained static and I haven't explained final. I am going to explain final load just now in a minute as another style point.
+
+400
+00:38:52,840 --> 00:38:58,200
+We've also stuck them between this first line and our public static void main line.
+
+401
+00:38:58,440 --> 00:39:07,720
+And that's where they should go. Okay. Or more correctly, they should go inside the curly brackets here and outside of this or anything like this.
+
+402
+00:39:07,920 --> 00:39:11,360
+We'll write more things like this in a few weeks time, but for now this will be the only one.
+
+403
+00:39:11,720 --> 00:39:17,320
+They go up here. Okay. And in fact, if you try to put this inside here, you'd find it wouldn't work.
+
+404
+00:39:18,040 --> 00:39:20,240
+Okay. Because it says, hang on, you're not allowed to put that there.
+
+405
+00:39:22,080 --> 00:39:26,800
+Now, the problem with me telling you this is that now some people will go and start doing things like this.
+
+406
+00:39:27,520 --> 00:39:30,880
+Uh int x equals five okay. And put stuff up like there like that.
+
+407
+00:39:31,240 --> 00:39:34,720
+Okay. And apart from the fact it says no usages, which means I'm not using it for anything.
+
+408
+00:39:35,320 --> 00:39:38,280
+It's quite happy with that. And that's quite legal right. It's quite legal.
+
+409
+00:39:38,880 --> 00:39:45,400
+Anyone with a programming history of other programming languages, you might know what you might have called that in the past, doing things like that.
+
+410
+00:39:47,320 --> 00:39:51,600
+Anyone? Has anyone heard the term global variable? Yeah.
+
+411
+00:39:51,880 --> 00:39:59,200
+Okay. Right. That's old programming languages. Like one's from the dawn of time when dinosaurs were at the Earth.
+
+412
+00:40:01,040 --> 00:40:04,080
+Um, global variables were a thing. Okay.
+
+413
+00:40:04,600 --> 00:40:09,120
+And generally speaking, they were a bad thing. And professionally, now we would not use this term.
+
+414
+00:40:09,400 --> 00:40:13,080
+I know people get this term particularly they've done A-level and so on, but it's not a thing.
+
+415
+00:40:13,360 --> 00:40:16,400
+Okay. Now we will later on put stuff here other than these constants.
+
+416
+00:40:17,200 --> 00:40:20,400
+But we're not going to call them global variables. They're never global variables.
+
+417
+00:40:20,920 --> 00:40:24,240
+So for now until like the last three weeks of this course.
+
+418
+00:40:24,920 --> 00:40:27,040
+The only thing you put up here is Constance.
+
+419
+00:40:27,840 --> 00:40:35,560
+But it's going to be very rare for you to write a program that does not have constant, sensible Constance.
+
+420
+00:40:36,120 --> 00:40:40,000
+Okay. Sometimes people say to me, well, there's no Constance in my program. And I'm looking, I think, what about that number?
+
+421
+00:40:40,240 --> 00:40:43,720
+And what about that string? Because here's another thing that could be a constant. Okay.
+
+422
+00:40:44,800 --> 00:40:50,160
+This. Suppose we wanted to translate this into another language.
+
+423
+00:40:50,840 --> 00:41:00,000
+And similarly when we get round to if we do today reading in user input, then again we're going to have, you know, enter your input for 30.
+
+424
+00:41:00,640 --> 00:41:06,960
+So if you wanted that in a different language again you'd want that as in this case a static final string.
+
+425
+00:41:07,520 --> 00:41:10,520
+Put it at the top. It's easy to change and translate. Okay.
+
+426
+00:41:11,000 --> 00:41:15,000
+So generally speaking you're always going to have something up here representing constants.
+
+427
+00:41:15,760 --> 00:41:19,840
+But bear in mind as I said you can get IntelliJ to stick it in for you.
+
+428
+00:41:20,240 --> 00:41:23,720
+Now what I should really do and will when I get around to it. And I'll make this available on canvas.
+
+429
+00:41:24,040 --> 00:41:27,480
+Let's go through and do all the rest of this stuff. But I'm not going to do it now.
+
+430
+00:41:29,960 --> 00:41:33,520
+Okay. Um, right. There is something else I'm going to say as well.
+
+431
+00:41:34,880 --> 00:41:40,200
+Um, I've called all these things variables and they're called variables because I can change them.
+
+432
+00:41:40,440 --> 00:41:47,200
+I can go and do something like tree height. Equals 40.
+
+433
+00:41:47,560 --> 00:41:51,640
+I can change it to something else. So I can add things to address a variable in the sense that they can vary.
+
+434
+00:41:52,360 --> 00:41:58,120
+Right. And very often when we write code you'll basically start off with something and it'll have a value.
+
+435
+00:41:58,560 --> 00:42:01,400
+And then you'll change it to have another value and another value. You'll change it over time.
+
+436
+00:42:01,720 --> 00:42:05,640
+The most obvious example is something like a counter where you're counting something.
+
+437
+00:42:06,040 --> 00:42:09,200
+You're, you know, you're you're basically saying, I'm going to read in a bunch of lines,
+
+438
+00:42:09,720 --> 00:42:12,360
+okay, we're going to get to loop soon in a couple of weeks or so.
+
+439
+00:42:12,800 --> 00:42:17,760
+And I'm reading in a bunch of lines, and every time I read one in, I want to add one to count the fact that I've got another one.
+
+440
+00:42:17,960 --> 00:42:25,480
+Okay. So quite often these variables will change and I could have written this in such a way that I could have basically said,
+
+441
+00:42:25,720 --> 00:42:29,320
+rather than calling this tree height and trunk raised, I could have essentially picked up.
+
+442
+00:42:29,600 --> 00:42:32,560
+I could have reused the names, I could have created a variable, a double,
+
+443
+00:42:32,800 --> 00:42:35,880
+and then used it for one thing and then say, oh, hang on, I've finished with this.
+
+444
+00:42:36,040 --> 00:42:39,760
+Now I've done all the calculations I need with this. So trunk radius is finished with.
+
+445
+00:42:39,960 --> 00:42:47,560
+By the time I get down to here, I could have called trunk radius variable one, and I could have reused it for other things.
+
+446
+00:42:48,000 --> 00:42:51,680
+Okay, two several reasons not to do that.
+
+447
+00:42:51,880 --> 00:42:55,120
+One is remember, the names you pick should be readable and understandable.
+
+448
+00:42:55,960 --> 00:43:05,280
+Okay. And this is something to do. Um, it's as a rule of thumb, if you find yourself naming variables something one something two, something three.
+
+449
+00:43:05,760 --> 00:43:11,760
+Unless there really is something one something two, something three in your problem, you probably need to think of a better name.
+
+450
+00:43:12,080 --> 00:43:14,440
+Okay, try and think of a good name, even if it's a bit long to type.
+
+451
+00:43:14,960 --> 00:43:20,640
+Remember that once you have typed it once, the tool will start auto suggesting it for you, and you don't really have to type it that much.
+
+452
+00:43:21,040 --> 00:43:32,920
+Okay, once you've done it. But more importantly for me, there's a style of programming where you essentially write things in this way,
+
+453
+00:43:33,200 --> 00:43:38,080
+where you create variables, you set them to a value, and then you never change them.
+
+454
+00:43:38,600 --> 00:43:40,360
+Okay. And that's what I've done here. Okay.
+
+455
+00:43:41,240 --> 00:43:46,720
+If you look here I've set I've created tree height, trunk radius, trunk volume, solid material, carbon carbon dioxide.
+
+456
+00:43:47,360 --> 00:43:50,800
+And I've never changed them. I've just used them to create some new variable.
+
+457
+00:43:51,640 --> 00:43:54,760
+Okay. Now I mean there's different styles of doing this.
+
+458
+00:43:54,960 --> 00:43:59,880
+So for instance, on the piece of paper in front of me, I haven't got a solid material, I haven't got a carbon.
+
+459
+00:44:00,320 --> 00:44:09,560
+I've just simply gone, uh, carbon dioxide. I've just basically multiplied, uh, solid material by 0.47 and CO2, carbon factor.
+
+460
+00:44:09,880 --> 00:44:13,040
+I've kind of, like, skipped the line, if you like, by combining operations.
+
+461
+00:44:14,000 --> 00:44:21,000
+But I think generally it makes it easier to read. If you do it in this style and you introduce a bunch of variables like this.
+
+462
+00:44:21,840 --> 00:44:25,960
+There's no real downside. Okay. Sometimes people think, oh, hang on.
+
+463
+00:44:26,240 --> 00:44:30,800
+You're creating all these extra variables. You're using lots of memory. Well, I'm not really using lots of memory.
+
+464
+00:44:31,560 --> 00:44:34,600
+Each of these takes up eight bytes in a computer.
+
+465
+00:44:36,440 --> 00:44:40,920
+All of you who've got machines in front of you have got billions of bytes of memory and many,
+
+466
+00:44:41,240 --> 00:44:45,800
+many more billions of bytes of like, you know, static storage, SSD, hard drive, whatever.
+
+467
+00:44:46,200 --> 00:44:50,720
+I guess SSD everywhere nowadays. So it's not really a problem in nearly all cases.
+
+468
+00:44:51,600 --> 00:44:55,960
+And in any case, the compiler is very clever and it can work out okay.
+
+469
+00:44:56,520 --> 00:45:01,000
+By the time we get to here, I finish with trunk radius. I kind of don't need to worry about that anymore.
+
+470
+00:45:01,360 --> 00:45:06,360
+Okay. So it's not really wasting things. So in terms of readability, I think this is a good start.
+
+471
+00:45:06,640 --> 00:45:09,960
+And it also makes it easier to think through okay, I'm doing this. Then I'm doing this.
+
+472
+00:45:10,200 --> 00:45:16,240
+Then I'm doing this easier for someone else to follow and also easier for me to do it in the first place.
+
+473
+00:45:18,320 --> 00:45:19,280
+If you're going to do that,
+
+474
+00:45:19,520 --> 00:45:24,560
+and this is perhaps something a little bit more advanced for those people who've done some programming before, but it's not so easy to.
+
+475
+00:45:24,920 --> 00:45:28,120
+It's not so hard to worry about is you can actually reuse that word final.
+
+476
+00:45:28,640 --> 00:45:33,280
+Because basically when you say final, what you're saying is I've set it and I'm not going to change it.
+
+477
+00:45:33,400 --> 00:45:41,360
+That's what it means. It means I'm not going to change this anymore. So I could put in here the word final and it's complaining at that point.
+
+478
+00:45:41,680 --> 00:45:45,160
+Can it resolve symbol trunk radius. What? Double.
+
+479
+00:45:46,600 --> 00:45:51,120
+Sorry. That's because I put it in the wrong place. I'm sorry. I'm having final double.
+
+480
+00:45:51,480 --> 00:45:54,400
+There we go. Okay. I'm sorry. I'm having syntax problems with Java this morning.
+
+481
+00:45:56,480 --> 00:46:02,760
+What I'm saying at this point is I'm saying to the compiler, I've created this, I'm never going to change it.
+
+482
+00:46:02,880 --> 00:46:06,400
+And there's two reasons for doing that. One is it tells the compiler, okay,
+
+483
+00:46:07,240 --> 00:46:10,920
+that allows me to make some optimisations that I otherwise couldn't because I know
+
+484
+00:46:11,080 --> 00:46:15,160
+this isn't going to change optimisations at this point in your programming career,
+
+485
+00:46:15,360 --> 00:46:19,520
+and the size of the code you're writing are irrelevant. Don't worry about it. But nonetheless it lets it do it.
+
+486
+00:46:20,000 --> 00:46:23,600
+The other thing it does is it's like a conversation between you and the compiler.
+
+487
+00:46:24,280 --> 00:46:31,800
+I think I'm not changing this. That allows it to say things like trunk radius plus equals one.
+
+488
+00:46:32,000 --> 00:46:35,080
+Suppose later on I actually do change it. It says, oh hang on, hang on, hang on.
+
+489
+00:46:35,600 --> 00:46:39,400
+You said you you don't think you're changing that. But yes you are okay. You're changing it here.
+
+490
+00:46:39,760 --> 00:46:45,480
+So it helps point out mistakes. If I take that out, it doesn't point out that mistake.
+
+491
+00:46:46,400 --> 00:46:48,400
+Now, this isn't a huge deal at this point.
+
+492
+00:46:48,680 --> 00:46:56,000
+But in terms of like, you know, being careful and being thinking through and attention to detail, it is something to consider doing okay.
+
+493
+00:46:56,560 --> 00:47:01,600
+And it's part of the reason why we've got this, why we don't have const, you know,
+
+494
+00:47:01,720 --> 00:47:05,560
+we've got this separate thing here because basically static means something
+
+495
+00:47:05,880 --> 00:47:09,760
+like that's pretty much the last thing I will ever tell you in this module. So you just have to be patient.
+
+496
+00:47:10,640 --> 00:47:14,200
+Final basically means it's been set. It's not changing okay.
+
+497
+00:47:14,480 --> 00:47:20,960
+That's what it's for okay. So I'm going to finish this off, and over the next few days I'll post it as an announcement on canvas,
+
+498
+00:47:21,760 --> 00:47:26,520
+possibly making sure I haven't messed up the formula down here, because this is a pretty one that I could have got wrong.
+
+499
+00:47:26,840 --> 00:47:33,240
+Okay. And I'll make sure it is correct. Okay with some explanation, but this is the way to think about it and the way to do things stylistically.
+
+500
+00:47:33,840 --> 00:47:37,600
+Now, I will periodically do programs like this and go through and finish them and do them properly.
+
+501
+00:47:38,440 --> 00:47:44,000
+Sometimes there are skip things. Sometimes when I'm illustrating something, I won't bother making all these things into constants.
+
+502
+00:47:44,600 --> 00:47:46,520
+I won't necessarily make all the numbers into constants.
+
+503
+00:47:46,920 --> 00:47:51,840
+I won't necessarily break it up and comment it this way because I'm trying to make another point. Don't make that think.
+
+504
+00:47:52,160 --> 00:47:58,000
+Okay. That means you don't have to do that because you do. That is what is expected really, of good programming practice.
+
+505
+00:47:58,520 --> 00:48:02,000
+Right. So now we're going to move on next week to more complicated things.
+
+506
+00:48:02,200 --> 00:48:05,520
+We're going to move on to like conditionals. If this do that else do something else.
+
+507
+00:48:05,960 --> 00:48:10,600
+But for now this is the basics of simple arithmetic and simple structure.
+
+508
+00:48:11,640 --> 00:48:16,680
+Okay. So I'll see you tomorrow I hope. You.
+

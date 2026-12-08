@@ -1,0 +1,1885 @@
+1
+00:00:01,560 --> 00:00:08,920
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Okay, so we basically got to here last week. And hopefully for those of you who were just let me check to make sure the audio is working here.
+
+2
+00:00:09,160 --> 00:00:16,640
+Yeah. Um, for those of you who are in the labs last week, we kind of more or less did something similar to this in that we didn't.
+
+3
+00:00:16,920 --> 00:00:20,680
+There was essentially a simple straight line program that did things and stages.
+
+4
+00:00:21,320 --> 00:00:25,240
+I know a few people went on and did some more advanced stuff, but this is basically the idea,
+
+5
+00:00:25,720 --> 00:00:30,160
+and the only real difference between the version we did here and got to here,
+
+6
+00:00:30,440 --> 00:00:37,640
+and the lab was that rather than having some fixed value here, then I got you to create some way of reading input.
+
+7
+00:00:38,320 --> 00:00:40,240
+Okay. And there was more magic words.
+
+8
+00:00:46,280 --> 00:00:51,920
+So essentially rather than having a fixed value, we would basically say, right, well, let's read this value from the keyboard.
+
+9
+00:00:52,680 --> 00:00:56,440
+And you, you'd have written something like this. Okay.
+
+10
+00:00:56,840 --> 00:01:00,510
+Which essentially what these lines do is say, okay,
+
+11
+00:01:00,950 --> 00:01:08,030
+create me something that connects me to the keyboard and allows me to read from the keyboard and create a thing, which we'll call in.
+
+12
+00:01:08,590 --> 00:01:16,150
+Okay. And then when I do in dot something or another that says go away and read stuff that gets typed.
+
+13
+00:01:16,470 --> 00:01:23,710
+So when the program gets to this point, basically it waits until you've typed something, and then at that point it goes away and reads it in.
+
+14
+00:01:23,990 --> 00:01:32,630
+And there's various things you can put after here. Next it says try and read what someone's typed in as an integer whole number.
+
+15
+00:01:33,670 --> 00:01:40,830
+There's also next double which would say try and read it in as a what we would loosely call a real number, a decimal number.
+
+16
+00:01:41,070 --> 00:01:47,110
+We'd get to that in a minute. And there's also next line which says go and read the whole thing as a line of text.
+
+17
+00:01:47,670 --> 00:01:48,990
+So if I now put in a prompt,
+
+18
+00:01:49,430 --> 00:01:56,110
+if I now put in here system dot out dot print rather than print line because I don't want to print and go on to the next line,
+
+19
+00:01:56,510 --> 00:02:01,790
+I want to print a prompt. Uh, and, uh, the, uh.
+
+20
+00:02:05,630 --> 00:02:10,190
+Colon space. Because I want it to be a space there. Uh, quotes up there on this.
+
+21
+00:02:10,430 --> 00:02:14,590
+Right. Now, if I save that and if I haven't messed anything up, which is always possible.
+
+22
+00:02:17,790 --> 00:02:23,030
+Okay. Text equals five. Ah, because it's volume converter, that's why.
+
+23
+00:02:30,190 --> 00:02:32,430
+Uh, yeah. Okay, so I haven't put the import statement in.
+
+24
+00:02:32,670 --> 00:02:37,110
+This is because I'm so used to doing this in, in a tool which will automatically put this in for you.
+
+25
+00:02:37,230 --> 00:02:43,590
+And I'll show you this in a minute. Okay. So I will put that at the top and for star reasons.
+
+26
+00:02:48,110 --> 00:02:54,790
+Now you will have to put a number of these import statements into your code, which basically implies that you're importing something.
+
+27
+00:02:55,230 --> 00:02:59,180
+But what you're basically doing is you're saying to the Java system, I'm going to be using this thing.
+
+28
+00:02:59,540 --> 00:03:03,100
+Okay. And you might think, well, how am I going to remember all these things?
+
+29
+00:03:03,300 --> 00:03:06,540
+Well, for now, pretty much everything will start with Java util.
+
+30
+00:03:07,180 --> 00:03:13,620
+And secondly, I hopefully after I can convince you to use something that will automatically do this for you.
+
+31
+00:03:14,100 --> 00:03:17,980
+Okay. All right. So let's have another go.
+
+32
+00:03:21,660 --> 00:03:33,580
+Okay. So now if I type Java volume. And I type 11 it goes away and it says 11 something in litres is 16 point.
+
+33
+00:03:33,780 --> 00:03:36,820
+Okay. That seems like it's wrong to me. Uh.
+
+34
+00:03:40,260 --> 00:03:44,300
+Yes. Because this conversion factor is wrong. It's not 1.4.
+
+35
+00:03:45,540 --> 00:03:48,540
+It's it's not like 4.56. Okay.
+
+36
+00:03:49,540 --> 00:03:53,060
+Oops. Right. Okay. But you get the idea.
+
+37
+00:03:53,460 --> 00:03:59,130
+Okay, now let's try and compile that again and let's run it again.
+
+38
+00:03:59,890 --> 00:04:04,930
+Okay. So now uh, I'll type in uh five and it's like 22.7999.
+
+39
+00:04:06,850 --> 00:04:14,890
+Okay. Well that this 99999 stuff is unhelpful. We get to what we can do about that in in a later example either today or tomorrow okay.
+
+40
+00:04:15,210 --> 00:04:20,610
+We can sort this out. And obviously it should save five gallons in litres rather than just say five in litres.
+
+41
+00:04:21,010 --> 00:04:29,010
+But again, that's an easy fix to make. Now one thing to note about this if I type lemon, it goes horribly wrong okay.
+
+42
+00:04:29,450 --> 00:04:33,530
+Because remember two things I said last week.
+
+43
+00:04:33,810 --> 00:04:36,610
+This is a strongly and statically typed language.
+
+44
+00:04:37,610 --> 00:04:46,690
+I've said that this thing called volume in gallons is something that, um, can store integers because I've declared it there,
+
+45
+00:04:47,010 --> 00:04:53,360
+said it's an integer int, and I've read in something which is expected to be an integer.
+
+46
+00:04:53,960 --> 00:04:57,640
+And if you type something that isn't an integer, it's not going to work.
+
+47
+00:04:58,240 --> 00:05:05,480
+And because I also said there was runtime checking, that means when you actually run the program, it's checking to see if you're doing stuff wrong.
+
+48
+00:05:05,920 --> 00:05:12,480
+And this is what's happened here. So this exception says that this has gone wrong and it tells you where it happens.
+
+49
+00:05:12,920 --> 00:05:17,960
+Okay. So this is what's called a backtrace. It says well okay. It started going wrong in some code written by someone else.
+
+50
+00:05:18,520 --> 00:05:23,520
+And you normally what you're looking for is the very last line which tells you what line has gone wrong in your program.
+
+51
+00:05:24,000 --> 00:05:29,400
+Okay. Volume converter, Java, all this other stuff here is stuff not written by you.
+
+52
+00:05:29,720 --> 00:05:36,000
+You can't do anything about that. So it says Volume Converter dot Java line nine and it is indeed line nine.
+
+53
+00:05:36,520 --> 00:05:41,720
+So this is different from the compiler errors where it's saying there's something wrong with the text of your program.
+
+54
+00:05:42,280 --> 00:05:47,400
+It's not legally correct Java. And this is a runtime error when you're running it and it's gone wrong.
+
+55
+00:05:47,800 --> 00:05:53,400
+Now obviously we don't want this to happen. We can't fix it yet, but we will be fixing it later on.
+
+56
+00:05:54,960 --> 00:06:01,160
+Okay. A few other points to make here. Okay. One is I've laid it out and I've made a big point last week about this indenting.
+
+57
+00:06:01,920 --> 00:06:05,360
+Okay. The fact that after these curly brackets, we step these lines in.
+
+58
+00:06:05,600 --> 00:06:10,600
+Okay. And then when we get to closing brackets we kind of indent step back out again.
+
+59
+00:06:11,640 --> 00:06:13,880
+Similarly this line here okay.
+
+60
+00:06:14,240 --> 00:06:22,200
+This rather this statement here I split it over two lines because otherwise it would be too long if I delete that and make it up there.
+
+61
+00:06:22,720 --> 00:06:31,440
+Then this is now um, something like. Sort of 90 characters long, 89 characters.
+
+62
+00:06:31,760 --> 00:06:34,920
+That's kind of just about. All right. But but, you know, on the edge of okay,
+
+63
+00:06:35,400 --> 00:06:44,160
+but we can split things by and then we would typically indent the continuation line as well to make it more readable.
+
+64
+00:06:44,760 --> 00:06:49,310
+These are conventions that people stick to. Okay. Now there's nothing to stop me.
+
+65
+00:06:49,950 --> 00:06:54,510
+Taking all this indenting out. And I can never remember how to do this.
+
+66
+00:06:55,230 --> 00:06:59,750
+It's usually in, uh. But let's just do it manually, okay?
+
+67
+00:07:00,070 --> 00:07:07,310
+Let's do some. I can just take all this out, and I can just put all this stuff on one line, okay?
+
+68
+00:07:10,750 --> 00:07:17,550
+And I can save this. And the chances are very good that Java is still completely happy with this.
+
+69
+00:07:17,830 --> 00:07:20,990
+Right. But this just is completely unreadable. Right?
+
+70
+00:07:21,190 --> 00:07:24,510
+So a lot of what we're doing is about human readability okay.
+
+71
+00:07:24,950 --> 00:07:31,390
+So as far as Java is concerned, the structure of the program is defined by these curly brackets we put in.
+
+72
+00:07:31,910 --> 00:07:34,230
+But in terms of us being able to read it,
+
+73
+00:07:34,550 --> 00:07:43,030
+we indent the code in this way because programmers expected and they use this to make it easier for them to read it.
+
+74
+00:07:43,350 --> 00:07:47,940
+Now there's two different ways of doing these brackets. I put the opening brackets on the end of the line.
+
+75
+00:07:48,220 --> 00:07:51,780
+Like this. At the end of the line, I want them blank space bracket.
+
+76
+00:07:52,580 --> 00:07:56,060
+You can also put them at the beginning of the line below.
+
+77
+00:07:56,300 --> 00:07:59,900
+And I know some of you ask me about that in the lab last week. That's fine as well.
+
+78
+00:08:00,580 --> 00:08:03,620
+Both styles are okay. Just don't mix them.
+
+79
+00:08:03,900 --> 00:08:09,660
+It's one or the other. Okay. But from my point of view, do whichever of these things you want.
+
+80
+00:08:11,660 --> 00:08:14,940
+Okay. There's a few things I want to talk about before I go on to a little bit of a bigger example
+
+81
+00:08:15,420 --> 00:08:19,300
+that goes through building things in stages and kind of addresses a few other points,
+
+82
+00:08:19,700 --> 00:08:28,980
+too. And one is to do with arithmetic. Okay. So we've essentially got here, uh, uses of this plus operator okay,
+
+83
+00:08:29,260 --> 00:08:34,060
+which obviously we can use to add things up, but we can also use it for joining strings.
+
+84
+00:08:34,620 --> 00:08:42,540
+Okay. So that's essentially what we're using it for here. We're saying volume in gallons I'm going to join it to this string here.
+
+85
+00:08:43,100 --> 00:08:49,810
+So when I output something it puts the value of the variable volume in gallons and then it puts after it.
+
+86
+00:08:50,330 --> 00:08:53,410
+That is, in litres is and then I do a plus again.
+
+87
+00:08:53,930 --> 00:09:00,330
+And then this time here I've got a different kind of expression which has got a different operator in it.
+
+88
+00:09:00,530 --> 00:09:04,610
+And this is the the multiplication operator which we write star.
+
+89
+00:09:05,290 --> 00:09:10,290
+There is no x rather than the character x. So we use star typically okay.
+
+90
+00:09:10,810 --> 00:09:15,250
+Now there are a number of these arithmetic operators available. So I could also put in here.
+
+91
+00:09:15,730 --> 00:09:19,090
+It's obviously meaningless to do this here because the calculation is multiply.
+
+92
+00:09:19,730 --> 00:09:27,410
+But I could put divide okay. Okay I could put plus or I could put minus okay.
+
+93
+00:09:27,930 --> 00:09:34,570
+If I wanted to do something a bit more complicated I want to say, well actually, rather than a simple calculation like this, it's more complicated.
+
+94
+00:09:35,450 --> 00:09:41,290
+Maybe you have to add one. Right. So the calculate the the conversion in temperature between Fahrenheit and Celsius requires
+
+95
+00:09:41,770 --> 00:09:45,530
+you to multiply and add or divide and subtract depending on which way you're going.
+
+96
+00:09:45,730 --> 00:09:53,330
+So this is not unusual. Now hopefully you can all remember that doing arithmetic at school that there's a priority to arithmetic operations.
+
+97
+00:09:54,370 --> 00:09:59,690
+Yeah. You do the brackets first, then you do the multiplies and divides.
+
+98
+00:10:00,330 --> 00:10:03,770
+Then you do the adds and subtracts. You don't just do them left to right.
+
+99
+00:10:04,170 --> 00:10:09,730
+Okay. And it's the same in Java two. Okay. We have an order of priority of arithmetic operations.
+
+100
+00:10:10,530 --> 00:10:13,210
+And if you want to force them to be in a particular order.
+
+101
+00:10:13,850 --> 00:10:21,010
+So if I did this and now I did times five, this would do this calculation and then this calculation.
+
+102
+00:10:21,850 --> 00:10:23,450
+And then it would add the two results together.
+
+103
+00:10:24,050 --> 00:10:29,650
+If I wanted to say no, no, no I want to do that times that and then add that to it and then multiply by five.
+
+104
+00:10:30,370 --> 00:10:35,730
+I'd have to force it to do it by putting brackets in.
+
+105
+00:10:36,690 --> 00:10:40,450
+Okay. Exactly the same as the arithmetic you're used to.
+
+106
+00:10:40,690 --> 00:10:44,880
+You know, you should be very familiar with this for the past decade or so.
+
+107
+00:10:46,120 --> 00:10:50,000
+Okay. Makes sense. Everyone all right with that?
+
+108
+00:10:51,320 --> 00:10:58,440
+Okay, so there are a few other slight differences though. One is that here we've read in the number as an integer.
+
+109
+00:10:59,000 --> 00:11:05,640
+Okay. And if I now try and run this program and I type in oh God, I'm doing the wrong one again.
+
+110
+00:11:07,400 --> 00:11:13,440
+If I type in 1.5, it's not happy because 1.5 is not an integer.
+
+111
+00:11:14,040 --> 00:11:21,960
+Okay. If I want to deal with data that's not integer data, not whole numbers, then I would need to use double.
+
+112
+00:11:22,840 --> 00:11:28,000
+Okay. And at that point I'd need to tell this that I want to read in a double.
+
+113
+00:11:31,960 --> 00:11:37,760
+Okay. This is a different type of data to integers. This now allows me to um.
+
+114
+00:11:44,710 --> 00:11:47,190
+Now I can actually go and enter non whole numbers. Okay.
+
+115
+00:11:47,870 --> 00:11:54,630
+Now there's a certain amount of interoperability between these two data types in that you can treat
+
+116
+00:11:55,670 --> 00:12:02,310
+something that is an integer as a double because like you know one is like the same as 1.0 essentially.
+
+117
+00:12:02,990 --> 00:12:10,230
+But you can't do it the other way around okay. So you need to be a little bit careful about what kind of data you're dealing with.
+
+118
+00:12:10,790 --> 00:12:14,670
+There are ways of saying, no, I want you to force it to turn one thing to another.
+
+119
+00:12:15,310 --> 00:12:19,910
+I'm not going to go into this now, but it is in the notes and you should be reading those, to be clear.
+
+120
+00:12:20,390 --> 00:12:23,710
+You know, the material on canvas is something you should be reading through as well,
+
+121
+00:12:24,190 --> 00:12:32,430
+which does go into some more detail in some of these areas, but does generally two different kinds of data representing numbers in Java.
+
+122
+00:12:33,230 --> 00:12:38,110
+Integers int and doubles. Okay. Now you might think, well why is it called double?
+
+123
+00:12:38,470 --> 00:12:41,070
+It's a weird name. and there's a little bit of history to that.
+
+124
+00:12:41,590 --> 00:12:48,630
+First of all, there's another type here called float, okay, which is something I saw a few people using in the lab.
+
+125
+00:12:49,230 --> 00:12:52,710
+So go back to the start of the history of computing.
+
+126
+00:12:53,710 --> 00:12:58,710
+Then the only type of number data they had, because the machines are very primitive was integers.
+
+127
+00:12:59,550 --> 00:13:05,230
+And if you wanted to deal with data that wasn't integers, you had to manually decide where the decimal point was.
+
+128
+00:13:05,550 --> 00:13:07,910
+Okay? So you had to fix it in a particular place.
+
+129
+00:13:08,190 --> 00:13:16,030
+You had to say, okay, well, actually this says it's 1001, but I'm going to regard it as representing 10.01 okay.
+
+130
+00:13:16,590 --> 00:13:21,670
+Now this was this is called fixed point arithmetic because you fixed where the decimal point is.
+
+131
+00:13:22,070 --> 00:13:24,750
+This is annoying right. Okay. It makes life difficult.
+
+132
+00:13:25,390 --> 00:13:32,230
+So first thing you come along is allow the decimal point to float to say okay, no, the system gets to decide where it is.
+
+133
+00:13:32,710 --> 00:13:37,070
+Depending upon what the actual number data represents, it will automatically do this.
+
+134
+00:13:37,700 --> 00:13:45,500
+Hence what we call floating point arithmetic. Write arithmetic on numbers that are not integers, and hence this data type here called float.
+
+135
+00:13:46,340 --> 00:13:54,460
+That's where it comes from. The problem with float is that it only has a fairly restricted number of bits 32.
+
+136
+00:13:55,660 --> 00:14:00,100
+Turns out that the range of numbers you can represent with that is not quite as big as we'd like.
+
+137
+00:14:00,580 --> 00:14:06,660
+So generally languages have a double sized one which is 64 bits, which is called double.
+
+138
+00:14:07,220 --> 00:14:11,020
+Okay. So to be clear, there's no good reason in this module.
+
+139
+00:14:11,500 --> 00:14:15,340
+If you ever need numbers other than integers to not use double.
+
+140
+00:14:15,860 --> 00:14:17,900
+Don't bother with float. It's not worth it. Okay.
+
+141
+00:14:18,700 --> 00:14:23,900
+Another thing you'll probably come across is that you might find that actually there's double as well.
+
+142
+00:14:24,380 --> 00:14:28,060
+Okay. And there's also integer x equals five.
+
+143
+00:14:28,580 --> 00:14:32,780
+Okay. Don't use these for now.
+
+144
+00:14:33,380 --> 00:14:37,410
+Okay. Just stick to the lowercase d DWI and the inte.
+
+145
+00:14:38,130 --> 00:14:42,770
+I will explain in more detail what the difference is as we get towards the end of the module.
+
+146
+00:14:43,050 --> 00:14:45,050
+This is one of the last things we're going to get to.
+
+147
+00:14:45,370 --> 00:14:53,250
+But fundamentally the the capital D double and the capital ie integer and other things like this too are more complex,
+
+148
+00:14:53,930 --> 00:14:59,450
+sophisticated things that you need to use in specific circumstances which are not yet right.
+
+149
+00:14:59,770 --> 00:15:04,090
+So it'll still work, but it's kind of sloppy to do that.
+
+150
+00:15:04,410 --> 00:15:14,770
+So stick to this style. Now, the only other thing that's different about, um, arithmetic is that divide behaves differently between the two of them.
+
+151
+00:15:15,130 --> 00:15:20,610
+So if you're adding, subtracting, multiplying, you can expect these things to behave in the way you would expect.
+
+152
+00:15:21,130 --> 00:15:35,480
+But there is a difference between uh, if I say double divide double equals 5/4, that's going to be equal to Five divided by four.
+
+153
+00:15:35,800 --> 00:15:40,480
+Which is what? 1.2. Something like that. 1.25. I can't do that.
+
+154
+00:15:40,640 --> 00:15:44,240
+Division in the top of my head. Yeah. And any advances on 1.25?
+
+155
+00:15:46,200 --> 00:15:50,320
+Yeah. Sorry. 1.25.
+
+156
+00:15:51,520 --> 00:15:57,560
+All right. And if I say int, uh, divide int.
+
+157
+00:16:02,760 --> 00:16:06,240
+That's not 1.25. That is one.
+
+158
+00:16:06,760 --> 00:16:10,840
+Okay. So if you divide integers then you're going to get an integer result.
+
+159
+00:16:11,280 --> 00:16:16,880
+And you have to be a little bit careful about this because actually I said that that is uh 1.25.
+
+160
+00:16:18,400 --> 00:16:23,840
+But if you ran it it wouldn't be because Java would say, well actually you've written integers there.
+
+161
+00:16:24,360 --> 00:16:33,040
+Okay. Those are integers. Therefore you're dividing integers. Therefore the result will actually be one if you want it to be 1.25.
+
+162
+00:16:33,920 --> 00:16:38,640
+You need to explicitly make one of them to be not an integer.
+
+163
+00:16:39,320 --> 00:16:42,600
+Okay, this is a trap that it is easy to fall into. Okay.
+
+164
+00:16:43,080 --> 00:16:47,920
+This is the easiest way to force one of them not to be an integer. There are other ways, but this is one of them.
+
+165
+00:16:49,160 --> 00:16:56,320
+Okay, so be careful about that. And the other thing there is is percent which is the remainder operator.
+
+166
+00:16:57,160 --> 00:17:04,480
+So five remainder four is one. Okay. So those are the main things that are available now.
+
+167
+00:17:06,200 --> 00:17:10,600
+But there are others as well. Okay. So here's a very common thing you might write.
+
+168
+00:17:12,240 --> 00:17:15,760
+Uh, so you might declare an integer called counter okay.
+
+169
+00:17:16,080 --> 00:17:21,800
+Because you want to count things and you want to count an extra one. And you say, well, it was say four, but now I want it to be five.
+
+170
+00:17:22,680 --> 00:17:28,880
+Counter equals counter plus one. Okay. That's a very, very common paradigm in programming.
+
+171
+00:17:29,480 --> 00:17:33,110
+Okay. Now if you're a mathematician, this just looks obviously wrong.
+
+172
+00:17:33,830 --> 00:17:38,790
+Okay, because it is. Which is why I said, and even though I haven't been doing it when you when you're.
+
+173
+00:17:38,990 --> 00:17:42,950
+Kind of reading this out mentally read out the equal sign as equal sign as it becomes.
+
+174
+00:17:43,710 --> 00:17:47,950
+Okay. Counter becomes counter plus one. We're changing the value we stored in it.
+
+175
+00:17:48,230 --> 00:17:53,830
+From 4 to 5 okay. You might wonder how do I do equals then if I want to check if things are equal.
+
+176
+00:17:54,350 --> 00:18:00,110
+We'll get to that later. Okay. Now this is so common that actually you can write this.
+
+177
+00:18:04,030 --> 00:18:08,990
+Okay. As a shorthand for it if you just want to add one, if you want to subtract one.
+
+178
+00:18:09,870 --> 00:18:19,150
+You can do that. Suppose you wanted to do counter equals count counter times five.
+
+179
+00:18:20,230 --> 00:18:23,590
+You can do counter star equals five okay.
+
+180
+00:18:23,830 --> 00:18:28,470
+You can. And similarly there's a plus equals minus equals a slash equals okay.
+
+181
+00:18:29,540 --> 00:18:33,980
+The way they normally explain these days is that these are such common kinds of things you want to do.
+
+182
+00:18:34,100 --> 00:18:37,980
+You want to take a value and you want to change it in some way and then store the result back in it.
+
+183
+00:18:38,620 --> 00:18:43,980
+But actually, we need these shorthand operators to make it simpler and quicker and easier for us.
+
+184
+00:18:44,980 --> 00:18:47,780
+The actual history of them is slightly different to that.
+
+185
+00:18:48,260 --> 00:18:54,820
+It goes back to the very early days of these languages, when the computers we were using were very,
+
+186
+00:18:55,220 --> 00:19:01,980
+very powerful compared with today's and the process of taking a program and compiling it,
+
+187
+00:19:02,380 --> 00:19:05,580
+the parsing, the first stage of actually looking at what someone's typed and saying,
+
+188
+00:19:05,820 --> 00:19:08,740
+okay, what does this mean, is actually quite computationally expensive.
+
+189
+00:19:09,540 --> 00:19:17,420
+And something like, uh, counter equals counter plus one has got lots of what we call tokens.
+
+190
+00:19:18,060 --> 00:19:21,900
+So first of all, you've got to read all that word. And then there's another one. Then there's the equals token.
+
+191
+00:19:22,340 --> 00:19:25,580
+There's another token. They're made of this word again. And then there's another token.
+
+192
+00:19:25,900 --> 00:19:29,610
+There's another token okay. And this takes a while, whereas you simplify a lot.
+
+193
+00:19:29,930 --> 00:19:37,690
+If you can just do counter plus plus. Okay. It's quicker. Okay, now that I'm not saying don't use them, by all means use them.
+
+194
+00:19:37,850 --> 00:19:45,250
+But be careful. But it's what happens if we do things like. What does that mean exactly?
+
+195
+00:19:45,810 --> 00:19:52,770
+What exactly is going to be the answer of that? Well, I don't know, because actually we're doing a bunch of operations at once.
+
+196
+00:19:53,330 --> 00:19:57,010
+We're multiplying counter by five, then we're adding counter to itself,
+
+197
+00:19:57,490 --> 00:20:03,010
+and then we're adding one to counter what actually is going to be the value of counter at the end of this, what order is it going to do them in.
+
+198
+00:20:03,330 --> 00:20:06,930
+And even though the language understands this and it's well defined.
+
+199
+00:20:08,170 --> 00:20:14,370
+You reading it are going to look at this and say what. Okay. So don't go mad right.
+
+200
+00:20:15,010 --> 00:20:18,610
+If you feel you don't want to use these things at all, that's fine with me.
+
+201
+00:20:18,930 --> 00:20:23,930
+But if you do use them, don't combine them together in weird and complicated ways.
+
+202
+00:20:24,330 --> 00:20:29,810
+It doesn't help that there's also a separate plus plus counter which does something slightly different.
+
+203
+00:20:30,250 --> 00:20:34,930
+Right. Okay. So again be careful. Okay. But there's a lot of these arithmetic operations.
+
+204
+00:20:35,810 --> 00:20:39,570
+And you can go away and you can do arithmetic on these variables.
+
+205
+00:20:40,530 --> 00:20:44,050
+Okay. And what we're basically saying here is create a counter.
+
+206
+00:20:44,690 --> 00:20:49,850
+In this case we'd need to give it an initial value equals nought. Then we're going to say well add one to it.
+
+207
+00:20:50,370 --> 00:20:54,010
+So now it would be one. Now we're going to add another one to it. So it would be two.
+
+208
+00:20:54,450 --> 00:20:57,970
+Then we're going to multiply it by five which is going to be like ten.
+
+209
+00:20:58,490 --> 00:21:03,050
+And then we're going to do something really weird and difficult. And we'd have to kind of work our way through what that meant.
+
+210
+00:21:03,490 --> 00:21:11,170
+Which is why we don't do things like that. Yeah. So this declaration, creation of variables,
+
+211
+00:21:12,050 --> 00:21:20,170
+saying what kind of data they can store and then performing operations on them and changing them is key to what's going to go on here.
+
+212
+00:21:20,330 --> 00:21:23,930
+So if you haven't done any programming, this is kind of like an important first step.
+
+213
+00:21:24,960 --> 00:21:31,240
+Okay. I'm just going to mention a couple of other kinds of data as well. We've already seen this one here called string.
+
+214
+00:21:32,040 --> 00:21:42,520
+Okay. In double quotes a sequence of any characters.
+
+215
+00:21:43,440 --> 00:21:54,080
+Yeah. We can also write in char. A single character in single quotes.
+
+216
+00:21:54,520 --> 00:21:59,840
+We're not going to use that very often. Okay. It's not something that's going to come up very much, but another one.
+
+217
+00:22:00,280 --> 00:22:03,400
+Boolean. True or false.
+
+218
+00:22:04,600 --> 00:22:07,840
+Equals. And this can have two possible values. It can have the literal value.
+
+219
+00:22:08,320 --> 00:22:13,520
+True. And you can see that the editor understands the true is a key word okay.
+
+220
+00:22:14,000 --> 00:22:20,200
+Or it can be false. Okay. And we'll look at ways to actually do calculations based upon this later.
+
+221
+00:22:21,400 --> 00:22:25,030
+Right. So this is the basics of the data we're dealing with.
+
+222
+00:22:25,630 --> 00:22:29,190
+Now we're going to have to deal with more complicated things later on.
+
+223
+00:22:29,710 --> 00:22:34,390
+Lists of stuff and other more structured things. We'll get to that in a few weeks.
+
+224
+00:22:34,670 --> 00:22:42,830
+But for now it's the simple things integers, whole numbers, numbers, decimals, double booleans, true or false strings.
+
+225
+00:22:43,550 --> 00:22:48,670
+And maybe every now and again characters chart. Okay, everyone all right with this.
+
+226
+00:22:50,550 --> 00:22:54,070
+Right. Let's need to look at my list. Um, yeah.
+
+227
+00:22:54,390 --> 00:22:58,190
+Okay. Now I'm going to do a different example. Okay. And probably we're not going to finish this today.
+
+228
+00:22:58,510 --> 00:23:04,510
+We're going to go on to tomorrow. But I want to do something that's similar to things that are in the lecture notes, but not exactly the same.
+
+229
+00:23:04,870 --> 00:23:09,270
+Now there's a big chapter in the lecture notes with an example about how much it costs to make a swimming pool.
+
+230
+00:23:09,710 --> 00:23:14,510
+And I just made that up because it's something that you can do in what's called a straight line program.
+
+231
+00:23:14,910 --> 00:23:17,030
+You can do it in a number of stages because there are a number of steps.
+
+232
+00:23:17,590 --> 00:23:22,620
+So I'm always kind of thinking, well, I need a different one for the actual lectures. so I've got this one.
+
+233
+00:23:23,020 --> 00:23:32,140
+Okay. This is a similar kind of thing when we're trying to work through how to build a whole program and end up with something that is actually,
+
+234
+00:23:32,940 --> 00:23:36,380
+given what I've taught you so far, good practice in programming.
+
+235
+00:23:36,980 --> 00:23:45,540
+And we're going to start this today and we're probably going to finish it tomorrow. So this essentially is how much CO2 is stored in a forest.
+
+236
+00:23:46,180 --> 00:23:52,860
+Okay. Given some information about the forest now we obviously want to collect the necessary information we need,
+
+237
+00:23:53,140 --> 00:23:59,020
+but we don't want to collect things that we can calculate. Right. Because we've got a computer and that's what it's for.
+
+238
+00:23:59,420 --> 00:24:06,100
+Okay. So try and work out well okay. What information do I need to collect and what information can I calculate from that.
+
+239
+00:24:06,780 --> 00:24:10,260
+So I kind of sat down and I work this one through. And I did some research.
+
+240
+00:24:10,940 --> 00:24:14,700
+And it turns out if we let's restrict ourselves to commercial forests.
+
+241
+00:24:15,140 --> 00:24:20,380
+So those of you who are from Wales and possibly other parts of the UK will know that if you drive around the place,
+
+242
+00:24:20,940 --> 00:24:24,060
+you come across these vast what will look like monoculture forests.
+
+243
+00:24:24,460 --> 00:24:28,700
+They're basically big forests of conifers of the same kind tree.
+
+244
+00:24:29,180 --> 00:24:32,460
+Right? And it turns out they're mainly something called Sitka spruce.
+
+245
+00:24:32,900 --> 00:24:38,930
+That's the kind of tree they are now. Those typically grows to a height between 25 and 50m.
+
+246
+00:24:40,420 --> 00:24:43,940
+They average about 20% of their height in width.
+
+247
+00:24:44,180 --> 00:24:48,140
+So that's kind of a measure of how much space they take up, including all the branches.
+
+248
+00:24:48,820 --> 00:24:53,220
+So that's how many you can, you know, you can use that to work out how many can fit in a certain area.
+
+249
+00:24:54,900 --> 00:25:00,820
+Most of the carbon is trapped in the trunk, and the trunk is about 1% of the diameter of the tree.
+
+250
+00:25:01,300 --> 00:25:04,460
+So in other words, it's 50 metre high tree. It's about half a metre across.
+
+251
+00:25:04,780 --> 00:25:10,940
+Doesn't sound very much, actually. Now we can do estimates based on the assumption that things are cylinders.
+
+252
+00:25:11,660 --> 00:25:12,620
+Okay, to simplify the arithmetic,
+
+253
+00:25:13,340 --> 00:25:20,770
+because we can work out volumes and cylinders and we can work out areas of circles and stuff like that because we're estimating this.
+
+254
+00:25:21,050 --> 00:25:24,770
+We're not actually pretending that this is like an accurate figure for a forest.
+
+255
+00:25:25,170 --> 00:25:31,930
+It's ballpark. That's what the point is. It turns out that the density of the material in trees is about 350kg/m³.
+
+256
+00:25:34,690 --> 00:25:38,650
+Okay. Um, and about 47% of that.
+
+257
+00:25:39,130 --> 00:25:42,530
+We could probably just say 50%, really, for this purpose is carbon okay?
+
+258
+00:25:43,570 --> 00:25:51,690
+And because we're interested in the CO2, then the CO2 being trapped, basically every carbon atom will also trap two oxygen atoms.
+
+259
+00:25:52,410 --> 00:25:55,810
+So an oxygen atoms are heavier than carbon atoms.
+
+260
+00:25:56,570 --> 00:26:00,730
+So when you do the arithmetic of light the atomic numbers and and so on,
+
+261
+00:26:00,930 --> 00:26:11,250
+then it turns out that each uh kilogram of carbon, uh, essentially amounts to about 3.667kg of, um, CO2.
+
+262
+00:26:12,130 --> 00:26:18,320
+Notice I've done 3.667. Okay, obviously that's a rounding, because really the number comes out at 3.6666666.
+
+263
+00:26:20,760 --> 00:26:26,000
+Another point I should have mentioned about doubles is because we only have a fixed number of bits to represent them,
+
+264
+00:26:27,080 --> 00:26:31,880
+numbers and calculations which end up as infinite sequences of digits.
+
+265
+00:26:32,400 --> 00:26:35,680
+You know, like 0.33, three, three, three and all the other ones.
+
+266
+00:26:36,200 --> 00:26:40,480
+We can only approximate because we've only got a fixed number of digits, just like on a calculator.
+
+267
+00:26:41,240 --> 00:26:46,440
+Now, you cannot perform 100% accurate arithmetic because numbers around.
+
+268
+00:26:47,360 --> 00:26:54,920
+Oh, and the bit I've skipped is that there's a formula to calculate how many circles will fit inside a square.
+
+269
+00:26:55,600 --> 00:27:00,200
+And so if we approximate the shape of the forest as a square, which is a reasonable guess,
+
+270
+00:27:01,000 --> 00:27:07,040
+then uh, we can actually work out how much carbon dioxide is trapped in the forest.
+
+271
+00:27:07,520 --> 00:27:10,720
+Okay, so that's the idea. So here's the stages.
+
+272
+00:27:11,200 --> 00:27:13,960
+We're going to do this because what we're going to do is we're going to think this through in stages.
+
+273
+00:27:14,440 --> 00:27:17,760
+We know we never try and think, I'm going to solve this whole problem in one go.
+
+274
+00:27:18,120 --> 00:27:22,480
+Always try and break it down. Okay, so the first thing we're going to do is focus on the tree.
+
+275
+00:27:23,080 --> 00:27:28,120
+Okay. So individual tree. And then we're worried about the fact that there's a whole forest of them later.
+
+276
+00:27:29,000 --> 00:27:34,720
+So we can calculate an approximation of the average height of the trees.
+
+277
+00:27:35,280 --> 00:27:38,760
+Because generally when they plant these forests, they plant them all at the same time.
+
+278
+00:27:39,000 --> 00:27:46,880
+So the trees are all the same height more or less. Okay. So we'll ask as input ultimately how high is the average height of the trees?
+
+279
+00:27:48,400 --> 00:27:51,400
+Then we can assume that the trees are cylinders okay.
+
+280
+00:27:51,720 --> 00:27:55,880
+And this two parts this one is so we can work out how much, uh,
+
+281
+00:27:56,160 --> 00:28:00,280
+the volume of the trunk is so we can work out how much material there is so we can do the carbon calculation.
+
+282
+00:28:01,240 --> 00:28:05,840
+And we can also work out how wide the tree is to work out how much space it takes up.
+
+283
+00:28:06,560 --> 00:28:14,230
+And if we also have as input the area of the forest, we can say, well, we'll assume that that's actually a square.
+
+284
+00:28:14,950 --> 00:28:19,430
+And near enough, given that the fact that forests are normally a lot bigger than individual trees,
+
+285
+00:28:20,030 --> 00:28:23,830
+that'll give us a way of calculating roughly how many trees there are.
+
+286
+00:28:24,790 --> 00:28:34,710
+Okay. Now, one thing I could have probably done is just stuck this into generative AI and got quite a good solution quite quickly,
+
+287
+00:28:35,470 --> 00:28:43,230
+but that doesn't really help. But what I would suggest is a legitimate use of AI for this is to ask it how to test the things you're going to write.
+
+288
+00:28:43,830 --> 00:28:46,550
+Okay. That I would suggest is stage one here.
+
+289
+00:28:46,990 --> 00:28:53,550
+Now, I went through quite a long period of like, you know, going back and forth with what I thought were really quite specific prompts.
+
+290
+00:28:54,430 --> 00:28:58,430
+And the trouble with AI is it does tend to kind of make assumptions about what you mean.
+
+291
+00:28:58,790 --> 00:29:05,310
+And so I was getting all sorts of answers about, you know, these are the 500 test cases you should use in your test code and so.
+
+292
+00:29:05,550 --> 00:29:07,270
+Well, no, we're not at that stage yet.
+
+293
+00:29:07,590 --> 00:29:14,420
+So when you are actually using it for something like this and as I said, do not use it at this point to actually make the code for you.
+
+294
+00:29:14,820 --> 00:29:18,380
+You need to be very precise and specific about what you want.
+
+295
+00:29:18,780 --> 00:29:25,900
+Okay, so this is essentially an edited version of what I said. I said, look, ultimately I want about 6 to 8, uh, test cases.
+
+296
+00:29:27,060 --> 00:29:32,260
+Uh, given that there's only a certain amount of Java that people who are going to be doing this will know at the moment,
+
+297
+00:29:32,780 --> 00:29:35,900
+they can't do loops, they can't do other kinds of complicated things.
+
+298
+00:29:36,380 --> 00:29:42,060
+And I want the output as a table. I want you to test what are called boundary values.
+
+299
+00:29:42,900 --> 00:29:46,060
+So boundary values are where things change in the data right.
+
+300
+00:29:46,260 --> 00:29:49,580
+So a common example would be if an input is allowed to be zero.
+
+301
+00:29:50,340 --> 00:29:57,260
+Is that something that could then be divided into something which might mean you you could worry about a divide by zero error somewhere.
+
+302
+00:29:57,740 --> 00:30:06,860
+So boundary cases are cases where things change in the data. And therefore, uh, you need to be a bit careful about, uh, how your testing works.
+
+303
+00:30:07,300 --> 00:30:10,930
+And it's actually made some suggestions around this, and I'll show you in a minute.
+
+304
+00:30:11,250 --> 00:30:18,130
+Okay. And I said, look, I want a table and I want a table with the tree height, the forest area, the expected value.
+
+305
+00:30:18,810 --> 00:30:23,970
+Okay. If you're doing testing, you need to know what you expect the answer to be in the first place.
+
+306
+00:30:24,370 --> 00:30:29,330
+Right. There's no point saying, oh, give me some test values, but don't tell me what the answer should be, because that's the whole point.
+
+307
+00:30:29,650 --> 00:30:34,410
+The whole point is, am I getting the right answer from this? And if you don't know, then you can't tell.
+
+308
+00:30:35,210 --> 00:30:39,370
+And also, I want an explanation as to why you picked him. So it did this.
+
+309
+00:30:42,290 --> 00:30:45,610
+Essentially it's a few values that are just basically well typical values.
+
+310
+00:30:46,050 --> 00:30:52,490
+So there's some within the range of heights of trees that are allowed and typical examples of typical areas of forests.
+
+311
+00:30:53,490 --> 00:30:58,890
+Then there's these three here which are the boundary values where it said look, okay, right.
+
+312
+00:30:59,210 --> 00:31:03,330
+I expect you to fit a certain amount, number of trees into an area of 576m.
+
+313
+00:31:05,730 --> 00:31:10,290
+If we go up a bit more to 625. I expect you to fit one more tree.
+
+314
+00:31:11,130 --> 00:31:15,090
+And if we go up again to 676, then I don't expect you know.
+
+315
+00:31:15,330 --> 00:31:20,130
+Sorry. I don't expect you to, to, to to fit any more trees in here than in here.
+
+316
+00:31:20,610 --> 00:31:30,450
+Because this one here is just slightly, um, these two here just slightly too small for an extra tree.
+
+317
+00:31:30,650 --> 00:31:37,410
+But if you go up a bit more, you should have one more tree. Okay. And therefore there should be essentially this oops scape.
+
+318
+00:31:37,930 --> 00:31:42,650
+There should be ah, these two should be the same as the key point here.
+
+319
+00:31:42,890 --> 00:31:47,730
+Okay. You're not getting enough extra area in your forest to have an extra tree.
+
+320
+00:31:48,370 --> 00:31:50,210
+Therefore if your calculation is correct,
+
+321
+00:31:50,930 --> 00:32:01,370
+then the answer for 25 metre high trees and 625 metre forest and 25 metre high trees and a 676 metre area of forest should be the same.
+
+322
+00:32:01,890 --> 00:32:12,200
+Okay, because this is a boundary, these are boundary values. This is where things Change from here to here, but then don't change there.
+
+323
+00:32:12,440 --> 00:32:15,280
+These are the kinds of things you need to worry about when you're testing. Okay.
+
+324
+00:32:15,760 --> 00:32:22,560
+And these are the kind of things I think is perfectly okay to get AI to start to help you with not writing the code.
+
+325
+00:32:23,280 --> 00:32:26,800
+All right. So let's write it and I'm going to write it.
+
+326
+00:32:26,920 --> 00:32:32,920
+I'm not going to use Notepad Plus Plus anymore because I think you've got the idea that you write the code,
+
+327
+00:32:33,720 --> 00:32:40,880
+you save the code, you compile the code, you run the code. Let's skip some of those steps and let's use something that will do some of it for us.
+
+328
+00:32:41,120 --> 00:32:46,000
+Okay. So this is my preferred option. There are others, but this is what I use for the video.
+
+329
+00:32:46,240 --> 00:32:47,480
+So I'm going to create a new project.
+
+330
+00:32:48,680 --> 00:32:55,560
+And note I've I've got the location set to be storing this in my OneDrive folder, which I think is what you should do.
+
+331
+00:32:55,840 --> 00:33:01,640
+And I'm going to call this forest Carbon. Don't mess with any of these things down here for now, okay?
+
+332
+00:33:02,120 --> 00:33:08,830
+Right. It should just be build system IntelliJ and then JDK should be whatever version of Java you've got installed on your computer.
+
+333
+00:33:11,230 --> 00:33:16,070
+Great. Okay. We'll have it in this window. Okay.
+
+334
+00:33:17,590 --> 00:33:21,150
+Now I've got this set up. Not okay.
+
+335
+00:33:21,470 --> 00:33:24,550
+It comes up with helpful hints for the day. No. Go away.
+
+336
+00:33:25,910 --> 00:33:28,950
+I've got this set up to not create anything to start with.
+
+337
+00:33:29,270 --> 00:33:32,910
+Probably if you use this, it will create something called main Java.
+
+338
+00:33:33,470 --> 00:33:38,310
+And depending on which version you've got it, put Hello World in it or it'll put a little bit a bit more complicated.
+
+339
+00:33:38,990 --> 00:33:43,430
+Example the test code in there. I would suggest you delete that right for now.
+
+340
+00:33:43,790 --> 00:33:45,350
+Okay. And I'll show you how to do that in a minute.
+
+341
+00:33:46,110 --> 00:33:53,550
+Now a difference between this and the Notepad++ is previously you were just working with a single Java file,
+
+342
+00:33:53,950 --> 00:33:58,190
+you know, volume converter, dot Java or whatever. And now it's a project.
+
+343
+00:33:58,710 --> 00:34:03,020
+So if I go and open this here, then scroll down.
+
+344
+00:34:04,460 --> 00:34:07,940
+Somewhere down here, forest carbon is created a whole folder.
+
+345
+00:34:08,820 --> 00:34:15,340
+And in the folder there's a bunch of things, right? Don't try and use it just to open a single file.
+
+346
+00:34:15,740 --> 00:34:17,340
+Okay. It's not what it's meant for now.
+
+347
+00:34:17,700 --> 00:34:24,500
+It's a bit more complicated than you need at the moment, but ultimately you are going to be working with programs that have more than one Java file.
+
+348
+00:34:24,900 --> 00:34:34,260
+Okay. And the fact that it can manage all that for you is helpful in this folder called src is where we're going to actually find your code, right?
+
+349
+00:34:34,460 --> 00:34:35,580
+If you ever need to say, okay,
+
+350
+00:34:35,820 --> 00:34:40,660
+I need to go and get my code because I need to submit it for assessment or whatever it's going to be in the folder called src.
+
+351
+00:34:41,540 --> 00:34:44,780
+SRC is the standard way of writing source source code.
+
+352
+00:34:45,140 --> 00:34:50,740
+That's where the Java code goes. All right. So I right click on source and I pick new.
+
+353
+00:34:51,300 --> 00:34:55,420
+And I pick Java class right. We'll get to what classes later on.
+
+354
+00:34:55,740 --> 00:34:59,340
+And then I type in the name okay.
+
+355
+00:34:59,580 --> 00:35:07,220
+And it goes away. And it creates it for me. And if I go back here, you can see it's appeared in the Windows Explorer.
+
+356
+00:35:07,700 --> 00:35:17,620
+Okay. It's there. Right. Okay. Now, the first thing I'm probably going to find is depending upon, um, uh, I'm not going to worry about that.
+
+357
+00:35:17,740 --> 00:35:23,500
+Now, depending on again what you've downloaded, it will start making automatic suggestions as to what you should be writing here.
+
+358
+00:35:23,740 --> 00:35:27,020
+This is the most basic form of AI. Using this is fine.
+
+359
+00:35:27,660 --> 00:35:30,660
+Okay, but bear in mind it's not great.
+
+360
+00:35:31,180 --> 00:35:36,580
+It's often a bit idiotic. Sometimes when you're on a roll, it looks like it's getting it perfectly right and it's great,
+
+361
+00:35:36,820 --> 00:35:41,940
+and other times it's just coming up with gibberish, right? So I need to put in the public static void main.
+
+362
+00:35:42,220 --> 00:35:49,500
+The first thing that makes life easier here is I could just type SVM and pit tab and it goes and puts it in for me.
+
+363
+00:35:49,780 --> 00:35:54,460
+Right. So it lots of this stuff is now starting to be created for you.
+
+364
+00:35:56,500 --> 00:36:02,290
+Okay. So what's the first thing we need to do for this tree.
+
+365
+00:36:02,690 --> 00:36:08,290
+Example. Any suggestions?
+
+366
+00:36:09,770 --> 00:36:18,490
+What would you do first? How many people would say, oh, I better read in the height of the tree in the area of the forest.
+
+367
+00:36:20,970 --> 00:36:22,410
+How many people think that's a trick question?
+
+368
+00:36:24,770 --> 00:36:29,410
+How many people are just really not prepared to commit to anything at this point and have got a problem with,
+
+369
+00:36:29,690 --> 00:36:33,130
+you know, you know, raising your arms or something? Okay.
+
+370
+00:36:33,730 --> 00:36:39,770
+Yeah. Clearly not a problem with raising your arms, though. Okay. I would suggest lots of people come.
+
+371
+00:36:40,130 --> 00:36:42,370
+And the first thing they do with something like this is say, oh,
+
+372
+00:36:42,490 --> 00:36:45,930
+I'll create a scanner and I'll reading the I know, I know, that's got to be happening first.
+
+373
+00:36:46,450 --> 00:36:49,850
+Right. But you don't have to write the program from the beginning. Right.
+
+374
+00:36:50,210 --> 00:36:56,250
+And I would suggest you don't do that. And the reason I suggest you don't do that is that you're going to have to test your code.
+
+375
+00:36:56,930 --> 00:37:00,880
+You're going to have to test it in stages and you're going to progressively go and
+
+376
+00:37:01,120 --> 00:37:05,360
+kind of like run it probably multiple times before you get everything correct.
+
+377
+00:37:06,080 --> 00:37:11,720
+I mean, I've done this once already and I've got like, you know, a cheat sheet and probably I'm already going to make some mistakes doing this again,
+
+378
+00:37:11,960 --> 00:37:17,920
+because people do if you type it so that the very first thing you do is to read in the user input.
+
+379
+00:37:18,680 --> 00:37:24,280
+Then every time you run it, you're going to have to type in the user input, which will rapidly mean you lose the will to live.
+
+380
+00:37:24,520 --> 00:37:27,720
+If there's a lot of it. Right. So that's the first point. Now here there's only two.
+
+381
+00:37:27,880 --> 00:37:33,960
+It's not too bad, but others it would be more complicated. Also, when you're testing things, particularly to start with, you want to be consistent.
+
+382
+00:37:34,640 --> 00:37:37,960
+You want to say, right, I am going to stick to particular values.
+
+383
+00:37:38,720 --> 00:37:42,600
+If you've got to type it in occasionally, you'll get it wrong. Okay. So don't do that.
+
+384
+00:37:43,000 --> 00:37:46,280
+I would say it's the kind of last thing we're going to do here, right?
+
+385
+00:37:46,720 --> 00:37:54,680
+So yes. Right okay.
+
+386
+00:37:55,440 --> 00:38:02,800
+We are going to though Start thinking, planning, doing things as we mean to go on and we're going to start commenting this.
+
+387
+00:38:03,320 --> 00:38:14,680
+So I would say put at the top here. Let's get rid of that.
+
+388
+00:38:33,080 --> 00:38:36,640
+Something simple for now. Later on we'll get to be a bit more specific about what you write.
+
+389
+00:38:37,720 --> 00:38:42,160
+My rules for comments are comment each logical block of code, right?
+
+390
+00:38:43,120 --> 00:38:48,680
+I saw some and had a discussion with a few people on Friday, and they'd comment in every line or nearly every line of their code.
+
+391
+00:38:49,720 --> 00:38:54,120
+Don't do that, okay? You need to be saying, okay, here is a logical block that does a thing.
+
+392
+00:38:54,440 --> 00:38:58,070
+It's usually a few lines long. The definition is kind of up to your judgement.
+
+393
+00:38:59,270 --> 00:39:11,070
+Put a put a comment in front of that. So I'm going to say blank line and I'm going to say calculate information about a single tree.
+
+394
+00:39:11,550 --> 00:39:16,150
+Now that's actually a bit of a vague comment. And probably we need to be a bit more specific about what we're calculating.
+
+395
+00:39:16,590 --> 00:39:21,750
+But that's it. Now. So it's essentially blank line comment. Then the start of the block of code.
+
+396
+00:39:22,350 --> 00:39:29,430
+Right. Okay. So if we're going to be dealing with the height of the tree, then the first thing we're going to need to know.
+
+397
+00:39:30,350 --> 00:39:33,230
+Sorry. We're going to information about a single tree.
+
+398
+00:39:33,470 --> 00:39:38,790
+The first thing we need to know is the height of the tree because that's what everything's based around.
+
+399
+00:39:39,030 --> 00:39:43,550
+We kind of have made all our assumptions that the diameter of the trunk of the
+
+400
+00:39:43,670 --> 00:39:46,870
+tree and the width of the tree somehow proportional to the height of the tree.
+
+401
+00:39:47,350 --> 00:39:54,180
+So we need that information. So we're going to say double tree height equals 13.
+
+402
+00:39:54,620 --> 00:40:01,260
+The reason I picked 30 is that's the first test case that was suggested in the table of test examples that we should run.
+
+403
+00:40:01,660 --> 00:40:04,940
+Okay. So pick some sensible value for now.
+
+404
+00:40:05,540 --> 00:40:09,620
+Don't pick some weird odd boundary value. Just pick some like standard okay.
+
+405
+00:40:10,100 --> 00:40:13,420
+This is a normal value I'm expecting. This was in the range of things that are allowed.
+
+406
+00:40:13,940 --> 00:40:16,940
+We get it working with this. Then we'll worry about the other ones afterwards. Right.
+
+407
+00:40:18,340 --> 00:40:26,260
+Okay. So. We're going to need to work out a few other things about this tree.
+
+408
+00:40:27,980 --> 00:40:31,180
+One is we need to work out how wide it's going to be in total,
+
+409
+00:40:31,580 --> 00:40:35,620
+because we need to know how many trees we can fit in a certain area because we have a formula for that.
+
+410
+00:40:36,020 --> 00:40:37,260
+It was on the PowerPoint. So.
+
+411
+00:40:48,020 --> 00:40:55,970
+Pretty sure it was essentially the diameter of the whole tree, including the branches, is roughly about 20% of the height.
+
+412
+00:40:56,530 --> 00:41:05,050
+Okay, so we can work that out. We also need to know how wide the trunk of the tree is.
+
+413
+00:41:05,890 --> 00:41:12,410
+Because to do that, uh, we need that's how we work out how much carbon there is, because pretty much all the carbon stored in the trunk.
+
+414
+00:41:12,730 --> 00:41:15,850
+That's where the majority of it is. Okay, that's about 1%.
+
+415
+00:41:17,610 --> 00:41:22,850
+So we'd say double trunk diameter equals.
+
+416
+00:41:27,130 --> 00:41:30,490
+0.01. Okay. Now a couple of things to point out here.
+
+417
+00:41:31,010 --> 00:41:39,570
+Right. It's telling you stuff. This tool is telling you stuff. So the stuff in light grey are things that we have created but we're not using yet.
+
+418
+00:41:40,130 --> 00:41:43,330
+Okay. It's basically saying, well, you've created this thing, but you're not using it for anything.
+
+419
+00:41:44,090 --> 00:41:49,450
+Tree height is not like that because we're using it to calculate tree diameter and trunk diameter.
+
+420
+00:41:50,090 --> 00:41:54,490
+So its useful information, its colour coding things as before.
+
+421
+00:41:55,170 --> 00:41:58,930
+It's not the same colour coding, but it's colour coding things to make it easier to read.
+
+422
+00:41:59,410 --> 00:42:07,130
+Okay. All right. So the next thing we want to work out is the volume of the trunk.
+
+423
+00:42:09,170 --> 00:42:12,730
+So we're going to assume the trunks are cylinder for simplicity.
+
+424
+00:42:13,810 --> 00:42:17,010
+So anyone know the volume formula for the volume of a cylinder.
+
+425
+00:42:19,810 --> 00:42:25,570
+Yeah. They're probably like yes exactly.
+
+426
+00:42:26,170 --> 00:42:29,730
+That area of the circle times the height. Right. You've got to stick to the same units mind.
+
+427
+00:42:29,930 --> 00:42:32,930
+Now we haven't actually said anything about units here. Java doesn't care.
+
+428
+00:42:33,170 --> 00:42:36,770
+They're just numbers okay. You need to be sticking with whatever unit.
+
+429
+00:42:37,050 --> 00:42:40,450
+So I'm going to assume that these are metres right. That's basically what I'm going to assume here.
+
+430
+00:42:42,170 --> 00:42:49,760
+Okay. So area of a circle. Anyone?
+
+431
+00:42:50,960 --> 00:42:54,400
+Yeah. Yep.
+
+432
+00:42:55,000 --> 00:42:59,440
+Okay. So right now things get a little bit different.
+
+433
+00:42:59,760 --> 00:43:03,160
+Difficult. And then you start. Oh hang on, maybe you have done things a little bit wrong. Okay.
+
+434
+00:43:04,160 --> 00:43:07,240
+So let's say. Double trunk volume.
+
+435
+00:43:08,880 --> 00:43:14,160
+Now I want to work out the area of a circle, uh, which is basically a function of the.
+
+436
+00:43:14,520 --> 00:43:18,000
+It's obviously a function of the diameter two, but it's a function of the radius. Okay.
+
+437
+00:43:18,520 --> 00:43:26,240
+So I can actually say oh, okay. Well I could divide the the trunk diameter by two and then I could square that.
+
+438
+00:43:26,640 --> 00:43:30,800
+But Java doesn't have a convenient square operator okay.
+
+439
+00:43:31,600 --> 00:43:36,720
+Um, so maybe I'd be better off not using the diameter, but using the radius.
+
+440
+00:43:37,560 --> 00:43:42,480
+Now I can easily convert the trunk diameter to be a radius by multiplying it by 0.5.
+
+441
+00:43:43,600 --> 00:43:49,390
+Okay. Now, you might think, well, actually you could just calculate this here and you can put 0.005 there instead.
+
+442
+00:43:50,030 --> 00:43:54,750
+Instead and I could but I've got reasons not to. Which I'll get back to I imagine tomorrow.
+
+443
+00:43:55,470 --> 00:43:59,590
+Yeah. All right. So that's now the trunk radius.
+
+444
+00:44:00,590 --> 00:44:11,630
+So really I need to change the name of that. Now, suppose I hadn't worked this out until I'd written loads and loads of other stuff,
+
+445
+00:44:12,110 --> 00:44:16,550
+and I was using trunk diameter, trunk diameter, trunk diameter. And I'd have to go and change it all over the place.
+
+446
+00:44:18,150 --> 00:44:22,950
+Okay. The the thing I see people doing is they start hunting through their code.
+
+447
+00:44:23,510 --> 00:44:26,990
+What's changing it? They're changing their. You've got a computer, right?
+
+448
+00:44:27,510 --> 00:44:32,590
+It's good at this stuff. Even a basic editor like Notepad++ has got search and replace.
+
+449
+00:44:33,510 --> 00:44:38,590
+If you're going to use something like this, I can just right click it and I can pick in here.
+
+450
+00:44:38,910 --> 00:44:47,820
+There's a whole thing here called refactor. Refactoring is the process of saying take your code and kind of change it and make it better a bit.
+
+451
+00:44:48,100 --> 00:44:53,940
+Change it in a systematic way and rather than doing it manually. Software tools will help you do it.
+
+452
+00:44:54,180 --> 00:45:00,060
+And at the top is the one we want, which is rename. Okay, now this is the by far the most common one.
+
+453
+00:45:00,460 --> 00:45:04,340
+So it's also in here rename as well. Okay. As well as in this refactor menu.
+
+454
+00:45:04,860 --> 00:45:08,020
+And in fact if you click up here you can find it under refactor too.
+
+455
+00:45:08,180 --> 00:45:13,660
+It's all over the place right. So I'm going to double click this I'm going to pick here rename.
+
+456
+00:45:14,420 --> 00:45:19,500
+And it just lets me type in the new name. And it even makes a few suggestions, none of which are very sensible.
+
+457
+00:45:20,140 --> 00:45:25,540
+Okay, so that's not very helpful. Trunk radius return.
+
+458
+00:45:26,460 --> 00:45:32,540
+Now there's only one of them here. But actually if this was all through your code it would find them.
+
+459
+00:45:33,020 --> 00:45:35,140
+It would find them if you'd written comments.
+
+460
+00:45:36,020 --> 00:45:41,180
+It works out quite well if the comments where you're saying trunk radius are actually about the variable.
+
+461
+00:45:41,660 --> 00:45:48,660
+Something else. If you've got multiple Java files in your project, which eventually you will, it goes and finds them all in that too.
+
+462
+00:45:48,940 --> 00:45:53,380
+Right. It's much, much easier. This is one of the reasons why you should be using something like this.
+
+463
+00:45:53,980 --> 00:46:00,060
+So now I can do what's this? So this is going to be a trunk radius.
+
+464
+00:46:01,460 --> 00:46:07,740
+Star trunk radius. Because there's no squared operator times I'm going to put 3.1415.
+
+465
+00:46:10,020 --> 00:46:13,820
+And I'll get back to that tomorrow. Times tree height.
+
+466
+00:46:15,860 --> 00:46:20,260
+Now I reckon that's the volume of the trunk right. But is it okay.
+
+467
+00:46:20,820 --> 00:46:23,820
+Well, perhaps we ought to start checking this stuff.
+
+468
+00:46:24,700 --> 00:46:28,140
+But perhaps we ought to start checking this stuff tomorrow, because we're kind of a bit out of time.
+
+469
+00:46:28,300 --> 00:46:30,900
+So I'm going to continue this this example. I'm going to finish it tomorrow.
+
+470
+00:46:31,420 --> 00:46:36,700
+And we're going to re-engineer it so that at the end of this we've got something that I consider to be good practice.
+
+471
+00:46:37,660 --> 00:46:39,420
+Okay. Right. So I'll see you tomorrow.
+

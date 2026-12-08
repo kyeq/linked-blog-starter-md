@@ -1,0 +1,3061 @@
+1
+00:00:00,760 --> 00:00:03,840
+[Auto-generated transcript. Edits may have been applied for clarity.]
+All right. So. Okey dokey. Like, I thought it was good. Okay.
+
+2
+00:00:05,400 --> 00:00:14,880
+Everyone else with me. Wait for everybody. Okay. Um, I may have to take a phone call because, of course, what?
+
+3
+00:00:15,000 --> 00:00:22,120
+I really want, like, 70 people watching me take a phone call. Um, just because I live my white van man dreams this weekend.
+
+4
+00:00:22,440 --> 00:00:25,440
+And I currently have the van key, and I'd like to give it back, and they've not arrived.
+
+5
+00:00:27,560 --> 00:00:31,200
+So we'll see how that goes. Hopefully I'll be by the time we finish.
+
+6
+00:00:32,440 --> 00:00:38,480
+Uh, which brings me on to my second point, which I can't remember if we perhaps said last week,
+
+7
+00:00:39,600 --> 00:00:43,560
+is if we managed to get through all the content today, which we will,
+
+8
+00:00:44,600 --> 00:00:50,040
+that means that on Friday we will we will have a revision session,
+
+9
+00:00:50,960 --> 00:00:55,560
+which basically means you do not need to come into the lecture on Friday morning if we manage to get through all the content.
+
+10
+00:00:56,480 --> 00:00:59,670
+Is that okay with everybody? Yeah. I loved the enthusiasm.
+
+11
+00:01:00,710 --> 00:01:04,550
+I would also like to do that. So let's see if we can get through all of this.
+
+12
+00:01:04,710 --> 00:01:08,990
+I don't think it'll be a particularly long lecture, so we might not even take up the full two slots.
+
+13
+00:01:09,870 --> 00:01:15,870
+So we'll see how we go. Now I think, is this week the first week of like, assessments, like coursework stuff.
+
+14
+00:01:17,750 --> 00:01:21,310
+I want to say yeah. Everybody finding that okay. Yeah.
+
+15
+00:01:22,110 --> 00:01:28,430
+Do you have a question? I had a bit of a problem with submitting. Yes, I think we solved that.
+
+16
+00:01:28,870 --> 00:01:33,350
+We solved that. So I didn't send any like, messages back and forth because I.
+
+17
+00:01:33,830 --> 00:01:35,590
+So what happened is it started strongly to submit.
+
+18
+00:01:36,510 --> 00:01:42,870
+I had to go back out of the quiz, and it didn't save the stuff that I had done, re input my answers and then it submitted correctly.
+
+19
+00:01:43,470 --> 00:01:47,270
+I just want to make sure that it actually has made its way to you before. This is important.
+
+20
+00:01:48,030 --> 00:01:51,430
+You know, that's why I'm asking right now. It'd be like, yeah, thank you.
+
+21
+00:01:51,550 --> 00:01:56,990
+I need to be a part of it. I'm going to turn my microphone on properly now so we can talk about everybody's favourite topic.
+
+22
+00:01:57,390 --> 00:02:03,330
+We'll look at that in terms of sound quality change, uh, CPU scheduling, what we've always wanted to learn about.
+
+23
+00:02:04,050 --> 00:02:08,330
+I've also lost my point. I am terrible for losing my pointers, so I brought my mouse.
+
+24
+00:02:08,730 --> 00:02:14,130
+Please, if anybody sees me, leave this. Tell me. Not that I can give you a few points, but I will give you extra points in my head.
+
+25
+00:02:15,530 --> 00:02:19,410
+There we go. Okay. What does an operating system do? This is what you did last week with Troy.
+
+26
+00:02:19,690 --> 00:02:26,090
+I realise it's been Halloween in between now and then. So just to refresh ourselves, we've got two categories of software.
+
+27
+00:02:26,690 --> 00:02:34,570
+We have our application software which deals with users, and we have system software which run in machine.
+
+28
+00:02:35,570 --> 00:02:40,090
+We are going to focus on the second half of those two in in our lecture today,
+
+29
+00:02:41,530 --> 00:02:45,610
+because we're going to talk about how we manage things like memory and processor time.
+
+30
+00:02:45,770 --> 00:02:49,490
+If you remember about the one where we talked about like how the process was basically
+
+31
+00:02:49,890 --> 00:02:53,170
+sat idle for loads of time because information was going to come back and forwards,
+
+32
+00:02:53,850 --> 00:03:01,400
+we're going to look at different ways that the process that deals with things like this in terms of services for operating systems.
+
+33
+00:03:02,440 --> 00:03:09,320
+Great. This is super important for things like developing programs, executing those programs, controlling access to files.
+
+34
+00:03:10,440 --> 00:03:17,800
+So if you think about you've got all types of services on the university system, but you are kind of very locked into what you can do as a student.
+
+35
+00:03:18,280 --> 00:03:21,640
+We're also as members of staff on that system. We're locked into what we can do.
+
+36
+00:03:22,400 --> 00:03:30,760
+So the things that I can do that you can't see, those things that you can see, that I can't see, and a lot of things is dealt with at this level.
+
+37
+00:03:32,000 --> 00:03:40,520
+Um, and you also look at things like programming. So processes and scheduling in terms of operating systems.
+
+38
+00:03:41,360 --> 00:03:48,360
+Obviously this grew with the hardware available. And I will get you to Google a computer when I start talking about it in a little bit.
+
+39
+00:03:48,960 --> 00:03:55,860
+Because of course, thinking back to that history of computing lecture we had, what, like a month ago now it would be six.
+
+40
+00:03:57,500 --> 00:04:00,860
+Those were not capable of doing very much. They had sort of one particular purpose.
+
+41
+00:04:01,740 --> 00:04:07,820
+They had a certain level of processing that they're able to do, and therefore their operating systems as they developed,
+
+42
+00:04:08,300 --> 00:04:12,540
+were fairly rudimentary in comparison to the types of computers we have now.
+
+43
+00:04:15,980 --> 00:04:18,060
+We're going to talk a lot about processes here.
+
+44
+00:04:18,900 --> 00:04:26,780
+Just as a refresher, the process is just the program as it's being executed as we care about what it needs to do at that particular point in time.
+
+45
+00:04:27,740 --> 00:04:33,380
+They can be created, they can be terminated, they can be suspended. That's the main bit we need to focus on with our processes.
+
+46
+00:04:34,900 --> 00:04:40,300
+And there are queues. So as we receive those processes, if we're already processing,
+
+47
+00:04:41,340 --> 00:04:49,660
+then we're going to want to make sure that we have a log of when those came in and in some cases how long that was take to process.
+
+48
+00:04:50,700 --> 00:04:56,570
+And then we can apply some management systems to our CPU.
+
+49
+00:04:59,730 --> 00:05:04,810
+There we go. Some extra information. So what we want to do today is look at CPU scheduling.
+
+50
+00:05:05,810 --> 00:05:09,290
+We're going to look at these different types of CPU scheduling.
+
+51
+00:05:09,770 --> 00:05:15,810
+Just look at some different schemes what they work for, how well they work in different situations.
+
+52
+00:05:16,970 --> 00:05:18,570
+We're going to look a little bit at memory management.
+
+53
+00:05:19,690 --> 00:05:26,770
+We're going to look at something called single contiguous memory and partitions, which maybe you've seen that a couple of times before elsewhere.
+
+54
+00:05:27,250 --> 00:05:33,130
+We'll touch briefly on what those means. And then we'll look a little bit at paged memory management and frames.
+
+55
+00:05:35,290 --> 00:05:46,090
+Okay. CPU scheduling. When we've got these processes how do we determine how we go through that list.
+
+56
+00:05:47,730 --> 00:05:54,120
+We can just decide as they come in we're going to process them. But of course, that might not be the most efficient way given our architecture.
+
+57
+00:05:56,000 --> 00:06:01,320
+So the first thing we need to do is determine what is ready to be processed.
+
+58
+00:06:04,200 --> 00:06:08,560
+We might have many of these processes, but only one can be running.
+
+59
+00:06:09,880 --> 00:06:15,960
+Let's assume we've got one processor in this scenario. Of course, if you have multiple processes we talked about how that eliminates bottleneck.
+
+60
+00:06:16,800 --> 00:06:25,760
+But for this we're just caring about what is being processed. Now with two different types of scheduling.
+
+61
+00:06:26,680 --> 00:06:34,840
+One is called non pre-emptive. So pre-emptive means you kind of have an idea of what's coming down the line.
+
+62
+00:06:35,040 --> 00:06:40,000
+You can pre-empt something if it's non pre-emptive we just assume we've got no clue.
+
+63
+00:06:41,880 --> 00:06:46,520
+And in this case we say write it as non pre-emptive. We're not doing any guessing about what is in that queue.
+
+64
+00:06:47,680 --> 00:06:53,180
+Then the CPU says right I've done that with this task. I'm not being forced to do any of the tasks.
+
+65
+00:06:53,460 --> 00:07:00,900
+I've completed this one task in that queue, and I'm going to then pick from a potential range of others, depending on what scheme we're using.
+
+66
+00:07:02,620 --> 00:07:09,540
+Pre-emptive scheduling is the opposite. So pre-emptive means that you're going to do a good guess and you're going to assume what you're getting in,
+
+67
+00:07:09,860 --> 00:07:17,660
+and you can make decisions on whether you allow the current processes running to continue or what you pick next.
+
+68
+00:07:19,180 --> 00:07:22,300
+So this is all about you either just take it fairly,
+
+69
+00:07:22,940 --> 00:07:28,660
+or you have a little bit of sway and think about how your CPU is going to schedule those processes.
+
+70
+00:07:31,860 --> 00:07:36,220
+This will make more sense as we look at the different types of approaches.
+
+71
+00:07:37,580 --> 00:07:43,540
+So we've got our first come first serve which is pretty straightforward. You're the CPU.
+
+72
+00:07:44,340 --> 00:07:48,250
+You have a list of processes that come at a time when you say, okay, well the first thing that's in that list.
+
+73
+00:07:48,530 --> 00:07:53,090
+I'm going to take that and I'm going to run it. When that's done, I'm going to take the next one and I'm going to run that.
+
+74
+00:07:53,570 --> 00:07:56,130
+And you just work through the list as it comes in.
+
+75
+00:07:58,210 --> 00:08:05,130
+Shortest job next might be something I don't know, you might do as a person when you're like, oh, like I've got all of these tasks.
+
+76
+00:08:06,370 --> 00:08:08,970
+I'm just going to pick whatever is going to take the least amount of time.
+
+77
+00:08:09,250 --> 00:08:14,210
+I'm going to look at everything in my queue, and I'm going to say, well, this takes 20 processing units.
+
+78
+00:08:14,930 --> 00:08:18,530
+This takes 100, this takes a thousand. I'm going to take the smallest one next.
+
+79
+00:08:20,330 --> 00:08:26,010
+So whatever is going to be turned around the quickest, it's got its drop next round robin.
+
+80
+00:08:27,410 --> 00:08:32,690
+And sometimes you hear like about that round robin Christmas card. It basically means that for everything in your queue.
+
+81
+00:08:33,250 --> 00:08:36,610
+And this is where the pre-emptive and non pre-emptive comes in.
+
+82
+00:08:37,010 --> 00:08:40,370
+You say well I've got 100 units of attention.
+
+83
+00:08:40,730 --> 00:08:43,050
+So I'm going to do 100 units of this, 100 units of that.
+
+84
+00:08:43,210 --> 00:08:48,750
+And if you don't finish you simply stop and you move on to the next thing until everything is done in your queue.
+
+85
+00:08:50,510 --> 00:08:57,150
+Okay, so it has a specified time size and it runs until all of your processes commit.
+
+86
+00:08:59,230 --> 00:09:05,750
+If you've not completed processing that particular process, then you put it to one side.
+
+87
+00:09:05,990 --> 00:09:13,590
+You move it to the X in the queue and you keep working on. How would you know what is the best possible approach?
+
+88
+00:09:14,790 --> 00:09:19,550
+There's a couple of different metrics you might use. The first is your turnaround time.
+
+89
+00:09:19,790 --> 00:09:23,150
+So how long between it arriving and being completed?
+
+90
+00:09:25,350 --> 00:09:31,870
+How long does that take? You might have your percentage delay which is your turnaround time.
+
+91
+00:09:32,870 --> 00:09:35,870
+So again when did it come in. When was it completed?
+
+92
+00:09:37,190 --> 00:09:42,870
+How long was that task supposed to take? And then you do some fancy math to make that into a percentage.
+
+93
+00:09:44,780 --> 00:09:47,180
+And then you can also look at your processor utilisation,
+
+94
+00:09:48,300 --> 00:09:52,820
+which is essentially how much of your CPU is doing interesting stuff at the time you need it doing.
+
+95
+00:09:56,380 --> 00:09:59,020
+First come, first serve. I feel like I've gone over this number of times,
+
+96
+00:09:59,260 --> 00:10:05,940
+but for the sake of putting on the screen just to get it cemented in our head, all we got to do is to queue as it comes in.
+
+97
+00:10:06,140 --> 00:10:10,020
+You take the first one off the queue and you complete it. Nice and simple.
+
+98
+00:10:11,420 --> 00:10:19,020
+It's not pre-emptive. It's not getting about what's next. It is literally just doing the tasks as they arrive in the order they arrive.
+
+99
+00:10:20,580 --> 00:10:21,780
+Really nice and simple to implement.
+
+100
+00:10:22,140 --> 00:10:29,220
+If you have got a fairly basic architecture and you are not too worried about the time it takes for processes to be completed.
+
+101
+00:10:30,140 --> 00:10:38,660
+This is probably one of your best steps. Of course, that turnaround time to the metrics we talked about before do impact here.
+
+102
+00:10:39,180 --> 00:10:43,490
+So if you have a really, really long, laborious process, but you have some quick speedy ones.
+
+103
+00:10:44,130 --> 00:10:47,810
+You're going to have to wait for the big long process to be finished before you start doing the shorter ones.
+
+104
+00:10:48,810 --> 00:10:52,050
+Um, so you can have long delays in processes.
+
+105
+00:10:53,290 --> 00:10:58,970
+This is basically just like your pipeline. So here we go.
+
+106
+00:10:59,250 --> 00:11:05,610
+This is a labour of love to make this work. So I'm hoping all of my animations work the right way.
+
+107
+00:11:05,970 --> 00:11:10,170
+So don't please don't judge me. So we've got these processes. There we go.
+
+108
+00:11:10,410 --> 00:11:14,010
+P1 to P5. We've got when they arrive.
+
+109
+00:11:15,130 --> 00:11:20,570
+And we have got how long it takes to run them. That's the service times if you remember that calculation we have.
+
+110
+00:11:21,250 --> 00:11:26,370
+So p p word arrives. We're going to start that at zero.
+
+111
+00:11:27,650 --> 00:11:31,010
+And it's going to obviously take 140 for it to finish.
+
+112
+00:11:33,930 --> 00:11:44,910
+Process two comes in. It's 140. It's going to take 75 In terms of its service times, its finished times and the 140 plus 75.
+
+113
+00:11:47,670 --> 00:11:58,030
+Process three comes in. This is quite a chunky one. This is going to take up until 535 to finish and so on and so forth as they come in.
+
+114
+00:11:58,550 --> 00:12:02,870
+As that previous process finishes, it's going to start the next process.
+
+115
+00:12:03,790 --> 00:12:10,470
+It's going to run with that process until it's finished all the way through this little queue of its five processes.
+
+116
+00:12:11,030 --> 00:12:18,550
+We don't really care what these processes are. We just care about how long it takes and we have other finish time.
+
+117
+00:12:19,750 --> 00:12:25,630
+So it's taken, let's say, 940 clock cycles to run through those processes.
+
+118
+00:12:27,030 --> 00:12:36,710
+Then we can start to do a little bit of work on the turnaround time, go to 100 and 40s in this case it's 195.
+
+119
+00:12:37,950 --> 00:12:44,580
+Now we calculate that turnaround time remember by looking at the finish time and the arrival time.
+
+120
+00:12:44,780 --> 00:12:48,380
+So it arrived at 20. It left at 215.
+
+121
+00:12:49,260 --> 00:12:54,060
+So the time it took from entering the queue to leaving that queue was 195.
+
+122
+00:12:56,420 --> 00:13:03,580
+And you do for the rest of them. So we have P3 which arrived at 40 and it left at five through five.
+
+123
+00:13:03,980 --> 00:13:12,780
+It made me feel brave enough to do that maths. Does any of you feel like they know it but are too frightened to say it?
+
+124
+00:13:13,900 --> 00:13:18,420
+Oh, I pick on you. Very brave.
+
+125
+00:13:18,780 --> 00:13:21,460
+I know I'm not going to make you do any of the other maths,
+
+126
+00:13:21,700 --> 00:13:28,100
+but just to get it in your head is essentially arrival time, or finish time minus arrival time.
+
+127
+00:13:29,580 --> 00:13:34,700
+So you can see that turnaround time ends up being massive for things at the end of the queue,
+
+128
+00:13:34,980 --> 00:13:38,440
+even when the service time on P5 is not particularly long,
+
+129
+00:13:40,760 --> 00:13:50,160
+but of course it is the ages because you can sit in that queue until eventually the CPU gets to it and then we can calculate our percentage of delay.
+
+130
+00:13:51,000 --> 00:13:54,160
+In this case, you've got 0% 150%.
+
+131
+00:13:56,760 --> 00:14:05,360
+Not too bad here. But our P5 is pretty delayed in comparison.
+
+132
+00:14:07,000 --> 00:14:13,240
+Sorry, I would disagree with this. How does this relate? I can show you the order.
+
+133
+00:14:14,760 --> 00:14:20,000
+Lots of facts. There we go. So how long the process took?
+
+134
+00:14:21,320 --> 00:14:27,040
+Minus the service time divided by the service time.
+
+135
+00:14:27,360 --> 00:14:34,360
+Times 100. It's basically saying okay, this process is supposed to take 100 in terms of service time.
+
+136
+00:14:35,360 --> 00:14:41,270
+But the turnaround was massive. Then you're going to get a higher percentage in terms of your delay.
+
+137
+00:14:45,070 --> 00:14:52,830
+In fixing things while we're here. And then we go all the way back through.
+
+138
+00:14:56,190 --> 00:15:03,350
+Okay. So that is the simplest option. But we can see it's not so great as those processes start to cycle.
+
+139
+00:15:03,590 --> 00:15:05,630
+And that was only five five processes.
+
+140
+00:15:06,190 --> 00:15:11,670
+Now imagine how many processes if you've ever looked at a known task manager how many processes are running concurrently.
+
+141
+00:15:13,190 --> 00:15:19,590
+That's just the five shortlist job next. So this is also non pre-emptive.
+
+142
+00:15:20,710 --> 00:15:26,830
+If a shorter job arrives you can't pre-empt that might arrive but it waits for the
+
+143
+00:15:26,990 --> 00:15:31,390
+running process to finish before it then goes hey look at my nice long queue.
+
+144
+00:15:31,670 --> 00:15:37,620
+I'm going to pick out the shortest task Next, it gives the lowest average turnaround time,
+
+145
+00:15:37,980 --> 00:15:41,700
+which is pretty important when you're looking at kind of what process you might pick.
+
+146
+00:15:42,740 --> 00:15:52,340
+Um, however, it does need to think about the estimates of things like your service time because remember that big like Trinity
+
+147
+00:15:52,700 --> 00:15:58,220
+process and then group P3 that would sit forever if you've just got loads of tiny little processes coming in.
+
+148
+00:15:58,780 --> 00:16:05,020
+How on earth does your big chunky processor get looked at? It's probably going to have to wait until it's the smallest one.
+
+149
+00:16:07,060 --> 00:16:14,420
+So here we go back to our beautiful diagram. We are at clock cycle zero.
+
+150
+00:16:15,620 --> 00:16:20,460
+So P1 comes in and takes 140 to finish.
+
+151
+00:16:21,620 --> 00:16:27,020
+Now we know by the time we get the clock cycle 140. All these other processes are already now in the queue.
+
+152
+00:16:28,820 --> 00:16:37,240
+If P1 was only I don't know, 20 in terms of its service time, only one more process would be in the queue, so we would just pick back one.
+
+153
+00:16:37,440 --> 00:16:44,960
+And at this point P2 to P5 is sat waiting. So we look at those and we go, well which one's the shortest.
+
+154
+00:16:46,600 --> 00:16:52,040
+In this case it's cantus that starts at 40. It runs until it's finished to 250.
+
+155
+00:16:52,880 --> 00:16:58,400
+At this point, there isn't any difference between our first come, first served and shortest job.
+
+156
+00:16:58,720 --> 00:17:06,120
+Next. However, in the previous one, it would be the case that P3 would start running next,
+
+157
+00:17:06,320 --> 00:17:11,600
+because that's the next in the queue as it came in in terms of arrival time. But this is shortest on next.
+
+158
+00:17:12,360 --> 00:17:16,680
+So we're going to go to P5 because it's got the shortest service time of the remaining processes.
+
+159
+00:17:18,080 --> 00:17:22,920
+That starts at 215 runs through for 125 of the service.
+
+160
+00:17:23,240 --> 00:17:32,390
+Time to get to 340. We then compare between P3 and P4, always the shortest in terms of service time, so Docklands next.
+
+161
+00:17:34,270 --> 00:17:40,830
+Finishes at 620. And then finally, the last thing is our big change process.
+
+162
+00:17:42,150 --> 00:17:51,430
+That's going to finish at 940. Now it's not any quicker than our our, um, first come, first serve is still finishing at a time of 940.
+
+163
+00:17:52,990 --> 00:17:57,030
+But let's have a look at turnaround times. This one is no different.
+
+164
+00:17:58,310 --> 00:18:04,350
+Neither is P2 because they all came in in the same order. This one comes in a little quicker.
+
+165
+00:18:06,510 --> 00:18:14,190
+The turnaround time is a little bit better. I think it was 840. If I remember rightly, something like that on the, uh, first come, first served.
+
+166
+00:18:16,790 --> 00:18:20,950
+We've got 560, 54 and 953.
+
+167
+00:18:25,310 --> 00:18:30,130
+So in terms of our percentage of delay, we're still zero.
+
+168
+00:18:30,770 --> 00:18:33,930
+This one is still the same 160.
+
+169
+00:18:34,810 --> 00:18:38,610
+It's still the same. At first, two doesn't change. I can't does anybody.
+
+170
+00:18:38,930 --> 00:18:46,290
+Did anybody write down what the percentage of delay was for first come, first served for the last one, and we make a note of that.
+
+171
+00:18:47,890 --> 00:18:52,090
+I turn around time minus service time divided by service time.
+
+172
+00:18:52,490 --> 00:18:56,170
+Times 100. Perfect. And do you have the figure? That was the percentage delay?
+
+173
+00:18:57,170 --> 00:19:01,050
+No. Should you write that down? No. I have to go back because I don't remember off the top of my head.
+
+174
+00:19:01,530 --> 00:19:05,570
+I remember being pretty big. Much more reduced.
+
+175
+00:19:05,930 --> 00:19:10,410
+That was 108. I think the other one was somewhere around maybe 500.
+
+176
+00:19:12,610 --> 00:19:17,850
+So this is doing much better. Have you got it? I think it's 588, 588 versus 108.
+
+177
+00:19:18,770 --> 00:19:21,930
+Obviously, one is much better if you're talking about percentage of delays.
+
+178
+00:19:23,850 --> 00:19:30,680
+We've got a hundred of P4, which I think is still better than what people was before, And 181 for P3.
+
+179
+00:19:32,080 --> 00:19:38,320
+So this is overall a much better price because the highest one we've got there is 181.
+
+180
+00:19:39,680 --> 00:19:45,800
+And I'm not going to click back through all of them. And I'm going to. Go okay.
+
+181
+00:19:46,080 --> 00:19:51,400
+So. That one would be 400 and 50s.
+
+182
+00:19:52,720 --> 00:19:59,720
+So those will change that 160. This one.
+
+183
+00:20:00,000 --> 00:20:04,040
+Yeah. Okay. So it evens it out.
+
+184
+00:20:04,280 --> 00:20:07,640
+This one was a little bit higher. That was about the same.
+
+185
+00:20:09,000 --> 00:20:12,560
+That one was much much higher for 588. All right.
+
+186
+00:20:12,680 --> 00:20:19,040
+Now I've got to go back because otherwise Panopto will be sad to me. Oh, we could do it.
+
+187
+00:20:19,760 --> 00:20:25,600
+You could do it. How do you go? Oh, that looks a draw. The downside of having all of these animations.
+
+188
+00:20:34,830 --> 00:20:43,510
+Yeah. So those little ones are a little bit higher, but it's massively reduced our delay for P5.
+
+189
+00:20:46,510 --> 00:20:50,710
+Now round robin. This is where I said we have time slices.
+
+190
+00:20:52,430 --> 00:20:57,630
+So every process is going to get assigned a time size of let's say 100 blocks.
+
+191
+00:20:57,910 --> 00:21:04,310
+Because when we are finished with that process, we put it to the back of the queue and we work on the next one.
+
+192
+00:21:04,430 --> 00:21:07,430
+And basically we keep rotating around until all of those processes are done.
+
+193
+00:21:08,990 --> 00:21:13,310
+In terms of it being time size for 100, it's not actually good practice.
+
+194
+00:21:13,790 --> 00:21:17,710
+If you are ever in the process of doing any CPU scheduling, we want to right that.
+
+195
+00:21:18,390 --> 00:21:24,790
+It's actually way too big, but this just makes it a little bit easier for us to see and understand them.
+
+196
+00:21:25,230 --> 00:21:34,290
+For the sake of an example. It works. It is pre-emptive because it's going to interrupt the operating system and say, hey, you're done.
+
+197
+00:21:34,930 --> 00:21:38,010
+This process isn't done. Put it all inside the domain and come back to it.
+
+198
+00:21:40,010 --> 00:21:46,290
+The slides aren't like I say, 100 is generally way too long, but you have to trade off because can you imagine if it was like one?
+
+199
+00:21:46,530 --> 00:21:51,410
+You'd have to like, spend ages going around? You've obviously got a little bit of delay as you move between processes.
+
+200
+00:21:52,570 --> 00:21:54,730
+For the sake of this module, we don't worry about that.
+
+201
+00:21:55,050 --> 00:22:01,490
+But if you imagine you had those five processes and you've got to do a jump every clock site, it's just going to be way too long.
+
+202
+00:22:02,290 --> 00:22:11,610
+So you've got to do a little bit of management of that. So ah you can see this, this goes a little bit longer.
+
+203
+00:22:12,130 --> 00:22:15,370
+Our table has got more stops and starts than it previously did.
+
+204
+00:22:17,410 --> 00:22:21,410
+Now. P0 comes in.
+
+205
+00:22:21,530 --> 00:22:25,680
+We know our time space is 100. We know that it's going to take 140 to run.
+
+206
+00:22:26,240 --> 00:22:31,000
+So this first process is not going to finish. It's going to pause at 100 though.
+
+207
+00:22:32,040 --> 00:22:35,640
+So we've got to keep in our head. There's 40 still remaining. That process is not done.
+
+208
+00:22:36,880 --> 00:22:42,560
+And then we go to the next process. So we're not doing shortest job.
+
+209
+00:22:43,000 --> 00:22:47,320
+We're going to go to the next process. It starts at 100. That's when we've taken our time slice.
+
+210
+00:22:48,600 --> 00:22:54,880
+Peter is a little bit different though because the surface time is 75. It's going to complete within our time size window.
+
+211
+00:22:55,920 --> 00:22:58,960
+So we're going to start at 100. We're going to pause at 175.
+
+212
+00:23:00,400 --> 00:23:06,000
+We're going to finish at 175. Go as you go through the processes out it's been completed.
+
+213
+00:23:06,960 --> 00:23:15,920
+Great. Then we get to be three. Remember at this point all of those processes are waiting because they've all arrived within that first 100 times.
+
+214
+00:23:16,200 --> 00:23:22,940
+Plus we get to be three. It's 320. We're going to stop at Win 75.
+
+215
+00:23:24,020 --> 00:23:28,340
+We're going to run until 275 because we're not done.
+
+216
+00:23:29,380 --> 00:23:33,060
+That goes back to the queue. We go to P4.
+
+217
+00:23:36,220 --> 00:23:40,540
+We've started 275. We went to 375. That one's not done.
+
+218
+00:23:40,740 --> 00:23:46,500
+We've still got 180 left to process. We go to our next process.
+
+219
+00:23:47,300 --> 00:23:51,660
+Three. Seven. Five. Great. We went for 100. Still not done.
+
+220
+00:23:51,900 --> 00:23:55,060
+But we have at least kind of taken some of the process off.
+
+221
+00:23:55,460 --> 00:24:03,940
+But now we've got our remaining queue. With those processes I haven't completed and we go back to the top.
+
+222
+00:24:04,380 --> 00:24:09,060
+So we restart at 475. We have 40 left.
+
+223
+00:24:11,420 --> 00:24:15,740
+So we finish in that time slice at 550.
+
+224
+00:24:17,020 --> 00:24:21,730
+So that's the second process. Out of the door. We now only got three processes left in the queue.
+
+225
+00:24:22,610 --> 00:24:29,690
+We go to speed three. We start at 515. We're not going to finish it in 100, so that stops at 615.
+
+226
+00:24:30,850 --> 00:24:35,610
+We move to the next process. It starts at 615. Ends at 757.
+
+227
+00:24:37,450 --> 00:24:40,570
+715. Not done. We go to the next process.
+
+228
+00:24:41,490 --> 00:24:47,530
+Start that at 715. That can complete because we.
+
+229
+00:24:47,850 --> 00:24:51,530
+It's only 7425. We would have done 100. We've got 25 left.
+
+230
+00:24:52,570 --> 00:24:55,890
+So that finishes at 740. That leaves our process queue.
+
+231
+00:24:56,490 --> 00:24:59,770
+We've got two left. So we go back to the beginning again.
+
+232
+00:25:00,650 --> 00:25:06,450
+740. We run that for 100. Still not done because it's three completely gone.
+
+233
+00:25:06,690 --> 00:25:12,570
+20 left the process. We go to P4. That does finish in the time we have left.
+
+234
+00:25:14,970 --> 00:25:21,120
+That finishes at 920 because it's 80 left. And that the process The last thing we've got in our queue.
+
+235
+00:25:23,440 --> 00:25:28,960
+We can finish in two cycles and we're done.
+
+236
+00:25:30,560 --> 00:25:37,560
+So all it's doing is taking little bits. Little kind of, uh, time slices off as you go round until they're all complete.
+
+237
+00:25:37,960 --> 00:25:48,120
+And you just do that in the order that they come in. Now, I had to do this on two slides because I ran out of space, as you can tell.
+
+238
+00:25:48,720 --> 00:25:51,880
+So here's everything condensed. We have our start time. Finish time.
+
+239
+00:25:52,200 --> 00:25:58,480
+So this time in terms of our turnaround time. Oh okay.
+
+240
+00:25:59,040 --> 00:26:04,200
+That's great. But that wasn't going to work then. So this took about 515 clock cycles to finish,
+
+241
+00:26:04,600 --> 00:26:12,640
+which was significantly longer than the other two because that finished in 140 and the others because it was nine.
+
+242
+00:26:14,360 --> 00:26:22,820
+So it was a 267% delay. maximum is 155, which shorter 106% delay.
+
+243
+00:26:24,820 --> 00:26:32,420
+This one took quite a while as well and that is one of our chunky processes. But in terms of percentage of delay, the trade off was manageable.
+
+244
+00:26:34,780 --> 00:26:38,900
+860 for this process, a little bit higher than the other ones for sure.
+
+245
+00:26:40,460 --> 00:26:49,300
+And then finally we had our last process, which had a fair amount of delay in comparison,
+
+246
+00:26:50,020 --> 00:26:55,860
+but not as much as our first come first serve, which was 588% or whatever it was for the previous slide.
+
+247
+00:26:57,660 --> 00:27:00,380
+So a little bit different in terms of our, our figures.
+
+248
+00:27:03,780 --> 00:27:10,660
+And then because I figured it's nice and easy when you come to revise this, I have a nice little table to compare.
+
+249
+00:27:12,620 --> 00:27:16,250
+So they differ on how the next process is chosen.
+
+250
+00:27:20,930 --> 00:27:29,250
+Out of all of them. Round robin is the only one that is pre-emptive because it's going round and thinking about what's happening.
+
+251
+00:27:31,770 --> 00:27:37,770
+Strengths and weaknesses. This is the most important bit just to get in your head first come first serve.
+
+252
+00:27:38,290 --> 00:27:47,890
+Super simple. Great for your sort of simple architecture, but if you have got a long process, then I tend to lay everything out.
+
+253
+00:27:49,610 --> 00:27:58,250
+The shortest job next had the general lowest average of turnaround time of all three, which you'll see if you go back and compare those.
+
+254
+00:27:59,650 --> 00:28:05,970
+But the problem is, is how does your process and know how long a process is going to take?
+
+255
+00:28:07,490 --> 00:28:13,590
+That's the key thing for builders job. Next is they don't come and say, oh, I'm a nice little process and I'm going to actually take this long.
+
+256
+00:28:14,990 --> 00:28:17,030
+It could be an indeterminate amount of time.
+
+257
+00:28:18,030 --> 00:28:27,630
+However, most of the time, especially with modern operating systems, they will have a general ballpark of how long a process might take.
+
+258
+00:28:28,310 --> 00:28:33,950
+Based on previous, um, similar processes that have run.
+
+259
+00:28:34,470 --> 00:28:41,310
+So it does kind of build that model as well. If you are ever in a position where you are actively programming things like this,
+
+260
+00:28:41,830 --> 00:28:47,990
+you will have a fairly good idea of how long process might take and be able to kind of assign those different categories and say,
+
+261
+00:28:48,510 --> 00:28:50,550
+this will be a quicker process, this will be a longer process,
+
+262
+00:28:51,310 --> 00:28:59,190
+but it's important to know that it's hard to you can't just say this will take exactly this amount of time.
+
+263
+00:29:00,070 --> 00:29:05,790
+That is a weakness of your shortest job. Next. Um, round robin shares processes evenly.
+
+264
+00:29:06,310 --> 00:29:12,780
+It gives them all this lovely little time slice. However, the switches between those processes do take time.
+
+265
+00:29:14,060 --> 00:29:20,140
+So deciding how long or how short those time places are is going to affect your processing.
+
+266
+00:29:23,220 --> 00:29:27,060
+Okay. We can put that on the bed. Memory management.
+
+267
+00:29:28,980 --> 00:29:35,180
+How on earth if in fact, hello is every time I use Panopto I always say it's lovely message if your CPU usage is hard.
+
+268
+00:29:35,660 --> 00:29:38,780
+Very comfortable. Thank you for not to write memory management.
+
+269
+00:29:39,500 --> 00:29:41,900
+What do we mean when we say memory management?
+
+270
+00:29:43,980 --> 00:29:54,260
+Well, your operating system has got to have a reasonable understanding of what programs it has access to and where those are,
+
+271
+00:29:56,300 --> 00:30:00,020
+and it will be able to talk to those addresses in memory.
+
+272
+00:30:02,340 --> 00:30:09,100
+But how on earth does it know anything is how complex is the computer that you're trying to do this on?
+
+273
+00:30:11,090 --> 00:30:17,490
+Now a logical address is a reference restored value that is relative to the program that is making that request.
+
+274
+00:30:18,010 --> 00:30:24,250
+So where is your programming memory. And it might say, oh, if you don't know free address as long it's in here, great.
+
+275
+00:30:26,210 --> 00:30:28,730
+But your physical address is the actual address in memory,
+
+276
+00:30:29,090 --> 00:30:33,690
+the addressable point within that machine that says if you go here you will find this information.
+
+277
+00:30:34,730 --> 00:30:44,570
+Both of these are important. And we talked about registers and things like that when we were talking about one moment.
+
+278
+00:30:46,130 --> 00:30:48,570
+So base register is the starting point of a program.
+
+279
+00:30:51,290 --> 00:30:59,650
+The logical address is just a value that says this is the value you need to go to to find this point in memory.
+
+280
+00:31:00,730 --> 00:31:10,870
+And then we've got this lovely physical address, which is just your logical address added to the starting location of the program in memory.
+
+281
+00:31:11,190 --> 00:31:20,590
+So you've got the operating system, you've got a, which is the start of your addressable memory, and then A and L,
+
+282
+00:31:20,750 --> 00:31:26,190
+which is the physical address which says, hey, out of everything possible addressable, this is where we need to use it.
+
+283
+00:31:30,750 --> 00:31:35,870
+With that little kind of starter in mind, what is memory management going to do.
+
+284
+00:31:37,710 --> 00:31:38,550
+Why do we need to care.
+
+285
+00:31:38,710 --> 00:31:45,190
+Now a lot of times these days, memory management is not as crucial as it used to be, unless you're working in embedded systems,
+
+286
+00:31:45,670 --> 00:31:51,950
+in the sense that you've got to be really critical with your memory management because of course,
+
+287
+00:31:52,870 --> 00:31:58,270
+memory, even like 30 years ago, 40 years ago, was a lot more constrained than it is now.
+
+288
+00:31:58,870 --> 00:32:02,830
+Now you can have a hard like terabyte hard drives very easily.
+
+289
+00:32:03,750 --> 00:32:06,510
+Memory is so much cheaper than it used to be,
+
+290
+00:32:07,350 --> 00:32:13,660
+to the point where I think we got we can be a little bit sloppier with our programming than I know 40 years ago.
+
+291
+00:32:16,380 --> 00:32:23,460
+But it's still worth knowing because things like embedded systems, robotics, um, sensors,
+
+292
+00:32:24,180 --> 00:32:28,460
+particularly if you're doing anything to do with cybernetics, there are still limitations on memory.
+
+293
+00:32:29,060 --> 00:32:35,140
+So these things do retain their importance. Okay.
+
+294
+00:32:36,620 --> 00:32:48,220
+Single contiguous memory. If you are working on a very, very, very simple computing system, then you typically have your operating system.
+
+295
+00:32:48,820 --> 00:32:56,020
+Basically, how should the hardware run? That takes up a small amount of your memory and then everything else is basically up for grabs.
+
+296
+00:32:58,420 --> 00:32:59,940
+Very early computers did this,
+
+297
+00:33:00,580 --> 00:33:04,740
+and very occasionally they would start overwriting things from operating systems and they would basically break themselves.
+
+298
+00:33:05,580 --> 00:33:11,040
+We've got better at that. We'll look at that in a moment. So you had two programs in memory.
+
+299
+00:33:11,440 --> 00:33:14,800
+You had your operating system and you had whatever you wanted it to do.
+
+300
+00:33:14,920 --> 00:33:20,560
+And one example is how anybody is, you know, gone to Build-A-Bear or at least knows what Build-A-Bear is.
+
+301
+00:33:20,920 --> 00:33:23,640
+And you have the little, like, voice recordings that you can put in there.
+
+302
+00:33:24,320 --> 00:33:30,960
+You need a little bit of your operating system that says, hey, when the button is pressed, play some audio and then you need to store your audio.
+
+303
+00:33:32,000 --> 00:33:36,080
+Single contiguous memory. It's not doing anything fancy. Everything is in memory.
+
+304
+00:33:36,560 --> 00:33:40,560
+You press the button to place an audio dock. Not too exciting.
+
+305
+00:33:43,080 --> 00:33:47,160
+Is it a useful approach? No, but I think it's a nice example of the things.
+
+306
+00:33:48,000 --> 00:33:53,560
+Embedded systems, real time systems, cheap hardware is probably on par with the Build-A-Bear thing.
+
+307
+00:33:54,680 --> 00:34:02,600
+Basically, you have got one particular job that you need your little computer to do, and oh, you really need to do that.
+
+308
+00:34:03,200 --> 00:34:08,310
+You get to program it and you're the public and just let it go. Obviously, if you're doing real time systems, that's more important.
+
+309
+00:34:09,350 --> 00:34:16,790
+Um, aha. I know suspected spam callers and I see that's not going to be like, bam, we're going to ignore all of that.
+
+310
+00:34:18,910 --> 00:34:22,430
+Okay. Single contiguous memory. We've got it in our head.
+
+311
+00:34:22,910 --> 00:34:26,030
+Operating system. One program does nothing else.
+
+312
+00:34:28,030 --> 00:34:33,590
+What on earth is a partition? You may have seen the word partition and it's like, oh, do you want to create a new partition in your memory?
+
+313
+00:34:33,870 --> 00:34:38,430
+And you've gone. No. Thank you. I don't know what that means. Well, a partition is basically just a way.
+
+314
+00:34:38,950 --> 00:34:41,550
+When we had that single contiguous memory, we'd say, actually,
+
+315
+00:34:42,270 --> 00:34:47,390
+we would like to have some little partitions where you can't overwrite something in another partition.
+
+316
+00:34:49,630 --> 00:34:52,510
+So it is a block of memory that is given to you a program.
+
+317
+00:34:55,790 --> 00:35:03,620
+If you have got several programs sitting in your memory, you say you can only have access to this sort of like little enclosed and dog park of memory.
+
+318
+00:35:04,380 --> 00:35:08,340
+You could only use this one, and you cannot go outside it because you might start breaking things.
+
+319
+00:35:09,380 --> 00:35:12,700
+It's great. This has got a base and a bounce.
+
+320
+00:35:13,260 --> 00:35:16,860
+Top and bottom. This is where you're allowed in. You're not allowed past here.
+
+321
+00:35:19,180 --> 00:35:22,540
+This means that it can't run outside of those bats. Great.
+
+322
+00:35:24,740 --> 00:35:31,060
+However, it's important to note and I've got again some beautiful animations, which I do know.
+
+323
+00:35:31,260 --> 00:35:33,780
+A couple of them are broken. So did bit laugh too much at them.
+
+324
+00:35:35,260 --> 00:35:43,620
+They do leave unused space because of course you're never going to be able to estimate exactly how much space something needs.
+
+325
+00:35:44,660 --> 00:35:47,460
+It's going to leave some little gaps here and there.
+
+326
+00:35:47,740 --> 00:35:55,980
+But how we work around those gaps depends on how those gaps are left and what's involved and how much wastage there is.
+
+327
+00:35:57,620 --> 00:36:02,680
+There we go. There's my first broken one. Very sad. Who knows.
+
+328
+00:36:03,120 --> 00:36:07,920
+So simple consequence. Memory management. Operating system program.
+
+329
+00:36:08,720 --> 00:36:15,160
+Partition memory management has operating systems and any number of programs depending on how you partition those.
+
+330
+00:36:17,640 --> 00:36:19,440
+You've got two ways of doing your partitions.
+
+331
+00:36:20,000 --> 00:36:25,920
+You can have fixed partitions, which is a little bit like our round robin where we say every program has this much memory.
+
+332
+00:36:28,960 --> 00:36:34,680
+Great. Or you have dynamic partitions in which you say, okay, I've got this much memory,
+
+333
+00:36:35,040 --> 00:36:39,040
+this comes in and I apply it here and here and here and it's for program, big program.
+
+334
+00:36:41,480 --> 00:36:46,920
+So of course we're going to have different implications for how fast they run and any wastage.
+
+335
+00:36:50,600 --> 00:36:57,560
+So here we go. Here's a nice little diagram. Sorry it's a little bit small I will read out what it says just in case.
+
+336
+00:36:57,760 --> 00:37:02,390
+At the back people can't see. So you've got operating system at the top. We have got process one.
+
+337
+00:37:02,750 --> 00:37:08,470
+We've got a little empty spot in between. We've got process two followed by process three and then empty.
+
+338
+00:37:11,710 --> 00:37:19,190
+Oh look over there. So our base register, which in this case is our a between process two and process three.
+
+339
+00:37:19,350 --> 00:37:24,070
+So we're looking at process three holds the beginning of the partition. It basically says this is the bottom bounds.
+
+340
+00:37:25,070 --> 00:37:29,950
+You can work within here. This is where we are working on in terms of our memory.
+
+341
+00:37:31,950 --> 00:37:36,630
+And then we have that top level which is like how far does that partition run.
+
+342
+00:37:38,150 --> 00:37:45,110
+And then we know, okay, here is our petition. How do we select those boxes.
+
+343
+00:37:51,990 --> 00:37:59,570
+So if we are we've got something in memory. Remembering we need to do.
+
+344
+00:37:59,730 --> 00:38:04,210
+We need to kind of bring it into its its working memory so we can start doing things with it.
+
+345
+00:38:07,490 --> 00:38:11,170
+I put ish more on this later. That'll be the second top.
+
+346
+00:38:11,930 --> 00:38:21,130
+But if we've got a fixed position scheme and we have our memory in fixed size partitions, what we load it might be different sizes, right.
+
+347
+00:38:21,330 --> 00:38:26,090
+Like we might have something that comes in that has a whole bunch of space left over.
+
+348
+00:38:26,770 --> 00:38:30,810
+We might have a program that is way too big for our partitions. What on earth happens then?
+
+349
+00:38:32,610 --> 00:38:35,930
+Fixed partition leaves us in a bit of a, um, an issue.
+
+350
+00:38:37,450 --> 00:38:42,210
+If we are trying to select partitions that don't fit the size of our program.
+
+351
+00:38:44,530 --> 00:38:52,930
+So when we were, we received those requests. We look at the size of our program.
+
+352
+00:38:53,610 --> 00:38:59,680
+We look at the size of the partition, and then we look to see if we can allocate based on what we've got.
+
+353
+00:39:05,520 --> 00:39:08,920
+We're going to have a little example. That's basically what this slide is.
+
+354
+00:39:09,160 --> 00:39:15,600
+I don't mean to read that out, but we're going to look at what this actually looks like in practice with some nice little diagrams.
+
+355
+00:39:16,920 --> 00:39:22,440
+Yeah. Just like our scheduling.
+
+356
+00:39:26,080 --> 00:39:34,760
+We have got a couple of different approaches. We've got Best Fit, which basically says, hey, if you've got a chunk of memory size X,
+
+357
+00:39:34,960 --> 00:39:39,400
+you've got a partition size X, which is the best that we can assign it to.
+
+358
+00:39:41,880 --> 00:39:46,280
+We've got first fit, which is basically, hey, it fits in here. Let's just chuck it in.
+
+359
+00:39:46,560 --> 00:39:53,880
+Let's put that program into the first partition. Even if that partition is huge and the program is small and it goes, we don't care.
+
+360
+00:39:54,080 --> 00:39:58,150
+We're just trying to get it in as quickly as possible. Next fit.
+
+361
+00:39:58,710 --> 00:40:00,990
+When we filled up this position, let's go to the next partition.
+
+362
+00:40:05,030 --> 00:40:11,950
+And worst bit, which is hey, what is the program that has the partition big enough to hold it?
+
+363
+00:40:16,350 --> 00:40:25,510
+Okay, here are our partitions at the bottom. In this case we decided it's 1000 for the first one 751,500, 300 and 351st.
+
+364
+00:40:27,750 --> 00:40:33,310
+And we received a request for 1000.
+
+365
+00:40:34,190 --> 00:40:37,710
+So if we're doing best fit, what we need to do is look at all of our partitions.
+
+366
+00:40:38,310 --> 00:40:42,910
+So we take process one. We put it into a now we're all going, well that makes sense.
+
+367
+00:40:43,230 --> 00:40:48,350
+That should fit there. But of course best fit needs to compare all of them.
+
+368
+00:40:49,190 --> 00:40:57,170
+So it goes through where it doesn't fit in, B doesn't fit in C Doesn't fit in D or it does fit in D doesn't fit in E,
+
+369
+00:40:57,770 --> 00:41:05,410
+doesn't fit in F, the best fit with the least amount left over is a oh.
+
+370
+00:41:05,650 --> 00:41:10,450
+We can all breathe a sigh of relief that we can do a little bit like reasoning.
+
+371
+00:41:11,050 --> 00:41:15,330
+There we get B2, which is 25. Probably.
+
+372
+00:41:15,810 --> 00:41:22,130
+After that we can have a look at those and be like, well, that's a pretty small process and probably fit it into the smallest world,
+
+373
+00:41:22,410 --> 00:41:28,490
+but because it's best fit, we've got to go through while that one's got loads left over, so he's got even more left over.
+
+374
+00:41:30,290 --> 00:41:38,930
+D is basically massive waste of space. E f the one with the least left over is going to be E.
+
+375
+00:41:39,650 --> 00:41:44,690
+That's that partition filled. Even though there's all of that left over. We consider that filled because it's fixed partitions.
+
+376
+00:41:46,610 --> 00:41:47,890
+We come along with P3, we do the same.
+
+377
+00:41:48,130 --> 00:42:00,800
+We compare all of our remaining positions we have available at 780, so only the the D partition can fit it in, even though the still blows that over.
+
+378
+00:42:01,440 --> 00:42:07,080
+Then we get P4 and we dutifully check all of them, but we know that's just not going to fit.
+
+379
+00:42:07,280 --> 00:42:10,640
+We actually can't run that right now. So we put that to one side.
+
+380
+00:42:12,160 --> 00:42:16,680
+We get P5, we do the same, we go through, we check all of them and we pick the most efficient.
+
+381
+00:42:18,000 --> 00:42:24,120
+So then what we can do once we've run through all these allocations is B and C of five.
+
+382
+00:42:24,320 --> 00:42:27,120
+There's nothing in them currently. We don't need to do anything to them.
+
+383
+00:42:27,560 --> 00:42:33,760
+But we start creating these internal partitions which are smaller partition windows.
+
+384
+00:42:34,240 --> 00:42:38,640
+So when the next processes come in they might be able to fill in those gaps.
+
+385
+00:42:39,280 --> 00:42:41,040
+But currently they are just up there as gaps.
+
+386
+00:42:45,200 --> 00:42:53,140
+Now I realised that this was one of the things that exchange it says best fit, but it shouldn't be best that it should be next to it.
+
+387
+00:42:53,620 --> 00:42:59,140
+So ignore the title. This is next to it. If you've printed them out, feel free to scribble out the title.
+
+388
+00:42:59,820 --> 00:43:03,300
+And I just didn't realise there was a mistake.
+
+389
+00:43:03,940 --> 00:43:05,940
+But now we're here. So we have the same processes.
+
+390
+00:43:07,140 --> 00:43:14,500
+Next bit, remember, is we put it in the first one that fits, and we just kind of take out that partition from consideration for anything else.
+
+391
+00:43:15,660 --> 00:43:19,180
+What does that look like for our, our requests that come in.
+
+392
+00:43:19,500 --> 00:43:23,300
+Well, 1000 comes in. Hooray. We can just put that into a and not think about it.
+
+393
+00:43:25,220 --> 00:43:29,180
+Process two comes in that fits in B.
+
+394
+00:43:29,420 --> 00:43:38,340
+So we're going to put it there. Now P3 comes in and it's not going to fit in C because it's too big does fit in D.
+
+395
+00:43:38,820 --> 00:43:43,380
+So we put it there and we move on. However we still have the same issue that we've got 1600.
+
+396
+00:43:45,340 --> 00:43:48,770
+It's not going to fit anywhere either. So we're just going to have to leave all that at the moment.
+
+397
+00:43:49,490 --> 00:43:53,690
+Process five comes along. We're going to put that in the next available slot.
+
+398
+00:43:54,130 --> 00:43:59,010
+There we go. It fits in. See? And we're done for there for next fit.
+
+399
+00:44:00,330 --> 00:44:03,610
+But we still have that issue with our really large process.
+
+400
+00:44:04,210 --> 00:44:14,730
+Not or program not having anywhere to go. We can internal partition and say, okay, we've got some gaps.
+
+401
+00:44:15,290 --> 00:44:19,770
+We can potentially put other smaller programs in there. They're not people still.
+
+402
+00:44:28,770 --> 00:44:34,770
+What was the third one? Camera board. Third one. Has that should be next.
+
+403
+00:44:35,090 --> 00:44:46,090
+But. Oh it was first bit.
+
+404
+00:44:46,290 --> 00:44:53,520
+Sorry. That middle one. This one's next bit. Okay.
+
+405
+00:44:57,400 --> 00:45:05,640
+Let's stop. Okay. So. We have our pointer there.
+
+406
+00:45:05,760 --> 00:45:10,520
+Moves along. We go into a done B two goes into B.
+
+407
+00:45:12,680 --> 00:45:17,880
+Now this is where you'll see the difference between the previous one and this one.
+
+408
+00:45:18,560 --> 00:45:22,440
+If you notice I think it was p five. Ended up being in C.
+
+409
+00:45:23,960 --> 00:45:27,320
+This one we get to C and we go well it doesn't fit in C because it seems too small.
+
+410
+00:45:29,160 --> 00:45:32,680
+We move along. We check D. It does fit. Now this is exactly the same as what we have before.
+
+411
+00:45:35,440 --> 00:45:45,540
+Before comes in we still can't do anything with P4. However when we got P5 which was our 325 in the previous example, that ended up going into sea.
+
+412
+00:45:47,020 --> 00:45:49,860
+But in next step we don't go back and double check.
+
+413
+00:45:50,820 --> 00:45:59,100
+We just keep moving kind of our pointer along in terms of our partitions and we check what does it fit in E no, but it does fit in F.
+
+414
+00:46:01,540 --> 00:46:05,460
+So previously I think it was E and F that were free. In this case it's C and E.
+
+415
+00:46:07,780 --> 00:46:14,460
+And of course if you think about how much memory is available, you've got well the 1050 in this one.
+
+416
+00:46:15,380 --> 00:46:26,780
+And in the previous one you had 650. So it depends again what is the the best approach for your system and how much you want to optimise.
+
+417
+00:46:32,500 --> 00:46:42,300
+So again you can then partition them. Now what are the particular issues when you're doing your partition selection.
+
+418
+00:46:43,290 --> 00:46:48,770
+So the best fit. You end up with quite a lot of fragmentation and things are going to be in order.
+
+419
+00:46:49,370 --> 00:46:55,530
+So you might have to search through all of your partitions to find one first fit.
+
+420
+00:46:56,410 --> 00:47:04,530
+Again, that's kind of jumping backwards and forwards. So that's also going to up some of your search time.
+
+421
+00:47:07,450 --> 00:47:09,050
+Next flip what we just looked at.
+
+422
+00:47:10,970 --> 00:47:17,370
+You end up with more partitions used broader partitions that you're going to have to search through with lots of empty ones in between.
+
+423
+00:47:18,010 --> 00:47:25,730
+If you've got lots of varying sizes of process that you need to allocate, words fit.
+
+424
+00:47:25,970 --> 00:47:35,850
+We didn't search through, but if you look at it, essentially it's going to give you really long search times and you're going to have some
+
+425
+00:47:36,170 --> 00:47:42,710
+issues with your larger partitions to the point that some programs might be impossible to load.
+
+426
+00:47:47,990 --> 00:47:55,070
+Sounds so great until you have processes like that 1600, which is way too big to fit into any partitions.
+
+427
+00:47:56,110 --> 00:48:03,030
+If you are not in a system that's going to kind of choke up those processes and you're just left with things you can't run and allocate to memory.
+
+428
+00:48:04,550 --> 00:48:08,110
+How on earth do you deal with it? Well, this is where your page memory management comes in.
+
+429
+00:48:10,070 --> 00:48:22,550
+Two main topics of pages and frames. So a page is essentially you take a process and you're going to chunk it into blocks.
+
+430
+00:48:22,870 --> 00:48:30,830
+They're all going to be exactly the same size. This is commonly the four kilobytes, but it doesn't really matter.
+
+431
+00:48:31,190 --> 00:48:33,070
+You get to decide if you are in this position.
+
+432
+00:48:34,510 --> 00:48:46,140
+Generally the sound is for now a frame Is a fixed size block in your main memory, which is the same size as your page.
+
+433
+00:48:47,140 --> 00:48:53,820
+So basically you can put a page in any frame because you chunked it up all into the same sizes.
+
+434
+00:48:55,780 --> 00:49:00,420
+The operating system, if you're ever in this position, but the operating system decides where those boundaries are.
+
+435
+00:49:04,220 --> 00:49:08,540
+And they might not all be together. They might be scattered amongst the system.
+
+436
+00:49:15,020 --> 00:49:18,980
+But one thing this does do by splitting up into your frames and pages,
+
+437
+00:49:19,540 --> 00:49:28,780
+is it lets you use memory and a slightly more efficient way because everything is a same size.
+
+438
+00:49:29,500 --> 00:49:38,850
+It means that you can start working with no gaps, and if you finish the process or you have no maybe part of your processes on one frame
+
+439
+00:49:39,130 --> 00:49:44,170
+and then ten frames later you can put other other pages in the frames in between.
+
+440
+00:49:45,370 --> 00:49:49,090
+I do have excitingly more diagrams to help explain this.
+
+441
+00:49:52,810 --> 00:50:01,890
+These are just terms of reference that are useful for you to know. So if you have demand paging, that is essentially what it says on the tin.
+
+442
+00:50:02,130 --> 00:50:05,290
+If you need those pages, you get apps for them and they bring it into memory. Great.
+
+443
+00:50:06,930 --> 00:50:10,250
+Page swap. Remember we had primary central memory.
+
+444
+00:50:10,930 --> 00:50:15,330
+If we're bringing in pages of secondary memory, then we might say, oh, well,
+
+445
+00:50:15,490 --> 00:50:22,810
+we've got this page that we don't need as actively we can write that back to secondary, bring through a page into our main memory.
+
+446
+00:50:26,410 --> 00:50:33,730
+Virtual memory in the sense of you are basically creating a program which echoes how memory works.
+
+447
+00:50:37,430 --> 00:50:40,710
+This is usually useful if you need to hold lots of things for processing.
+
+448
+00:50:42,070 --> 00:50:48,750
+You might emulate your pages and frames in a way that means that your your program can access the information more readily.
+
+449
+00:50:49,910 --> 00:50:51,990
+And thrashing is basically okay.
+
+450
+00:50:52,310 --> 00:51:04,310
+If you've got lots of pages happening and you're swapping between them lots, then you might have, um, an impact on on that processing time it takes.
+
+451
+00:51:06,310 --> 00:51:09,550
+But again, these are just useful terms for reference. Make a note.
+
+452
+00:51:10,270 --> 00:51:17,310
+Maybe have a little Google if they're not super clear. But the most important thing is there you go.
+
+453
+00:51:17,750 --> 00:51:22,510
+Random animation out of order. Love it. So we talked about one database memory.
+
+454
+00:51:24,270 --> 00:51:27,670
+And now we're going to look at non-contiguous memory. See if I can make this.
+
+455
+00:51:28,870 --> 00:51:32,230
+Is there a point below. No. Go back. Go back.
+
+456
+00:51:33,670 --> 00:51:37,500
+So page memory management. This will help in the next little bit.
+
+457
+00:51:39,660 --> 00:51:45,940
+We're going to start using tables. And these are a way to keep a track on where our processes are.
+
+458
+00:51:46,100 --> 00:51:50,020
+Now. This is where I want a little pointer thing. Or in fact I can do it here.
+
+459
+00:51:50,700 --> 00:51:55,820
+Oh look at this. Of course I've got coin tracing drawing tools.
+
+460
+00:51:59,860 --> 00:52:03,820
+Aha. Can you see. Yeah. So this is our memory.
+
+461
+00:52:05,580 --> 00:52:09,220
+These are all processes. So P1 and P2.
+
+462
+00:52:10,380 --> 00:52:13,580
+And you can see in on them we've got 15 frames and there's more.
+
+463
+00:52:14,220 --> 00:52:21,580
+And it's dot dot dot. Now if we look at processor one we've chunked that into four pages.
+
+464
+00:52:23,180 --> 00:52:27,980
+And we say okay if you want to start process one that is going to be in frame five.
+
+465
+00:52:28,180 --> 00:52:31,620
+So you go into memory you find frame five process one page zero.
+
+466
+00:52:32,020 --> 00:52:37,800
+Great. We've got that. Page one is going to be in 12 and you can retrieve it there.
+
+467
+00:52:38,440 --> 00:52:47,600
+So essentially we've got a little index of all of the components of that process which have been chunked up and put into memory in these frames.
+
+468
+00:52:48,520 --> 00:52:56,000
+And we have you can see here there's nothing in zero or in any of these green, um, frames.
+
+469
+00:52:56,520 --> 00:53:01,640
+They've got no contents. But it means if we had P3 commit or imagine it was P4, that was huge.
+
+470
+00:53:02,720 --> 00:53:07,400
+Then we can chunk those up and we can add them in to our page management table.
+
+471
+00:53:08,040 --> 00:53:09,720
+We know exactly where all of these bits are.
+
+472
+00:53:10,000 --> 00:53:20,240
+And because we've reduced down to these consistent pages and frames, it means that we can address those that now.
+
+473
+00:53:23,400 --> 00:53:29,120
+You look to CPU scheduler, you've looked at memory management, you've looked at that single contiguous memory.
+
+474
+00:53:29,600 --> 00:53:32,430
+And we've had a little look at page about, uh, memory management.
+
+475
+00:53:34,110 --> 00:53:41,210
+We're going to have chips because I know it's a lot of effort paying attention for like an hour, five minutes.
+
+476
+00:53:42,070 --> 00:53:52,550
+Family on now. Exactly five minutes. So at 3:00, I'm going to start on files directly from systems, which will be a nice tool lecture.
+
+477
+00:53:53,830 --> 00:54:00,190
+Um, and we'll get sorted out later. Right. Go have a break and be back at three if you're going anywhere.
+
+478
+00:54:19,190 --> 00:54:23,550
+I, I don't think. I could.
+
+479
+00:54:25,870 --> 00:54:29,710
+Have done this. I have to. I know that.
+
+480
+00:54:32,460 --> 00:54:35,780
+So. Yeah.
+
+481
+00:54:40,420 --> 00:54:49,180
+That's what. I do.
+
+482
+00:54:51,020 --> 00:54:58,460
+So I'm gonna do that. I might not be back here in the second half of the year, as I say.
+
+483
+00:54:59,500 --> 00:55:04,980
+Yeah, I mean, I haven't been around.
+
+484
+00:55:09,060 --> 00:55:28,680
+A lot. It's amazing.
+
+485
+00:55:29,720 --> 00:55:39,320
+What are you going to do? I didn't do any of.
+
+486
+00:55:49,080 --> 00:55:56,040
+This. Let's get. Into this campaign.
+
+487
+00:55:59,120 --> 00:56:07,600
+I have an idea. So that's why I say I'm going to go do it.
+
+488
+00:56:08,440 --> 00:56:13,400
+Yeah. I guess if there was a politician.
+
+489
+00:56:13,960 --> 00:56:21,240
+I don't know. It's just. Like we don't call business leaders.
+
+490
+00:56:22,080 --> 00:56:30,110
+I think that you. I was going.
+
+491
+00:56:32,550 --> 00:56:38,110
+To take this one. I bet you chose it.
+
+492
+00:56:41,990 --> 00:56:47,230
+Yeah. This is all the things I needed.
+
+493
+00:56:53,030 --> 00:56:58,030
+This is what. I do, I work, and I get.
+
+494
+00:57:04,550 --> 00:57:11,590
+Paid. Next slide please.
+
+495
+00:57:14,510 --> 00:57:24,470
+I have. A pen. And I like to.
+
+496
+00:57:24,810 --> 00:57:28,530
+Beautiful, isn't it? Yeah, yeah.
+
+497
+00:57:31,010 --> 00:57:35,690
+Yeah, yeah. Just like that.
+
+498
+00:57:37,450 --> 00:57:48,570
+Are you going to another town? Yeah. Are you okay?
+
+499
+00:57:52,970 --> 00:57:57,690
+Oh, yeah. Yeah.
+
+500
+00:57:57,970 --> 00:58:01,770
+So, like, I don't have to make sure.
+
+501
+00:58:02,010 --> 00:58:06,890
+I don't know exactly why. This is a topic.
+
+502
+00:58:07,330 --> 00:58:10,530
+I mean. It's.
+
+503
+00:58:13,250 --> 00:58:16,810
+Just like you said, it's not going to work out.
+
+504
+00:58:19,250 --> 00:58:23,650
+So. I'm gonna drive.
+
+505
+00:58:29,840 --> 00:58:38,080
+With you when you go out. Thank you.
+
+506
+00:58:39,560 --> 00:58:43,520
+Thank you. Oh. Thank you.
+
+507
+00:58:43,680 --> 00:58:46,960
+Bring a whip. What is that? I don't like.
+
+508
+00:58:49,680 --> 00:58:55,040
+It. Sometimes.
+
+509
+00:58:56,760 --> 00:58:59,920
+Sometimes I. Don't mind.
+
+510
+00:59:00,600 --> 00:59:03,760
+Oh, yeah. I was wondering.
+
+511
+00:59:04,640 --> 00:59:08,240
+I don't know how. You can tell.
+
+512
+00:59:11,040 --> 00:59:15,360
+This to my magic. It's a creative fashion statement.
+
+513
+00:59:22,790 --> 00:59:28,110
+That's fine. Yeah. That's fine. Is it?
+
+514
+00:59:28,550 --> 00:59:32,790
+That's. Right. That was so good.
+
+515
+00:59:33,310 --> 00:59:36,790
+Well, you know, that's fine. I know. Okay.
+
+516
+00:59:37,470 --> 00:59:42,230
+Let us look through the files, directories and systems. And if we do that, we get Friday off.
+
+517
+00:59:43,390 --> 00:59:46,990
+Yeah. Of course you will. Come to the lab. Very important, but you at least get to like it.
+
+518
+00:59:47,910 --> 00:59:50,990
+Right. File directories and systems. Still got my name.
+
+519
+00:59:51,510 --> 00:59:54,910
+Yeah. Okay. Can I? Nope. Apparently I can't click.
+
+520
+00:59:55,710 --> 01:00:02,430
+Okay. Okay.
+
+521
+01:00:04,230 --> 01:00:08,670
+This, I feel, is fairly straightforward, but it's part of the module.
+
+522
+01:00:09,150 --> 01:00:10,990
+I probably shouldn't have the time recording saying it's straightforward.
+
+523
+01:00:12,070 --> 01:00:20,270
+Um, but just to look really quickly at things like file types, how we access files, directories and directory trees.
+
+524
+01:00:20,670 --> 01:00:31,490
+A little bit of comparison of Windows and Unix and things that are working directories and relative paths, which is good for us to get in our heads.
+
+525
+01:00:31,970 --> 01:00:39,090
+And then looking a little bit at storing file on disk in terms of what we're talking about,
+
+526
+01:00:39,250 --> 01:00:44,290
+things like files and processes, this will hopefully you'll see why all of these are together in one.
+
+527
+01:00:44,970 --> 01:00:55,450
+Um, just when we start looking at how we allocate those, uh, storage right file systems, okay files and then collection of data.
+
+528
+01:00:56,410 --> 01:01:00,850
+Pretty straightforward. How do we display and store those systems?
+
+529
+01:01:01,930 --> 01:01:06,410
+Um, directories is how do we organise those systems.
+
+530
+01:01:07,810 --> 01:01:15,090
+Great definitions. In terms of operating what operating system stores.
+
+531
+01:01:15,610 --> 01:01:18,650
+Some of these are pretty obvious. We see these when we create our files.
+
+532
+01:01:19,120 --> 01:01:22,560
+things like name type. Who last modified it?
+
+533
+01:01:22,960 --> 01:01:26,040
+What type of data is it? Where is it stored?
+
+534
+01:01:26,440 --> 01:01:31,880
+Now, some of the things we don't necessarily see is the number of blocks a file occupies.
+
+535
+01:01:32,960 --> 01:01:39,480
+And unless you start going into properties and you're super interested who has got read, write, edit, access, whatever.
+
+536
+01:01:44,800 --> 01:01:49,320
+You should be less certain in terms of textiles or types of files.
+
+537
+01:01:50,960 --> 01:01:53,720
+Um, bin files, they're my favourite.
+
+538
+01:01:54,600 --> 01:01:59,640
+Maybe sometimes if you're trying to do stuff to steam, you might have to go in and play around with with your bin files.
+
+539
+01:02:00,840 --> 01:02:05,520
+Um, basically your binary file, it's got data set out in a specific format.
+
+540
+01:02:06,160 --> 01:02:13,520
+So even things like. PDFs are technically, technically binary files.
+
+541
+01:02:13,880 --> 01:02:23,180
+We see them as PDF extensions because that is how The documents are interpreted again when we talk about things like, uh.
+
+542
+01:02:26,740 --> 01:02:33,140
+A completely blank. Things like hex and octal and how do we know what we're talking when we're looking at those?
+
+543
+01:02:34,740 --> 01:02:41,020
+Same thing here. All we do is we set a little bit of metadata about how we're supposed to interpret that file.
+
+544
+01:02:41,660 --> 01:02:47,340
+And that's how we get to see what we're working with. And again, if you've ever played around with with those files on steam,
+
+545
+01:02:48,020 --> 01:02:52,900
+essentially those are then interpreted by the game engine and they render out something.
+
+546
+01:02:54,140 --> 01:02:57,260
+Um, it could be server settings or character settings or whatever.
+
+547
+01:02:58,340 --> 01:03:02,820
+You could take that same binary file and give it to another game on steam.
+
+548
+01:03:03,020 --> 01:03:09,540
+It would have no idea what to do with it, because it's not got the tools to be able to interpret the data and how it should integrate into the game.
+
+549
+01:03:13,140 --> 01:03:18,650
+Well, basically what I said. Everything is ultimately sold as binary.
+
+550
+01:03:20,530 --> 01:03:25,530
+It's just how it served the system. File types.
+
+551
+01:03:26,170 --> 01:03:29,370
+Pretty sure we're all fairly comfortable with the idea of file types.
+
+552
+01:03:30,250 --> 01:03:35,770
+Um, you can sometimes do some fun things with file extensions if you set up your computer in the right way.
+
+553
+01:03:36,650 --> 01:03:41,930
+Um, but essentially it's whatever is after the dot gives you a little bit of or gives your
+
+554
+01:03:42,010 --> 01:03:50,770
+computer a little bit of information about how those are supposed to be interpreted. And let me go here with some examples of some file types.
+
+555
+01:03:51,130 --> 01:04:04,770
+Pick your favourite. Mine is wealth. Now, um, in terms of your files, you can have uh, you can create them.
+
+556
+01:04:05,050 --> 01:04:10,250
+You can read, write, delete. You might want to be able to move or copy them.
+
+557
+01:04:11,810 --> 01:04:16,640
+You might want to change those access permissions for other people. began imagining the university system.
+
+558
+01:04:17,320 --> 01:04:22,480
+There are certain files that I can change, but I can't delete. There are certain files that I can create,
+
+559
+01:04:24,320 --> 01:04:30,840
+and there are definitely types of files that I can't create because in order to have these like tiered systems of how we're engaging with the data,
+
+560
+01:04:32,040 --> 01:04:37,000
+you need to be really clear on who has got access to manipulate, create or delete different files.
+
+561
+01:04:37,280 --> 01:04:45,320
+And a lot of cybersecurity elements like social engineering of cybersecurity rests on some of these sort of file operation principles.
+
+562
+01:04:48,640 --> 01:04:54,920
+In order to access these different types of files, you might have your sequential access.
+
+563
+01:04:58,080 --> 01:05:06,360
+In terms of what that means, you're sort of linear progression through that is things like streaming videos.
+
+564
+01:05:07,040 --> 01:05:15,260
+You have a specific order in which each of those files has to be scrubbed through direct access is.
+
+565
+01:05:18,460 --> 01:05:25,860
+I'm going to say CDs, but that makes me feel really old. But I don't know how many people actually listen to CDs, but you can skip between tracks.
+
+566
+01:05:26,460 --> 01:05:30,580
+I don't think that's a particularly novel concept, even if you've not played around with CDs.
+
+567
+01:05:31,860 --> 01:05:38,060
+Um, but you can't do the same. If we're going to use a music analogy, you can't skip between specific tracks on,
+
+568
+01:05:38,340 --> 01:05:43,100
+let's say, a vinyl record, because all of that is sequential, but you can skip on a CD.
+
+569
+01:05:43,660 --> 01:05:51,820
+That's the difference. Sequential direct access. We go a nice little diagram so you can rewind,
+
+570
+01:05:52,420 --> 01:05:58,860
+you can read and write going forwards in terms of when you're working with that point and memory, direct access,
+
+571
+01:05:59,340 --> 01:06:08,900
+you access through a little pointer that it's going to take you to the exact point in memory you need to deal with awesome low level file protection.
+
+572
+01:06:09,940 --> 01:06:11,690
+Going back to that idea of who has got access.
+
+573
+01:06:14,330 --> 01:06:20,330
+If you are working on any system that has got multiple users, you are going to need to care a lot about this.
+
+574
+01:06:21,050 --> 01:06:26,130
+I was working in a group recently, a bunch of people from lots of different universities around the world.
+
+575
+01:06:26,610 --> 01:06:30,370
+We were all working on the same bit of data. We all had early access.
+
+576
+01:06:32,450 --> 01:06:39,450
+Um, and somebody was storing some files in there that it was like they needed to not be stored wherever you need to access them.
+
+577
+01:06:40,490 --> 01:06:44,130
+And it was shared. And then it was shared and a link that was then made external.
+
+578
+01:06:44,970 --> 01:06:51,490
+And it was a bit of a pain. Luckily there was no like, personal identifying information.
+
+579
+01:06:52,010 --> 01:06:57,090
+That was just data that shouldn't have been there. And because of who had access and who could share it and who could read and write.
+
+580
+01:06:57,850 --> 01:07:01,850
+It meant that some people could see some data that they probably didn't need to see at the time.
+
+581
+01:07:03,090 --> 01:07:06,570
+We need to make sure if that was, for example, personal data, that that doesn't happen.
+
+582
+01:07:07,090 --> 01:07:10,150
+So we need to think about those permissions where people access data.
+
+583
+01:07:12,870 --> 01:07:16,270
+This is particularly relevant on your Unix operating system.
+
+584
+01:07:17,150 --> 01:07:19,230
+You're typically assigned one of these categories.
+
+585
+01:07:20,070 --> 01:07:25,750
+You talked a little bit about how in hex this could like hex values are used to be able to allocate things like fire protection.
+
+586
+01:07:27,950 --> 01:07:36,790
+So you've got your owner which can read, write and delete and group read the information shared with you.
+
+587
+01:07:37,830 --> 01:07:47,870
+However outside of your allocated group, then nobody else can can read, write or execute directories.
+
+588
+01:07:50,270 --> 01:07:57,990
+That isn't a directory. This is essentially just how we begin to store with our data such that it is searchable.
+
+589
+01:07:59,750 --> 01:08:04,430
+You have trees. It's always I remember being like, how on earth is this tree?
+
+590
+01:08:04,590 --> 01:08:10,380
+People are using trees all the time. Just flip it around in your head So you've got the root node at the bottom in this case.
+
+591
+01:08:11,020 --> 01:08:16,740
+Resources. And then it slowly grows out of the tree. But of course that's quite hard to represent.
+
+592
+01:08:17,340 --> 01:08:24,060
+So tend to do it upside down. Um, this is a nice way that we store our information, particularly for people.
+
+593
+01:08:24,900 --> 01:08:33,300
+Because computers don't necessarily care. You can just have a flat hierarchy and just shove everything in when you, uh, file the system.
+
+594
+01:08:34,860 --> 01:08:38,180
+But with directories, it's a little bit more easy to find the information you need.
+
+595
+01:08:40,660 --> 01:08:46,060
+Okay, so here's some more definitions. We talked about directory parent directories.
+
+596
+01:08:46,500 --> 01:08:59,060
+Just anything that is um encompassing other files or other directories in this case subdirectories a little bit like this.
+
+597
+01:08:59,260 --> 01:09:04,540
+So this is a window system. It's a little bit dated. Apologies. And there's like five pixels or some entire image.
+
+598
+01:09:05,850 --> 01:09:13,290
+Um, now, if you are reading it, in fact, just by show of hands, who uses windows?
+
+599
+01:09:15,930 --> 01:09:19,170
+Who uses Apple products? Fine.
+
+600
+01:09:19,610 --> 01:09:23,170
+Which is too hard. They really confuse me. Anybody use Linux?
+
+601
+01:09:23,650 --> 01:09:30,970
+Unix? Okay. We are going to have in this case just Windows and Unix because I think they are super different.
+
+602
+01:09:31,250 --> 01:09:34,330
+Does anybody have anything different apart from those. Just because I'm curious.
+
+603
+01:09:35,930 --> 01:09:43,650
+Okay. Because um, if you've used a windows machine and I'm going to make the assumption that everybody has at one point used a windows machine,
+
+604
+01:09:44,610 --> 01:09:48,690
+uh, they are broadly set out the same every time, say, from loose nukes.
+
+605
+01:09:49,010 --> 01:09:56,290
+Typically you've got a windows directory that's got all of your lovely system files, and you don't need to worry too much about what's in there.
+
+606
+01:09:56,450 --> 01:10:01,450
+It all just can't work. That's somebody else's problem. You then have my documents, which is great.
+
+607
+01:10:01,730 --> 01:10:08,550
+That's all of your stuff. And then you've got typically in another sort of branch, you'll have program files.
+
+608
+01:10:09,830 --> 01:10:17,430
+Like I don't know what we've got here. Ms.. Office. Excellent. We've got PowerPoint and word and WinZip on the far right hand side.
+
+609
+01:10:17,710 --> 01:10:20,910
+It's probably not super easy to see on this. I do apologise.
+
+610
+01:10:22,110 --> 01:10:27,310
+But this is a nice little diagram, roughly, of what a windows machine might look like.
+
+611
+01:10:29,750 --> 01:10:36,870
+Here is our directory tree for a Unix system. Again super tiny and I don't think I can zoom in.
+
+612
+01:10:37,510 --> 01:10:40,950
+So I'm just going to move it. Wants to use my camera.
+
+613
+01:10:41,430 --> 01:10:45,070
+Don't do that. Stop. Thank you.
+
+614
+01:10:45,870 --> 01:10:50,150
+We don't need to do that. No. Illegal.
+
+615
+01:10:52,550 --> 01:10:56,830
+There we go. It shows me if you're trying to zoom in.
+
+616
+01:10:57,070 --> 01:11:01,670
+I want to talk through some of them. And then when you listen to some of the recordings that are looking at the PowerPoint.
+
+617
+01:11:03,340 --> 01:11:07,580
+Uh, so we've got the top level. Wow. I'm going to use my laser pointer again.
+
+618
+01:11:08,780 --> 01:11:13,020
+Oh, three pointer. Slightly lucky laser pointer.
+
+619
+01:11:13,980 --> 01:11:18,500
+So we've got our bin file, which I always found hilarious.
+
+620
+01:11:19,140 --> 01:11:26,740
+And then got disappointed that it didn't just mean bin in which we've got a bunch of our sort of utility files for Unix.
+
+621
+01:11:28,100 --> 01:11:31,180
+So you've got things like concatenate all of those.
+
+622
+01:11:31,420 --> 01:11:32,820
+Okay. We've got etc. which.
+
+623
+01:11:33,740 --> 01:11:38,820
+Fun fact of the day was just basically developed and they were like, are you going to put all the miscellaneous files in there?
+
+624
+01:11:39,220 --> 01:11:50,420
+And now it's actually a thing. So that is a whole bunch of your system files, time system configuration, mail, all the bits.
+
+625
+01:11:50,620 --> 01:11:54,940
+You didn't really need to worry about going there. You've got devices, not development.
+
+626
+01:11:55,540 --> 01:11:58,180
+I think it's slightly misleading. So anything about I don't know.
+
+627
+01:11:59,060 --> 01:12:04,720
+You've got ports that you need to configure all external devices that are involved in your system that go from here.
+
+628
+01:12:05,440 --> 01:12:10,160
+Home is the best equipment we've got to things like my documents. So here we've got two users.
+
+629
+01:12:10,960 --> 01:12:13,160
+We've got Smith and Jones. Very inventive.
+
+630
+01:12:13,800 --> 01:12:21,120
+When this person was creating the, uh, the diagram, this wasn't the way in which you've got all your details,
+
+631
+01:12:21,760 --> 01:12:24,880
+and then you've got user information with user specific files.
+
+632
+01:12:25,560 --> 01:12:29,960
+Great. I forgot I'm not allowed to click.
+
+633
+01:12:31,520 --> 01:12:35,160
+So you've got these directory trees. We've looked at two different directory trees.
+
+634
+01:12:35,520 --> 01:12:43,840
+We've got different routes. We've got different subdirectories. Then we need to start thinking about how we move between directories differently.
+
+635
+01:12:45,000 --> 01:12:49,880
+Did you do some command line with Troy or is that next. Did you do some command line?
+
+636
+01:12:50,720 --> 01:12:59,470
+No. Okay. You did some assembly. I do remember there will be some some command line stuff a little bit later in this module,
+
+637
+01:13:01,550 --> 01:13:07,270
+and this will become more relevant than because if you need to move between file directories and for example,
+
+638
+01:13:07,670 --> 01:13:11,030
+you are working just on a terminal, there is no nice you can click,
+
+639
+01:13:11,590 --> 01:13:15,270
+but there might be on a windows machine where you see everything beautifully rendered.
+
+640
+01:13:16,270 --> 01:13:22,390
+You might have to stop using your commands to be able to move between those directories and access files.
+
+641
+01:13:24,430 --> 01:13:32,270
+And you do this by thinking about path. And I'm sure everybody see like in C colon slash user blah blah blah blah blah.
+
+642
+01:13:33,150 --> 01:13:42,150
+That is the point of being able to access the directory or a specific file, but it's also relevant to every other file in the system.
+
+643
+01:13:42,430 --> 01:13:48,110
+So you can navigate between the point you're at and at that point in the system to go anywhere else.
+
+644
+01:13:51,550 --> 01:13:59,220
+So there we go. Absolute path is the full thing. Relative path says, well, if I am currently looking at my documents, How do I get to.
+
+645
+01:13:59,460 --> 01:14:06,300
+I don't know, a system configuration file. I could give just the direct point of that file, but I might not.
+
+646
+01:14:06,580 --> 01:14:12,300
+Potentially might not know it. Or it might be slightly easier to just be like, hey, from this point in the file, I want to move across this one.
+
+647
+01:14:13,180 --> 01:14:16,340
+How would you do that? So.
+
+648
+01:14:19,900 --> 01:14:26,660
+Project one dot Java is down here just for your visual representations and a a file
+
+649
+01:14:26,940 --> 01:14:33,620
+called CSC where I would which is under my documents which is under R c drive.
+
+650
+01:14:35,860 --> 01:14:40,620
+So if we were going to do I forget again that I'm not allowed to click, but I've got my laser pointer.
+
+651
+01:14:41,300 --> 01:14:51,100
+If we were, for example, not in any of our work at the root we're in C, then the absolute path would be see my documents.
+
+652
+01:14:51,940 --> 01:14:56,640
+CSC 101. Project one. Java. Great. We've got access to that file.
+
+653
+01:15:00,560 --> 01:15:03,560
+And I've even got a nice little red bit to show.
+
+654
+01:15:04,920 --> 01:15:09,960
+Excellent. Great. We love it. If we were in letters.
+
+655
+01:15:10,960 --> 01:15:20,000
+So if you were in. See my documents. Letters? That's this one here. We're doing some things and we want to get to CSC 101 Java.
+
+656
+01:15:21,040 --> 01:15:30,640
+Then we would type dot dot. This brings us up one level outside of where we currently are relatively speaking.
+
+657
+01:15:31,360 --> 01:15:37,480
+And then we say CSC one takes us into this and then our Java file.
+
+658
+01:15:38,520 --> 01:15:43,160
+Great. Again forget that I'm not allowed to click.
+
+659
+01:15:45,920 --> 01:15:57,230
+So if we were trying to get from our root to our 3D maze group Again states how old this diagram is.
+
+660
+01:15:57,470 --> 01:16:02,070
+Apologies. C windows system 3D maze grade.
+
+661
+01:16:05,070 --> 01:16:10,550
+If we wanted to have on windows, this one is actually incorrect. And this is one of the things I noticed yesterday.
+
+662
+01:16:11,350 --> 01:16:16,670
+Not because we're already in windows. Dot dot won't take us up one.
+
+663
+01:16:18,310 --> 01:16:22,350
+Does anybody know what it would be to get from windows into system?
+
+664
+01:16:31,430 --> 01:16:34,670
+Four slash system. And that would take a day.
+
+665
+01:16:36,630 --> 01:16:43,390
+Great. Now look at addressing. Both of those.
+
+666
+01:16:44,390 --> 01:16:48,630
+We've looked at lots of different ways to store information in memory.
+
+667
+01:16:52,030 --> 01:16:58,690
+I'm going to take off my laser pointer Because everything else should be pretty visible. We've talked about contiguous and non-contiguous.
+
+668
+01:17:00,570 --> 01:17:03,890
+So if we're looking at file system approaches,
+
+669
+01:17:04,650 --> 01:17:09,490
+you've got contiguous or we just say everything needs to be stored next to each other so we know where everything is.
+
+670
+01:17:09,650 --> 01:17:12,810
+We've not got to search. All of those other chunks are easily accessible.
+
+671
+01:17:14,250 --> 01:17:19,650
+We might have change which uses something. Have you done linked lists in Java yet?
+
+672
+01:17:21,010 --> 01:17:26,090
+Okay, I will try and explain those and they will be even more relevant when you get to linked lists.
+
+673
+01:17:26,850 --> 01:17:32,210
+All indexes. Indexes. Have you done indices in lists?
+
+674
+01:17:33,690 --> 01:17:39,250
+Yes. Okay. I will try and make that relevant so you can kind of cross it over.
+
+675
+01:17:42,530 --> 01:17:47,210
+So. How on earth do you know where to store files.
+
+676
+01:17:48,130 --> 01:17:51,720
+You've got all these files there in directories. Of course that's not actually where they're stored.
+
+677
+01:17:52,080 --> 01:17:57,520
+They're kind of scattered throughout your memory. We've got some different approaches as to how those are scattered.
+
+678
+01:17:58,600 --> 01:18:04,200
+Contiguous. Chained. Indexed. Now, how on earth do we know where those files are?
+
+679
+01:18:04,800 --> 01:18:08,240
+Well, we talked about one length encoding probably 2 or 3 weeks ago now.
+
+680
+01:18:08,920 --> 01:18:18,320
+Similar idea. Where we look at what, uh, what chunk is occupied with something in memory?
+
+681
+01:18:19,000 --> 01:18:27,880
+What isn't? And we just look at where are there free chunks that we can, uh, write a file to.
+
+682
+01:18:28,680 --> 01:18:33,200
+And what needs to be, uh, potentially rewritten.
+
+683
+01:18:34,000 --> 01:18:36,640
+Because I'm sure people already know this, but if you're ever into, like,
+
+684
+01:18:37,080 --> 01:18:42,280
+forensic analysis of computers, uh, and people, like, I deleted all this information.
+
+685
+01:18:43,200 --> 01:18:49,480
+Nothing is ever really deleted. All it does is it's flagged as being available to be rewritten.
+
+686
+01:18:49,920 --> 01:18:58,270
+So if you've got something on your computer and you delete it, it is still accessible if you have the know how and the right tools.
+
+687
+01:19:00,190 --> 01:19:04,110
+This kind of explains why. Or does it break the connection to something you can access?
+
+688
+01:19:05,550 --> 01:19:10,510
+And it just says, hey, if you need to rewrite stuff in all of these logarithm, you can be like.
+
+689
+01:19:13,510 --> 01:19:16,710
+Oh, here we go. I actually pre-empted that. Okay. Contiguous.
+
+690
+01:19:17,830 --> 01:19:23,390
+This is our memory. Does memory look like that anymore? No, but it helps us just visualise what's going on.
+
+691
+01:19:24,790 --> 01:19:29,030
+If we do contiguous again, contiguous just means everything is all together in one block.
+
+692
+01:19:31,030 --> 01:19:36,790
+So we've got two files. One of them starts at zero and it's a length of three blocks.
+
+693
+01:19:37,910 --> 01:19:46,590
+And file two starts at nine and it's a length of five. So if we were to visualise this in terms of our memory go, we've got a lovely little plot.
+
+694
+01:19:46,830 --> 01:19:55,970
+We've got our first Three, starting at zero. And then we've got our empty space at the minute,
+
+695
+01:19:56,170 --> 01:20:02,170
+which is that sort of light blue between fire one and cloud two, and then file two runs on after that.
+
+696
+01:20:03,770 --> 01:20:10,570
+Great. We got a nice check. Maybe if you get, uh, a file of WhatsApp six, you just slot in.
+
+697
+01:20:11,730 --> 01:20:15,210
+Great. You go. There's five. One. I'll show you.
+
+698
+01:20:18,930 --> 01:20:22,810
+Another. Just to this, you can find things pretty easy,
+
+699
+01:20:22,970 --> 01:20:28,970
+and you don't have to jump around too much to find all of the components of your file, or you're going to do.
+
+700
+01:20:29,050 --> 01:20:31,730
+If you know the size of the file, let's jump to that point.
+
+701
+01:20:32,890 --> 01:20:39,170
+However, if I wanted to delete file one, suddenly I've got a gap, and if I delete lots of files,
+
+702
+01:20:39,570 --> 01:20:45,450
+then I might end up with lots of random gaps and eventually I might get like the process four or whatever.
+
+703
+01:20:45,770 --> 01:20:53,880
+It was a big fire that technically I've got enough time or enough space to fit in, but I don't actually have enough contiguous space to put in.
+
+704
+01:20:54,360 --> 01:20:58,960
+And like, you know, 25 years ago, you just have to do like defrag runs.
+
+705
+01:20:59,560 --> 01:21:06,760
+You can still do the bulk of computers, which is basically, hey, look at all the potential little gaps I've got and move all of my files together.
+
+706
+01:21:07,200 --> 01:21:10,440
+So I've got bigger gaps in memory that I can write things to.
+
+707
+01:21:13,240 --> 01:21:15,400
+The next one is our chain, so this is our linked list.
+
+708
+01:21:16,280 --> 01:21:24,000
+It's a pretty simple concept, which is for each chunk of data you say like this is the stop, this is the end.
+
+709
+01:21:24,280 --> 01:21:27,800
+And if there is a continuing bit of data, you say, hey, point to the next bit.
+
+710
+01:21:28,000 --> 01:21:33,080
+Wherever that next bit of data is, it might not be the next block, it could be somewhere else.
+
+711
+01:21:34,320 --> 01:21:38,640
+So we've got these two files. We've still got the same amount of kind of memory.
+
+712
+01:21:40,160 --> 01:21:43,560
+And we say write file one. It's going to start zero.
+
+713
+01:21:45,000 --> 01:21:48,060
+Well the previous one, the second block was at point one.
+
+714
+01:21:48,740 --> 01:21:51,380
+This could be anywhere in this case I've said it's two.
+
+715
+01:21:51,620 --> 01:21:57,300
+Now I've got a little arrow in there that's saying hey, block one, you need to point to wherever the next block is.
+
+716
+01:21:58,100 --> 01:22:01,620
+And there we go. That file. Well done. Because it's only a length three.
+
+717
+01:22:02,340 --> 01:22:06,140
+It's not going to point anywhere else. That's how you know that the file is done.
+
+718
+01:22:07,220 --> 01:22:11,500
+Then you have your next file, which is a little bit longer, still starts at nine,
+
+719
+01:22:11,780 --> 01:22:19,180
+still starts in the same place, but it's going to zigzag all over the place in terms of its memory addresses.
+
+720
+01:22:22,420 --> 01:22:26,980
+Useful because you can use all of those gaps, and as you delete things, you just say,
+
+721
+01:22:27,140 --> 01:22:30,620
+hey, this could be a written here's a new file you're going to write it in.
+
+722
+01:22:32,020 --> 01:22:35,060
+It can grow, it can trigger, you can change the size of the file.
+
+723
+01:22:36,220 --> 01:22:39,820
+But if you have got something at the very last block,
+
+724
+01:22:40,060 --> 01:22:47,290
+you're going to have to check through the blocks to make sure you've got all the data you need, and it's the end of the file.
+
+725
+01:22:49,130 --> 01:22:55,010
+And of course, you're going to have to store a little bit of information in each of those blocks to say, hey, is there a next file and where is it?
+
+726
+01:22:55,450 --> 01:22:59,170
+Or hey, it's the end of the file, a little bit less efficient.
+
+727
+01:23:01,250 --> 01:23:09,610
+If you have a memory that gets corrupted and you are halfway through reading a file and it's like, oh, actually,
+
+728
+01:23:10,010 --> 01:23:16,290
+this point, I don't know if there's something accurate you are going to be able to find from that process.
+
+729
+01:23:16,850 --> 01:23:22,930
+The rest of the file is kind of gone because that point is where it is in memory is lost.
+
+730
+01:23:24,930 --> 01:23:28,290
+That is a downside index.
+
+731
+01:23:30,770 --> 01:23:36,130
+This takes a little bit more extra. And so you can have an extra block that says these are all the points.
+
+732
+01:23:36,730 --> 01:23:43,880
+Remember about that page page management table. You are going to say where each of those components are within memory.
+
+733
+01:23:45,080 --> 01:23:52,360
+Where is its location? And that's going to kind of act as your, your, um, information to be able to recreate those files.
+
+734
+01:23:54,640 --> 01:23:59,960
+So back to our little diagram. We've got file one still zero.
+
+735
+01:24:00,640 --> 01:24:06,000
+We still have that start point. But in zero we're going to say write the rest of this file.
+
+736
+01:24:06,680 --> 01:24:13,960
+Those three blocks are going to be found in two five and seven okay.
+
+737
+01:24:15,400 --> 01:24:22,320
+And so file two the first block is going to say all the rest of them are going to be found at that space.
+
+738
+01:24:22,600 --> 01:24:26,360
+Then you want to put them all in since they're 11 and 12. There we go.
+
+739
+01:24:26,800 --> 01:24:27,680
+So similar to change.
+
+740
+01:24:28,760 --> 01:24:38,320
+The bonus is that if one of these points if your index your first node is corrupted, then you're not going to for the rest of the file.
+
+741
+01:24:38,640 --> 01:24:44,300
+But if any of the others are corrected. It's going to be able to tell you because you've got that little map of where the rest of them are.
+
+742
+01:24:46,940 --> 01:24:52,140
+So lock up is way faster and there's no chains.
+
+743
+01:24:55,580 --> 01:25:05,340
+You don't even need to worry about fragmentation because you can allocate any of the the potential unused or overwritten blocks,
+
+744
+01:25:07,380 --> 01:25:11,460
+and you can still grow and shrink and where you can't with your your contiguous.
+
+745
+01:25:12,460 --> 01:25:22,180
+However, it does cost extra memory because you need to have that index file and that might not take up like your index arm might be tiny,
+
+746
+01:25:22,500 --> 01:25:26,340
+but the the actual node itself, you might have some spare data in there.
+
+747
+01:25:26,540 --> 01:25:29,780
+But typically I would say you're working on one computing.
+
+748
+01:25:30,300 --> 01:25:39,970
+Not too much of an issue. So again like a little comparison table, most of the conflict here is your wasted space.
+
+749
+01:25:41,050 --> 01:25:45,250
+So how does your contiguous deal with gaps?
+
+750
+01:25:46,650 --> 01:25:53,490
+They might be too short to reuse where you're chained, and your index can allocate a little bit more dynamically.
+
+751
+01:25:54,850 --> 01:26:00,410
+If you want to create or change a file. Your contiguous is not going to let you.
+
+752
+01:26:00,530 --> 01:26:02,130
+Because you've used up the available space.
+
+753
+01:26:02,330 --> 01:26:06,810
+You're going to have to copy it and move it elsewhere and leave that third three pointer to be overwritten by something else.
+
+754
+01:26:08,570 --> 01:26:16,770
+The other two. Again, a little bit more dynamic. So real system maybe if you've used USB systems or.
+
+755
+01:26:20,570 --> 01:26:24,730
+If you've ever had to do anything with windows with formatting, memory and file systems,
+
+756
+01:26:26,530 --> 01:26:35,370
+then USB tends to be chained and versus your windows, which tends to use your index files.
+
+757
+01:26:35,930 --> 01:26:43,350
+Think about the difference in size of the memory that you're you're using there, and also how expensive it is.
+
+758
+01:26:44,870 --> 01:26:49,510
+USBs. And don't worry too much about if you're doing something on windows. You might worry a little bit more about cost.
+
+759
+01:26:50,310 --> 01:27:01,710
+And if something goes wrong. No mainstream media typically uses contiguous allocation.
+
+760
+01:27:03,030 --> 01:27:08,350
+It's a little bit different now. CDs and DVDs do, because the idea is that you're not going to overwrite them.
+
+761
+01:27:09,430 --> 01:27:13,310
+CD-RW and when that was a new thing I'm feeling so old.
+
+762
+01:27:13,910 --> 01:27:17,990
+Um, they do because you can overwrite, but you can't.
+
+763
+01:27:18,510 --> 01:27:23,830
+You overwrite. Again, if you think about that direct and contiguous allocation that also applies.
+
+764
+01:27:26,630 --> 01:27:31,430
+Oh, there you go. Go to today you've done all of these things. We finished 20 minutes earlier.
+
+765
+01:27:31,870 --> 01:27:33,150
+Be free. I will see you at the last.
+

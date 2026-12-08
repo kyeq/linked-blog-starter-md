@@ -1,0 +1,1613 @@
+1
+00:00:00,240 --> 00:00:06,920
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Right. The lecture begins. With chaos and confusion.
+
+2
+00:00:07,640 --> 00:00:11,440
+But never mind. We'll get things back on track. Uh, today we are.
+
+3
+00:00:11,960 --> 00:00:15,280
+Oh, yes. Sorry. Good morning, everybody, and welcome back to CS 107.
+
+4
+00:00:16,400 --> 00:00:20,680
+It's lecture 21 and we are continuing to do more command line things.
+
+5
+00:00:21,960 --> 00:00:28,960
+Uh, and uh in particular we're going to be looking at things relating to um putting commands
+
+6
+00:00:29,400 --> 00:00:32,640
+together and doing more advanced things with a little programs on the command line,
+
+7
+00:00:33,080 --> 00:00:38,760
+which will involve us doing things like variables, uh, functions, um, conditionals, loops.
+
+8
+00:00:39,760 --> 00:00:43,840
+Uh, we'll talk a little bit about more effective file management with wild cards.
+
+9
+00:00:44,160 --> 00:00:45,800
+And we'll also talk a bit about process control.
+
+10
+00:00:47,400 --> 00:00:54,760
+So it will be much like the last lecture in that I'm going to be switching back and forth between uh, well I guess Panopto as well.
+
+11
+00:00:55,000 --> 00:00:57,840
+But that doesn't need to record itself. So I'm going to move that to the other one.
+
+12
+00:00:58,960 --> 00:01:03,390
+Uh, switching back and forth between the slides and my little shell here.
+
+13
+00:01:04,750 --> 00:01:08,630
+Uh, and I have since worked out.
+
+14
+00:01:08,910 --> 00:01:14,430
+Slash remembered that I should make it bigger, shouldn't I, that I actually have bash,
+
+15
+00:01:15,710 --> 00:01:19,870
+uh, installed on this computer as well so I can, in fact, use bash.
+
+16
+00:01:22,950 --> 00:01:26,790
+And now my prompt is the bash prompt.
+
+17
+00:01:27,750 --> 00:01:31,310
+Run the zsh prompt. So this will now look more like what's on the slides.
+
+18
+00:01:32,310 --> 00:01:38,070
+Um, but there's not really much difference between bash and zsh in the things that we're covering here anyway.
+
+19
+00:01:38,670 --> 00:01:40,070
+But still, let's do it like this.
+
+20
+00:01:40,190 --> 00:01:45,830
+And then we've got that familiar dollar sign and a little bit less information about things like the current working directory.
+
+21
+00:01:46,270 --> 00:01:55,670
+And we'll have to use commands for that. Okay. So variables uh you can declare variables within your session.
+
+22
+00:01:56,630 --> 00:02:03,420
+Uh, and then also as we will later see within scripts. Uh, and they are by default type less.
+
+23
+00:02:04,460 --> 00:02:08,820
+Um, you assign them from right to left, like an assignment in a programming language,
+
+24
+00:02:09,700 --> 00:02:19,660
+and you give them a form of something like, um, the name of the variable, and then the assignment, um, symbol.
+
+25
+00:02:20,420 --> 00:02:27,420
+It's not an equal sign. It's an assignment symbol. Uh, and we can put, I don't know, that.
+
+26
+00:02:29,140 --> 00:02:32,180
+Great. Uh, and now we have this variable is defined.
+
+27
+00:02:36,460 --> 00:02:47,220
+No spaces included here. Uh, because, uh, spaces sort of separate things out, um, and, uh, change the command to an argument.
+
+28
+00:02:47,700 --> 00:02:59,090
+And if we try to do it like that, uh, second cat, uh, like this, it'll say, I don't know what the second cat command is.
+
+29
+00:02:59,610 --> 00:03:04,130
+So by having the equals there, write it. Sorry. Having the assignment symbol there.
+
+30
+00:03:05,450 --> 00:03:09,450
+Uh, that's what indicates that this is an assignment rather than a command.
+
+31
+00:03:10,170 --> 00:03:15,330
+Second cat. Yep.
+
+32
+00:03:15,890 --> 00:03:19,370
+We've done this, we've done this. We've done this. Uh, yeah.
+
+33
+00:03:19,730 --> 00:03:24,170
+Type list. So you could do, um, this.
+
+34
+00:03:25,250 --> 00:03:31,050
+And we have our variables, uh, declared in much the same way, regardless of whether they are a string or a number.
+
+35
+00:03:32,090 --> 00:03:42,730
+Uh, yes. We can't easily put strings within values if we tried to do that.
+
+36
+00:03:46,570 --> 00:03:50,490
+We're going to have the same issue in that we're going to end up doing this sort of assignment here.
+
+37
+00:03:50,970 --> 00:03:54,730
+And then this part, the rest of this part is treated as further commands.
+
+38
+00:03:58,880 --> 00:04:06,600
+What we'd have to do instead is, uh, declare with, um, the single quotes.
+
+39
+00:04:11,800 --> 00:04:23,960
+Okay. So without the spaces right now, if I want to do something with a variable, I reference it with the variable name.
+
+40
+00:04:24,360 --> 00:04:34,280
+Yes. But if I were to just do echo cat name, it's just going to return that same string of characters back to me, which is not what I want,
+
+41
+00:04:34,840 --> 00:04:41,040
+in order to tell the interpreter that what I'm trying to do is get at the name of a variable, I have to put this dollar sign in.
+
+42
+00:04:41,280 --> 00:04:51,040
+This is the marker of a variable. Uh, and now I get the value of it out, rather than simply that name of that string of characters back again.
+
+43
+00:04:51,960 --> 00:04:56,950
+Um, notice that when I declare the variable, I don't include the dollar symbol.
+
+44
+00:04:59,630 --> 00:05:02,110
+Uh, I actually don't know what will happen if I try that.
+
+45
+00:05:02,270 --> 00:05:07,510
+I suspect it will tell me that there's no variable of that name already defined, but I don't know.
+
+46
+00:05:07,670 --> 00:05:23,670
+Let's find out. Uh. So it's treated the first part as a variable and then looked for a command in the second part.
+
+47
+00:05:24,150 --> 00:05:28,310
+That's interesting. Hmm. Some fun behaviour of the interpreter.
+
+48
+00:05:28,870 --> 00:05:34,030
+They're not exactly what I'd expected. Uh, okay, so we did this.
+
+49
+00:05:35,270 --> 00:05:39,910
+Oh, I guess I should echo the other ones, and we'll find out what's in those. And just to hope that everything else is what we wanted.
+
+50
+00:05:42,390 --> 00:05:46,510
+Uh. Right.
+
+51
+00:05:47,990 --> 00:05:51,030
+Of course, because I didn't successfully assign anything to that variable.
+
+52
+00:05:51,510 --> 00:06:01,140
+Because this was a problem here. Because there's a space on either side of the assignment symbol, but I should be able to get cat age out.
+
+53
+00:06:03,780 --> 00:06:06,900
+Echo cat age? Yes. And two cats.
+
+54
+00:06:07,500 --> 00:06:10,940
+What's that going to have? Let's find out. Okay.
+
+55
+00:06:11,340 --> 00:06:19,300
+It does have that string. Note that the string delimiting symbols here, the quotation marks are not part of the variable.
+
+56
+00:06:20,020 --> 00:06:24,420
+They're not part of the variables value. They're just an indicator to begin and end the variables value.
+
+57
+00:06:25,460 --> 00:06:35,100
+Everything's still properly legible. Yes. Okay. Uh, we saw echo last time as a way of, um, making something appear in standard.
+
+58
+00:06:35,500 --> 00:06:48,140
+Out. Okay. Uh, so you can store, um, numbers, floating point numbers as a string, but then use it as a float when required,
+
+59
+00:06:48,940 --> 00:06:52,940
+which suggests that there's some kind of dynamic interpretation going on, basically.
+
+60
+00:06:54,010 --> 00:07:02,050
+Uh, and we'll look at that a little bit more in the arithmetic section. Uh, the animations on these slides are very strange.
+
+61
+00:07:03,490 --> 00:07:10,490
+Um, so, uh, all of the variables are being stored as strings, and we can actually index them using a particular notation like this.
+
+62
+00:07:10,930 --> 00:07:21,090
+So, uh, I could get at, um, part the middle part of the two cat string by doing, uh, what's it called?
+
+63
+00:07:22,010 --> 00:07:25,330
+I should do echo two cats.
+
+64
+00:07:26,610 --> 00:07:33,810
+Uh, and then a colon for the position that I want to start at. Uh, I don't remember if it's 1 or 0 based indexing, so let's find out.
+
+65
+00:07:34,290 --> 00:07:43,050
+E z io space. So we'll do five, uh, and we'll say we want three characters.
+
+66
+00:07:45,170 --> 00:07:51,890
+I think that's going to be A and D but we'll find out. I forgot the opening curly brackets.
+
+67
+00:07:54,680 --> 00:08:00,520
+Yes. Okay, so I have just got out the A, the N and the D, I should maybe make that five so that I don't end with the space.
+
+68
+00:08:01,160 --> 00:08:07,560
+Yes. Okay. So that means that e z I o space.
+
+69
+00:08:08,280 --> 00:08:13,480
+It's one based indexing, not zero based indexing. Okay.
+
+70
+00:08:15,240 --> 00:08:18,560
+That was the example there. We did the same thing like that.
+
+71
+00:08:20,440 --> 00:08:25,120
+So you may be wondering um, what is the scope of these variables.
+
+72
+00:08:26,800 --> 00:08:31,960
+Uh, maybe you're not, but it's a good question to ask yourself whenever you're defining a variable or when you're thinking
+
+73
+00:08:32,240 --> 00:08:36,240
+about learning how variables work in a particular context is what is the scope of these things?
+
+74
+00:08:36,800 --> 00:08:42,600
+How long do they exist for? You will notice that they seem to sort of be kicking about inside this bash session.
+
+75
+00:08:43,320 --> 00:08:47,520
+But here's a question. What about if I were to move back to my zsh session?
+
+76
+00:08:48,840 --> 00:08:56,350
+Are they going to have the same variables? Let's find out. No.
+
+77
+00:08:57,310 --> 00:09:03,590
+Nothing there. Nothing in that variable. Uh, now I've gone back to it.
+
+78
+00:09:06,150 --> 00:09:11,030
+Uh, I've still got that available, so it's only within that one session.
+
+79
+00:09:11,590 --> 00:09:16,190
+If I were to end this session and start a new session.
+
+80
+00:09:17,510 --> 00:09:20,310
+Am I still going to have access to that? I've still got the history there.
+
+81
+00:09:21,070 --> 00:09:27,230
+You can see as I go up with my arrow keys, I've still got that there, but the variable doesn't exist anymore.
+
+82
+00:09:28,870 --> 00:09:35,990
+So the scope of the variable is the session. Uh, from the time that the process is begun, I've begun it by.
+
+83
+00:09:37,590 --> 00:09:41,190
+When did I do it? I ran this command. Then.
+
+84
+00:09:41,470 --> 00:09:43,750
+That was actually before I came to the lecture. Um.
+
+85
+00:09:44,350 --> 00:09:50,580
+And then when I did exit, that was when the, uh, the session ended and any of the variables that were, uh, in scope.
+
+86
+00:09:51,140 --> 00:09:51,860
+Stop being in scope.
+
+87
+00:09:54,100 --> 00:10:10,140
+Okay, now arrays, we can declare arrays, um, by wrapping a series of values in a set of round brackets or parentheses, if you prefer.
+
+88
+00:10:11,260 --> 00:10:21,780
+Um, and I guess I will follow, uh, the same topic with pet names.
+
+89
+00:10:22,580 --> 00:10:27,420
+Pet names assign. Uh, I'll do it the other way around.
+
+90
+00:10:32,220 --> 00:10:40,820
+Okay, so I could echo the entire array, but it's actually only given us the first one.
+
+91
+00:10:42,980 --> 00:10:48,540
+What I can do is index them. Uh.
+
+92
+00:10:53,410 --> 00:10:58,650
+Is this going to give me the whole array? No. Um, so it is from zero this time.
+
+93
+00:10:58,890 --> 00:11:03,050
+So if I do zero, we have Layla. If I do four, we should have Neve.
+
+94
+00:11:03,730 --> 00:11:12,890
+Okay. Right. Come on.
+
+95
+00:11:13,970 --> 00:11:15,130
+So that's all quite straightforward.
+
+96
+00:11:17,250 --> 00:11:25,930
+Um, and most of these little things are not tremendously useful to be done interactively at the command line as individual commands.
+
+97
+00:11:26,370 --> 00:11:27,530
+They come into their own in scripts.
+
+98
+00:11:28,810 --> 00:11:34,210
+Um, but we're doing each of these in a kind of interactive sense, and then I'll show you how you wrap it all up in a script.
+
+99
+00:11:34,610 --> 00:11:42,570
+It's relatively straightforward. Um, but you can do it in this interactive mode, and that lets you work, uh,
+
+100
+00:11:43,170 --> 00:11:49,400
+in a slightly different way with the, um, with the shell to if you just had things in programs.
+
+101
+00:11:50,720 --> 00:11:55,680
+It's a bit like when I talked about interactive versus batch operating systems.
+
+102
+00:11:56,400 --> 00:12:00,920
+If you write a script or you write a program and then you run it and then you see whatever the results are,
+
+103
+00:12:01,360 --> 00:12:08,080
+that's kind of more like a batch mode of using a computer. Whereas this mode that I'm in now is a more interactive mode.
+
+104
+00:12:08,360 --> 00:12:14,600
+And this would be the way that if you were living 40 years ago.
+
+105
+00:12:15,600 --> 00:12:20,240
+Yeah, in the mid 1980s and you had a home computer, this would be how you would interact with your computer,
+
+106
+00:12:20,800 --> 00:12:24,920
+or at least how you would start interacting with your computer. You'd turn it on, you'd have a command line interface,
+
+107
+00:12:25,280 --> 00:12:31,520
+and you would be able to run some interactive things and maybe use this to build a program that you would then invoke from the command line,
+
+108
+00:12:31,680 --> 00:12:39,000
+and then you'd be in a different environment, a different running program, or you would get your programs by, um, buying discs,
+
+109
+00:12:39,720 --> 00:12:43,600
+by buying magazines that would contain source code listings, and you would write them in and save them yourself.
+
+110
+00:12:44,640 --> 00:12:46,760
+Uh, a friend might copy a disk for you.
+
+111
+00:12:47,120 --> 00:12:55,990
+You might have an audio cassette containing some program that you would load onto your computer, and even radios were used to radio programs.
+
+112
+00:12:56,430 --> 00:12:59,550
+We used to distribute computer programs sometimes, so something would be broadcast overnight.
+
+113
+00:12:59,990 --> 00:13:01,110
+You would tune your radio to that frequency.
+
+114
+00:13:01,990 --> 00:13:08,110
+Put a tape recorder next to the radio, or maybe it has a built in tape recorder and record some strange tones off the radio.
+
+115
+00:13:09,150 --> 00:13:15,590
+And then a program on your computer would interpret that into source code. Different ways of getting programs.
+
+116
+00:13:16,190 --> 00:13:21,590
+But back to conditionals. Conditionals. These are the ones that I always write wrong.
+
+117
+00:13:21,910 --> 00:13:30,390
+First time when I am writing things in bash is I always forget what the proper spacing is, but you do it like this.
+
+118
+00:13:33,310 --> 00:13:39,150
+If true, then echo.
+
+119
+00:13:40,430 --> 00:13:46,110
+Oh it's true. Oh no, I've got a command in an apostrophe in there.
+
+120
+00:13:46,860 --> 00:13:51,660
+never mind will be ungrammatical. Great.
+
+121
+00:13:53,860 --> 00:14:06,700
+Um. Notice also here a slightly new thing appearing that, uh, when we have this kind of multi-line, um, uh, statement or multi-line command.
+
+122
+00:14:07,660 --> 00:14:13,620
+Uh, when I pressed enter, it didn't immediately start invoking because it knew that I had started with this if keyword,
+
+123
+00:14:13,980 --> 00:14:22,980
+I had started a multi-line command, and therefore it let me continue to enter things across line breaks until I entered the FY command to close it.
+
+124
+00:14:23,260 --> 00:14:28,060
+I could do it all in one line. Remember the spaces?
+
+125
+00:14:36,580 --> 00:14:41,860
+I've done it wrong. Maybe it does want me to do it over multiple ones.
+
+126
+00:14:43,460 --> 00:14:50,970
+That's weird. I should be able to do it like that. What have I done wrong here? Maybe I do need the, uh.
+
+127
+00:14:51,210 --> 00:14:54,690
+I even need spaces or semicolons, I think.
+
+128
+00:15:01,290 --> 00:15:11,250
+Nope. Maybe not.
+
+129
+00:15:11,530 --> 00:15:16,250
+There. That's it. Okay. Yeah.
+
+130
+00:15:16,610 --> 00:15:24,370
+So if you don't have the, uh. The line breaks, the enters within the command, then, uh, you can put the semicolons in.
+
+131
+00:15:25,050 --> 00:15:31,570
+Um, but the then keyword is part of that, um, statement.
+
+132
+00:15:35,170 --> 00:15:48,080
+Uh, you can also have else. Change this to be false.
+
+133
+00:15:52,800 --> 00:15:56,200
+Oh, well, that didn't work. Evidently, this isn't just being a boolean.
+
+134
+00:15:56,680 --> 00:16:04,040
+I think this is treating it as a string. And if any string is true, so I'm guessing it's empty string would be false.
+
+135
+00:16:08,760 --> 00:16:13,040
+Let's try that. Yeah. Okay. Empty string is false. Non-empty string is true.
+
+136
+00:16:15,840 --> 00:16:21,520
+This is the problem with type less programming languages, as you get so mixed up over things like it's an empty string.
+
+137
+00:16:21,880 --> 00:16:25,120
+True. Or is it false? Right. But we can do better conditions.
+
+138
+00:16:26,320 --> 00:16:32,280
+Uh, with. That's elseif.
+
+139
+00:16:35,760 --> 00:16:40,760
+I will do an else if once I use some of the comparison things.
+
+140
+00:16:41,280 --> 00:16:52,190
+So I'm actually just going to skip ahead to the comparison slide. So string comparison expressions we have equal to using two of these signs.
+
+141
+00:16:52,590 --> 00:16:56,590
+So one of these signs of parallel lines is assignment two of them is equals.
+
+142
+00:16:57,310 --> 00:17:05,230
+We also have not equal less than greater than and OOP strings which can be testing for emptiness.
+
+143
+00:17:06,190 --> 00:17:12,790
+So let's try something here. Uh if maybe I should define some variables.
+
+144
+00:17:13,310 --> 00:17:16,390
+Maybe that's a good idea. Uh. Cat age.
+
+145
+00:17:18,390 --> 00:17:22,590
+Ooh. Assign two. Uh, and cat name.
+
+146
+00:17:23,030 --> 00:17:29,350
+I'll just pick one of them. Maya. So we can say if cat age.
+
+147
+00:17:33,110 --> 00:17:38,630
+Each have the dollar sign. Cat age greater than one.
+
+148
+00:17:42,940 --> 00:17:47,860
+Then echo should have done this the other way around.
+
+149
+00:17:48,060 --> 00:17:51,820
+But never mind not kitten. Uh.
+
+150
+00:17:54,780 --> 00:18:00,540
+Else if. Cat name.
+
+151
+00:18:02,180 --> 00:18:06,100
+Uh, I could do not empty cat name. I'll show you that.
+
+152
+00:18:06,660 --> 00:18:10,140
+That would be dash n.
+
+153
+00:18:16,100 --> 00:18:19,220
+Uh. Then.
+
+154
+00:18:19,740 --> 00:18:27,740
+So it's not empty, then. Echo. There is a cat, and then I'm done.
+
+155
+00:18:29,180 --> 00:18:33,580
+Okay, so I have got not kitten there. Now let's change.
+
+156
+00:18:34,060 --> 00:18:37,660
+Cat age. Cat age.
+
+157
+00:18:37,940 --> 00:18:46,210
+Assign one. Run this again. Note by the way, when I go up through my history, it's put those it's now treating it as a single line.
+
+158
+00:18:46,490 --> 00:18:52,050
+Let's put those semicolons in. Then it's telling me not kitten.
+
+159
+00:18:54,850 --> 00:19:01,690
+Uh, okay. Cat age one. Something's wrong here.
+
+160
+00:19:03,690 --> 00:19:07,250
+Have I got the Cat age? Have I not properly reassigned it?
+
+161
+00:19:09,130 --> 00:19:15,370
+Hmm. I'm still saying not, kitten.
+
+162
+00:19:18,450 --> 00:19:23,930
+If the cat age is greater than one, then enter echo. Not kitten, but the cat age is zero.
+
+163
+00:19:27,170 --> 00:19:33,930
+This is mysterious. I thought I would have bypassed that and skipped to the elseif part.
+
+164
+00:19:38,050 --> 00:19:43,840
+Hmm. Is this because we're trying to do string comparisons?
+
+165
+00:19:45,000 --> 00:19:48,360
+Yes it is. We're trying to do string. We're using string comparison operators on a number.
+
+166
+00:19:49,240 --> 00:19:52,320
+So the string comparison operators are not right here.
+
+167
+00:19:53,120 --> 00:19:57,920
+Um, yes it is. So I'm going to skip ahead in the slides a little bit.
+
+168
+00:19:58,680 --> 00:20:08,120
+And it is I need to rewrite this as I go all the way back through this command.
+
+169
+00:20:09,800 --> 00:20:13,480
+Uh what I want here is actually greater than which is Dash GT.
+
+170
+00:20:15,320 --> 00:20:20,960
+So bash is kind of string first. So therefore the greater than symbol is defined over strings.
+
+171
+00:20:21,320 --> 00:20:24,520
+And if you want to instead do numbers you have to use something that's slightly less intuitive.
+
+172
+00:20:26,920 --> 00:20:32,840
+Okay. Good. So now um the first test cat age greater than one is false.
+
+173
+00:20:33,520 --> 00:20:36,920
+So we're not echoing not kitten. Now we're moving to the next one.
+
+174
+00:20:37,120 --> 00:20:43,350
+We're going to test whether cat name is empty or not. So I should try assigning that name to the empty string.
+
+175
+00:20:45,430 --> 00:20:48,790
+Is that going to do it? Now let's do that. Now let's run this again.
+
+176
+00:20:50,590 --> 00:20:55,270
+Ah! How do I make this an empty string like that?
+
+177
+00:20:57,790 --> 00:21:03,790
+Now, I still think that's not empty. Okay? I don't actually know how I can empty it.
+
+178
+00:21:03,910 --> 00:21:07,870
+Then. Is this going to do it? Probably not.
+
+179
+00:21:09,910 --> 00:21:16,590
+No. Hmm.
+
+180
+00:21:18,190 --> 00:21:24,150
+Hmm. Okay, let's change that. To be a non defined variable, perhaps.
+
+181
+00:21:27,430 --> 00:21:30,870
+Also not working. Curious.
+
+182
+00:21:31,550 --> 00:21:34,590
+Okay, let's return to the slides. Maybe there's a more useful example.
+
+183
+00:21:44,540 --> 00:21:48,100
+That's not going to work, is it? That said isn't it.
+
+184
+00:21:49,780 --> 00:21:54,140
+Okay. Mhm.
+
+185
+00:21:55,860 --> 00:21:59,220
+Mhm. Okay. Mhm.
+
+186
+00:22:10,620 --> 00:22:13,980
+What have I done. Nope.
+
+187
+00:22:15,580 --> 00:22:26,220
+I've done something wrong here. The syntax of these commands is very confusing.
+
+188
+00:22:33,140 --> 00:22:36,300
+I think it's probably not properly treating this uh.
+
+189
+00:22:37,770 --> 00:22:42,890
+Okay. Now, now we have an interesting situation.
+
+190
+00:22:46,810 --> 00:22:58,850
+There we go. Okay, I just got the syntax wrong. I find the syntax of these, uh, uh, bash conditionals really confusing, but never mind.
+
+191
+00:22:59,290 --> 00:23:03,810
+We have got somewhere in the end. So, uh, that is an empty string.
+
+192
+00:23:06,690 --> 00:23:11,010
+If I put something in there, it does not echo empty. Good.
+
+193
+00:23:11,690 --> 00:23:15,610
+So why is this not doing what I thought it was going to do?
+
+194
+00:23:17,010 --> 00:23:20,610
+Maybe as soon as you define a variable, it can't be empty.
+
+195
+00:23:24,930 --> 00:23:29,810
+No, I know what I've done. Do you know what I've done? Can I be spot the mistake that I've made?
+
+196
+00:23:30,730 --> 00:23:35,650
+Yeah. It's not a variable. I forgot the dollar sign.
+
+197
+00:23:37,640 --> 00:23:42,040
+Okay, then let's go back to this. Let's put the dollar sign in.
+
+198
+00:23:42,360 --> 00:23:45,760
+This is going to be cat names. Uh, so.
+
+199
+00:23:48,840 --> 00:23:55,160
+Let's put this back to cat name. Still not doing it.
+
+200
+00:23:55,480 --> 00:23:59,720
+Oh, well. Cat name. Assign. Empty.
+
+201
+00:24:03,640 --> 00:24:07,920
+Ah, but it should be saying that because this is empty.
+
+202
+00:24:09,600 --> 00:24:16,560
+What I want is Z. Oh, well.
+
+203
+00:24:16,920 --> 00:24:20,200
+Whatever. I don't know. I'm going to move on.
+
+204
+00:24:20,480 --> 00:24:24,520
+I've had enough of this, uh, comparisons.
+
+205
+00:24:27,760 --> 00:24:32,120
+We did those. See, it worked in that.
+
+206
+00:24:32,320 --> 00:24:39,060
+Okay. Maybe I'll fiddle with this later. Um, am I stuck in the same slide over and over again?
+
+207
+00:24:40,820 --> 00:24:47,060
+There's, like, three of them. Yeah. Yes.
+
+208
+00:24:47,580 --> 00:24:51,180
+Very strange. Okay. Right.
+
+209
+00:24:51,700 --> 00:24:55,420
+Numerical comparison examples. That's where you use these, uh, commands.
+
+210
+00:24:56,460 --> 00:25:03,940
+Uh, with the letters in them. Dash ek dash n e, um lt and gt for greater than and less than.
+
+211
+00:25:04,500 --> 00:25:08,060
+We've already seen those a little bit in the previous, um, uh, conditional.
+
+212
+00:25:09,540 --> 00:25:13,100
+Um, and less than or equal. Have the E in them.
+
+213
+00:25:14,540 --> 00:25:18,300
+So we could I wonder if we can just echo these out directly.
+
+214
+00:25:22,300 --> 00:25:26,420
+No, that's just going to be that piece of that string.
+
+215
+00:25:27,260 --> 00:25:32,260
+Maybe if I wrap it in these brackets. No, that's also not it.
+
+216
+00:25:32,740 --> 00:25:35,770
+Perhaps if I do this bad substitution.
+
+217
+00:25:36,450 --> 00:25:41,690
+Okay. That also doesn't work. So I'd have to do it within an if.
+
+218
+00:25:43,090 --> 00:25:50,210
+If one dash equals one. Then echo through.
+
+219
+00:25:50,930 --> 00:25:59,090
+Else echo false. Left the space before the the square brackets.
+
+220
+00:26:01,330 --> 00:26:04,570
+Okay. One eq one. Good.
+
+221
+00:26:04,850 --> 00:26:08,530
+We would want that to be true. One light.
+
+222
+00:26:09,250 --> 00:26:14,290
+One should be false and 1L1 should be true.
+
+223
+00:26:17,210 --> 00:26:20,490
+Yes. Okay, good. Some success. Mixed success.
+
+224
+00:26:23,090 --> 00:26:30,650
+Uh. Right.
+
+225
+00:26:32,170 --> 00:26:36,240
+Loops comes next. I'm going to have a brief drink.
+
+226
+00:26:46,360 --> 00:26:50,080
+Right. So conditionals was a mixed success.
+
+227
+00:26:50,480 --> 00:26:57,920
+Let's see how well we got on with loops. Um, so we have an iterator called for so far so standard.
+
+228
+00:26:58,400 --> 00:27:05,160
+However the for in bash is rather powerful. Um, also you need to include the keyword do uh and the keyword done.
+
+229
+00:27:05,600 --> 00:27:06,960
+And you can have different types of iterators.
+
+230
+00:27:09,920 --> 00:27:21,960
+So you can have a list of values that are just supplied as um, uh, a series of command, a series of additional arguments to the four command.
+
+231
+00:27:24,520 --> 00:27:32,790
+So. Uh, and that is using this word keyword to specify that we're going to have a list of words.
+
+232
+00:27:33,150 --> 00:27:36,630
+A list of strings for word in each of these are sort of keywords.
+
+233
+00:27:37,150 --> 00:27:47,150
+And now we provide a list of words. Um, so let's just return to the cat names because that's easier to do.
+
+234
+00:27:47,790 --> 00:27:51,830
+Echo the word is word.
+
+235
+00:27:53,670 --> 00:27:57,750
+So this word is the variable here the the control variable.
+
+236
+00:28:02,670 --> 00:28:12,150
+Hmm. Okay. That didn't work. Do I need double quotation marks?
+
+237
+00:28:12,510 --> 00:28:15,750
+Is this the problem that I've got? This does sometimes happen. Double quotation marks.
+
+238
+00:28:16,030 --> 00:28:19,070
+Single quotation marks. Yes. It was.
+
+239
+00:28:20,590 --> 00:28:24,230
+I wonder if it's because last time I was using z s and this time I'm using bash.
+
+240
+00:28:24,550 --> 00:28:32,140
+And maybe they treat quotation marks differently because I wasn't successfully using doubles last time and now I wasn't successfully using singles.
+
+241
+00:28:32,540 --> 00:28:36,220
+Maybe that was causing some of my other problems. Mhm. Okay.
+
+242
+00:28:37,060 --> 00:28:41,060
+Um, so that is now doing what I wanted it to do. Uh, which is good.
+
+243
+00:28:42,700 --> 00:28:46,940
+Uh, and those are some screenshots of a similar thing.
+
+244
+00:28:47,660 --> 00:28:54,180
+Um, and then there's the more kind of traditional declare a numerical value, initialise it and increment it.
+
+245
+00:28:54,900 --> 00:29:05,100
+Again notice the spacing here is important. Um, so we will do something here for two round brackets.
+
+246
+00:29:05,860 --> 00:29:13,620
+I. Uh assign zero I less than two.
+
+247
+00:29:15,140 --> 00:29:19,380
+I plus plus. Okay.
+
+248
+00:29:21,460 --> 00:29:26,420
+Do uh. Echo number.
+
+249
+00:29:27,140 --> 00:29:32,570
+Is I done? And we get indeed zero and one.
+
+250
+00:29:33,410 --> 00:29:44,970
+Confusingly here, we do need spaces around the assignment, and we are using the, um, the symbol for less than rather than the word version.
+
+251
+00:29:46,610 --> 00:29:50,570
+This. I don't understand why this is the case, that it would be different.
+
+252
+00:29:52,330 --> 00:29:58,330
+My best guess is that, uh, the shell was originally built around strings as the basic type.
+
+253
+00:29:58,810 --> 00:30:05,770
+And so therefore this form of for loop where you're going through a series of strings is actually the kind of the more default and basic type.
+
+254
+00:30:06,930 --> 00:30:10,810
+Um. But it is irritating.
+
+255
+00:30:11,530 --> 00:30:12,890
+Do you have to remember those two different things?
+
+256
+00:30:16,730 --> 00:30:22,170
+Uh, we also have wire loops which go back to square brackets, and they include a conditional expression.
+
+257
+00:30:23,010 --> 00:30:26,570
+So the round brackets go around to a numerical expression for for loops.
+
+258
+00:30:26,850 --> 00:30:32,520
+And your conditional expressions have square brackets and we can do a do done thing there.
+
+259
+00:30:32,880 --> 00:30:38,720
+I think I'm going to skip through doing an example of this. Uh, you can try examples of this in your own time in the lab.
+
+260
+00:30:39,560 --> 00:30:44,800
+Um, and, uh, they should behave as you expect. Okay.
+
+261
+00:30:45,160 --> 00:30:49,880
+So I want to talk a bit about functions and then, yeah, I've still got a reasonable amount to go.
+
+262
+00:30:50,760 --> 00:30:55,480
+Okay. So functions, uh, you can define functions for use later.
+
+263
+00:30:56,560 --> 00:31:03,240
+Um, and we will define a function by declaring it, giving it a name and then having a list of statements.
+
+264
+00:31:04,720 --> 00:31:11,560
+Um, and we will do an example. But you can call functions just by issuing the name of the function.
+
+265
+00:31:12,000 --> 00:31:19,080
+No need for the, um, for the dollar sign there. Uh, so I guess I'll do a very basic first function.
+
+266
+00:31:20,600 --> 00:31:24,960
+Function? Uh. Greet.
+
+267
+00:31:26,680 --> 00:31:29,990
+No parameters. Echo. Hello.
+
+268
+00:31:34,710 --> 00:31:39,710
+So now I've defined the function. So now I should be able to call greet. And it will say hello to me.
+
+269
+00:31:40,550 --> 00:31:45,230
+Fantastic. Uh, but of course you want to be able to have arguments for your function.
+
+270
+00:31:46,270 --> 00:31:50,270
+Um, and arguments are a list of variables which are named as sequential numbers.
+
+271
+00:31:51,670 --> 00:31:57,030
+Um, there is a zeroth argument, which is the name of the function itself.
+
+272
+00:31:57,710 --> 00:32:04,270
+So we can see that happening. Uh, if you don't know how many functions, how many arguments were passed to the function,
+
+273
+00:32:04,710 --> 00:32:09,990
+because as you may have seen, when we've done lots of the sort of command stuff so far,
+
+274
+00:32:10,590 --> 00:32:15,070
+you can put an arbitrary number of arguments after any command, and sometimes it will work,
+
+275
+00:32:15,230 --> 00:32:17,310
+and sometimes it won't, depending on how the function is defined.
+
+276
+00:32:17,830 --> 00:32:20,990
+But what that means is that you can have functions that can accept an arbitrary number.
+
+277
+00:32:22,830 --> 00:32:26,790
+Uh, and so I should be able to write out a little function here.
+
+278
+00:32:27,860 --> 00:32:31,380
+um, which we will call greet me.
+
+279
+00:32:34,380 --> 00:32:38,220
+Uh. Yeah.
+
+280
+00:32:38,820 --> 00:32:42,380
+Okay. So we still use the the empty round parentheses.
+
+281
+00:32:43,900 --> 00:32:48,020
+Uh, and, um, we can say echo.
+
+282
+00:32:49,020 --> 00:32:54,900
+Um, number of args is hash zero.
+
+283
+00:32:55,420 --> 00:33:01,100
+No, that's not right. Dollar hash. Uh, then we will echo.
+
+284
+00:33:02,060 --> 00:33:05,540
+Um, I should probably turn this the other way around.
+
+285
+00:33:05,820 --> 00:33:12,780
+Function name is, uh, hash zero. Then I will echo.
+
+286
+00:33:15,980 --> 00:33:21,700
+Hello. Argument one. And we will ignore any other arguments.
+
+287
+00:33:24,980 --> 00:33:28,890
+Okay. I've done it. So if I do greet me, try.
+
+288
+00:33:32,050 --> 00:33:35,330
+That. Did not do exactly what I was expecting. There.
+
+289
+00:33:39,530 --> 00:33:43,130
+What have I done wrong? Single quotes, double quotes. Curses.
+
+290
+00:33:47,010 --> 00:33:52,730
+Are now there are more advanced commands to do find and replace things here.
+
+291
+00:33:53,850 --> 00:33:57,050
+But. Oh, no. Okay. Right. Good.
+
+292
+00:33:57,250 --> 00:34:00,290
+It's remembered where I was editing this command. Okay.
+
+293
+00:34:02,490 --> 00:34:06,090
+Put in double quotes instead of single quotes. And.
+
+294
+00:34:10,010 --> 00:34:15,890
+Now I've updated the function definition. Uh, okay.
+
+295
+00:34:16,970 --> 00:34:20,610
+You have a hash symbol instead of the double symbol for the variables.
+
+296
+00:34:21,570 --> 00:34:26,880
+Yes I do, yes I do. Thank you. My work Well, I did some things.
+
+297
+00:34:27,760 --> 00:34:33,960
+It didn't do what I wanted. Exactly. So three to me try.
+
+298
+00:34:36,880 --> 00:34:40,680
+Right. The number of arguments is one. Right.
+
+299
+00:34:41,520 --> 00:34:47,160
+The function name is bash r r function handler, not the name of the function.
+
+300
+00:34:47,800 --> 00:34:52,600
+So the function handler is bash. Okay. So I could put a few things in.
+
+301
+00:34:57,520 --> 00:35:02,760
+And I've got those three arguments. The function has recognised the three arguments and is prepared to do something with all three of them.
+
+302
+00:35:03,080 --> 00:35:08,120
+But I've only defined doing something with one of them. Right.
+
+303
+00:35:09,800 --> 00:35:12,880
+Where were we? That was an example.
+
+304
+00:35:15,000 --> 00:35:19,320
+We already did. Values are returned with echo. We did that from standard out.
+
+305
+00:35:19,520 --> 00:35:25,110
+We can then redirect or pipe to assign into variables. Note that the return keyword is different.
+
+306
+00:35:26,470 --> 00:35:31,350
+Returning. Terminates the function and provides some kind of status code, which we're not going to go into in any detail.
+
+307
+00:35:33,070 --> 00:35:36,790
+Uh. Okay.
+
+308
+00:35:40,550 --> 00:35:48,990
+So, uh, yeah, I guess I won't go through this example in detail, but maybe what I will do is I will run,
+
+309
+00:35:50,350 --> 00:35:57,750
+greet me, Troy, and pipe it to, uh, sorry, redirect the output to a file.
+
+310
+00:35:59,510 --> 00:36:04,750
+Where am I? Let's change directory into my CS 107.
+
+311
+00:36:07,350 --> 00:36:15,150
+And, uh, let's run greet me, Troy, and put it into a file called greetings dot txt.
+
+312
+00:36:16,350 --> 00:36:21,510
+And then if I cat greetings dot txt, you can see that the output of that function has appeared there.
+
+313
+00:36:24,140 --> 00:36:27,260
+Great. Now.
+
+314
+00:36:28,460 --> 00:36:36,380
+Scripts. Ooh. Um. It gets boring doing the same commands over and over and over again.
+
+315
+00:36:37,420 --> 00:36:38,700
+Um, and, uh,
+
+316
+00:36:38,860 --> 00:36:47,180
+what you often want to do is save a bunch of commands that you do regularly and repeatedly into a little script file which has a QT extension.
+
+317
+00:36:48,380 --> 00:36:54,020
+Um, and you can use various different methods to do that, including a command line editor like Nano.
+
+318
+00:36:55,100 --> 00:36:57,300
+Uh, I don't know if VI or vim is installed,
+
+319
+00:36:57,740 --> 00:37:03,100
+but you can also use other graphical editors to write your scripts and then run them from the command line.
+
+320
+00:37:04,260 --> 00:37:11,460
+Um, but you can also just echo commands into a file if you want to be particularly cool about it.
+
+321
+00:37:13,980 --> 00:37:17,700
+Uh, so the nano application will let you edit a file.
+
+322
+00:37:17,940 --> 00:37:21,420
+I think we saw that a bit last time, so I'm not going to go through that in detail.
+
+323
+00:37:25,810 --> 00:37:32,610
+When you execute a script, maybe what I should do is now begin write this little function.
+
+324
+00:37:34,730 --> 00:37:39,050
+I'm going to see if I can do this. This was the working function.
+
+325
+00:37:40,570 --> 00:37:46,410
+Can I echo all of this into a file? No, that's not going to work.
+
+326
+00:37:48,610 --> 00:37:58,450
+Uh. Okay, so to actually write a script, we're going to need a few more things, and then I'll show you about executing it.
+
+327
+00:37:59,370 --> 00:38:07,290
+Um, you need to have an interpreter at the top of the script, uh, which is known as a shebang or hash bang, for reasons that you will see.
+
+328
+00:38:08,010 --> 00:38:17,050
+Um, and that is your first line in a script. Um, and typically that's going to be hash exclamation mark or hash bang shebang.
+
+329
+00:38:18,090 --> 00:38:22,200
+And then point to the place where the particular interpreter that you want to use to interpret it is.
+
+330
+00:38:23,120 --> 00:38:33,520
+So, uh, if I do nano, my scripts in this place that I'm at, I need to begin with this slash bin slash bash.
+
+331
+00:38:36,280 --> 00:38:39,600
+Uh, function. Uh.
+
+332
+00:38:42,520 --> 00:38:49,640
+Maybe I don't need the keyword function. Uh, okay.
+
+333
+00:38:50,840 --> 00:39:00,880
+I see, so, uh, I defined this function, and I'm going to say, actually, I'm not sure I have time to write a big function here.
+
+334
+00:39:01,160 --> 00:39:07,120
+I might just have this do something simple and we can look at more advanced, uh, scripts another time.
+
+335
+00:39:07,520 --> 00:39:20,790
+Because I'm aware of the time here. I'm just going to have this say, um, echo, you have run a script and we will leave it there.
+
+336
+00:39:23,470 --> 00:39:32,070
+So if I look here, I have the my script file and I can execute it by running bash on it like that.
+
+337
+00:39:32,710 --> 00:39:37,350
+Or I can even just do dot slash my script.
+
+338
+00:39:37,790 --> 00:39:41,310
+Dot ssh. No I can't. That's not working.
+
+339
+00:39:42,510 --> 00:39:46,390
+And I just call it like this. No.
+
+340
+00:39:46,750 --> 00:39:50,390
+No command like that found. Surely I can do dot slash, right?
+
+341
+00:39:51,070 --> 00:39:53,510
+Yeah. So it wouldn't autocomplete because permission is denied.
+
+342
+00:39:54,190 --> 00:40:00,790
+This is because when we look at the permissions, you see that my script SSH does not have execute permission.
+
+343
+00:40:01,230 --> 00:40:05,270
+There's no x in those permissions there. Remember we talked about permissions last time.
+
+344
+00:40:05,870 --> 00:40:11,990
+Permissions are really important when you come to executable files like scripts. And to be able to run it you need to have execute permission.
+
+345
+00:40:12,790 --> 00:40:17,510
+So I will add the execute permission to the user for my script dot ssh.
+
+346
+00:40:18,190 --> 00:40:23,060
+And now I should be able to run it. And it says, hey, you've run a script.
+
+347
+00:40:24,100 --> 00:40:28,300
+Great. Of course I can check. The permissions have indeed updated.
+
+348
+00:40:28,660 --> 00:40:32,420
+And if we look at my script, you see the first part is the user and it has the execute permission.
+
+349
+00:40:33,620 --> 00:40:43,980
+Good, right. Um, wild cards are very useful for matching things, uh, when you want to match file names, for example,
+
+350
+00:40:44,580 --> 00:40:52,420
+or you want to, uh, match within a list of values, you can use a, uh, an asterisk, a star to match all characters.
+
+351
+00:40:53,180 --> 00:41:06,420
+So if I look in my current place, um, I could do ls everything dot txt and it's just going to show me the files that match the anything with a dot.
+
+352
+00:41:06,660 --> 00:41:14,100
+TXT extension. You can match a single character, um, with a question mark.
+
+353
+00:41:14,500 --> 00:41:18,810
+So I could do ls anything.
+
+354
+00:41:20,250 --> 00:41:23,730
+Followed by a dot followed by two characters.
+
+355
+00:41:24,490 --> 00:41:26,170
+And that's only going to match my script.
+
+356
+00:41:27,690 --> 00:41:34,770
+And if I do three, then that's going to match everything that has three characters after a dot, but not my script.sh and not the directories.
+
+357
+00:41:37,730 --> 00:41:42,170
+That's particularly useful if you've got a number of files that have numbers in their names, for example.
+
+358
+00:41:46,410 --> 00:41:50,570
+You can match a range of values with square brackets.
+
+359
+00:41:56,010 --> 00:42:06,490
+Like so. And then if we do ls test 1 to 2 and then anything following that,
+
+360
+00:42:07,250 --> 00:42:12,010
+you'll see these things are the ones which are matched, but not the one with the three in it.
+
+361
+00:42:13,010 --> 00:42:18,160
+I could, uh, yeah, match a range of values that way.
+
+362
+00:42:21,080 --> 00:42:24,520
+You might want, for example, to try to find everything that has a hyphen in it.
+
+363
+00:42:24,680 --> 00:42:32,160
+So you might do match anything, and then a hyphen followed by anything. And you can see that it's matching all of these files.
+
+364
+00:42:32,600 --> 00:42:43,840
+Here you can match lists of values with uh, the um curly brackets.
+
+365
+00:42:46,120 --> 00:42:52,000
+So I'll do anything followed by anything there and anything at the end.
+
+366
+00:42:52,680 --> 00:42:59,280
+And that's going to match those two, but not two because it's not a range.
+
+367
+00:43:00,000 --> 00:43:04,720
+So previously it was a range with the square brackets and with the curly brackets.
+
+368
+00:43:05,400 --> 00:43:10,480
+It's a list not a range. So it doesn't match the number two. Okay.
+
+369
+00:43:11,640 --> 00:43:16,510
+Last topic is process control. I've got a few minutes to go through this.
+
+370
+00:43:17,230 --> 00:43:22,790
+Uh, and we are going to look at a few of these kind of meta commands, which are very useful when you're working with the command line.
+
+371
+00:43:23,350 --> 00:43:31,630
+And these all involve using the control key. This should be universal across whatever operating system you're using.
+
+372
+00:43:32,030 --> 00:43:39,550
+So even though most commands on a mac use the command key, sorry, most keyboard shortcuts use the command key where on windows it would be control.
+
+373
+00:43:40,270 --> 00:43:47,190
+Even for me. On my Mac it's still control key. If you've done some low level remapping like I have on my ubuntu machine,
+
+374
+00:43:47,750 --> 00:43:52,030
+then maybe it might be a different key, but you should be able to figure it out pretty soon.
+
+375
+00:43:53,390 --> 00:43:58,590
+So Ctrl C will kill whatever progress, whatever process you're currently running.
+
+376
+00:43:59,550 --> 00:44:03,190
+So if I were running Nano, I could quit it with Ctrl C.
+
+377
+00:44:04,070 --> 00:44:07,310
+I know I can't because it's overwritten here because it has something else.
+
+378
+00:44:08,030 --> 00:44:13,950
+My mistake. I'm running bash within this command line so I can quit that with Ctrl C.
+
+379
+00:44:16,780 --> 00:44:21,140
+No, I can't do that. My mistake. Because I'm looking for something that's running within bash.
+
+380
+00:44:21,420 --> 00:44:28,500
+What's going to be a good way for me to show you something? Maybe if I start typing an if and then do Ctrl C, it's going to close it.
+
+381
+00:44:28,660 --> 00:44:34,220
+Okay. Or if I open a man page no manual entry for help.
+
+382
+00:44:34,780 --> 00:44:40,220
+How about man? Man. There we go. I can quit that also.
+
+383
+00:44:40,540 --> 00:44:43,140
+Not with ctrl c. I have to quit that with key. Okay.
+
+384
+00:44:43,900 --> 00:44:48,340
+Typically you will find that Ctrl C is useful if you've got something that's running but not terminating.
+
+385
+00:44:49,740 --> 00:44:58,500
+Um, or uh, like when I was, um, if you just run echo uh, no, not echo Cat.
+
+386
+00:44:59,980 --> 00:45:08,620
+It will just keep doing whatever you write. But I could quit that and kill it with Ctrl C.
+
+387
+00:45:10,260 --> 00:45:13,380
+Control Z will put something into a suspended background process.
+
+388
+00:45:14,890 --> 00:45:20,170
+Um, and you can also do that depending on what kind of process you're doing with the keyword suspend.
+
+389
+00:45:20,970 --> 00:45:25,930
+So if I use the keyword suspend in my bash process, it's going to return me to zsh.
+
+390
+00:45:26,970 --> 00:45:31,930
+And if I use the foreground command I can get back to it to return to my bash.
+
+391
+00:45:35,410 --> 00:45:42,170
+I guess I could probably show you the previous thing if I run cat again. With command Z.
+
+392
+00:45:45,090 --> 00:45:48,250
+Can I bring it back again? No, it's not running anymore.
+
+393
+00:45:50,050 --> 00:45:57,690
+Okay. Uh, you can use control A and control E to move the cursor about if you're in some place that allows you to do that.
+
+394
+00:45:59,970 --> 00:46:05,930
+Um, I don't know if it will work in the middle of a long command. That will be useful, but I'm not sure if that's the case or not.
+
+395
+00:46:09,210 --> 00:46:14,200
+Yes it is. Control A moves you to the beginning of the long command. Control E moves E to the end of the long command.
+
+396
+00:46:16,680 --> 00:46:24,080
+You can also use some, uh, copying and pasting things, or I'm really out of time, so I'm not going to show you that.
+
+397
+00:46:24,520 --> 00:46:33,120
+And finally, control D will exit a current shell, which I hope will work here, but it definitely worked with Cat as well.
+
+398
+00:46:33,400 --> 00:46:38,920
+Yes. So that exited bash and I can also exit zsh like that.
+
+399
+00:46:39,400 --> 00:46:44,480
+And now my terminal is finished. I can't do anything else except close the window.
+
+400
+00:46:46,080 --> 00:46:48,080
+Right. That is it for the lesson.
+
+401
+00:46:49,880 --> 00:46:55,000
+Oh, slightly shambolic beginning, but I think I managed to recover well and there were no more shambles at any point,
+
+402
+00:46:55,240 --> 00:47:04,240
+and everything went totally smoothly as we covered variables, functions, scripts and wild cards, ending with a brief look at process control.
+
+403
+00:47:05,560 --> 00:47:08,320
+And there is more command line fun in the lab.
+

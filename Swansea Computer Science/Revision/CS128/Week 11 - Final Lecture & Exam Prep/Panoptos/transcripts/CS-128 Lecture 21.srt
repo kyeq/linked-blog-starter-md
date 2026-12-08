@@ -1,0 +1,1017 @@
+1
+00:00:00,920 --> 00:00:05,880
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So, given the number of you here, I'm going to suggest we scrap Thursday.
+
+2
+00:00:06,520 --> 00:00:10,680
+Okay. So I don't think there's any real point because there's no additional material.
+
+3
+00:00:11,720 --> 00:00:17,480
+Um, if you have any questions or anything, please feel free. Free to either email me, find my email or canvas.
+
+4
+00:00:17,880 --> 00:00:21,600
+It's on the About Me page. If you haven't already, or there's you can message me.
+
+5
+00:00:21,840 --> 00:00:25,120
+You can put things in the discussion forum. Uh, you can do that anonymously.
+
+6
+00:00:25,800 --> 00:00:30,160
+So if you want to ask stuff, you can ask stuff. Um, I did an announcement earlier today.
+
+7
+00:00:30,400 --> 00:00:35,000
+One thing I forgot to put on that is a number of people have asked me. I've put the development log in the wrong place.
+
+8
+00:00:35,400 --> 00:00:38,560
+Am I going to get zero? No. As long as I can find the development log.
+
+9
+00:00:38,760 --> 00:00:43,400
+It's just a bit annoying to have to hunt around for it. The main issue is if there is no development log.
+
+10
+00:00:43,680 --> 00:00:50,840
+Okay, that is a different question, but if you put it somewhere else by mistake, then as long as I actually find it, you should be okay.
+
+11
+00:00:52,000 --> 00:00:56,560
+Okay. So we'll get the coursework marked as soon as I can.
+
+12
+00:00:57,080 --> 00:01:01,440
+Okay. But it cannot possibly be this week because some people will not be submitting it until Friday.
+
+13
+00:01:02,080 --> 00:01:05,320
+As I said, it is important that people look at the general feedback.
+
+14
+00:01:06,000 --> 00:01:06,000
+Unfortunately,
+
+15
+00:01:06,600 --> 00:01:13,360
+lots of people don't look at the general feedback and then they have trouble understanding the actual individual feedback you'll get most.
+
+16
+00:01:13,880 --> 00:01:18,240
+Unless there's some big problem, you should get a video and the completed rubric for your individual feedback.
+
+17
+00:01:18,840 --> 00:01:22,680
+But please also look at the sample solution and the general comments,
+
+18
+00:01:23,080 --> 00:01:29,080
+some of which will repeat what's in your own individual feedback and some of which will expand on it and be more detailed and may be more niche.
+
+19
+00:01:29,480 --> 00:01:33,160
+Things that I didn't say about you. So that's why I want people to look at it.
+
+20
+00:01:33,240 --> 00:01:37,640
+And I really, really need enough people to look at it that it's actually, you know,
+
+21
+00:01:37,760 --> 00:01:43,520
+I feel that there's some kind of critical mass of actually, this has been worth it rather than what was my mark.
+
+22
+00:01:44,080 --> 00:01:48,240
+Okay, fine. I'll move on. That's not really the, you know, complete sole point of this.
+
+23
+00:01:50,000 --> 00:01:55,440
+Okay. Other than that, the only other thing I think I want to do is I want to run through the other sample exam question.
+
+24
+00:01:55,760 --> 00:02:00,120
+I don't think I did both the sample exam questions that I put up, I think I just did one show.
+
+25
+00:02:00,560 --> 00:02:07,640
+So if you look on modules then you'll find this section near the top called end of module programming exam information.
+
+26
+00:02:08,400 --> 00:02:13,480
+Okay. So of the two exams one is just 20 questions of multiple choice.
+
+27
+00:02:14,080 --> 00:02:18,920
+And there's two sample, uh, papers on here, which I suggest you have a go at.
+
+28
+00:02:20,600 --> 00:02:27,760
+The questions in the actual exam are structured from the first ones are easy, at least in my opinion.
+
+29
+00:02:28,240 --> 00:02:30,360
+The middle ones are medium, at least in my opinions.
+
+30
+00:02:30,840 --> 00:02:36,440
+And the last ones are hard, at least in my opinion, because the whole point of an exam is to try and spread people out.
+
+31
+00:02:36,760 --> 00:02:42,960
+Okay. I would suggest as within all exams you go through and answer the ones you obviously easily can first,
+
+32
+00:02:43,400 --> 00:02:49,760
+where you're sure about them, and then go back and look at the other ones. If in doubt, guess there is no negative marking here.
+
+33
+00:02:50,080 --> 00:02:52,760
+I'm not going to knock off five marks because you've got one wrong.
+
+34
+00:02:53,240 --> 00:02:59,200
+Okay, that doesn't happen, but bear in mind that does also mean that if someone guesses, they're probably, on average, going to get 20%.
+
+35
+00:03:00,000 --> 00:03:03,320
+And we do kind of know that. Okay. But don't leave things unanswered.
+
+36
+00:03:03,840 --> 00:03:11,200
+If you don't know it's not in your interest. The other one then is going to be five questions, each of which is worth six marks.
+
+37
+00:03:12,000 --> 00:03:16,040
+And that's going to be where you have to solve these programming problems now.
+
+38
+00:03:16,520 --> 00:03:21,200
+In here it says sample exam information checksums time rewriting.
+
+39
+00:03:21,840 --> 00:03:28,280
+These relate to the sample papers the three sample papers that are that are available to you.
+
+40
+00:03:28,600 --> 00:03:33,960
+I can't remember whether one's all about checksums, one's all about time or one's all about rewriting.
+
+41
+00:03:34,520 --> 00:03:36,880
+You might think, well, what do these things mean? Well, go and read them and have a look.
+
+42
+00:03:37,000 --> 00:03:39,280
+Because basically there's some information in here, some background.
+
+43
+00:03:40,120 --> 00:03:47,240
+And for the actual real exam the day before, I will publish some information similar to this.
+
+44
+00:03:47,400 --> 00:03:52,400
+So it's important to go and read it. Okay. About half of people do not do that.
+
+45
+00:03:52,800 --> 00:03:56,720
+And it's just madness, okay? Because you're going in then blind.
+
+46
+00:03:57,720 --> 00:04:02,320
+Another half of people don't actually look. Look at and do the sample programming exams.
+
+47
+00:04:02,960 --> 00:04:09,240
+So they have absolutely no idea what they're facing when they go into a room and they've got an hour and 20 minutes, they've got to work it all out.
+
+48
+00:04:09,680 --> 00:04:13,560
+Whereas if you've looked at these things before, quite a lot of the stuff you can then skip over.
+
+49
+00:04:13,880 --> 00:04:18,000
+Yes, I know that I don't need to read all that because it will be the same for each one.
+
+50
+00:04:18,960 --> 00:04:24,480
+So that's important. Um, I believe the exam is on the morning of the 18th of January.
+
+51
+00:04:24,840 --> 00:04:29,360
+That's at least what my exam timetable says. I wasn't sure whether it had been published for you,
+
+52
+00:04:29,480 --> 00:04:35,520
+because normally what happens is that they publish a draft to staff and they ask for comments and things that are a problem.
+
+53
+00:04:36,040 --> 00:04:39,440
+And this year I didn't see that. And I think they're a bit pushed for time and resources.
+
+54
+00:04:39,960 --> 00:04:43,800
+So I imagine they just kind of like did it all out in one go. So that's your understanding too?
+
+55
+00:04:44,080 --> 00:04:49,040
+Yeah. The 18th. Okay. So it'll be in multiple rooms because there's a lot of you.
+
+56
+00:04:49,680 --> 00:04:57,440
+Um, and one of the rooms will be for those people who have special exam provisions I additional time, which is mainly what that means.
+
+57
+00:04:58,320 --> 00:05:01,040
+Of which there are a few. And there may also be.
+
+58
+00:05:01,160 --> 00:05:06,160
+I haven't checked yet some people who need a room on their own, and we will make some arrangements for that too.
+
+59
+00:05:06,560 --> 00:05:16,280
+Okay if necessary. Okay, so just to look at this again okay, I've actually set this and got it working in student view properly this time.
+
+60
+00:05:17,040 --> 00:05:22,960
+Managed to make it work I think with the exam recording not exam recording a lecture recording previously it wasn't.
+
+61
+00:05:23,440 --> 00:05:28,800
+So this one is currently published. Okay, although normally it isn't because it's purely meant for me to demo this.
+
+62
+00:05:29,520 --> 00:05:34,320
+So this is kind of what you should see, right?
+
+63
+00:05:34,680 --> 00:05:40,880
+The first thing is, and it does say this, the start of in the actual real test,
+
+64
+00:05:41,160 --> 00:05:44,880
+when you look at this, it will say start up any software tools you'll need.
+
+65
+00:05:45,120 --> 00:05:48,600
+You need before in this case hitting resume.
+
+66
+00:05:49,080 --> 00:05:52,920
+Because I've already been playing about with this institute view already. In your case it will say begin.
+
+67
+00:05:53,520 --> 00:06:01,560
+Okay. But before you do that, if you want to use IntelliJ, open IntelliJ, because you have to use the machines in the lab and you know what they like.
+
+68
+00:06:01,760 --> 00:06:08,200
+Sometimes you come in, it's got that little exe by it. It's essentially the the disk's been re-emerged and you need to install it.
+
+69
+00:06:08,280 --> 00:06:12,160
+You don't want to be wasting the first five minutes of your exam getting it to open.
+
+70
+00:06:12,440 --> 00:06:18,280
+So open anything you think you might need okay to start with before you click the start button.
+
+71
+00:06:19,760 --> 00:06:24,480
+Also, please make sure you are familiar with the The Lab PCs.
+
+72
+00:06:25,160 --> 00:06:31,560
+Okay, so I will make sure that they are actually working in the particular rooms when we come back in the new year.
+
+73
+00:06:31,960 --> 00:06:34,120
+But make sure you go into uh,
+
+74
+00:06:34,520 --> 00:06:43,960
+at least some of the around PC labs and you make sure you can use the software you need to use for this in the actual PC labs,
+
+75
+00:06:44,200 --> 00:06:47,840
+because, again, you know, quite often there'll be people that are hands up. How do I start IntelliJ.
+
+76
+00:06:48,520 --> 00:06:51,720
+Well, okay. I mean, we have been saying this from the beginning.
+
+77
+00:06:52,120 --> 00:06:56,960
+You do need to be able to to actually do that. I would also strongly suggest you have a backup.
+
+78
+00:06:57,560 --> 00:07:01,720
+Okay. In case whatever you're using goes horribly wrong. Now, nothing you're going to be asked to do is very complicated.
+
+79
+00:07:02,760 --> 00:07:09,880
+My main suggestion is look in chapter zero where there's the bit that says how to run Java without installing anything.
+
+80
+00:07:10,520 --> 00:07:14,720
+There's a number of URLs of online Java compilers. Those will be fine.
+
+81
+00:07:15,120 --> 00:07:19,200
+Okay. You will only need to write a relatively few lines of code in each case.
+
+82
+00:07:20,320 --> 00:07:25,520
+For the actual MSC paper, you must do it without looking up any sources of information.
+
+83
+00:07:26,200 --> 00:07:34,080
+And the recommendation we have is that you do the MCQ, the standard MCQ questions first, and you hit full screen.
+
+84
+00:07:34,720 --> 00:07:38,560
+So it's really obvious that you're just looking at the actual full screen okay.
+
+85
+00:07:39,240 --> 00:07:42,080
+Whether they're actually going to be in regulating this like a normal exam.
+
+86
+00:07:42,400 --> 00:07:46,840
+And they take your bags away and pile them in the corner and the other stuff they do and make you put your student card on the desk.
+
+87
+00:07:47,080 --> 00:07:54,200
+I don't know, in the past they haven't done that in the past. They've let us run this in a bit of more of an informal way, and we've taken the view.
+
+88
+00:07:54,480 --> 00:07:58,120
+As long as there's no device is available sitting around you, your phone's away.
+
+89
+00:07:58,600 --> 00:08:03,160
+This is fine. We're okay with it. And we we have it with the Tas within the department.
+
+90
+00:08:03,880 --> 00:08:08,840
+But in previous years, this has been down as a class test, and now it's down as a real live exam.
+
+91
+00:08:09,280 --> 00:08:14,440
+So I'm not sure what they're going to do. If you want to bring in sheets of paper to write on, that's fine.
+
+92
+00:08:14,840 --> 00:08:24,240
+Okay. Not a problem. You know blank sheets of paper are okay. Now the actual program exam is different in that you can look anything up you want to.
+
+93
+00:08:24,440 --> 00:08:27,600
+Okay. Anything you can find online, you can use okay.
+
+94
+00:08:28,040 --> 00:08:32,880
+If you happen to find a perfect solution to the question, well, that's my mistake and that's fine.
+
+95
+00:08:33,240 --> 00:08:36,920
+Okay. But what you cannot do is communicate with anyone or anything.
+
+96
+00:08:37,640 --> 00:08:41,800
+If you find an answer to a question on StackOverflow that helps you, great.
+
+97
+00:08:42,560 --> 00:08:45,400
+You cannot ask a question on StackOverflow or anything else.
+
+98
+00:08:45,920 --> 00:08:51,720
+You cannot phone your mate or message your mate in any way, and you cannot use any kind of AI.
+
+99
+00:08:52,120 --> 00:08:57,120
+Okay, if we catch you doing this, it's an exam and it's really bad.
+
+100
+00:08:57,560 --> 00:09:01,200
+Okay. You know, this is the quickest way to get yourself thrown out of university.
+
+101
+00:09:02,240 --> 00:09:06,600
+Really? Apart from committing some major crime is to actually cheat in an exam.
+
+102
+00:09:06,920 --> 00:09:12,040
+So please don't do it. Okay. Now, the way it'll work is I'm going to.
+
+103
+00:09:12,240 --> 00:09:17,480
+First of all, there will be a time limit here and it will count down okay. The time will start from when you start.
+
+104
+00:09:17,840 --> 00:09:21,760
+So there will nominally it's a clock and it says like okay, two hours from 930.
+
+105
+00:09:22,960 --> 00:09:30,240
+In practice it's the real time is going to start. When you start this, there may well be some other thing going on in the afternoon.
+
+106
+00:09:30,760 --> 00:09:39,000
+So if you have significant problems, then you may end up having to be chucked out of the room because there's something else starting later on.
+
+107
+00:09:39,280 --> 00:09:42,760
+But other than that, if it's a case of oh, okay, I haven't quite started it on time.
+
+108
+00:09:43,240 --> 00:09:47,280
+Da da da da da da. That's okay. But just please make sure everything works.
+
+109
+00:09:47,520 --> 00:09:51,400
+I mean, last year I had someone come in and said, ah, forgotten the password?
+
+110
+00:09:52,560 --> 00:09:56,240
+Okay. And then someone else says, oh, my authenticator hasn't been working since January.
+
+111
+00:09:56,840 --> 00:10:02,840
+You know, and just don't have that stuff because then you've got to send them off to the library and they've got to come back.
+
+112
+00:10:03,440 --> 00:10:07,760
+And I don't know that we're in a position then to give you the full amount of time if that happens.
+
+113
+00:10:08,040 --> 00:10:12,280
+So just be sensible. Make sure everything's working beforehand okay.
+
+114
+00:10:12,840 --> 00:10:18,720
+Make sure you know how to log in. You can log in and you step, particularly those of you who use laptops a lot.
+
+115
+00:10:19,600 --> 00:10:24,920
+All right. Okay, so if I hit resume then here I think I did the first question.
+
+116
+00:10:25,440 --> 00:10:28,840
+Yeah I seem to remember I did the first question last time.
+
+117
+00:10:29,520 --> 00:10:32,720
+Okay. So the first question is really simple.
+
+118
+00:10:33,200 --> 00:10:39,080
+It's just what is the sum of these two numbers okay. And you just need to write a, write a program to sum the two numbers.
+
+119
+00:10:39,400 --> 00:10:46,000
+And the two numbers are 42 and 36. And if you just work out well, okay, the sum of 42 and 36 is whatever it is.
+
+120
+00:10:46,520 --> 00:10:54,320
+Um, I can't do the arithmetic on the top of my 78. Okay, so it's ding 78 and I could tick 78, but you have got to submit working code.
+
+121
+00:10:54,800 --> 00:11:01,760
+And in the actual testing, the values 42 and 36 will be replaced by different values.
+
+122
+00:11:02,520 --> 00:11:08,000
+That's why these are public okay. So I can write and overwrite them with different values.
+
+123
+00:11:08,360 --> 00:11:12,920
+So you've got to write code that says return vowel one plus vowel two.
+
+124
+00:11:13,160 --> 00:11:17,120
+You cannot say return 78. You cannot not submit the code.
+
+125
+00:11:17,760 --> 00:11:21,520
+If you don't submit working code, you do not get credit for this, okay?
+
+126
+00:11:22,160 --> 00:11:31,000
+Your solution has to use these variables. If there's variables at the top here, if your code does not use them, you have not done it correctly.
+
+127
+00:11:31,640 --> 00:11:34,760
+Even if you've worked out that your code says here the correct answer is 78.
+
+128
+00:11:35,560 --> 00:11:41,680
+Because I've said return 42 plus 36 unless it's return for val one plus val two.
+
+129
+00:11:41,920 --> 00:11:45,480
+It's not correct. So check that. Have I used all the variables provided.
+
+130
+00:11:46,320 --> 00:11:50,280
+So this one down here. The next one is uh what is it.
+
+131
+00:11:51,200 --> 00:11:53,680
+How many numbers in the following array are odd. Okay.
+
+132
+00:11:54,000 --> 00:11:59,840
+So you've essentially got to read through and loop through this array and count how many of these numbers are odd.
+
+133
+00:12:00,320 --> 00:12:04,200
+Now you could sit there and go, oh, I can just do okay. It's the numbers 1 to 49.
+
+134
+00:12:04,520 --> 00:12:10,720
+It's one, three, five. You could do that. And you can work out the answer and you can tick the correct answer down here.
+
+135
+00:12:11,080 --> 00:12:14,240
+But what you cannot then do is submit the working code. Right.
+
+136
+00:12:14,600 --> 00:12:16,440
+That's really the key part here.
+
+137
+00:12:18,320 --> 00:12:25,400
+So so this text in the middle telling you all what you need to do, this is going to be the same on all of the sample questions.
+
+138
+00:12:25,880 --> 00:12:29,520
+It's going to be the same on the real ones. This is another thing like read all this stuff beforehand.
+
+139
+00:12:30,480 --> 00:12:32,320
+Read the version in the samples you do.
+
+140
+00:12:32,560 --> 00:12:38,680
+Once you've done that, you don't have to then read the version on the day in the one we've got because it will be the same.
+
+141
+00:12:39,000 --> 00:12:43,400
+So the preparation will help you. Although you can look up anything you want to online.
+
+142
+00:12:44,240 --> 00:12:47,920
+If you walk in thinking, I can look up what I want, I don't need to be able to. I can program in Python.
+
+143
+00:12:48,280 --> 00:12:51,560
+I don't I can't really program that well in Java, but I can look up what I want you.
+
+144
+00:12:51,880 --> 00:12:57,720
+You're going to spend all your time thinking, oh, how do I do a loop again? You've got to be basically able to you really what you want to be.
+
+145
+00:12:58,080 --> 00:13:02,200
+It's doing the looking things up online for is that how do you do that then?
+
+146
+00:13:02,480 --> 00:13:07,160
+Okay. Because what we're looking for you, which is to be able to solve problems okay.
+
+147
+00:13:07,600 --> 00:13:13,440
+So if I just copy that okay. And then.
+
+148
+00:13:20,040 --> 00:13:27,440
+What is it called? ODS. This is what I would suggest you do.
+
+149
+00:13:27,680 --> 00:13:30,680
+Okay. Copy the code into whatever. Okay.
+
+150
+00:13:31,240 --> 00:13:36,440
+I don't care about it. I don't care about check star. Okay. For one thing, there's no style here, okay?
+
+151
+00:13:36,960 --> 00:13:40,440
+Not nothing. Nothing is going to be checked for style at all.
+
+152
+00:13:41,080 --> 00:13:44,400
+In fact, I'm just going to, um, ignore it.
+
+153
+00:13:45,480 --> 00:13:49,360
+Okay. So you can. You're just really about submitting a working solution.
+
+154
+00:13:50,280 --> 00:13:59,400
+So at this point, I'm going to get rid of that. And I'm going to say I've got to count the number of odd numbers in here.
+
+155
+00:14:01,560 --> 00:14:06,040
+Okay. Again it's complaining because it should be private. But again ignore the check style errors.
+
+156
+00:14:06,360 --> 00:14:13,920
+It's just as long as the code works. So we're going to say int count od equals nought four.
+
+157
+00:14:15,560 --> 00:14:32,960
+Um well I can just say I'll just do it. This. This is the trouble with this autocomplete.
+
+158
+00:14:36,800 --> 00:14:40,760
+Why is it complaining about POS odds? Can it resolve? Simple. Passports.
+
+159
+00:14:41,520 --> 00:14:47,880
+Public. Static. It. Is a pass on your variable.
+
+160
+00:14:48,440 --> 00:14:52,480
+Oh, yeah. It's odd. Yeah. That's why. Okay, I was thinking, have I done some kind of major disaster?
+
+161
+00:14:53,080 --> 00:14:57,200
+Right? Okay, so. Okay.
+
+162
+00:14:57,760 --> 00:15:02,080
+If this is the most simple version. Okay. You can snatch this up. You can do it in a snazzy way.
+
+163
+00:15:02,440 --> 00:15:16,000
+It doesn't matter. Okay, so if, uh, pos od I percent two equals equals one count od plus plus.
+
+164
+00:15:16,520 --> 00:15:20,240
+Okay, that's basically it. And you've got to return the answer.
+
+165
+00:15:24,840 --> 00:15:39,960
+Count od. Now, at this point, we hope that the answer it gives matches one of the answers in the list.
+
+166
+00:15:40,760 --> 00:15:44,320
+Semicolon expected? Of course it is. Hang on a minute.
+
+167
+00:15:44,520 --> 00:15:47,920
+I'm just going to tidy the code up. You don't need to do this. You just need to get it to work.
+
+168
+00:15:48,400 --> 00:16:01,240
+Okay? Okay. 25 so, is 25 one of the solutions?
+
+169
+00:16:03,760 --> 00:16:13,640
+Yay! Right. Okay, so that's that. Okay. But remember you've got to submit the code to auto grader in this case odd numbers.
+
+170
+00:16:17,400 --> 00:16:27,040
+You can do here right click open in Explorer or Finder okay I won't say finder because you won't be using a mac because we'll be using the PCs.
+
+171
+00:16:27,440 --> 00:16:33,640
+Okay. So you can do that to get access if you're using IntelliJ. But whatever you're using, you need to be able to find your code.
+
+172
+00:16:34,040 --> 00:16:41,080
+Okay, I've already pre done that. Uh, down here within source there's odds dot Java.
+
+173
+00:16:41,840 --> 00:16:51,120
+Okay. And I can then go to. Drag it to here and submit it.
+
+174
+00:16:52,920 --> 00:16:56,200
+Okay. And just you'll see normal. It won't be the same.
+
+175
+00:16:56,360 --> 00:17:00,760
+Okay. And it will just go and it's done. It's very quickly. Okay. I have changed this here in previous years.
+
+176
+00:17:01,080 --> 00:17:05,160
+I'd had it so that it didn't actually tell you the answer. There was no point waiting.
+
+177
+00:17:05,440 --> 00:17:09,040
+So I didn't want to get. I didn't want people sitting there waiting. Is it right?
+
+178
+00:17:09,240 --> 00:17:13,560
+Is it right? Is it right and wasting time? But if it's taking a while, move on to the next one.
+
+179
+00:17:13,840 --> 00:17:17,520
+Come back and look later, okay? Right. But that's what you're waiting to see.
+
+180
+00:17:18,120 --> 00:17:21,440
+Now the the setup will be hidden from you. Okay.
+
+181
+00:17:22,080 --> 00:17:25,160
+But the only, only thing that could stop the setup working.
+
+182
+00:17:26,040 --> 00:17:33,600
+And the reason this this setup is hidden from you is that it would possibly reveal the new values that have been set for those whatever variables.
+
+183
+00:17:34,440 --> 00:17:38,480
+The only thing that would stop it actually working is if the code does not compile.
+
+184
+00:17:39,240 --> 00:17:44,200
+Okay, so that means that you've done something in here that doesn't compile,
+
+185
+00:17:45,000 --> 00:17:49,640
+or you've done something that means that the test code that calls it doesn't compile,
+
+186
+00:17:50,320 --> 00:17:54,280
+which would mean you've changed the name of that or you've deleted that something, okay.
+
+187
+00:17:54,480 --> 00:17:59,400
+Because it's expecting those things to be there. Okay. That's the only thing that can happen.
+
+188
+00:17:59,720 --> 00:18:04,600
+So essentially you restrict yourself to writing code in the answer method.
+
+189
+00:18:05,240 --> 00:18:12,760
+Okay. If you want to write additional method that's fine. But don't start editing and deleting the other stuff because that could cause you problems.
+
+190
+00:18:13,720 --> 00:18:13,720
+Okay.
+
+191
+00:18:14,440 --> 00:18:26,400
+So the sample questions, you'll find the first ones in each of the three sample exams are probably simpler than the ones you will face in reality.
+
+192
+00:18:27,520 --> 00:18:31,720
+The later ones, though, particularly the time ones, are significantly more complicated.
+
+193
+00:18:32,440 --> 00:18:36,920
+Okay, so they although they start easier, they don't get as complicated in the real ones.
+
+194
+00:18:37,360 --> 00:18:40,400
+Okay. If that makes any sense. Okay. Any questions?
+
+195
+00:18:46,640 --> 00:18:49,040
+Please make sure you go and practice this this stuff.
+
+196
+00:18:49,520 --> 00:18:54,240
+Please make sure if you have questions you ask me, please make sure you read the pre-test information.
+
+197
+00:18:54,760 --> 00:18:57,880
+So if you're going to go and say, okay I'm going to do this particular. Yeah.
+
+198
+00:18:59,360 --> 00:19:03,440
+So with the the time points.
+
+199
+00:19:03,960 --> 00:19:09,160
+Yeah. How do rest breaks. What. I've just added them to the time okay.
+
+200
+00:19:09,480 --> 00:19:12,960
+Whether you take them or not it's up to you. Okay I don't know how it works in the real exam.
+
+201
+00:19:13,200 --> 00:19:16,480
+I don't know if they say they come along and say, right, you have to rest now. You must.
+
+202
+00:19:16,840 --> 00:19:20,120
+I don't know whether they do that or not, but I'm not going to do that. Yeah.
+
+203
+00:19:20,600 --> 00:19:25,120
+So if you had to ask folks next time. But both are both those items.
+
+204
+00:19:25,600 --> 00:19:31,920
+Yes yes yes. And they added in the kind of like, um, in the most generous way that it works out.
+
+205
+00:19:32,160 --> 00:19:40,280
+So, so basically it's like, okay, so if you've got like 20, 25% extra time and you've got ten minutes every hour,
+
+206
+00:19:40,960 --> 00:19:47,880
+then I include the ten minutes extra time, the ten minute rest breaks if you as it pushes the time up, if that makes any sense.
+
+207
+00:19:48,160 --> 00:19:52,960
+Yeah. Okay. So you will know when you start how much time you have.
+
+208
+00:19:53,400 --> 00:20:01,200
+Okay. I used to set different papers where I explicitly wrote in the text what the time was, but it just got so hard to keep your head around that.
+
+209
+00:20:01,400 --> 00:20:08,360
+Now it just says it will be two hours or, sorry, one hour, 20 minutes to progress and plus any extra time which you're entitled.
+
+210
+00:20:08,720 --> 00:20:12,120
+But you will see that when you look at the actual thing. Yeah.
+
+211
+00:20:13,200 --> 00:20:18,200
+Okay. Yeah. You said that we can go online to search for stuff.
+
+212
+00:20:18,640 --> 00:20:22,040
+Yeah. Could we create like a Google doc with some syntax? You can.
+
+213
+00:20:22,600 --> 00:20:30,880
+But I mean, like I said, sometimes it's kind of it makes life more complicated than is strictly, you know, because you're looking it up.
+
+214
+00:20:31,200 --> 00:20:34,640
+Yeah. So it is better to actually know it, right?
+
+215
+00:20:35,200 --> 00:20:39,240
+This is like a skill. Okay. This is like, you know, it's just like, oh, hang on.
+
+216
+00:20:39,920 --> 00:20:44,440
+Um, what are the what are the off side rules again? You know, if people playing football, they know this stuff.
+
+217
+00:20:44,760 --> 00:20:47,860
+This is the thing you need to know the basic stuff. Okay? Two seconds.
+
+218
+00:20:48,200 --> 00:20:53,440
+It'll be up to the material would be up to the stuff on arrays. The object oriented stuff will not be in the exam.
+
+219
+00:20:54,080 --> 00:21:00,440
+That was why it's in the coursework. Yeah. Okay. Yeah. So search engines automatically used AI stuff.
+
+220
+00:21:01,080 --> 00:21:06,520
+Yeah I know I can't really do anything about that, but but please don't then get sucked into there.
+
+221
+00:21:06,720 --> 00:21:14,680
+Oh, Gemini, what do I what do I do here then. Right. You just need to basically, you know, use your, um, use your common sense.
+
+222
+00:21:15,000 --> 00:21:16,120
+Okay. Yeah. Okay.
+
+223
+00:21:16,400 --> 00:21:24,640
+But what I, what I don't want people doing is logging into Claude or co-pilot or, you know, write me a solution to this and put the code in.
+
+224
+00:21:24,760 --> 00:21:30,360
+That's not what we want here, okay? It's what we're trying to do is we're trying to make sure people go into the
+
+225
+00:21:30,480 --> 00:21:35,560
+second semester fundamentally knowing how to write simple programs on their own.
+
+226
+00:21:35,920 --> 00:21:42,440
+Okay. And the only way we can do that is to put them in a room with some kind of constraints on what they're allowed to do,
+
+227
+00:21:42,880 --> 00:21:45,280
+because otherwise, how do we do that? Yeah.
+
+228
+00:21:45,800 --> 00:21:53,240
+And unfortunately, there is data that says, uh, given a chance, 1 in 3 people will cheat if they don't think they're going to get caught.
+
+229
+00:21:53,520 --> 00:21:58,240
+And it's not the same 1 in 3 each time. Apparently it's like 40% at Harvard or something like that.
+
+230
+00:21:58,520 --> 00:22:02,360
+It's even worse. Well, you know, that's what their paper said. So it is a real thing.
+
+231
+00:22:03,000 --> 00:22:08,320
+We do need to make sure that people can deal with the stuff that's coming in semester two.
+
+232
+00:22:08,840 --> 00:22:12,120
+Yeah. Okay.
+
+233
+00:22:13,760 --> 00:22:19,120
+So yeah, please, if you have questions that come up, uh, ask them.
+
+234
+00:22:20,160 --> 00:22:27,320
+Uh, obviously after the end of term, I might not be able to respond super immediately over the the vacation, but I will respond okay.
+
+235
+00:22:27,680 --> 00:22:32,080
+And obviously there is some time after, uh, the vacation as well.
+
+236
+00:22:32,560 --> 00:22:40,840
+But like I said, it is really something that you need to really be fundamentally okay at this without having to look everything up.
+
+237
+00:22:41,160 --> 00:22:45,720
+Because if you have to look everything up, that just sucks up the time.
+
+238
+00:22:46,120 --> 00:22:49,600
+You know, you might think, oh, I can find a solution to this, but oh, how do I do this?
+
+239
+00:22:49,920 --> 00:22:56,880
+But but, you know, you just need to really be thinking, I know I can see how I solve this problem.
+
+240
+00:22:57,360 --> 00:23:04,440
+That's really what you want to be in the position, okay. And any looking up you do is clarifying stuff like, well, why isn't that working?
+
+241
+00:23:04,800 --> 00:23:11,160
+Or I can't quite remember how to do that, but if it's like all the time, it's not going to help you get through this.
+
+242
+00:23:11,480 --> 00:23:14,040
+And we have been doing this kind of thing for a good while now.
+
+243
+00:23:14,440 --> 00:23:22,120
+And we do know this when you walk around, you can see people getting sucked into like looking for and finding something that's nearly the solution.
+
+244
+00:23:22,640 --> 00:23:24,920
+But then they've spent a lot of time doing that,
+
+245
+00:23:25,240 --> 00:23:31,640
+and then they kind of can't turn into because they haven't really got the the basics of what they need to do in their head.
+
+246
+00:23:32,360 --> 00:23:35,920
+Yeah. Okay. All right.
+
+247
+00:23:36,680 --> 00:23:42,840
+Anything else? Okay.
+
+248
+00:23:43,120 --> 00:23:49,320
+I'm not going to keep you unnecessarily. Okay. Like I said, I would hope that the marks of the coursework will be out next week.
+
+249
+00:23:50,080 --> 00:23:54,720
+Jay will be running a final session on Friday. I won't be there, but I don't expect many people.
+
+250
+00:23:55,080 --> 00:24:00,200
+But really, it's just a case of anyone who hasn't got lab signed off can get lab eight signed off.
+
+251
+00:24:00,560 --> 00:24:03,800
+That's really what it's for. But other than that, have a good vacation.
+
+252
+00:24:04,880 --> 00:24:10,800
+Obviously don't like work every hour of the day, but please come back prepared for the assessment in January.
+
+253
+00:24:11,400 --> 00:24:14,440
+Yeah. Okay. And I hope all goes well. And like I said, any questions let me know.
+
+254
+00:24:15,160 --> 00:24:16,040
+Okay. So thanks very much.
+

@@ -1,0 +1,3260 @@
+1
+00:00:00,160 --> 00:00:07,600
+ good morning welcome to cs117 which is the introduction to sort of modeling and formal
+
+2
+00:00:07,600 --> 00:00:14,640
+ methods in computer science which is a very fundamental topic very important um and maybe
+
+3
+00:00:14,640 --> 00:00:20,240
+ the funnest topic of them all so today we have a two-hour lecture and tomorrow we have a one-hour
+
+4
+00:00:20,240 --> 00:00:27,680
+ lecture so today i'll just give sort of an overview of what we're going to do in the module it's
+
+5
+00:00:27,680 --> 00:00:33,840
+ going to be a bit dry maybe and then in the latter half of the lecture we're going to jump into the
+
+6
+00:00:33,840 --> 00:00:42,000
+ content which is logic um yeah so we'll start with the overview i guess um just general information
+
+7
+00:00:42,000 --> 00:00:45,840
+ about the module the assessment what's going to be covered and so on and maybe important
+
+8
+00:00:45,840 --> 00:00:54,000
+ information for you what you are expected to do every week um i forgot one thing uh let me mention
+
+9
+00:00:54,000 --> 00:00:59,920
+ us at the end yeah okay so first of all maybe let me introduce myself my name is eike neumann i'm a
+
+10
+00:00:59,920 --> 00:01:06,480
+ lecturer here at swan's university i'm a magician by training and i work sort of in computability theory
+
+11
+00:01:06,480 --> 00:01:13,600
+ and applying this to verification of dynamical systems you probably don't care about any of this
+
+12
+00:01:13,600 --> 00:01:19,360
+ but if you want to speak to me for any reason one useful bit of information here is that i have office
+
+13
+00:01:19,360 --> 00:01:26,080
+ hours after the one ten thursday lectures so please do use those i'll say more about that later maybe
+
+14
+00:01:26,080 --> 00:01:32,240
+ my office you can find here it's cofo 310 and you can also write me emails under this rather canonical
+
+15
+00:01:32,240 --> 00:01:40,400
+ email address hopefully that's all very obvious uh this lecture is going to follow very closely or the
+
+16
+00:01:40,400 --> 00:01:49,520
+ module to follow very closely a textbook um which is this textbook you can find here uh there are 34
+
+17
+00:01:49,520 --> 00:01:53,600
+ physical copies available from the library here so if you're lucky you can get one of those physical
+
+18
+00:01:53,600 --> 00:01:59,840
+ copies otherwise there are infinitely many electronic copies available from the library website there's also
+
+19
+00:01:59,840 --> 00:02:05,040
+ a link this is a clickable link that will put you there so everyone should have access to textbook
+
+20
+00:02:08,080 --> 00:02:14,320
+ so what this module is about as i kind of alluded to is about modeling computing systems and analyzing
+
+21
+00:02:14,320 --> 00:02:21,920
+ formal models of computing systems so um it's really about very basic but very fundamental mathematical
+
+22
+00:02:21,920 --> 00:02:30,960
+ models methods for um specifying analyzing verifying and validating any sort of computing system and also
+
+23
+00:02:30,960 --> 00:02:36,640
+ the tools that you need for mathematically modeling computing systems that's going to hopefully a theme
+
+24
+00:02:36,640 --> 00:02:40,960
+ that's going to be present throughout your studies but here we're doing the introduction to this kind of
+
+25
+00:02:40,960 --> 00:02:47,440
+ theme of computing i would argue that these are some of the key skills but skills that are going to become
+
+26
+00:02:47,440 --> 00:02:53,280
+ much more important in the future computer science than a lot of the things that are maybe relevant now
+
+27
+00:02:53,280 --> 00:03:00,080
+ especially because of ai as you all know ai can write all your codes but can ai convince a stakeholder
+
+28
+00:03:00,080 --> 00:03:06,080
+ that what your system doing is doing is really what it's supposed to do well if it can then maybe that's
+
+29
+00:03:06,080 --> 00:03:11,680
+ a bad stakeholder i'll say a lot more maybe about this towards the end of the lecture i don't want to start
+
+30
+00:03:12,560 --> 00:03:19,920
+ this by um me waffling for half an hour about why what we're doing is so amazing once we've introduced some concepts i'll probably
+
+31
+00:03:20,640 --> 00:03:23,040
+ talk more about applications and so on
+
+32
+00:03:25,120 --> 00:03:32,400
+ um okay that's all i wanted to say really what this module is okay really about maybe this we're going to solve a bunch of problems
+
+33
+00:03:32,400 --> 00:03:39,600
+ you're going to you're going to solve a bunch of problems that will hopefully help you sharpen your problem solving skills your analytical skills your
+
+34
+00:03:40,160 --> 00:03:46,960
+ um yeah mathematical skills and that's just very important in life and in computer science
+
+35
+00:03:49,040 --> 00:03:55,440
+ so this is the first time this module is run as you might know because we are going through a
+
+36
+00:03:55,440 --> 00:04:00,160
+ curriculum reform where previously we had 15 credit modules we have now 20 credit modules so you are the
+
+37
+00:04:00,160 --> 00:04:06,080
+ first cohort to be exposed to this particular model um which is why i'm saying this is a tentative schedule
+
+38
+00:04:06,080 --> 00:04:11,760
+ i'm not entirely sure exactly what we're going to cover throughout the term we'll see but the idea
+
+39
+00:04:11,760 --> 00:04:16,960
+ is we're going to start with logic propositional logic that's quite firm first two weeks we're going
+
+40
+00:04:16,960 --> 00:04:21,360
+ to do propositional logic then we're going to eventually move on to predicate logic that's going
+
+41
+00:04:21,360 --> 00:04:26,080
+ to be about half the term is going to be essentially about logic but in between we have a little bit of
+
+42
+00:04:26,880 --> 00:04:35,040
+ general facts about sets functions and relations so that's the first half of the module it's
+
+43
+00:04:35,760 --> 00:04:39,760
+ primary logic it's very important maybe a bit dry
+
+44
+00:04:42,320 --> 00:04:47,440
+ but then the second half of the module is maybe a bit more fun we're going to talk about induction and
+
+45
+00:04:47,440 --> 00:04:55,360
+ inductive data types probably in week six and seven and then the remaining weeks we're going to spend on
+
+46
+00:04:55,360 --> 00:05:00,320
+ the really fun bits in this module which are going to be games which are going to be transition systems
+
+47
+00:05:00,320 --> 00:05:07,200
+ and which are going to be ways of analyzing processes through tools from games and transition systems so
+
+48
+00:05:07,200 --> 00:05:11,280
+ that's going to be the most fun part of the module i don't know how much we're going to be able to cover
+
+49
+00:05:12,000 --> 00:05:14,400
+ but that's just for you it's an overview
+
+50
+00:05:18,400 --> 00:05:21,680
+ right so the way this module will be organized is that
+
+51
+00:05:22,880 --> 00:05:28,560
+ there's a bunch of learning materials for you so there will be lecture videos which you hopefully
+
+52
+00:05:28,560 --> 00:05:33,280
+ are aware of and you've seen my announcement about this there will be the lectures themselves
+
+53
+00:05:33,280 --> 00:05:38,560
+ like this one here that you have now there will be problem sheets that are released every week
+
+54
+00:05:39,600 --> 00:05:46,880
+ there will be weekly labs and there will be weekly quizzes and i'll talk about the role of each of
+
+55
+00:05:46,880 --> 00:05:56,800
+ these components now so as you may be aware of i have already released lecture videos for the first
+
+56
+00:05:56,800 --> 00:06:04,400
+ two lectures and for the first well two or three lectures depending on how you count whether this is
+
+57
+00:06:04,400 --> 00:06:11,040
+ one lecture or two lectures so every week i will release lecture videos they were recorded for the previous
+
+58
+00:06:11,040 --> 00:06:17,120
+ version of this module by uh farin moeller not by myself but they're really good they will present the
+
+59
+00:06:17,680 --> 00:06:23,520
+ materials that are going to be covered in the lectures every week and i would like to ask you to please
+
+60
+00:06:24,240 --> 00:06:29,360
+ watch these videos before the Wednesday lectures you should watch all the lecture videos so you're
+
+61
+00:06:29,360 --> 00:06:34,560
+ all really familiar with what's going to be covered in the lectures so we can discuss the
+
+62
+00:06:34,560 --> 00:06:39,120
+ points that you didn't understand when watching the videos in more detail in the lectures and we can
+
+63
+00:06:39,120 --> 00:06:45,040
+ focus a little bit more on solving problems together which is the main part of this module the
+
+64
+00:06:45,040 --> 00:06:51,520
+ main point of this module is solving problems so in the lectures themselves i will assume that you've watched the lecture videos
+
+65
+00:06:52,320 --> 00:06:58,720
+ i will probably since we have assessment every week talk a little bit about the problems the last week
+
+66
+00:06:58,720 --> 00:07:04,240
+ what's relevant about them what's important for them last week's quiz that i will usually do at the
+
+67
+00:07:04,240 --> 00:07:10,080
+ beginning of the lecture except for this week of course then i will typically go over the materials
+
+68
+00:07:10,080 --> 00:07:14,240
+ that you've already seen from the lecture videos sometimes i will go over them a bit more slowly
+
+69
+00:07:14,240 --> 00:07:20,320
+ sometimes i will go over them a bit faster and then one of the main things we'll do is we'll solve some
+
+70
+00:07:20,320 --> 00:07:26,000
+ exercises that are related to the material i will usually have in class quizzes so hopefully we'll
+
+71
+00:07:26,000 --> 00:07:31,520
+ have some of those today as well probably just have you scan a barcode usually so hopefully you have
+
+72
+00:07:31,520 --> 00:07:37,360
+ a device that allows you to scan a barcode then every one of you can answer the quiz questions and then
+
+73
+00:07:37,360 --> 00:07:42,720
+ we can discuss your answers together so that's how lectures are going to be run i hope they're going
+
+74
+00:07:42,720 --> 00:07:47,760
+ to be reasonably interactive and reasonably useful for you and it's going to be useful for you to attend
+
+75
+00:07:50,000 --> 00:07:55,280
+ now the most important part about this module is that every week i will release a few problem sheets
+
+76
+00:07:56,160 --> 00:08:01,920
+ there are already problem sheets on canvas and the problem sheets will contain a very large number of
+
+77
+00:08:01,920 --> 00:08:07,840
+ problems and i will not expect you to solve all of the problems on the problem sheet rather i will
+
+78
+00:08:09,040 --> 00:08:14,720
+ advertise a selection of problems that you're supposed to solve maybe we'll solve some of them
+
+79
+00:08:14,720 --> 00:08:25,840
+ in the lectures and maybe show you this so this is the canvas page for the course pretty bare bones if
+
+80
+00:08:25,840 --> 00:08:33,680
+ you go to the modules area right you'll find okay all of the teaching materials for a week including the
+
+81
+00:08:33,680 --> 00:08:40,480
+ problem sheets as pdfs and then there's typically going to be just a section called problems and it's just
+
+82
+00:08:40,480 --> 00:08:45,760
+ going to have some suggestion of which problems to solve and it's going to be able to solve so one of
+
+83
+00:08:45,760 --> 00:08:52,960
+ these one of these maybe this one maybe two of these maybe both of these and so on and if you can do
+
+84
+00:08:52,960 --> 00:08:58,400
+ all of them that's great that's fine do as many as you can we'll probably do some of them in the lectures
+
+85
+00:08:58,400 --> 00:09:04,240
+ obviously very often it will say solve one of those three so maybe one of them we will do in the lecture
+
+86
+00:09:04,240 --> 00:09:09,200
+ you can do one by yourself you can keep one for revision or if you had if you struggled with a particular
+
+87
+00:09:09,200 --> 00:09:15,840
+ problem you can solve the third problem of the problem set after having maybe learned something
+
+88
+00:09:15,840 --> 00:09:21,440
+ from failing to solve the first problem something like that so you have a lot of choice there
+
+89
+00:09:22,800 --> 00:09:33,520
+ and i would really like to emphasize this subject of mathematical analysis computing systems is a problem
+
+90
+00:09:33,520 --> 00:09:40,320
+ solving subject the main point of this subject is for you to improve your problem solving skill and to
+
+91
+00:09:40,320 --> 00:09:46,800
+ gain problem solving skills the only way you can learn this is by solving many problems all the time so
+
+92
+00:09:46,800 --> 00:09:53,280
+ really you should view solving these problems as the main content of this module that's the main thing
+
+93
+00:09:53,280 --> 00:10:00,320
+ everything you're doing in this module everything else you know the lectures uh the lecture videos uh is
+
+94
+00:10:00,320 --> 00:10:06,640
+ really to provide you with the context you need and uh the uh contents you need in order to be able to
+
+95
+00:10:06,640 --> 00:10:08,960
+ solve the problems but solving the problems is the main thing
+
+96
+00:10:12,000 --> 00:10:20,320
+ so uh then okay okay let me let me say more about the problem sheets because so uh there's not going
+
+97
+00:10:20,320 --> 00:10:25,360
+ to be any formal assessment uh associated with the problem sheets that's maybe important so you will
+
+98
+00:10:25,360 --> 00:10:30,640
+ not submit your solutions anywhere uh you're not going to have lab sign-ups or anything um you know
+
+99
+00:10:30,640 --> 00:10:36,560
+ you know the assessment is going to be the weekly quiz which i'll talk about later that's going to be
+
+100
+00:10:37,280 --> 00:10:43,680
+ um for you a bit of a way of seeing if you really learned everything um
+
+101
+00:10:45,520 --> 00:10:50,480
+ i will however obviously release solutions for all of the problems and problem sheets i will usually
+
+102
+00:10:50,480 --> 00:10:58,080
+ release them on wednesdays or thursdays um i will obviously be happy to discuss your solutions with
+
+103
+00:10:58,080 --> 00:11:04,640
+ you in office hours in the labs in any kind of setting um and i would really like to ask you since
+
+104
+00:11:04,640 --> 00:11:10,240
+ it's not assessed or anything you really have no incentive to check the solutions before trying
+
+105
+00:11:10,240 --> 00:11:15,840
+ yourself to solve the problem and also you know please don't use ai or google or anything like this
+
+106
+00:11:15,840 --> 00:11:22,480
+ to solve the problems that is just cheating and you are that's like going to the gym and using a
+
+107
+00:11:22,480 --> 00:11:26,800
+ forklift to lift the weights there's absolutely no point in that you're just wasting energy
+
+108
+00:11:26,800 --> 00:11:31,840
+ by all means use ai or google or whatever you want after you think you've solved the problem to
+
+109
+00:11:31,840 --> 00:11:36,320
+ discuss it further if you don't like to talk to me if you don't like to talk to the tas talk to your
+
+110
+00:11:36,320 --> 00:11:43,040
+ favorite llm i don't mind but really first give it a go and try to solve the problem and only once you
+
+111
+00:11:43,040 --> 00:11:49,520
+ have arrived at the solution look at the solutions or if you get stuck talk to someone maybe even a human
+
+112
+00:11:49,520 --> 00:11:58,640
+ maybe an llm if you need okay now there's one piece of assessment that i have to mention um which are the
+
+113
+00:11:58,640 --> 00:12:03,680
+ sorry i want to mention the assessment first actually the quizzes because that's what you're going to be
+
+114
+00:12:03,680 --> 00:12:07,600
+ assessed on and you're going to present this every week so it's going to be a weekly quiz
+
+115
+00:12:09,440 --> 00:12:18,400
+ it's a very lightweight assessment i would say but to sort of incentivize you to really engage every week
+
+116
+00:12:18,400 --> 00:12:24,320
+ this will contribute to your final grade it will contribute 15 percent so that's a small but non
+
+117
+00:12:24,320 --> 00:12:32,800
+ negligible amount but if you manage to uh keep up with the contents which is quite doable you should
+
+118
+00:12:32,800 --> 00:12:40,720
+ be uh doing very well in these quizzes so we'll have a quiz approximately every week so approximately
+
+119
+00:12:40,720 --> 00:12:47,920
+ 10 quizzes so each quiz is about worth 1.5 percent of your grade i have already released the first quiz
+
+120
+00:12:47,920 --> 00:12:53,520
+ and i will probably release the quizzes on mondays just so you have as much time as possible and the
+
+121
+00:12:53,520 --> 00:13:01,360
+ quiz will close uh on friday end of day since you usually have 30 minutes for the quiz it will you can
+
+122
+00:13:01,360 --> 00:13:09,840
+ start the quiz only before friday 4 30. maybe do it before friday 4 30 yeah um the quiz will be timed
+
+123
+00:13:09,840 --> 00:13:16,800
+ so you'll have 30 minutes to complete the quiz you may have uh extenuating circumstances or reasonable
+
+124
+00:13:16,800 --> 00:13:23,680
+ adjustments that allow you to generally complete assignments with extra time if that applies to you
+
+125
+00:13:23,680 --> 00:13:29,200
+ you get 50 minutes that's why the quiz is usually open for 50 minutes but unless you have reasonable
+
+126
+00:13:29,200 --> 00:13:34,560
+ adjustments you have to complete it in 30 minutes so there will be a timer when the timer shows 20
+
+127
+00:13:34,560 --> 00:13:38,880
+ normally your time is up unless you have reasonable adjustments if you don't know whether you have
+
+128
+00:13:38,880 --> 00:13:45,040
+ reasonable adjustments you probably don't so you would have talked to um some student service team if you
+
+129
+00:13:45,040 --> 00:13:49,920
+ don't if you're unsure whether you have reasonable adjustments you can also ask me i can look up whether
+
+130
+00:13:49,920 --> 00:13:58,560
+ you can look um okay modular those constraints obviously half an hour time limit um and please
+
+131
+00:13:58,560 --> 00:14:08,000
+ complete it within the week you can do the quiz anywhere at any time i don't care um we have weekly labs um on thursdays so
+
+132
+00:14:08,000 --> 00:14:16,080
+ there are obviously lab computers in the labs if you like to use the lab time to do the quiz you can you don't have to
+
+133
+00:14:16,080 --> 00:14:26,400
+ um okay i wanted to maybe see just show you what a quiz looks like
+
+134
+00:14:26,400 --> 00:14:39,440
+ and go to student view here just so quick here okay i don't know if this is overkill but so the way
+
+135
+00:14:39,440 --> 00:14:45,520
+ you can access a quiz is this is what students should see according to canvas you go to this assignments
+
+136
+00:14:45,520 --> 00:14:54,160
+ tab you can also find it down here you click on assignments and then there are quizzes have this sort of dummy quiz
+
+137
+00:14:55,200 --> 00:15:02,560
+ just for demonstration purposes okay it's loading very slowly i don't know how it is possible okay
+
+138
+00:15:02,560 --> 00:15:06,080
+ do i need to allow some scripts maybe i need to allow some scripts so let's allow some scripts
+
+139
+00:15:07,680 --> 00:15:11,520
+ okay this looks better so it's going to say there's a time limit there are going to be some
+
+140
+00:15:11,520 --> 00:15:16,240
+ instructions you can do this dummy quiz on canvas if you like if you want to familiarize yourself with
+
+141
+00:15:16,240 --> 00:15:26,320
+ the interface but obviously this is not graded um oh i've already done it hold on uh i tried it earlier
+
+142
+00:15:26,320 --> 00:15:32,880
+ this morning so let me reset the students sorry not well prepared at all so okay you
+
+143
+00:15:34,560 --> 00:15:36,960
+ go to this dummy quiz and then you can take the quiz
+
+144
+00:15:38,000 --> 00:15:42,400
+ and all i wanted to say about this really is okay the interface is probably very obvious
+
+145
+00:15:46,320 --> 00:15:53,760
+ it's very slow i hope it doesn't need more okay so there's kind of uh three types of questions you may
+
+146
+00:15:53,760 --> 00:15:58,640
+ encounter one type of question is some sort of multiple choice question where maybe there's only
+
+147
+00:15:58,640 --> 00:16:05,440
+ two answers you can select one there could be multiple choice questions where there's multiple
+
+148
+00:16:05,440 --> 00:16:11,760
+ answers and you can select one but there's also multiple answer questions where instead of these
+
+149
+00:16:11,760 --> 00:16:15,840
+ visual circles you have these tick boxes and you have to take all the correct answers
+
+150
+00:16:16,880 --> 00:16:23,280
+ and the way that these are graded this is the main thing i wanted to point out is that you receive marks
+
+151
+00:16:23,280 --> 00:16:30,160
+ for correct answers and you lose marks for incorrect answers so for instance if i answer this question
+
+152
+00:16:30,160 --> 00:16:35,840
+ if there are two correct answers to this question i provide the correct answer and an incorrect answer
+
+153
+00:16:35,840 --> 00:16:41,600
+ i will get a score of zero for this one because they cancel out if i only submit one correct answer
+
+154
+00:16:41,600 --> 00:16:50,560
+ out of two i will get half marks i hope that's clear and then finally um there is uh sometimes there will
+
+155
+00:16:50,560 --> 00:16:55,200
+ be free text answers for typically which typically will ask for a numerical value so it can be able to
+
+156
+00:16:55,200 --> 00:17:01,840
+ break it so here what's your favorite number you can put in your favorite number and then uh it will check
+
+157
+00:17:01,840 --> 00:17:07,760
+ this against the correct answer we can see how well i'm doing here so i think i answered this one
+
+158
+00:17:07,760 --> 00:17:13,760
+ correctly this one incorrectly so i got a zero for the multiple choice here uh i got one of the two
+
+159
+00:17:13,760 --> 00:17:18,640
+ correct answers correct i missed one correct answer but i get one incorrect so i also scored a zero
+
+160
+00:17:18,640 --> 00:17:24,960
+ because the correct the incorrect answer cancelled out and then my favorite number should have been 23
+
+161
+00:17:24,960 --> 00:17:31,680
+ but it was 42 so i was wrong about that hopefully that's all very obvious any questions about this though
+
+162
+00:17:33,520 --> 00:17:39,280
+ okay so if you want you can do this silly dummy quiz but you don't have to obviously okay so i think you
+
+163
+00:17:39,280 --> 00:17:44,320
+ understand what to what to do there is already a quiz out so by friday please complete the first quiz
+
+164
+00:17:44,320 --> 00:17:51,840
+ that's on canvas not the dummy quiz but the real that's called quiz one okay then finally um we'll have
+
+165
+00:17:51,840 --> 00:17:59,440
+ weekly labs on thursdays starting tomorrow i think we have rooms 203 and 104 in the computational
+
+166
+00:17:59,440 --> 00:18:04,560
+ boundary which is a bit weird with a spread across two floors i'm not sure if that was a typo when
+
+167
+00:18:04,560 --> 00:18:10,000
+ they shared in the lab and it was supposed to be 203 and 204 i'll check with them but maybe make
+
+168
+00:18:10,000 --> 00:18:17,360
+ yourself square to room 104 and if it gets to forward to 203 well or if you have strong preferences if you
+
+169
+00:18:17,360 --> 00:18:20,800
+ want to work with the computer which you don't really have to do for this module you can do everything
+
+170
+00:18:20,800 --> 00:18:27,200
+ using pen and paper or whatever um 203 is a linux lab 104 is a windows lab if you have a strong
+
+171
+00:18:27,200 --> 00:18:32,080
+ preference for one of those two operating systems and you want to use a computer and go to the right
+
+172
+00:18:32,080 --> 00:18:39,360
+ room we'll have tas available probably or very likely absolutely 100 will have tas available in
+
+173
+00:18:39,360 --> 00:18:46,400
+ both rooms um so that there's going to be me there and tas there um you can use the labs for anything
+
+174
+00:18:46,400 --> 00:18:51,360
+ you like kind of you can do the problem sheets during the labs with your classmates if you like
+
+175
+00:18:51,360 --> 00:18:55,440
+ if you want to do the problem sheets in some other setting alone or with friends
+
+176
+00:18:56,560 --> 00:19:03,280
+ and not go to the labs for that that's fine but you should show up to the labs to just discuss the
+
+177
+00:19:03,280 --> 00:19:08,800
+ problems with me or some ta once you've solved them so either go to the labs and solve the problems
+
+178
+00:19:08,800 --> 00:19:15,120
+ there and then talk to us or come with your solutions and talk to us or do some combination of the two
+
+179
+00:19:16,160 --> 00:19:21,200
+ and as i mentioned um if you want to use the lab machines to complete the weekly quiz
+
+180
+00:19:21,760 --> 00:19:27,760
+ of course you're more than welcome to so you have two hours for the so there's a two hour lab slot i
+
+181
+00:19:27,760 --> 00:19:32,800
+ don't think you're going to get kicked out immediately but i'm not sure um if something else is running out
+
+182
+00:19:32,800 --> 00:19:39,920
+ of the lab i'd have to check you can check as well um but so you could say uh you show up you solve the
+
+183
+00:19:39,920 --> 00:19:45,040
+ problem for one and a half hours or maybe one hour and ten minutes discuss it with someone for 20 minutes
+
+184
+00:19:45,040 --> 00:19:49,760
+ and then you do the 30 minute lab you're done for the week that would be one thing you could do but
+
+185
+00:19:49,760 --> 00:19:56,080
+ i'll leave it up to you to organize this time but that's the time that's available to you where you can
+
+186
+00:19:56,080 --> 00:20:02,800
+ talk to myself and ta's which is probably very useful uh also if you want to talk to me specifically
+
+187
+00:20:02,800 --> 00:20:10,720
+ you can always come to my office hours which were announced uh on the second slide okay um i mean
+
+188
+00:20:10,720 --> 00:20:16,880
+ okay i don't think i need to mention this just to wrap this up so what i just told you is what i
+
+189
+00:20:16,880 --> 00:20:24,160
+ expect you to do to do well in this module is that every week now before the wednesday lecture you should
+
+190
+00:20:24,160 --> 00:20:29,600
+ watch the lecture videos have a look at the slides which is inevitable if you watch the videos unless you
+
+191
+00:20:29,600 --> 00:20:35,520
+ watch them at the podcast um maybe also have a look at the problem sheets to see what kinds of problems
+
+192
+00:20:35,520 --> 00:20:41,600
+ you should expect ideally also think about the salute solving these problems or just think about the
+
+193
+00:20:41,600 --> 00:20:48,000
+ problems um and maybe prepare questions anything you didn't understand in the lecture videos anything
+
+194
+00:20:48,000 --> 00:20:54,080
+ about the problems that's unclear um anything like this so we can discuss this during the lectures
+
+195
+00:20:54,080 --> 00:20:59,360
+ so during the lectures please i will go over the materials and maybe i'll get to the point where it's
+
+196
+00:20:59,360 --> 00:21:04,160
+ like oh this was the part that i didn't understand i'm more than happy to elaborate and make this
+
+197
+00:21:04,160 --> 00:21:10,640
+ interactive and we'll have exercises that will hopefully help you gain understanding and test your
+
+198
+00:21:10,640 --> 00:21:16,880
+ understanding itself and after the lectures you should start working seriously on the problem sheets
+
+199
+00:21:17,680 --> 00:21:25,440
+ however you like to do that whatever setting you like then once you have solved all or parts of the
+
+200
+00:21:25,440 --> 00:21:31,520
+ problems or you're really stuck right you should discuss with someone and maybe iterate this process
+
+201
+00:21:31,520 --> 00:21:38,400
+ between okay asking someone like myself or the ta's in the labs um if you're stuck and then trying to
+
+202
+00:21:39,120 --> 00:21:45,600
+ work towards the solution so that hopefully by friday you have a good understanding of all of the problems
+
+203
+00:21:45,600 --> 00:21:49,760
+ so you're well prepared right after you've gone through all the lecture materials you solved all
+
+204
+00:21:49,760 --> 00:21:56,880
+ the problems to complete the quiz complete it before friday 5 p.m maybe a bit earlier maybe you can do it
+
+205
+00:21:56,880 --> 00:22:02,880
+ on thursday after the lab maybe you can do it friday morning that's what i would suggest okay um
+
+206
+00:22:04,000 --> 00:22:08,800
+ that's all i wanted to say about how i'm planning on running this module and how
+
+207
+00:22:08,800 --> 00:22:12,000
+ the module components interact with each other any questions about this
+
+208
+00:22:16,160 --> 00:22:19,760
+ okay great um i should mention for completeness
+
+209
+00:22:22,160 --> 00:22:26,320
+ so the full assessment structure for the modules as follows i told you about
+
+210
+00:22:27,120 --> 00:22:34,560
+ the weekly quizzes which are 15 percent the final exam is the main component is going to be 65 percent
+
+211
+00:22:35,520 --> 00:22:42,080
+ but there's another component which is going to be a coursework that's going to be 20 percent this is
+
+212
+00:22:42,080 --> 00:22:48,480
+ going to be a written assignment presumably i'll give you a short list of problems very much like
+
+213
+00:22:48,480 --> 00:22:53,760
+ the problems in the problem sheet and you have to write up solutions to these problems and submit them
+
+214
+00:22:54,960 --> 00:23:05,680
+ most likely as a pdm on canvas um i will definitely make it uh optionally group work so we will probably
+
+215
+00:23:06,240 --> 00:23:13,840
+ be allowed to solve it in groups of two or three maybe even four um i don't know if i want to make it
+
+216
+00:23:13,840 --> 00:23:21,120
+ mandatory group work so you have to find a group um i'll let you know very soon this coursework will be
+
+217
+00:23:21,120 --> 00:23:27,920
+ released mid-november and be due end of november and you'll be guaranteed to receive the feedback before
+
+218
+00:23:27,920 --> 00:23:35,120
+ the end of term um and i'll let you know more about the structure of the coursework closer to the time
+
+219
+00:23:35,120 --> 00:23:40,240
+ but it's very likely going to be here's a bunch of problems solve them and write up a solution
+
+220
+00:23:42,960 --> 00:23:44,320
+ okay any questions about this
+
+221
+00:23:46,960 --> 00:23:52,240
+ okay so then there's just one final uh thing here that i forgot to mention
+
+222
+00:23:53,840 --> 00:24:06,800
+ um about on a new page uh and put it here first page just uh an announcement so uh there's a person
+
+223
+00:24:06,800 --> 00:24:14,400
+ with a severe nut allergy in year one so uh it's very important that none of you consume any food
+
+224
+00:24:14,400 --> 00:24:22,960
+ containing nuts in any of the teaching spaces um obviously i think you're not supposed to eat food
+
+225
+00:24:22,960 --> 00:24:28,480
+ in any of the teaching spaces but if you do have it be food that does not contain nuts yeah so
+
+226
+00:24:33,120 --> 00:24:36,320
+ put it somewhere here um do not consume
+
+227
+00:24:48,080 --> 00:24:52,800
+ and i wouldn't be asked to put out this warning if it wasn't
+
+228
+00:24:52,800 --> 00:24:58,880
+ in serious right so someone could get seriously if you don't follow this very simple instruction
+
+229
+00:24:58,880 --> 00:24:59,280
+ question
+
+230
+00:25:01,680 --> 00:25:01,920
+ uh
+
+231
+00:25:03,680 --> 00:25:07,280
+ i'd say uh when in doubt yeah so it includes peanuts
+
+232
+00:25:08,880 --> 00:25:14,160
+ let's i don't know any details obviously but let's say it includes peanuts let's use the same
+
+233
+00:25:14,160 --> 00:25:15,840
+ upper bound to the definition of nuts
+
+234
+00:25:18,320 --> 00:25:25,840
+ um okay so that's all i think from the organization so let's jump into the contents as i said normally i
+
+235
+00:25:25,840 --> 00:25:31,200
+ would assume all of you have watched the lecture videos maybe just a quick show of hands uh who of
+
+236
+00:25:31,200 --> 00:25:41,600
+ you have not watched the lecture videos okay so yeah handful of people huh yeah maybe more than 20 percent
+
+237
+00:25:41,600 --> 00:25:48,640
+ i'm not sure um yeah so since this is the first week um i'm going to forgive you and thank you for your
+
+238
+00:25:48,640 --> 00:25:54,560
+ honesty um but from next week i expect that you watch the videos before the lecture and you're familiar
+
+239
+00:25:54,560 --> 00:26:02,640
+ with this um but since it's the first week i'll go over this stuff a little bit more slowly maybe and a
+
+240
+00:26:02,640 --> 00:26:06,480
+ a little bit more detail than i usually would because i expected that maybe not everyone would
+
+241
+00:26:06,480 --> 00:26:13,680
+ have watched the videos today okay so what we're going to do for the next two weeks is we're going to
+
+242
+00:26:13,680 --> 00:26:20,480
+ look at very basic properties of propositional logic and to motivate this a little bit what's propositional
+
+243
+00:26:20,480 --> 00:26:27,680
+ logic about or the most classical application of propositional logic is analyzing logical deductions
+
+244
+00:26:29,680 --> 00:26:35,920
+ or logical arguments logic in general or you could say it's the study of reasoning here we're looking
+
+245
+00:26:35,920 --> 00:26:40,240
+ at a particular kind of reasoning we want to understand when is this kind of reasoning correct
+
+246
+00:26:40,240 --> 00:26:46,400
+ when is this kind of reasoning incorrect so here's an argument either this man is dead or my watch has
+
+247
+00:26:46,400 --> 00:26:54,160
+ stopped my watch is still ticking therefore this man is dead you would probably agree that this is a
+
+248
+00:26:54,160 --> 00:27:02,160
+ correct argument in the sense that if you believe the first two statements then you must believe
+
+249
+00:27:02,160 --> 00:27:03,120
+ the third statement
+
+250
+00:27:06,080 --> 00:27:08,880
+ in this context the first two statements are often called the premises
+
+251
+00:27:09,440 --> 00:27:14,000
+ and the third statement is often called the conclusion and this whole type of
+
+252
+00:27:14,880 --> 00:27:20,000
+ argument is often called a deduction where we say this is true and this is true therefore this is true
+
+253
+00:27:21,600 --> 00:27:29,840
+ um this argument we would say is probably a valid argument because intuitively it should be clear
+
+254
+00:27:29,840 --> 00:27:34,400
+ that if you believe the first two statements then you must necessarily believe the third statement
+
+255
+00:27:35,840 --> 00:27:41,520
+ even though maybe you might question the hypothesis that a man's life has anything to do with your watch
+
+256
+00:27:41,520 --> 00:27:43,360
+ depends on what kind of watch it is i suppose
+
+257
+00:27:45,360 --> 00:27:50,640
+ and the classical application of propositional logic that's still extremely relevant for analyzing software
+
+258
+00:27:50,640 --> 00:27:56,160
+ systems but it's by no means the only application that's relevant in computer science is to formalize
+
+259
+00:27:56,160 --> 00:27:59,840
+ such arguments and to distinguish valid arguments from invalid ones
+
+260
+00:28:02,720 --> 00:28:10,080
+ before i go into more detail on this um we'll discuss a little bit more what an argument is
+
+261
+00:28:11,600 --> 00:28:18,080
+ and an argument will be a sequence of statements right where we say the last statement follows from the
+
+262
+00:28:18,080 --> 00:28:23,840
+ previous statements before we can therefore define more precisely what an argument is or a reduction
+
+263
+00:28:23,840 --> 00:28:29,680
+ we need to define what a statement is because we can lang we use language for all sorts of purposes
+
+264
+00:28:30,880 --> 00:28:38,160
+ but not all of the things that we do with language are statements so for us a statement is just going to be
+
+265
+00:28:38,160 --> 00:28:43,360
+ an utterance or declaration which is either true or false so it's a thing to which we can assign a truth value
+
+266
+00:28:44,560 --> 00:28:48,720
+ for example the following is a statement two plus three equals five
+
+267
+00:28:50,080 --> 00:28:55,120
+ because we can assign to this declaration a truth value in this case it's the truth value true
+
+268
+00:28:55,120 --> 00:29:00,800
+ because two plus three is equal to five a statement could be something like two plus three equals six
+
+269
+00:29:01,920 --> 00:29:07,360
+ it's also also a thing to which we can assign a truth value in this case it's the truth value false
+
+270
+00:29:07,360 --> 00:29:09,840
+ because two plus three is not equal to six
+
+271
+00:29:12,560 --> 00:29:18,320
+ something like joel didn't do his homework as a statement because in principle we could assign the
+
+272
+00:29:18,320 --> 00:29:22,560
+ truth value to this although we'd have to find out whether joel has done his homework
+
+273
+00:29:23,600 --> 00:29:28,800
+ but in principle either he's done it or he hasn't done it so it must be the statement is true or false
+
+274
+00:29:29,360 --> 00:29:34,160
+ at this moment in time right so in particular there's no truth value unknown or anything like
+
+275
+00:29:34,160 --> 00:29:38,800
+ that it would give you a different logic you know either this person has done this homework or he
+
+276
+00:29:38,800 --> 00:29:44,800
+ hasn't also something like what felix says is false could be a statement because you could in principle
+
+277
+00:29:44,800 --> 00:29:50,320
+ assign a truth value you'd have to find out what felix says but once you know you can probably say this
+
+278
+00:29:50,320 --> 00:29:54,800
+ this is a true statement
+
+279
+00:29:54,800 --> 00:30:01,920
+ so is that obvious so far any objections any questions so here would be examples of things
+
+280
+00:30:01,920 --> 00:30:09,200
+ that are not propositions um so this one is a bit subtle two plus x is equal to six this is not a
+
+281
+00:30:09,200 --> 00:30:18,160
+ proposition because it has a three variable that is um different from something that is
+
+282
+00:30:18,160 --> 00:30:25,040
+ definitive like joel this person joel but unknown it's really um a thing that isn't assigned a value
+
+283
+00:30:25,040 --> 00:30:27,840
+ so we would call this a statement that's predicated on x
+
+284
+00:30:29,280 --> 00:30:33,360
+ without knowing what x is you cannot assign this a truth value this is rather a
+
+285
+00:30:34,400 --> 00:30:40,880
+ thing that takes a value of x a number and outputs a truth value so that's a more complicated object
+
+286
+00:30:40,880 --> 00:30:45,200
+ it's not a statement but somehow a function that produces statements and that's what we're going to
+
+287
+00:30:45,200 --> 00:30:52,720
+ study in very good logic where you have functions that produce statements but it's not a statement itself
+
+288
+00:30:54,080 --> 00:30:59,840
+ then okay something like do your homework joel you cannot assign to this a true that the truth value
+
+289
+00:30:59,840 --> 00:31:04,960
+ this is a command we're not asserting anything about the world we're telling someone to do something
+
+290
+00:31:04,960 --> 00:31:09,280
+ also not in the scope of propositional logic it cannot be part of an argument
+
+291
+00:31:11,120 --> 00:31:17,040
+ questions like is there life on mass also not a statement the question itself doesn't have a truth value
+
+292
+00:31:17,040 --> 00:31:19,920
+ it may have an answer yes or no but the answer
+
+293
+00:31:21,040 --> 00:31:24,480
+ would be the thing that has a truth value the question itself does not have a truth value
+
+294
+00:31:26,560 --> 00:31:33,040
+ and then finally okay to resolve some obvious paradoxes you could have impredicative statements
+
+295
+00:31:33,040 --> 00:31:38,480
+ like what this sentence says is false you cannot censor be assigned as the truth value because if
+
+296
+00:31:38,480 --> 00:31:45,360
+ you try to assign this the truth value true if the sentence is true then what the sentence says is false
+
+297
+00:31:45,360 --> 00:31:50,400
+ so you must assign the truth value false but if you assign the truth value false then what the sentence
+
+298
+00:31:50,400 --> 00:31:56,240
+ says is false must be true so the sentence must be true so you have to assign the truth value true
+
+299
+00:31:56,240 --> 00:32:01,920
+ so because you cannot consistently assign this single statement a truth value we would also not call it a
+
+300
+00:32:01,920 --> 00:32:08,480
+ statement this will very rarely come up for us in practice but this would be an example
+
+301
+00:32:10,640 --> 00:32:18,560
+ okay so hopefully you have an intuitive understanding of what is and what isn't a statement it shouldn't
+
+302
+00:32:18,560 --> 00:32:23,920
+ be pretty straightforward for you if you see a thing is it a statement or is it a zebra or is it something
+
+303
+00:32:23,920 --> 00:32:29,280
+ else so arguments are always going to be sequences of statements
+
+304
+00:32:31,440 --> 00:32:35,600
+ and so an argument a deduction or an inference is
+
+305
+00:32:38,720 --> 00:32:44,880
+ let's say for us now a sequence of statements where you deduce one statement for the conclusion
+
+306
+00:32:45,600 --> 00:32:47,280
+ from other statements for the premises
+
+307
+00:32:48,400 --> 00:32:55,520
+ and for now we're looking at arguments written in natural language so here are some examples of deductions
+
+308
+00:32:55,520 --> 00:33:01,440
+ and we probably have an intuitive understanding of which ones are valid and which ones are invalid and
+
+309
+00:33:03,200 --> 00:33:09,040
+ the goal of logic is to turn this intuitive understanding into something mathematical mathematical
+
+310
+00:33:09,040 --> 00:33:13,360
+ ubiquitous so here's an example of a valid deduction
+
+311
+00:33:14,400 --> 00:33:18,800
+ all men have green blood socrates is a man therefore socrates has green blood
+
+312
+00:33:19,680 --> 00:33:23,120
+ i hope everyone intuitively agrees that this is sound reasoning
+
+313
+00:33:26,240 --> 00:33:33,920
+ here's um another example of a valid deduction some animals are mammals all mammals lay eggs therefore
+
+314
+00:33:33,920 --> 00:33:35,120
+ some animals lay eggs
+
+315
+00:33:43,200 --> 00:33:46,480
+ okay i don't think there's much to say about this i think intuitively it's clear
+
+316
+00:33:46,480 --> 00:33:48,560
+ this should be logically valid
+
+317
+00:33:52,880 --> 00:33:54,000
+ i should maybe say okay
+
+318
+00:33:56,880 --> 00:34:00,080
+ you may object uh to so
+
+319
+00:34:02,720 --> 00:34:09,360
+ in this case you may uh believe the statement that some animals are mammals you may object to the
+
+320
+00:34:09,360 --> 00:34:15,280
+ statement that all mammals lay eggs but that's okay logic is not about whether any
+
+321
+00:34:16,160 --> 00:34:21,440
+ particular premise is true or false it's about whether the conclusion follows from the premises
+
+322
+00:34:22,000 --> 00:34:25,680
+ right so an argument can be valid if it's based on false premises
+
+323
+00:34:27,040 --> 00:34:33,760
+ that's the truth value of the premises does not determine the validity of an argument
+
+324
+00:34:35,760 --> 00:34:38,960
+ now here's an example of invalid deductions
+
+325
+00:34:41,520 --> 00:34:45,760
+ all men have green blood socrates has green blood therefore socrates is a man
+
+326
+00:34:46,720 --> 00:34:54,240
+ this is invalid because just because all men have green blood it doesn't mean that everything that has
+
+327
+00:34:54,240 --> 00:35:01,680
+ green blood needs to be a man socrates could be a green blooded snail and snails are you know both male and
+
+328
+00:35:01,680 --> 00:35:07,520
+ female so it's more difficult so this type of statement is invalid
+
+329
+00:35:07,520 --> 00:35:15,040
+ um here's an example of an invalid deduction um which is kind of using predicate logic
+
+330
+00:35:16,560 --> 00:35:22,080
+ some animals are mammals some mammals lay eggs therefore some animals lay eggs
+
+331
+00:35:23,120 --> 00:35:30,800
+ this is also an invalid deduction um maybe this one is a little bit more tricky i don't know because of the words that are being used
+
+332
+00:35:30,800 --> 00:35:35,280
+ because of course you will agree with the statement that some animals are mammals
+
+333
+00:35:36,240 --> 00:35:39,280
+ you will agree with the statement that some mammals lay eggs
+
+334
+00:35:39,840 --> 00:35:43,440
+ for example the platypus and you will agree with the statement
+
+335
+00:35:44,240 --> 00:35:51,200
+ that some animals lay eggs so we're taking true true premises and deriving a true conclusion
+
+336
+00:35:52,960 --> 00:35:54,160
+ however the
+
+337
+00:35:56,800 --> 00:36:02,480
+ a lot the conclusion does not logically follow from the premises that's the point right so you can
+
+338
+00:36:02,480 --> 00:36:08,800
+ absolutely of course start with true assumptions and derive something true through flawed logic
+
+339
+00:36:09,920 --> 00:36:16,480
+ uh so it's really not about the truth value of these things it's about whether the truth of the third claim
+
+340
+00:36:16,480 --> 00:36:22,880
+ necessarily follows from the truth of the previous claims and why does it not follow well if all you
+
+341
+00:36:22,880 --> 00:36:28,080
+ know about animals and mammals is that some animals are mammals and some mammals lay eggs
+
+342
+00:36:28,880 --> 00:36:35,760
+ then you've never said something that we know about mammals is that every mammal is an animal but this
+
+343
+00:36:35,760 --> 00:36:42,720
+ is not a part of our premises so if some mammals lay eggs it does not mean that some animals lay eggs because
+
+344
+00:36:42,720 --> 00:36:49,760
+ maybe uh all of the egg laying mammals are not animals right for all we know there could be mammals that
+
+345
+00:36:49,760 --> 00:36:58,720
+ aren't animals and only those lay eggs so this would be uh this would not logically follow um just to drive home this
+
+346
+00:36:58,720 --> 00:37:06,400
+ point right um you could use the same argument but here we're taking true premises and deriving a true
+
+347
+00:37:06,400 --> 00:37:13,520
+ conclusion to take true premises and derive a false conclusion with the same type of logical argument you
+
+348
+00:37:13,520 --> 00:37:17,360
+ could say for example um let me make this a bit bigger
+
+349
+00:37:21,040 --> 00:37:25,600
+ uh uh let's say uh let's say some even numbers
+
+350
+00:37:28,880 --> 00:37:30,080
+ are greater than five
+
+351
+00:37:31,200 --> 00:37:34,160
+ some somewhere up here
+
+352
+00:37:35,760 --> 00:37:44,160
+ some numbers greater than five are odd that's exactly the same uh situation as the two premises
+
+353
+00:37:44,160 --> 00:37:50,880
+ above and then the conclusion which reads therefore some even numbers are odd which
+
+354
+00:37:50,880 --> 00:37:57,920
+ is obviously false by definition the numbers even if and only if it is not odd right and this has
+
+355
+00:37:57,920 --> 00:38:05,040
+ the exact same logical structure as the argument below but it's deriving something false from
+
+356
+00:38:05,040 --> 00:38:13,200
+ something true and this is what we don't want so we only want um true statements to follow from true
+
+357
+00:38:13,200 --> 00:38:19,760
+ statements if we reason logically correctly so the reason why this number four is not a valid deduction is
+
+358
+00:38:19,760 --> 00:38:23,600
+ uh deductions because you can use this type of argument to derive something false from something true
+
+359
+00:38:26,640 --> 00:38:30,240
+ okay um is that crystal clear any questions about this
+
+360
+00:38:34,000 --> 00:38:39,200
+ okay so i hope this goes up here so that's what our goal is going to be for the next two weeks
+
+361
+00:38:39,200 --> 00:38:45,680
+ uh we're going to take so to speak an input a deduction and we want to output this is a valid
+
+362
+00:38:45,680 --> 00:38:50,800
+ deduction and this is an invalid deduction deduction uh deductions are going to be given to us in this
+
+363
+00:38:50,800 --> 00:38:58,960
+ context uh as a object of natural language sequences of statements a natural language natural language is
+
+364
+00:38:58,960 --> 00:39:06,640
+ horrible and ambiguous and terrible so we're going to translate it into something better uh into formal
+
+365
+00:39:06,640 --> 00:39:16,160
+ logic right and so that we can then analyze the formal logical deduction by purely mathematical means and
+
+366
+00:39:16,160 --> 00:39:20,880
+ this purely mathematical method is going to be called uh the truth table method which is a very simple
+
+367
+00:39:20,880 --> 00:39:27,360
+ algorithm that takes a formal deduction and tells you whether it is valid or in fact but in between we have
+
+368
+00:39:27,360 --> 00:39:33,680
+ this translation from natural language to a formal language that is unambiguous it's clear what it means
+
+369
+00:39:34,720 --> 00:39:38,880
+ so the language that we're going to translate a horrible natural language into is the beautiful
+
+370
+00:39:38,880 --> 00:39:40,640
+ formal language of propositional logic
+
+371
+00:39:43,040 --> 00:39:47,520
+ and you're kind of familiar with formal languages although maybe this is the first time
+
+372
+00:39:48,240 --> 00:39:53,360
+ anyone has ever presented you with the language and called it a formal language since you do since you
+
+373
+00:39:53,360 --> 00:39:59,360
+ all do coding uh you've worked with program languages those are formal languages but you've even
+
+374
+00:39:59,360 --> 00:40:05,200
+ seen in secondary school some simpler formal language namely the language of secondary school algebra
+
+375
+00:40:06,080 --> 00:40:13,200
+ and propositional logic is very similar to this it's exactly analogous so if you have an algebraic
+
+376
+00:40:13,200 --> 00:40:25,200
+ formula like x squared plus 2y minus 15 this formula is made up of variables xyz and so on and numbers like 15 42 23
+
+377
+00:40:26,560 --> 00:40:33,280
+ and you can combine them using the basic arithmetic operations addition subtraction multiplication division
+
+378
+00:40:34,080 --> 00:40:40,240
+ maybe you also have something like your x squared but x squared it's just a short time for x times x right so
+
+379
+00:40:40,240 --> 00:40:48,320
+ it doesn't uh add anything to the language if you add exponentiation that says um and you know that okay
+
+380
+00:40:48,320 --> 00:40:54,000
+ if i give you a value of x which is a number and the value of y which is a number you can evaluate this to a number
+
+381
+00:40:55,440 --> 00:41:03,520
+ so these uh secondary school algebra expressions they evaluate to numbers to numerical values based on
+
+382
+00:41:03,520 --> 00:41:10,000
+ the values of the variables propositional logical formulas are going to be the exact same thing
+
+383
+00:41:10,000 --> 00:41:13,680
+ you're going we're going to build them from variables we're going to build them from constants the
+
+384
+00:41:13,680 --> 00:41:18,080
+ constants are not going to be numbers but truth values and propositional formulas will be things that
+
+385
+00:41:18,080 --> 00:41:26,240
+ evaluate the truth values based on the values of the variables usually for propositional variables
+
+386
+00:41:26,240 --> 00:41:32,800
+ we don't use x and y we just use uppercase letters p and q or sometimes words
+
+387
+00:41:35,600 --> 00:41:42,880
+ so for example dead could represent the statement this man is dead and fast that could be a propositional
+
+388
+00:41:42,880 --> 00:41:48,160
+ variable representing the idea that this statement could be true or false so we could assign to this
+
+389
+00:41:48,160 --> 00:41:55,680
+ man is dead the value true or the value false and propositional formulas are going to take these variables
+
+390
+00:41:56,240 --> 00:42:03,280
+ and like an algebra where we build formulas more complicated formulas from these simple ones using
+
+391
+00:42:03,280 --> 00:42:10,960
+ plus times divides minus here we're going to use um not and or implies and it is equivalent to
+
+392
+00:42:11,520 --> 00:42:17,280
+ that's going to be our base language but we could extend it with more things like in algebra you can
+
+393
+00:42:17,280 --> 00:42:24,240
+ define squaring by saying squares just a shorthand for x times x we could also introduce new operators using
+
+394
+00:42:24,240 --> 00:42:29,520
+ these old ones anything you want to define you can define just with these ones actually say just with
+
+395
+00:42:29,520 --> 00:42:39,440
+ these two or just with this and this um so you could define anything in logic so what i'll do for
+
+396
+00:42:39,440 --> 00:42:48,240
+ uh probably the rest of the lecture today is i'll introduce these connectives uh one by one and tell you
+
+397
+00:42:48,240 --> 00:42:57,120
+ about the intended intuitive semantics of these things um hopefully it's going to be clear what it all means
+
+398
+00:42:58,800 --> 00:43:04,320
+ and then next week we're going to uh discuss the formal semantics of these things um
+
+399
+00:43:08,160 --> 00:43:15,040
+ yeah that's what we're going to do so i think this is a good time to have a uh let's say 10 minute break and
+
+400
+00:43:15,040 --> 00:43:22,320
+ after this i'll introduce all the logical operators and we'll have some fun exercises for you so don't
+
+401
+00:43:22,320 --> 00:43:27,680
+ run away it's going to get a bit more interactive okay so 10 minute break now
+
+402
+00:43:30,160 --> 00:43:36,320
+ okay um so as i said what we're not now going to do for the rest of this lecture
+
+403
+00:43:36,320 --> 00:43:42,160
+ is we're going to introduce the language of propositional logic which is analogous to the
+
+404
+00:43:42,160 --> 00:43:48,560
+ language of secondary school algebra and it will consist of variables which are already something
+
+405
+00:43:48,560 --> 00:43:54,640
+ we understand they represent statements things that can be true or false such as this man is dead which
+
+406
+00:43:54,640 --> 00:43:58,880
+ we could represent by some variable dead we don't really care about the content of the statement it's
+
+407
+00:43:58,880 --> 00:44:03,680
+ it's just a thing that we do both so that's easy now what i'm going to do for the rest of the lecture is
+
+408
+00:44:03,680 --> 00:44:08,640
+ introduce each one of these connectives not and or implies and is equivalent to
+
+409
+00:44:10,160 --> 00:44:18,240
+ so here's negation second try it's a unary operator it takes as input a variable and
+
+410
+00:44:20,000 --> 00:44:21,120
+ produces the formula
+
+411
+00:44:23,360 --> 00:44:26,880
+ funny little stroke before p and it's read as not p
+
+412
+00:44:28,880 --> 00:44:35,120
+ um in english you would translate something like this not p as something like not p
+
+413
+00:44:36,400 --> 00:44:42,080
+ or it is not true it is not the case that p holds true or p is not true or p is false
+
+414
+00:44:42,880 --> 00:44:50,640
+ so for example uh when p is something like this man is dead it should be something that not p should
+
+415
+00:44:50,640 --> 00:44:56,480
+ translate to something like this man is not dead and p is something like my watch is ticking then it
+
+416
+00:44:56,480 --> 00:45:00,960
+ should be my watch is not ticking hopefully very straightforward
+
+417
+00:45:04,000 --> 00:45:10,240
+ and the main thing that i want you to be able to do is just from this definition to be able to
+
+418
+00:45:10,240 --> 00:45:19,040
+ intuitively translate between um the symbolic notation and a sensible english sentence that
+
+419
+00:45:19,040 --> 00:45:24,640
+ expresses the same thing which is okay now that i've introduced it to you the thing that i'd like
+
+420
+00:45:25,600 --> 00:45:33,200
+ you also practice with the following sentences we have statements the earth revolves around the sum
+
+421
+00:45:33,200 --> 00:45:40,240
+ all of my children are boys and two plus two is less than or equal four four um you put negations
+
+422
+00:45:40,880 --> 00:45:48,240
+ at the front um and i'd like you to tell me uh what does this negated sentence
+
+423
+00:45:49,200 --> 00:45:58,560
+ say in uh in english or without the negation at the start and to this end i have prepared a little quiz so
+
+424
+00:45:58,560 --> 00:46:04,080
+ if you scan this barcode it will send you to a beautiful microsoft form where you where each one
+
+425
+00:46:04,080 --> 00:46:13,280
+ of you can answer these um and i'll give you maybe three minutes we'll see um hopefully you can answer these
+
+426
+00:46:13,280 --> 00:46:19,120
+ quite quickly and then we'll discuss them together okay so i think i can see the number of responses
+
+427
+00:46:19,120 --> 00:46:26,720
+ slowing down so hopefully everyone has had a chance to answer um okay i'll while people are still
+
+428
+00:46:26,720 --> 00:46:31,360
+ answering let me just show you this i mean the department told us that it's a good idea to use
+
+429
+00:46:31,360 --> 00:46:36,720
+ these microsoft forms as the canonical way of doing in-class quizzes because to subscribe to microsoft
+
+430
+00:46:36,720 --> 00:46:41,680
+ anyway it doesn't cost any money but i find that i haven't used them before i have to admit i find it
+
+431
+00:46:41,680 --> 00:46:47,920
+ very funny i normally won't show your answers uh although they're anonymous but i just want to show you
+
+432
+00:46:47,920 --> 00:46:59,520
+ this uh it gives you a summary of the answers um hold on okay and it tells you you know the most relevant
+
+433
+00:46:59,520 --> 00:47:08,400
+ bits of information earth does sun earth that's very helpful or children are boys children are not
+
+434
+00:47:08,400 --> 00:47:15,440
+ not all of my children so that's exactly the information that i wanted from this
+
+435
+00:47:17,680 --> 00:47:24,240
+ okay so from scrolling through your answers i think most of you uh have no problems with the first one
+
+436
+00:47:24,880 --> 00:47:31,040
+ not the earth revolves around the sun um so you can formulate this in many different ways probably the
+
+437
+00:47:31,040 --> 00:47:38,720
+ most idiomatic english phrase that comes to mind is the earth does not revolve around the sun but you
+
+438
+00:47:38,720 --> 00:47:44,560
+ could also say uh the following is false the earth revolves around the sun or it is not the case that the
+
+439
+00:47:44,560 --> 00:47:52,960
+ earth revolves now with the second one uh not all my all of my children are boys uh the simplest solution
+
+440
+00:47:52,960 --> 00:47:58,800
+ is to just spell out not not all of my children are boys this is what it means that's what the negation
+
+441
+00:47:58,800 --> 00:48:03,840
+ of the statement all of my children are boys are right if this statement is false then not all of my
+
+442
+00:48:03,840 --> 00:48:15,200
+ children are boys but i have seen uh some variations of this which are wrong uh so um what was uh the first
+
+443
+00:48:15,200 --> 00:48:24,240
+ one uh one uh yeah so some people have said uh none of my children are boys this is not the negation of
+
+444
+00:48:24,240 --> 00:48:30,800
+ all of my children are boys because if not all of my children are boys i can have boys but i have to
+
+445
+00:48:30,800 --> 00:48:40,640
+ have non-boy children this doesn't mean that none of my children are boys um similarly i mean uh same thing
+
+446
+00:48:40,640 --> 00:48:48,160
+ but different formulation some of you have put all of my children are not boys that to me would also say
+
+447
+00:48:48,720 --> 00:48:54,640
+ that none of my children are boys which as we discussed is not correct because i can have boys i
+
+448
+00:48:54,640 --> 00:49:02,560
+ can have non-boys and this is true um it it can be the case that none of my children are boys but it doesn't
+
+449
+00:49:02,560 --> 00:49:13,600
+ have to um okay did i see anything else here uh and obviously you can formulate this in many different
+
+450
+00:49:13,600 --> 00:49:24,880
+ ways um but i think that was the one mistake that i saw and then yeah with two plus two is less than or
+
+451
+00:49:24,880 --> 00:49:34,960
+ equal to four uh so uh the the biggest problem i think here is sort of the uh the type setting you
+
+452
+00:49:34,960 --> 00:49:41,520
+ have this less than or equal to many of you have negated this with two plus two is greater than four
+
+453
+00:49:41,520 --> 00:49:48,080
+ which is probably what i would have done that is uh the negation of the statement um
+
+454
+00:49:50,160 --> 00:49:55,200
+ i will say that or some of you have said it is not the case that two plus two is great is less than or
+
+455
+00:49:55,200 --> 00:50:01,200
+ equal to four okay that's also fine i just want to highlight here uh one small thing i absolutely
+
+456
+00:50:01,200 --> 00:50:04,800
+ think that this is the correct answer and this is what i would have put um
+
+457
+00:50:07,200 --> 00:50:12,560
+ what this exercise was sort of trying to ask which of course they didn't ask explicitly is to give a
+
+458
+00:50:12,560 --> 00:50:18,480
+ purely syntactical negation of the phrase without thinking about the semantics and here we're using a
+
+459
+00:50:18,480 --> 00:50:23,760
+ little mathematical fact again it's not wrong but i want to highlight this this is already using a
+
+460
+00:50:23,760 --> 00:50:28,880
+ little mathematical fact about the integers namely that if one integer is not less than or equal to
+
+461
+00:50:28,880 --> 00:50:36,160
+ another integer then it must be strictly greater than the other integer which is um a fact holds true for
+
+462
+00:50:36,160 --> 00:50:43,840
+ the integers but um there are other ordered structures where such things do not hold true um so the maybe
+
+463
+00:50:43,840 --> 00:50:50,160
+ purely syntactical way of negating this requires a bit of typesetting uh would be and it would be even
+
+464
+00:50:50,160 --> 00:50:55,840
+ more disappointing right it would just do something like this you take the statement and
+
+465
+00:50:55,840 --> 00:51:02,800
+ you just put a strike through the less than or equal to also that's probably what you would do
+
+466
+00:51:03,360 --> 00:51:11,040
+ purely syntactically i also have seen someone has put false which is um maybe even more in the spirit because
+
+467
+00:51:11,040 --> 00:51:17,360
+ two plus two less than or equal to four is true so the negation of this must be false um i completely
+
+468
+00:51:17,360 --> 00:51:22,960
+ agree with this answer but again this is already using the semantics already interpreting the statement
+
+469
+00:51:22,960 --> 00:51:29,280
+ in this case okay you have a canonical interpretation available so i think false is a correct answer but of
+
+470
+00:51:29,280 --> 00:51:35,440
+ course it's the answer that you put just to annoy me so congratulations you have not succeeded um
+
+471
+00:51:36,000 --> 00:51:47,520
+ good now uh a small observation uh connected to uh negation for us right we have this idea that if
+
+472
+00:51:47,520 --> 00:51:53,520
+ a proposition is not true then it must be false there's no search truth about unknown um or anything like that
+
+473
+00:51:53,520 --> 00:52:00,320
+ that this is not a philosophically uncontroversed statement at all but hopefully you'll accept it for
+
+474
+00:52:00,320 --> 00:52:08,160
+ now um which means that if something is not false there must be true so it means that if we have a double
+
+475
+00:52:08,160 --> 00:52:13,840
+ negation of a statement it is not not the case that something is true that's the same as saying it is
+
+476
+00:52:13,840 --> 00:52:21,760
+ true so if uh the earth does not not revolve around the sun this is the same as saying the world revolves around
+
+477
+00:52:21,760 --> 00:52:31,680
+ the sun um which is a principle of propositional logic known as the law of double negation something
+
+478
+00:52:31,680 --> 00:52:38,560
+ it's not false then it's true um and you had a question connected to this was this have i sort of
+
+479
+00:52:38,560 --> 00:52:46,240
+ answered it or was it a bit more specific i would just say that if there was a knot in the statement
+
+480
+00:52:46,240 --> 00:52:53,360
+ itself ah if there was a knot in the statement itself yeah so it would be like knots yeah yeah yeah okay
+
+481
+00:52:53,360 --> 00:53:00,320
+ so if the statement was uh the earth does not revolve around the sun in uh quotation marks and then you put a
+
+482
+00:53:00,320 --> 00:53:08,160
+ knot in front of it um then the way i would uh well yeah the way i would purely syntactically translate
+
+483
+00:53:08,160 --> 00:53:14,400
+ this is it is not the case that the earth does not revolve around the sun um but then if i use a
+
+484
+00:53:14,400 --> 00:53:21,920
+ little bit of the semantic logic i would turn it back into the earth revolves around the sun so both of
+
+485
+00:53:21,920 --> 00:53:28,800
+ these would be fine if you want to be as non-committal as possible to what your semantics are then i would
+
+486
+00:53:28,800 --> 00:53:30,160
+ spell out the double negation
+
+487
+00:53:33,120 --> 00:53:35,600
+ okay any questions about any of this
+
+488
+00:53:39,120 --> 00:53:44,880
+ okay great so negation hopefully pretty set forward now we're going to do conjunction this
+
+489
+00:53:44,880 --> 00:53:52,640
+ junction both of them also equally very straightforward i hope so conjunction is using this symbol
+
+490
+00:53:53,360 --> 00:53:58,240
+ this little wedge this is uh pronounced p and q
+
+491
+00:54:00,080 --> 00:54:08,080
+ um so uh phrases in english that express this would be things like p and q
+
+492
+00:54:08,960 --> 00:54:17,680
+ p but q yeah often when p of course negated you might say the negation of p is true but q is true that's
+
+493
+00:54:17,680 --> 00:54:25,120
+ very idiomatic in english or something like not only p but also q and the interpretation the intended
+
+494
+00:54:25,120 --> 00:54:34,640
+ interpretation is very obvious p and q is true if and only if p is true and used so if we're saying
+
+495
+00:54:35,200 --> 00:54:41,600
+ so here's an example right if dead stands for this man is dead and stop stands for my watch has stopped
+
+496
+00:54:41,600 --> 00:54:48,080
+ then dead and stopped says both of the following are true let's say this man is dead and my watch has
+
+497
+00:54:48,080 --> 00:54:53,520
+ stopped the intended semantics of this both of the following are true if man is dead and it is against
+
+498
+00:54:53,520 --> 00:55:02,960
+ the case that my watch so hopefully extremely straightforward um any questions about this
+
+499
+00:55:04,960 --> 00:55:15,520
+ okay second really straightforward like this is the disjunction um it's written with a v
+
+500
+00:55:17,360 --> 00:55:21,200
+ i think or in latin isabel or something like this this is where it comes from
+
+501
+00:55:24,160 --> 00:55:32,000
+ and it's read p or q and it's almost equally as straightforward as and p or q is true if and
+
+502
+00:55:32,000 --> 00:55:37,920
+ only if p is q or q is true on these slides that we can go off and say and i will also maybe then
+
+503
+00:55:39,120 --> 00:55:47,280
+ by convention use this parlance either or so if we have dead standing for this man is dead and stop
+
+504
+00:55:47,280 --> 00:55:53,520
+ standing for my watch is stopped then dead or stopped says either this man is dead or my watch is stopped
+
+505
+00:55:57,360 --> 00:56:08,080
+ there's other formulations here p or q p or q and here important one or both p and slash or q or p unless q
+
+506
+00:56:09,120 --> 00:56:17,200
+ so what these two highlighted formulations tell you is that with all in english there's a bit of an
+
+507
+00:56:17,200 --> 00:56:25,920
+ ambiguity sometimes when you say a or b you mean that a is true or b is true or both are true and
+
+508
+00:56:25,920 --> 00:56:32,000
+ sometimes you mean exactly one of them is true so the logical law is always going to be the so-called
+
+509
+00:56:32,000 --> 00:56:37,680
+ inclusive law so when we say a or b we mean a is true or b is true or hope
+
+510
+00:56:40,480 --> 00:56:43,280
+ that's just the common convention that has somehow
+
+511
+00:56:46,880 --> 00:56:47,920
+ survived so
+
+512
+00:56:49,680 --> 00:56:53,200
+ when we say either this man is dead or my watch has stopped
+
+513
+00:56:53,840 --> 00:56:59,840
+ then we are not excluding the case where both are okay so the man is dead and the watch has stopped
+
+514
+00:57:01,360 --> 00:57:06,640
+ um yeah so that's all there's to say about this junction keeping it straightforward you just have
+
+515
+00:57:06,640 --> 00:57:11,840
+ to remember it's an inclusive or it's not the exclusive law so when you say a or b you both end
+
+516
+00:57:13,760 --> 00:57:19,040
+ um yeah so maybe let's go straight to the next little exercise
+
+517
+00:57:20,960 --> 00:57:29,520
+ you're given six statements three of them use a conjunction three of them use a disjunction and i'd like
+
+518
+00:57:29,520 --> 00:57:34,240
+ you to think about which of these are true and which of these are false so now we're really thinking
+
+519
+00:57:34,240 --> 00:57:35,760
+ about intended semantics
+
+520
+00:57:39,440 --> 00:57:47,920
+ okay so let's maybe um compare answers now uh i think so from what i've seen uh the majority of you
+
+521
+00:57:47,920 --> 00:57:52,480
+ got the majority of these problems right or the majority of the problems were solved correctly by the
+
+522
+00:57:52,480 --> 00:58:00,720
+ majority of you i should say um so i think i'll just relatively quickly go over the solution um but if
+
+523
+00:58:00,720 --> 00:58:08,080
+ you have any questions we can discuss at the end so okay to determine whether a disjunction or
+
+524
+00:58:08,080 --> 00:58:14,960
+ conjunction is true or false you need to obviously uh determine what is happening to the propositions on
+
+525
+00:58:14,960 --> 00:58:21,040
+ either side so we first need to look at the truth values of three less than two and three less than five
+
+526
+00:58:21,760 --> 00:58:28,880
+ well three less than two uh is a false statement three less than five is a true statement so i'll just
+
+527
+00:58:28,880 --> 00:58:35,840
+ put f and t maybe okay i'll put different colors is this big enough shall i use can everyone see the f and
+
+528
+00:58:35,840 --> 00:58:42,720
+ the t it's okay yeah so maybe i won't make it bigger um and now um our intended semantics of and is the
+
+529
+00:58:42,720 --> 00:58:47,760
+ and is true if both are true so since one of them is false i wouldn't have to look at the second one
+
+530
+00:58:48,480 --> 00:58:53,440
+ this whole thing is going to be false maybe put an f on top of the and to indicate
+
+531
+00:58:55,840 --> 00:59:03,280
+ for the second one five is less than four is again a false statement and now already i can tell that
+
+532
+00:59:03,280 --> 00:59:12,560
+ the and must be false without even looking at the other one because um if one of them is false the
+
+533
+00:59:12,560 --> 00:59:17,520
+ whole statement must be false for completeness of course seven less than five is also a false
+
+534
+00:59:17,520 --> 00:59:23,680
+ statement so here both are false so devalued and then finally we have
+
+535
+00:59:26,160 --> 00:59:32,160
+ five less less than six which is the true statement and six less than eight which is the true statement
+
+536
+00:59:33,600 --> 00:59:38,160
+ so in this case since both of them are true the conjunction would be true
+
+537
+00:59:45,520 --> 00:59:47,840
+ so that's the conjunctions and i think most of you know
+
+538
+00:59:50,640 --> 00:59:51,760
+ now for the disjunctions
+
+539
+00:59:53,920 --> 00:59:59,840
+ they are using the exact same statements so we can just copy over the truth values without having
+
+540
+00:59:59,840 --> 01:00:03,840
+ to think about this very hard inequality between natural numbers
+
+541
+01:00:07,760 --> 01:00:09,680
+ we just have to think how changing
+
+542
+01:00:11,200 --> 01:00:14,800
+ the logical connective changes the truth value of the overall expression
+
+543
+01:00:16,720 --> 01:00:22,400
+ so in the first expression we have a false and a true but now the all says if one of them is true
+
+544
+01:00:22,400 --> 01:00:28,000
+ then the whole thing is true so unlike the and this disjunction is overall true
+
+545
+01:00:30,720 --> 01:00:32,800
+ now in the case where both are false
+
+546
+01:00:34,720 --> 01:00:39,680
+ by unintended semantics the whole statement must be false because we do require that one of them is true
+
+547
+01:00:42,720 --> 01:00:46,720
+ and in the case that both are true that was sort of the corner case where english is ambiguous but
+
+548
+01:00:46,720 --> 01:00:55,200
+ problematic logic isn't if both are true we also say that the conjunction so this junction is true
+
+549
+01:00:56,160 --> 01:01:01,120
+ it's the inclusive and i think everyone well nearly everyone got that right
+
+550
+01:01:02,800 --> 01:01:07,280
+ or the majority the vast majority um any questions about this
+
+551
+01:01:11,760 --> 01:01:15,280
+ okay so hopefully that's quite straightforward um
+
+552
+01:01:17,680 --> 01:01:24,800
+ since we've um already discussed we have only two truth values um i think it's neither true or false
+
+553
+01:01:24,800 --> 01:01:31,680
+ we also get consequences for conjunction disjunction if you look at the statement p and p and not p will
+
+554
+01:01:31,680 --> 01:01:40,080
+ always be false because one of the two has to be false one of p and not p has to be false right if p is true then not p
+
+555
+01:01:40,080 --> 01:01:48,560
+ that is false and p is false so p and not p will always be false and p or not p will always be true
+
+556
+01:01:48,560 --> 01:01:53,040
+ because one of the two always has to be true if p is true then p is true if p is false then not p is true
+
+557
+01:01:53,280 --> 01:02:17,280
+ we have this little not uncontroversial law of propositional logic which is called the law of excluded middle. P or not P is always true. And it's called the law of excluded middle because that is a consequence of a thing being either true or false, there's nothing in between. That's why it's called the law of excluded middle.
+
+558
+01:02:17,280 --> 01:02:41,280
+ Okay. Now, okay, there's a slide on inclusive versus exclusive law. I'll probably go over this a bit more quickly because I made the point already. In logic, we always use the inclusive law. If you want to say exclusive law, we have to use a different symbol. A popular symbol is the plus.
+
+559
+01:02:41,280 --> 01:03:03,280
+ When you are translating a statement from a national language, actual real-world natural language that's out there in the real world into propositional logic, you will have to probably think about when it contains an law. Do they mean an inclusive law? Do they mean an exclusive law? It may not be obvious from the context. Maybe you can't tell. Maybe you have to ask them what kind of law do you mean?
+
+560
+01:03:03,280 --> 01:03:21,280
+ So this is where maybe you'll appreciate that sometimes translating the real world into formal mathematics is a potentially non-trivial task because of the ambiguities of the real world that you have to necessarily resolve when you translate into mathematics.
+
+561
+01:03:21,280 --> 01:03:33,280
+ But it's also a good reason to perform this translation into mathematics because maybe you become aware of ambiguities in the real world that you weren't aware of, but the mathematics forces you to resolve them.
+
+562
+01:03:33,280 --> 01:03:49,280
+ Okay. And if you want, you can read these examples on the slide. But I think it's clear. I will also say, if you want to express exclusive law, we said our language has only the inclusive law doesn't have the exclusive law.
+
+563
+01:03:49,280 --> 01:04:02,280
+ So if I have a statement in the real world that uses exclusive law, and I want to turn this into formal logic, a priori, I can't do this in my language because I don't have a symbol for exclusive law.
+
+564
+01:04:02,280 --> 01:04:15,280
+ But we don't really have to introduce this new symbol to our language. We can also define the exclusive law in terms of the inclusive law and other operations, and that will be an exercise on one of the problem sheets.
+
+565
+01:04:15,280 --> 01:04:25,280
+ I think it's not the first or second one. So for you to think about how would you define the exclusive law in terms of the operators that we've already defined.
+
+566
+01:04:25,280 --> 01:04:44,280
+ So the final connective to be discussed, well, second to last, there's one more, but this is the, morally the last one, and maybe the trickiest one to get right, but also one of the most important ones is implication.
+
+567
+01:04:44,280 --> 01:04:56,280
+ Implication is the one that probably corresponds the least to all the possible meanings that we assign to something like if/then in natural language.
+
+568
+01:04:56,280 --> 01:04:59,280
+ So it's supposed to capture something like, if this is true, then this is true.
+
+569
+01:04:59,280 --> 01:05:11,280
+ But we use the if/then in natural language in many different ways, and the logical meaning is a very specific one, and this is the easiest one to get wrong.
+
+570
+01:05:11,280 --> 01:05:15,280
+ So now all of these. So we have this new symbol.
+
+571
+01:05:15,280 --> 01:05:23,280
+ It takes two variables and creates a new formula by putting first the first variable, then this arrow, and then the next variable.
+
+572
+01:05:23,280 --> 01:05:27,280
+ We read this as p implies q, or if p then q.
+
+573
+01:05:27,280 --> 01:05:31,280
+ There's many formulations that maybe these formulations are important.
+
+574
+01:05:31,280 --> 01:05:36,280
+ So let me say what the intended semantics is first.
+
+575
+01:05:36,280 --> 01:05:45,280
+ So the intended semantics of p implies q is that, well, if p is true, then q must be true.
+
+576
+01:05:45,280 --> 01:05:53,280
+ But if p is false, then this produces no constraint in q.
+
+577
+01:05:53,280 --> 01:06:01,280
+ So the only time the statement p implies q can be false is if p is true and q is false.
+
+578
+01:06:01,280 --> 01:06:07,280
+ So there's four possible scenarios for what p and q could be, sort of combinations of values, right?
+
+579
+01:06:07,280 --> 01:06:13,280
+ p could be true and q could be true, in which case we say the implication is true.
+
+580
+01:06:13,280 --> 01:06:19,280
+ p could be false and q could be false, in which case we say the implication is true.
+
+581
+01:06:19,280 --> 01:06:25,280
+ p could be false and q could be false, in which can also say the implication is true.
+
+582
+01:06:25,280 --> 01:06:39,280
+ And the only case where we say it's false is if p is true and q is false, which is modeling this fundamental logical idea as we're going to see that you shouldn't be able to take the true thing to derive the false thing.
+
+583
+01:06:39,280 --> 01:06:46,280
+ The implication is going to be what we're going to use as therefore, as a consequence of this, this happens.
+
+584
+01:06:46,280 --> 01:06:51,280
+ And if you start with a false assumption, you may be able to derive a true thing.
+
+585
+01:06:51,280 --> 01:06:56,280
+ So that's why false implies true and false implies false will evaluate to true.
+
+586
+01:06:56,280 --> 01:07:02,280
+ But if you start with a true assumption, you may never, you are not allowed to derive a false thing.
+
+587
+01:07:02,280 --> 01:07:05,280
+ That's why true implies false is the thing that has to be false.
+
+588
+01:07:05,280 --> 01:07:13,280
+ And to indicate this intended meaning, there are many different ways expressing this.
+
+589
+01:07:13,280 --> 01:07:19,280
+ So p implies q, if p then q, q if p, but also p only if q.
+
+590
+01:07:19,280 --> 01:07:22,280
+ And that's also saying that p implies q.
+
+591
+01:07:22,280 --> 01:07:26,280
+ So if you see that p is true, then q must be true.
+
+592
+01:07:26,280 --> 01:07:33,280
+ So p can only be true if q is true, that's equivalent to this implication.
+
+593
+01:07:33,280 --> 01:07:48,280
+ q whenever p, or p is a sufficient condition for q, if p is true and q is true, or conversely, q is a necessary condition for p, because p only if q.
+
+594
+01:07:48,280 --> 01:07:49,280
+ only if q is q.
+
+595
+01:07:49,280 --> 01:07:54,280
+ So if you see that p is true, then you must see that q is true.
+
+596
+01:07:54,280 --> 01:07:56,280
+ So you cannot see p without seeing q.
+
+597
+01:07:56,280 --> 01:08:01,280
+ That's why q is necessary for p.
+
+598
+01:08:01,280 --> 01:08:05,280
+ So here's an example from natural language.
+
+599
+01:08:05,280 --> 01:08:14,280
+ So basically, signal red stands for the signal shows red, and train stop stands for the train stops.
+
+600
+01:08:14,280 --> 01:08:24,280
+ And this implication, signal red implies train stop, says if the signal shows red, then the train stops.
+
+601
+01:08:24,280 --> 01:08:28,280
+ Which means that whenever we see a red signal, we should also see a stopping train.
+
+602
+01:08:28,280 --> 01:08:32,280
+ We could see a stopping train for a different reason than a red signal.
+
+603
+01:08:32,280 --> 01:08:37,280
+ So it could be true that the signal's not red, but nonetheless, the train stops.
+
+604
+01:08:37,280 --> 01:08:42,280
+ Which hopefully is the kind of semantics that you would want to express with such a statement.
+
+605
+01:08:42,280 --> 01:08:47,280
+ You don't want to say the train stopping requires a red signal.
+
+606
+01:08:47,280 --> 01:08:53,280
+ There could be many other good reasons why the train should stop, for instance, to let on passages.
+
+607
+01:08:53,280 --> 01:08:58,280
+ Okay, so this is the trickiest one.
+
+608
+01:08:58,280 --> 01:09:11,280
+ So I have an exercise for you for translating sentences in natural language into formal logic.
+
+609
+01:09:11,280 --> 01:09:17,280
+ So we have the sentence Joel is happy, which we represent by the variable Joel happy.
+
+610
+01:09:17,280 --> 01:09:24,280
+ We have the sentence Amanda is happy, which we represent by the variable Amanda happy.
+
+611
+01:09:24,280 --> 01:09:28,280
+ And we have three natural language statements.
+
+612
+01:09:28,280 --> 01:09:35,280
+ Each one either says Joel happy implies Amanda happy, or Amanda happy implies Joel happy.
+
+613
+01:09:35,280 --> 01:09:39,280
+ And for each one of these, you should tell me which one it is.
+
+614
+01:09:39,280 --> 01:09:43,280
+ Okay, you can find them on the form and you can read them here.
+
+615
+01:09:43,280 --> 01:09:44,280
+ I'll just read them.
+
+616
+01:09:44,280 --> 01:09:46,280
+ Joel is happy whenever Amanda is happy.
+
+617
+01:09:46,280 --> 01:09:48,280
+ Joel is happy only if Amanda is happy.
+
+618
+01:09:48,280 --> 01:09:51,280
+ And Joel is happy unless Amanda is not happy.
+
+619
+01:09:51,280 --> 01:10:02,280
+ There's a little second exercise, which is also in this form, which you can read.
+
+620
+01:10:02,280 --> 01:10:03,280
+ So I'll give you a few minutes.
+
+621
+01:10:03,280 --> 01:10:12,280
+ Okay, so let's maybe start discussing these.
+
+622
+01:10:12,280 --> 01:10:19,280
+ Yeah, so as we said, all of these statements are either Joel happy implies Amanda happy, or
+
+623
+01:10:19,280 --> 01:10:20,280
+ Amanda happy implies Joel happy.
+
+624
+01:10:20,280 --> 01:10:22,280
+ We need to find out which one.
+
+625
+01:10:22,280 --> 01:10:26,280
+ And the first statement is Joel is happy whenever Amanda is happy.
+
+626
+01:10:26,280 --> 01:10:31,280
+ This is kind of the vanilla case of education.
+
+627
+01:10:31,280 --> 01:10:37,280
+ But only about 75% of you have the right answer.
+
+628
+01:10:37,280 --> 01:10:47,280
+ So this is, well, whenever I think I also have it on the previous slide.
+
+629
+01:10:47,280 --> 01:10:52,280
+ Q whenever P is a synonym for P implies Q.
+
+630
+01:10:52,280 --> 01:10:58,280
+ So Q here is Joel is happy.
+
+631
+01:10:58,280 --> 01:11:01,280
+ And P here is Amanda is happy.
+
+632
+01:11:01,280 --> 01:11:17,280
+ So this implication is, we write it, it looks like Amanda happy implies.
+
+633
+01:11:17,280 --> 01:11:24,280
+ Yeah, we're saying whenever it's true that Amanda is happy, then it must be true that it
+
+634
+01:11:24,280 --> 01:11:25,280
+ wants to be.
+
+635
+01:11:25,280 --> 01:11:30,280
+ That's kind of the base vanilla semantics of implication.
+
+636
+01:11:30,280 --> 01:11:35,280
+ So if Amanda is happy, then Joel is happy.
+
+637
+01:11:35,280 --> 01:11:37,280
+ Everyone happy with that?
+
+638
+01:11:37,280 --> 01:11:38,280
+ Or any objections?
+
+639
+01:11:38,280 --> 01:11:39,280
+ Any questions?
+
+640
+01:11:39,280 --> 01:11:49,280
+ Okay, for the second one, Joel is happy only if Amanda is happy.
+
+641
+01:11:49,280 --> 01:11:54,280
+ There was actually a more or less 50/50 split between you.
+
+642
+01:11:54,280 --> 01:11:59,280
+ So this one appears to be a bit more tricky.
+
+643
+01:11:59,280 --> 01:12:00,280
+ But it's okay.
+
+644
+01:12:00,280 --> 01:12:03,280
+ It's also something that I mentioned on the previous slide.
+
+645
+01:12:03,280 --> 01:12:12,280
+ So the idea is that if Joel is happy, only if Amanda is happy, this means that it can only
+
+646
+01:12:12,280 --> 01:12:16,280
+ be the case that you find Joel happy when Amanda's happy.
+
+647
+01:12:16,280 --> 01:12:17,280
+ So if you see Joel happy.
+
+648
+01:12:17,280 --> 01:12:22,280
+ So if you see Joel and you see that he's happy, you must be able to tell from this that Amanda
+
+649
+01:12:22,280 --> 01:12:23,280
+ must be happy.
+
+650
+01:12:23,280 --> 01:12:28,280
+ Because if Amanda was unhappy, then it couldn't be the case that Joel is happy.
+
+651
+01:12:28,280 --> 01:12:31,280
+ So this means you look at Joel, you see he's happy.
+
+652
+01:12:31,280 --> 01:12:33,280
+ He's only happy if Amanda's happy.
+
+653
+01:12:33,280 --> 01:12:34,280
+ You can infer from this that Amanda is happy.
+
+654
+01:12:34,280 --> 01:12:36,280
+ You can infer from this that Amanda is happy.
+
+655
+01:12:36,280 --> 01:12:40,280
+ So that means whenever Joel is happy, Amanda must be happy.
+
+656
+01:12:40,280 --> 01:12:41,280
+ So this is the other way around.
+
+657
+01:12:41,280 --> 01:12:42,280
+ So this is the other way around.
+
+658
+01:12:42,280 --> 01:12:56,280
+ This is if Joel is happy, you know something about Joel, then because he can only be happy
+
+659
+01:12:56,280 --> 01:12:57,280
+ when Amanda is happy.
+
+660
+01:12:57,280 --> 01:13:10,280
+ It must be the case that Amanda is happy.
+
+661
+01:13:10,280 --> 01:13:23,280
+ Okay, and then the last one, you were kind of similarly indecisive which way it is.
+
+662
+01:13:23,280 --> 01:13:26,280
+ I think the majority got it right.
+
+663
+01:13:26,280 --> 01:13:27,280
+ Is it true?
+
+664
+01:13:27,280 --> 01:13:28,280
+ Yeah.
+
+665
+01:13:28,280 --> 01:13:31,280
+ I thought this was the trickiest one because it has this negation in there.
+
+666
+01:13:31,280 --> 01:13:35,280
+ But these two statements don't have a negation, right?
+
+667
+01:13:35,280 --> 01:13:39,280
+ Joel is happy unless Amanda is not happy.
+
+668
+01:13:39,280 --> 01:13:42,280
+ So I think there's two ways you can go about this.
+
+669
+01:13:42,280 --> 01:13:44,280
+ Also, I think this was the one that I didn't...
+
+670
+01:13:44,280 --> 01:13:46,280
+ Well, that wasn't mentioned on these slides.
+
+671
+01:13:46,280 --> 01:13:51,280
+ But it was mentioned in conjunction with this junction.
+
+672
+01:13:51,280 --> 01:13:59,280
+ So I think there's two ways of thinking about what it should mean that X is true unless Y is true in general.
+
+673
+01:13:59,280 --> 01:14:07,280
+ If you say something like it is sunny unless it rains, then it should be kind of clear.
+
+674
+01:14:07,280 --> 01:14:10,280
+ Okay, if it doesn't rain, then it is sunny.
+
+675
+01:14:10,280 --> 01:14:12,280
+ So if not it rains implies it's sunny.
+
+676
+01:14:12,280 --> 01:14:18,280
+ So X unless Y should mean something like if not Y, then X.
+
+677
+01:14:18,280 --> 01:14:23,280
+ So if we apply this logic here, we see Amanda is not happy as not Amanda is happy.
+
+678
+01:14:23,280 --> 01:14:26,280
+ Joel is happy unless not Amanda is happy.
+
+679
+01:14:26,280 --> 01:14:31,280
+ It means if Amanda is not not happy, then Joel is happy.
+
+680
+01:14:31,280 --> 01:14:37,280
+ And as we've seen Amanda is not not happy if only if she is happy.
+
+681
+01:14:37,280 --> 01:14:39,280
+ So this would mean that...
+
+682
+01:14:39,280 --> 01:14:43,280
+ Okay, let me write this argument a little bit.
+
+683
+01:14:43,280 --> 01:14:53,280
+ So I think intuitively it should be clear that X minus Y means something like not Y implies X.
+
+684
+01:14:53,280 --> 01:15:09,280
+ So this should mean not, okay, not not Amanda is happy.
+
+685
+01:15:09,280 --> 01:15:10,280
+ Amanda is happy.
+
+686
+01:15:10,280 --> 01:15:10,280
+ Amanda is happy.
+
+687
+01:15:10,280 --> 01:15:10,280
+ Amanda is happy.
+
+688
+01:15:10,280 --> 01:15:11,280
+ Amanda is happy.
+
+689
+01:15:11,280 --> 01:15:12,280
+ Amanda is happy.
+
+690
+01:15:12,280 --> 01:15:12,280
+ Amanda is happy.
+
+691
+01:15:12,280 --> 01:15:13,280
+ Amanda is happy.
+
+692
+01:15:13,280 --> 01:15:14,280
+ Amanda is happy.
+
+693
+01:15:14,280 --> 01:15:17,280
+ Amanda is happy.
+
+694
+01:15:17,280 --> 01:15:18,280
+ And we can get rid of the knot.
+
+695
+01:15:18,280 --> 01:15:36,280
+ So we can write this as Amanda happy implies Joel happy.
+
+696
+01:15:36,280 --> 01:15:46,280
+ I just want to point out a second way of getting to the same answer that is maybe useful.
+
+697
+01:15:46,280 --> 01:15:51,280
+ You can think of Joel is happy unless Amanda is not happy.
+
+698
+01:15:51,280 --> 01:15:53,280
+ Also this way.
+
+699
+01:15:53,280 --> 01:16:05,280
+ Well, if you find Joel unhappy, then it must be the case that also,
+
+700
+01:16:05,280 --> 01:16:06,280
+ Amanda is happy.
+
+701
+01:16:06,280 --> 01:16:08,280
+ Amanda is happy.
+
+702
+01:16:08,280 --> 01:16:22,280
+ So another way of reading X unless Y would be that if X is not the case, then Y is the case.
+
+703
+01:16:22,280 --> 01:16:23,280
+ Okay, let me say that again, right?
+
+704
+01:16:23,280 --> 01:16:23,280
+ X unless Y means that if you don't see X, then it must be the case that Y holds true.
+
+705
+01:16:23,280 --> 01:16:24,280
+ Because, well, if Y is not true, then Y holds true, then Y holds true.
+
+706
+01:16:24,280 --> 01:16:24,280
+ So this is another way of expressing not X implies Y.
+
+707
+01:16:24,280 --> 01:16:25,280
+ So this is another way of expressing not X implies Y.
+
+708
+01:16:25,280 --> 01:16:26,280
+ And so this is another way of expressing not X implies Y.
+
+709
+01:16:26,280 --> 01:16:26,280
+ And so this is another way of expressing not X implies Y.
+
+710
+01:16:26,280 --> 01:16:27,280
+ So since not Y is not true, then Y is not true.
+
+711
+01:16:27,280 --> 01:16:27,280
+ So if you don't see X, then Y is not true, then Y holds true.
+
+712
+01:16:27,280 --> 01:16:27,280
+ So this is another way of expressing not X implies Y.
+
+713
+01:16:27,280 --> 01:16:28,280
+ And so since not Y implies X and not Y implies X, then Y is not true, then Y is not true.
+
+714
+01:16:28,280 --> 01:16:28,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+715
+01:16:28,280 --> 01:16:28,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+716
+01:16:28,280 --> 01:16:28,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+717
+01:16:28,280 --> 01:16:29,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+718
+01:16:29,280 --> 01:16:30,280
+ So if you don't see X, then Y is not true, then Y is not true, then Y is not true.
+
+719
+01:16:30,280 --> 01:16:31,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+720
+01:16:31,280 --> 01:16:32,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+721
+01:16:32,280 --> 01:16:33,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+722
+01:16:33,280 --> 01:16:34,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+723
+01:16:34,280 --> 01:16:35,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+724
+01:16:35,280 --> 01:16:36,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+725
+01:16:36,280 --> 01:16:37,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+726
+01:16:37,280 --> 01:16:38,280
+ So if you don't see X, then Y is not true, then Y is not true.
+
+727
+01:16:38,280 --> 01:16:53,280
+ So this is another way of expressing not X implies Y.
+
+728
+01:16:53,280 --> 01:16:59,280
+ And so since not Y implies X and not X implies Y say the same thing.
+
+729
+01:16:59,280 --> 01:17:02,280
+ So here you would get, let me apply to this one.
+
+730
+01:17:02,280 --> 01:17:17,280
+ If you apply to this situation, we would get that not sure happy implies not Amanda happy.
+
+731
+01:17:17,280 --> 01:17:27,280
+ I'm just getting ahead of myself with the knot.
+
+732
+01:17:27,280 --> 01:17:36,280
+ So since these two things must be equivalent, and this was not about Joel and Amanda or anything, it was just about propositions.
+
+733
+01:17:36,280 --> 01:17:41,280
+ I'm observing something important.
+
+734
+01:17:41,280 --> 01:17:51,280
+ Not Joel happy implies not Amanda happy, or more generally not P implies not Q is logically equivalent to Q implies P.
+
+735
+01:17:51,280 --> 01:17:57,280
+ Or, you know, not Joel happy implies not Amanda happy is logically equivalent to Amanda happy implies Joe.
+
+736
+01:17:57,280 --> 01:18:01,280
+ So that's a different way of rendering this.
+
+737
+01:18:01,280 --> 01:18:13,280
+ So not Joel happy implies not Amanda happy is exactly the same as Amanda happy implies Joel happy.
+
+738
+01:18:13,280 --> 01:18:18,280
+ That's an important sort of observation about implications, sometimes called the law of the contrapositive.
+
+739
+01:18:18,280 --> 01:18:23,280
+ This is often applied when you want to prove something.
+
+740
+01:18:23,280 --> 01:18:41,280
+ If you want to show that the happiness in Amanda implies the happiness of Joel, sometimes a good strategy to prove this is to assume that Joel is unhappy and derived from this that Amanda is unhappy and then you prove the same thing.
+
+741
+01:18:41,280 --> 01:18:49,280
+ Okay, any questions about this last question?
+
+742
+01:18:49,280 --> 01:18:51,280
+ What was the answer to the last one, Ken?
+
+743
+01:18:51,280 --> 01:18:55,280
+ So it is Amanda happy implies Joel happy.
+
+744
+01:18:55,280 --> 01:18:58,280
+ Oh, sorry, this last one.
+
+745
+01:18:58,280 --> 01:18:59,280
+ We haven't missed it.
+
+746
+01:18:59,280 --> 01:19:00,280
+ Okay, yeah.
+
+747
+01:19:00,280 --> 01:19:03,280
+ I was asking about the last one of these three, if there were any questions.
+
+748
+01:19:03,280 --> 01:19:06,280
+ But yeah, the answer here was Amanda happy implies Joel happy.
+
+749
+01:19:06,280 --> 01:19:10,280
+ Everyone happy with those three?
+
+750
+01:19:10,280 --> 01:19:13,280
+ Okay, so we'll move on to the last question.
+
+751
+01:19:13,280 --> 01:19:14,280
+ Yeah, okay.
+
+752
+01:19:14,280 --> 01:19:26,280
+ So the last question was, you come across a sign on the house, warning potential thieves, barking dogs don't bite, but my dog doesn't bark.
+
+753
+01:19:26,280 --> 01:19:35,280
+ And the question is, should a potential thief be necessarily concerned?
+
+754
+01:19:35,280 --> 01:19:36,280
+ Okay.
+
+755
+01:19:36,280 --> 01:19:37,280
+ Okay.
+
+756
+01:19:37,280 --> 01:19:38,280
+ Okay.
+
+757
+01:19:38,280 --> 01:19:48,280
+ So maybe emphasis on the one necessarily, assuming that the thief will be concerned if and only if the dog is a biting dog.
+
+758
+01:19:48,280 --> 01:19:53,280
+ And last time I checked, most of you said yes.
+
+759
+01:19:53,280 --> 01:19:54,280
+ Most of you said yes.
+
+760
+01:19:54,280 --> 01:19:56,280
+ A thief should be concerned.
+
+761
+01:19:56,280 --> 01:19:57,280
+ Okay.
+
+762
+01:19:57,280 --> 01:19:58,280
+ Okay.
+
+763
+01:19:58,280 --> 01:19:59,280
+ So let's look at this.
+
+764
+01:19:59,280 --> 01:20:04,280
+ Maybe the first step is to translate this into propositional logic, right?
+
+765
+01:20:04,280 --> 01:20:09,280
+ So the first example of modeling something as logic and then ask, okay, what's happening?
+
+766
+01:20:09,280 --> 01:20:13,280
+ So we could say, we have a statement called bark.
+
+767
+01:20:13,280 --> 01:20:19,280
+ Let me render it in this font, which means my dog is a barking dog.
+
+768
+01:20:19,280 --> 01:20:21,280
+ I might not write this out.
+
+769
+01:20:21,280 --> 01:20:23,280
+ It's clear what it's supposed to mean.
+
+770
+01:20:23,280 --> 01:20:36,280
+ And we have the statement bite, which means my dog is a biting dog.
+
+771
+01:20:36,280 --> 01:20:47,280
+ And what this old adage is saying is barking dogs don't bite, which means that if my dog is a barking dog, it is not a biting dog.
+
+772
+01:20:47,280 --> 01:21:05,280
+ So in logic we could render this as bark implies not bite.
+
+773
+01:21:05,280 --> 01:21:08,280
+ And now we have another piece of information about the dog.
+
+774
+01:21:08,280 --> 01:21:20,280
+ We have the information not found.
+
+775
+01:21:20,280 --> 01:21:27,280
+ And we shouldn't be necessarily concerned if we can derive from these two facts that the dog is a biting dog.
+
+776
+01:21:27,280 --> 01:21:29,280
+ But we can't.
+
+777
+01:21:29,280 --> 01:21:38,280
+ So the answer to this is a thief should not be concerned, not necessarily be concerned.
+
+778
+01:21:38,280 --> 01:21:42,280
+ A sufficient condition for not being concerned is not met.
+
+779
+01:21:42,280 --> 01:21:52,280
+ So if bark implies not bite, this means if you see a barking dog, then this dog will definitely not be a biting dog.
+
+780
+01:21:52,280 --> 01:21:56,280
+ But whenever the dog barks, then you don't have to be concerned.
+
+781
+01:21:56,280 --> 01:22:03,280
+ But as I said, the semantics of implication is that if the premise is false, the first thing is false.
+
+782
+01:22:03,280 --> 01:22:07,280
+ So if the barking is false, this doesn't tell you anything about the conclusion.
+
+783
+01:22:07,280 --> 01:22:15,280
+ So the implication is false if and only if the premise is true and the conclusion is false.
+
+784
+01:22:15,280 --> 01:22:19,280
+ So if you know that my dog barks, then you know my dog doesn't bite.
+
+785
+01:22:19,280 --> 01:22:23,280
+ If you know that my dog doesn't bark, it may or may not bite.
+
+786
+01:22:23,280 --> 01:22:26,280
+ You cannot conclude this just from this statement.
+
+787
+01:22:26,280 --> 01:22:33,280
+ So the answer to this question is, no, they don't have to be necessarily concerned.
+
+788
+01:22:33,280 --> 01:22:43,280
+ They don't have enough information to derive whether they're dealing with a biting dog or a non-biting dog.
+
+789
+01:22:43,280 --> 01:22:47,280
+ At least we know that it's not definitely a non-biting dog.
+
+790
+01:22:47,280 --> 01:22:49,280
+ Is there a question?
+
+791
+01:22:49,280 --> 01:22:54,280
+ Number two, why can't it be read as Amanda Happy implies Joel Happy?
+
+792
+01:22:54,280 --> 01:22:59,280
+ For number two, why can't it be read as Amanda Happy implies Joel Happy?
+
+793
+01:22:59,280 --> 01:23:00,280
+ Yeah.
+
+794
+01:23:00,280 --> 01:23:09,280
+ So we're saying, I hope you agree with number two, Amanda Happy is a necessary condition for Joel Happy.
+
+795
+01:23:09,280 --> 01:23:15,280
+ If you say Amanda Happy implies Joel Happy, then you can look at Amanda.
+
+796
+01:23:15,280 --> 01:23:17,280
+ You check if she's happy.
+
+797
+01:23:17,280 --> 01:23:21,280
+ From this, you know that Joel must be happy.
+
+798
+01:23:21,280 --> 01:23:29,280
+ But maybe the happiness of Amanda is necessary for Joel's happiness, but it's not sufficient.
+
+799
+01:23:29,280 --> 01:23:35,280
+ So it could be that Joel is happy only if Amanda is happy, but also he requires ice cream for happiness.
+
+800
+01:23:35,280 --> 01:23:36,280
+ Right?
+
+801
+01:23:36,280 --> 01:23:41,280
+ So you could live in a world, we haven't said anything about Joel's disposition to ice cream.
+
+802
+01:23:41,280 --> 01:23:45,280
+ You could live in a world where Joel can only be happy if he has ice cream.
+
+803
+01:23:45,280 --> 01:23:53,280
+ So if you look at the Amanda and she's happy, you can't conclude that Joel is happy because you don't know whether he has ice cream.
+
+804
+01:23:53,280 --> 01:23:57,280
+ Maybe he doesn't have ice cream and he's unhappy for that reason.
+
+805
+01:23:57,280 --> 01:24:11,280
+ But the only if is the really important bit, it really means only if it's a necessary condition.
+
+806
+01:24:11,280 --> 01:24:14,280
+ So if you find Joel happy, then you must have the Amanda happy.
+
+807
+01:24:14,280 --> 01:24:20,280
+ But if you find Amanda happy, then there could be other conditions for Joel's happiness that are not met yet.
+
+808
+01:24:20,280 --> 01:24:22,280
+ So that's a very important point.
+
+809
+01:24:22,280 --> 01:24:27,280
+ But this only if is always going to resolve to this implication.
+
+810
+01:24:27,280 --> 01:24:30,280
+ So once you've digested this, it will always be the same.
+
+811
+01:24:32,280 --> 01:24:33,280
+ Okay.
+
+812
+01:24:33,280 --> 01:24:35,280
+ Any final questions about these exercises?
+
+813
+01:24:39,280 --> 01:24:41,280
+ Otherwise, I think that's all for today.
+
+814
+01:24:41,280 --> 01:24:42,280
+ So we'll continue this tomorrow.
+
+815
+01:24:42,280 --> 01:24:43,280
+ Thank you.
+

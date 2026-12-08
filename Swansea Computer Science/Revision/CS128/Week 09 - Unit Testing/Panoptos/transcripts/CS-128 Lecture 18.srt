@@ -1,0 +1,1813 @@
+1
+00:00:03,200 --> 00:00:10,240
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So today we're going to start talking specifically about something called unit testing and how to use a library for this called JUnit.
+
+2
+00:00:11,080 --> 00:00:18,480
+Now we've already talked a bit about testing in that we've looked at the concept of coverage basically, and the idea of a program graph.
+
+3
+00:00:19,080 --> 00:00:23,720
+So there's been examples of like how if you can simplify the program graph,
+
+4
+00:00:24,080 --> 00:00:27,440
+I make your code so it doesn't like repeat as much, have as many branches or loops.
+
+5
+00:00:28,000 --> 00:00:31,200
+Think about the design. You can cut down the amount of testing and how.
+
+6
+00:00:32,160 --> 00:00:42,960
+Remember C0 is essentially you are running every single line of code C1 is you're running every path of code, and C2 is you're running every part.
+
+7
+00:00:43,280 --> 00:00:54,080
+Sorry. Every possible branch in the code C2 is if you have a branch, we'd say do this if that or that, you test both the if that or that side of it.
+
+8
+00:00:54,360 --> 00:01:04,910
+Okay. So we've done that, but we haven't looked at is how you would systematically create tests for a particular class or set of methods.
+
+9
+00:01:05,310 --> 00:01:06,190
+So we're going to do that today.
+
+10
+00:01:07,950 --> 00:01:17,190
+Now it's a lot easier to do this if we can use a tool that allows us to incorporate the testing library called JUnit automatically,
+
+11
+00:01:18,390 --> 00:01:24,310
+without us going away and doing it. Now I can show you how to do that in IntelliJ, which I know most people using.
+
+12
+00:01:24,950 --> 00:01:27,110
+If you're using something else, then it will be possible,
+
+13
+00:01:27,550 --> 00:01:32,030
+but you will need to research how to do that, and it might mean a few more hoops to go through.
+
+14
+00:01:32,470 --> 00:01:35,750
+So I'm going to demonstrate how we're going to do this to start with. So first I'm going to create a new project.
+
+15
+00:01:37,150 --> 00:01:40,390
+Now normally let's put it back to what it normally would be.
+
+16
+00:01:40,550 --> 00:01:45,230
+Normally when you create a project in IntelliJ, you may have messed about with where it's located,
+
+17
+00:01:45,790 --> 00:01:50,350
+and you may have given it a title, but you've generally would have left all the rest of this stuff alone.
+
+18
+00:01:50,670 --> 00:01:54,910
+And there are other things you can do here, and lots of stuff over here.
+
+19
+00:01:55,430 --> 00:01:59,420
+Vast numbers of things which you know, most of which most people will never, ever use.
+
+20
+00:02:00,660 --> 00:02:06,260
+What we are going to do here, though, now, is we're going to switch from this build system, IntelliJ to Maven.
+
+21
+00:02:06,860 --> 00:02:14,260
+Okay. Now what's a build system? Well, essentially it's a tool that allows you to control how your application is built.
+
+22
+00:02:14,780 --> 00:02:20,900
+And you might think, well, this is not really a thing because I just kind of like, you know, compile the code and run the code.
+
+23
+00:02:21,340 --> 00:02:28,620
+But it is a thing because as applications get more complex, this building process gets more complex, it gets harder to do properly.
+
+24
+00:02:29,220 --> 00:02:31,540
+And also potentially it starts to like waste resources.
+
+25
+00:02:32,620 --> 00:02:39,660
+So already if I cancel this one, if we go to here, we're already at the stage where if you create projects in something like IntelliJ,
+
+26
+00:02:40,700 --> 00:02:44,580
+it puts the source code, the the Java code in a different folder called source.
+
+27
+00:02:45,180 --> 00:02:52,780
+There's normally other folders where it puts the actual compile code if you want it to actually deliver something that could be run by a user,
+
+28
+00:02:53,180 --> 00:02:58,770
+it puts it somewhere else. All of this is driven by the the the the build tool,
+
+29
+00:02:59,170 --> 00:03:05,210
+which is essentially configured to work with the layout of files you've got as things become more complicated.
+
+30
+00:03:06,250 --> 00:03:10,730
+You need to start to include other third party libraries. There's loads of these out there.
+
+31
+00:03:10,970 --> 00:03:15,930
+Do all sorts of things for you. By the time you come to a third year project, whatever language you're doing in,
+
+32
+00:03:16,090 --> 00:03:19,810
+you're bound to be using multiple third party libraries to do stuff for you.
+
+33
+00:03:21,370 --> 00:03:28,330
+There's various kinds of configuration files you need to incorporate. If you've got a very large application and you change one thing,
+
+34
+00:03:28,970 --> 00:03:34,010
+then recompiling the whole application might actually be computationally quite expensive.
+
+35
+00:03:34,810 --> 00:03:39,250
+So you just want to compile the bits you need to. But how do you work out which bits those are?
+
+36
+00:03:39,690 --> 00:03:44,810
+Just because you've changed only one file doesn't necessarily mean you haven't got to recompile some of the others as well.
+
+37
+00:03:45,210 --> 00:03:49,890
+So having something that keeps track of the dependencies and works that out is useful too.
+
+38
+00:03:50,050 --> 00:03:55,600
+So we have these various build tools, and the one you've used so far generally with if you've been using IntelliJ,
+
+39
+00:03:56,400 --> 00:03:58,840
+is essentially the standard built in quite simple IntelliJ.
+
+40
+00:03:59,400 --> 00:04:05,200
+Well, but we need to use a different one because we want to basically be able to include this third party JUnit library.
+
+41
+00:04:05,720 --> 00:04:10,960
+And we do not want to have to go and download it and work out where to put the files and all that other kind of stuff.
+
+42
+00:04:11,320 --> 00:04:14,880
+We would love it to just be able to go away and do that for us and we can.
+
+43
+00:04:15,440 --> 00:04:20,320
+Okay, so I'm going to go through this again. So you do new project click on Maven okay.
+
+44
+00:04:20,960 --> 00:04:25,600
+You can also do this one too. Okay. But I don't know so much about that one.
+
+45
+00:04:25,760 --> 00:04:30,560
+But it's equivalent okay. In terms of the fact that it will also allow you to do the same kinds of things.
+
+46
+00:04:32,320 --> 00:04:33,600
+So we're just going to create this,
+
+47
+00:04:33,800 --> 00:04:40,440
+and I'm just going to show you a few of the things you kind of normally need to do or you sometimes need to do because like anything,
+
+48
+00:04:41,040 --> 00:04:46,040
+as soon as it starts getting a bit more complicated, there's more things that can go wrong and you need to faff about with.
+
+49
+00:04:47,520 --> 00:04:51,440
+All right. So we'll create this and we'll create it in a new window. So don't want to mess this up.
+
+50
+00:04:51,600 --> 00:04:55,510
+All right. Okay. So the main thing that will happen when you do it is this.
+
+51
+00:04:55,990 --> 00:05:02,390
+First of all, you may, depending upon which version of IntelliJ you've got, find it creates a package.
+
+52
+00:05:03,270 --> 00:05:07,070
+Or for example, you want to ignore that okay.
+
+53
+00:05:07,350 --> 00:05:12,030
+And you want to basically go and create code in the src folder as you did before.
+
+54
+00:05:12,350 --> 00:05:18,110
+Or you can any of these. But if within this you get something called org example, please ignore that.
+
+55
+00:05:18,390 --> 00:05:23,030
+Okay. There's a video on canvas that shows you how to delete that and get rid of it.
+
+56
+00:05:23,390 --> 00:05:29,550
+But fundamentally, if your code starts appearing with the statement package something dot something at the top,
+
+57
+00:05:30,070 --> 00:05:35,750
+then that's something you preferably want to avoid and get rid of because we haven't done that yet.
+
+58
+00:05:36,710 --> 00:05:40,550
+The main other thing is that you're going to see this like hideous looking gibberish appear.
+
+59
+00:05:41,030 --> 00:05:44,070
+Okay, that's the thing that will appear to start with.
+
+60
+00:05:45,830 --> 00:05:50,270
+This is the project object model file. That's what it's called, the Pom file okay.
+
+61
+00:05:50,590 --> 00:05:56,660
+And the format is anyone know what this format is? No, it's in this format for.
+
+62
+00:05:59,460 --> 00:06:03,220
+Okay. Yeah. HTML.
+
+63
+00:06:04,100 --> 00:06:09,300
+It's not in HTML, it's in XML. Okay, so HTML is the hypertext Mark-up language.
+
+64
+00:06:09,660 --> 00:06:15,180
+Hang on. Someone seems to be phoning me. Go away.
+
+65
+00:06:16,060 --> 00:06:25,380
+Um, so it's. This is the extensible Mark-up language, and they both have a common history back in the dawn of time,
+
+66
+00:06:25,820 --> 00:06:30,180
+i.e. the 1960s, basically with something called the standard generalised Mark-up language,
+
+67
+00:06:30,460 --> 00:06:36,340
+which is something which was invented by IBM, which is where all these angle brackets that we use all the time come from.
+
+68
+00:06:36,660 --> 00:06:41,580
+And IBM at the time, which was the biggest computer company on the planet by far at that time,
+
+69
+00:06:42,220 --> 00:06:46,620
+had a habit of making up things that were far more complicated than necessary, which is what they did here.
+
+70
+00:06:46,820 --> 00:06:47,940
+So we've got this history here.
+
+71
+00:06:48,220 --> 00:06:57,050
+So this is something called XML, which is very widely used, and it's what it lets you do, is it lets you create your own sub languages, if you like.
+
+72
+00:06:57,450 --> 00:07:06,890
+So this properties, maven, group ID are all things that are invented by the people who develop this maven concept to essentially say,
+
+73
+00:07:07,170 --> 00:07:10,450
+okay, here's how you write down how you go and build your application.
+
+74
+00:07:11,250 --> 00:07:14,290
+Now, if you're thinking at this point, oh, how am I going to deal with any of this stuff?
+
+75
+00:07:14,770 --> 00:07:19,570
+Well, no, you won't have to, because what there are things that will need to be put into this,
+
+76
+00:07:19,930 --> 00:07:24,290
+but IntelliJ will do it automatically for you, so you should not have to mess with it.
+
+77
+00:07:24,610 --> 00:07:31,530
+Now, the only things that might happen is that if you start, um, uh, adding things in here,
+
+78
+00:07:32,130 --> 00:07:36,690
+even automatically, sometimes it needs to be told, please go and recheck.
+
+79
+00:07:37,170 --> 00:07:43,850
+Okay. So sometimes you need to right click the project, scroll all the way down to the bottom to where it says Maven,
+
+80
+00:07:44,450 --> 00:07:51,600
+and click one or both of these two sync project, generate sources and update folders that says, go away and recheck things, please.
+
+81
+00:07:52,000 --> 00:07:58,320
+Okay. You can also find the same things over here on this M on the side, which will appear when you create a maven project.
+
+82
+00:07:59,080 --> 00:08:03,960
+This is Sink or Maven project. This is generate sources. Either of these occasionally will need to be clicked.
+
+83
+00:08:04,720 --> 00:08:09,280
+And this will happen if sometimes you know, you think oh why is it saying it can't find stuff?
+
+84
+00:08:09,920 --> 00:08:12,920
+I look in this pom XML file, there's some red stuff in here okay.
+
+85
+00:08:13,280 --> 00:08:16,280
+In which case it's just it just needs to be told.
+
+86
+00:08:16,520 --> 00:08:18,600
+Go and have a look again please. Properly. Okay.
+
+87
+00:08:19,320 --> 00:08:26,560
+The other thing you may have to do, but only if you download stuff from canvas or elsewhere, is if you're using a different version of Java.
+
+88
+00:08:27,320 --> 00:08:36,680
+This one says 1717. This says that we're expecting the source code to be Java 17, and we're expecting to create seven Java 17 output code.
+
+89
+00:08:37,200 --> 00:08:40,840
+Okay, you might have to mess with that and you might have to right click here.
+
+90
+00:08:41,560 --> 00:08:54,350
+Go down to. Open Module settings and you might need to change the the language level and the version of Java, the SDK there to all match up.
+
+91
+00:08:54,830 --> 00:08:59,910
+And after that go and click the Regenerate Sync buttons to say, right, I've changed some stuff.
+
+92
+00:09:00,190 --> 00:09:03,390
+Go and mess with it. Not so likely to happen, but it's possible.
+
+93
+00:09:04,150 --> 00:09:10,150
+Okay, so at the moment though, that's all you need to do.
+
+94
+00:09:10,590 --> 00:09:15,310
+As you do more sophisticated stuff, you will find that there are, you know, not this year,
+
+95
+00:09:15,590 --> 00:09:18,670
+not this academic year, but potentially next academic year, depending on what you choose.
+
+96
+00:09:19,230 --> 00:09:22,070
+There are other things that you will either need to put in here. Okay.
+
+97
+00:09:22,590 --> 00:09:27,790
+And actually one of the reasons this is kind of helpful is that if you say I want to use,
+
+98
+00:09:28,070 --> 00:09:31,230
+I don't know, the I'm making this up, uh, let's make up a rule.
+
+99
+00:09:31,430 --> 00:09:35,910
+I suppose you want to use a library called Jackson, which is a very common thing. How do I incorporate it?
+
+100
+00:09:36,390 --> 00:09:42,390
+You go and just type Google Maven Jackson and up will top the first come first link.
+
+101
+00:09:42,790 --> 00:09:47,940
+You click on it and it has the chunk of this stuff you need and simply clicking
+
+102
+00:09:48,260 --> 00:09:51,380
+on it will automatically copy and paste it for you and just stick it in here.
+
+103
+00:09:51,540 --> 00:09:59,180
+So it makes things very straightforward. Okay, obviously at some point you have to start understanding what all this means, but not for a good while.
+
+104
+00:09:59,620 --> 00:10:02,940
+Okay, but this is the simplest way to get this to work at the moment.
+
+105
+00:10:04,300 --> 00:10:08,380
+Right I'm going to get rid of that. Okay. And I'm going to show you what we mean by unit testing.
+
+106
+00:10:08,780 --> 00:10:16,540
+So unit testing essentially is the process of building individual tests to test each particular unit of your code as you go.
+
+107
+00:10:16,820 --> 00:10:22,060
+Okay. Now for us, we're essentially talking in terms of the methods we're writing within a class.
+
+108
+00:10:22,860 --> 00:10:30,140
+Now we can just go away and write these tests. We could say, well, I'm going to wear and construct myself a new Java class.
+
+109
+00:10:30,660 --> 00:10:35,700
+And within that I will create the things that I'm going to test, and I will write,
+
+110
+00:10:35,940 --> 00:10:40,620
+and I will manually run the test code, and I will output whether this thing works or not.
+
+111
+00:10:40,980 --> 00:10:46,930
+You can absolutely do that. And that's no problem. And when this concept of unit testing was invented.
+
+112
+00:10:47,690 --> 00:10:51,770
+That's really what people meant. They didn't mean use a particular library.
+
+113
+00:10:52,290 --> 00:10:59,690
+They meant go away and take a systematic approach of thinking up tests for each separate unit of your code,
+
+114
+00:10:59,970 --> 00:11:02,290
+rather than trying to test a lot of code together.
+
+115
+00:11:03,010 --> 00:11:11,610
+Take each bit and test it thoroughly individually, because after you've done that, at that point, you can be fairly convinced that that code is okay.
+
+116
+00:11:12,250 --> 00:11:15,130
+And if you start finding problems when you add it to other code,
+
+117
+00:11:15,730 --> 00:11:20,570
+it's probably how the code's interacting with each other rather than the individual bits of code.
+
+118
+00:11:20,890 --> 00:11:22,850
+That was the thought process behind this.
+
+119
+00:11:23,450 --> 00:11:30,370
+However, of course people want to make life easy for themselves, and so libraries started to appear to support that.
+
+120
+00:11:30,770 --> 00:11:35,410
+And also some things started to appear in the programming languages themselves to support that.
+
+121
+00:11:36,250 --> 00:11:39,930
+I can't overemphasise how much effort goes into testing.
+
+122
+00:11:40,530 --> 00:11:43,810
+I mean, it's something that never really becomes apparent. Really.
+
+123
+00:11:44,400 --> 00:11:47,960
+People don't really believe it until they start really doing this for real,
+
+124
+00:11:48,320 --> 00:11:51,960
+and they have someone who is in charge of them telling them this is what they have to do.
+
+125
+00:11:52,400 --> 00:11:55,720
+It's you will end up with more test code than actual code.
+
+126
+00:11:56,240 --> 00:11:59,760
+That's the reality of the situation. Okay.
+
+127
+00:12:00,160 --> 00:12:05,760
+So what we're going to do is we're going to do a bit of an example. And to start with I'm going to do a nice simple example.
+
+128
+00:12:06,600 --> 00:12:12,000
+And we might get through this and we might get to something a little bit more complex as we progress.
+
+129
+00:12:13,880 --> 00:12:21,040
+So I've created just to continue the bank account theme because it's a bank account example in the notes in chapter uh,
+
+130
+00:12:21,640 --> 00:12:27,560
+12, I think, um, then uh, which I kind of point to as being similar to what you need to do for the coursework.
+
+131
+00:12:28,240 --> 00:12:32,040
+This is essentially a basic bank account. Okay. So this leaves out some of the bits.
+
+132
+00:12:32,360 --> 00:12:39,840
+Not much. It basically leaves out the bank account name. It also leaves about out the actual bank itself and the bank menu class.
+
+133
+00:12:40,200 --> 00:12:43,910
+For those who've looked at it, this is just simply basic bank account.
+
+134
+00:12:44,670 --> 00:12:48,870
+So basic banks have a balance okay.
+
+135
+00:12:51,390 --> 00:12:54,750
+They when you create one you create it with an initial balance.
+
+136
+00:12:55,590 --> 00:12:59,270
+And already there's a potential thing to worry about here which we're not going to deal with today.
+
+137
+00:12:59,590 --> 00:13:03,070
+Is that how do I make sure that the initial balance is positive? Okay.
+
+138
+00:13:03,230 --> 00:13:06,710
+Because we don't really want people opening bank accounts immediately with an overdraft.
+
+139
+00:13:07,470 --> 00:13:12,430
+I know you can do that, but it's not normal. Um, and normal people can't do that.
+
+140
+00:13:13,310 --> 00:13:20,230
+Um, we can add money to the account. We can withdraw money from the account, but we can't withdraw more money than we've got.
+
+141
+00:13:20,910 --> 00:13:28,590
+Okay? And we can check the balance. Okay, so those are only things we can do now if you're doing this properly.
+
+142
+00:13:29,390 --> 00:13:35,430
+And here, unfortunately, and we're not quite doing it properly, you would write the tests before you write the code.
+
+143
+00:13:35,990 --> 00:13:40,830
+That's an important principle that is done ideally.
+
+144
+00:13:41,510 --> 00:13:44,740
+But in practice, it's like, you know, theoretically people do that.
+
+145
+00:13:44,980 --> 00:13:50,180
+And there's a quote from a famous software engineer. It's when people say theoretically, they mean not really.
+
+146
+00:13:50,580 --> 00:13:54,540
+Okay. In an ideal world, you would write the tests before you write the code.
+
+147
+00:13:55,180 --> 00:13:58,460
+But in practice, I suspect that doesn't happen all that much.
+
+148
+00:13:58,860 --> 00:14:04,820
+But it's ideally what you want. Ideally you would be saying, okay, I've got some specification of this.
+
+149
+00:14:05,180 --> 00:14:09,020
+I know I'm going to have this method here that's going to add money to an account.
+
+150
+00:14:09,740 --> 00:14:13,460
+I know that this method, um, I know what this method will do.
+
+151
+00:14:14,100 --> 00:14:18,420
+Okay. But I haven't written the code for it yet. As I said, how much of that actually happens?
+
+152
+00:14:18,860 --> 00:14:26,740
+I don't know. Okay, now, one of the things that does happen when you create a maven project as well as this main thing in the source code,
+
+153
+00:14:26,980 --> 00:14:31,460
+you also get a folder here called test. Okay. And what we're going to do is we're going to put stuff in there.
+
+154
+00:14:31,860 --> 00:14:36,820
+Although as I said, we're not going to do that um manually okay.
+
+155
+00:14:37,700 --> 00:14:43,010
+Uh, although you can write. So right click your class.
+
+156
+00:14:43,370 --> 00:14:46,290
+And at the top is this funny thing that says show context actions.
+
+157
+00:14:46,970 --> 00:14:51,770
+Context actions are just essentially okay in the current where you've currently clicked.
+
+158
+00:14:52,570 --> 00:14:56,090
+What are the kind of things that you could do here? Okay, that's what it means.
+
+159
+00:14:56,330 --> 00:15:02,730
+The context is where you've clicked. And so I'm going to click that and it's going to come up with create Test.
+
+160
+00:15:03,330 --> 00:15:09,690
+That's what we want to do here. Now JUnit five.
+
+161
+00:15:10,130 --> 00:15:14,010
+There is a JUnit six. But it's not really any point messing with it.
+
+162
+00:15:14,450 --> 00:15:20,770
+It's so leave that alone. Uh, but it is coming out with this JUnit file five library not found in module,
+
+163
+00:15:21,170 --> 00:15:24,410
+but conveniently it has a fix button, which we will get to in a minute.
+
+164
+00:15:25,770 --> 00:15:29,690
+You can change the name the rest of this stuff I would not mess with.
+
+165
+00:15:29,890 --> 00:15:37,650
+However, one thing it will let you do is it will let you decide okay, which particular things do I want to test?
+
+166
+00:15:38,090 --> 00:15:40,520
+Okay. You can select these here.
+
+167
+00:15:40,920 --> 00:15:47,960
+You can say I want to I want to write a method to test the deposit method or the withdraw method or the get balance method.
+
+168
+00:15:48,520 --> 00:15:51,640
+Now I'm not going to click any of those because I want to add this in manually.
+
+169
+00:15:52,160 --> 00:16:00,280
+First of all I want to show how it works, but also because quite often the unit tests you have to think about what is the unit you are testing.
+
+170
+00:16:01,240 --> 00:16:08,120
+If you're saying I definitely just want to test the deposit method, then you might say, well, I'll click that and it'll generate.
+
+171
+00:16:08,520 --> 00:16:11,920
+What it does is just generate some outline code for you. It doesn't do anything advanced.
+
+172
+00:16:12,440 --> 00:16:18,120
+It just creates a method header with a name with some like app stuff on the top, which we can easily write.
+
+173
+00:16:18,480 --> 00:16:21,360
+And then you get to fill in the code so it doesn't really gain you anything.
+
+174
+00:16:21,960 --> 00:16:27,560
+But quite often the unit we want to test is more really the actual class itself.
+
+175
+00:16:28,200 --> 00:16:32,680
+Okay, now I need to update the notes to that because I've kind of changed my mind on how I'm going to teach you this.
+
+176
+00:16:32,920 --> 00:16:40,830
+And it talks about methods, but in practice what we want to test as a unit is this basic bank account class.
+
+177
+00:16:41,390 --> 00:16:45,830
+So the tests we're going to do aren't just I'm going to test the deposit method.
+
+178
+00:16:46,590 --> 00:16:49,870
+We have to test them in combination because they work together.
+
+179
+00:16:50,590 --> 00:16:54,190
+And I'll show you that as we go. So I'm not going to click any of these things.
+
+180
+00:16:54,670 --> 00:16:59,310
+I'm just going to click fix to start with. And then I'm going to click okay.
+
+181
+00:17:01,270 --> 00:17:07,390
+Now what it's done is it's put this thing in okay in this project object model file.
+
+182
+00:17:08,150 --> 00:17:12,990
+So it's created this thing called dependencies, which starts there and ends there.
+
+183
+00:17:13,510 --> 00:17:20,750
+And within it it's put a dependency. This basically says this code is dependent on this thing right now.
+
+184
+00:17:21,190 --> 00:17:26,070
+This is the thing you can go and just look up if you wanted to, rather than actually clicking that fix button.
+
+185
+00:17:26,350 --> 00:17:29,950
+And this is where to go just to try it. You could just put the word dependencies in.
+
+186
+00:17:30,230 --> 00:17:33,190
+It'll automatically create the dependencies end one.
+
+187
+00:17:33,550 --> 00:17:44,380
+And then let's go and Google, Maven JUnit Jupiter Jupiter is just the basic part of this JUnit library, and that will pop this Maven repository thing.
+
+188
+00:17:44,620 --> 00:17:46,940
+You click on it, you, you know, click the latest version,
+
+189
+00:17:47,860 --> 00:17:53,300
+click this funny chunk of like XML that will appear on the screen and it will copy it for you.
+
+190
+00:17:53,420 --> 00:17:57,620
+You can just paste it in the file. That's exactly all this is doing. It's not doing anything magically mystical.
+
+191
+00:17:58,340 --> 00:17:59,740
+It's just putting this in. Right.
+
+192
+00:18:00,660 --> 00:18:08,660
+And I'm not going to explain what all this means, but what it does do is it tells this Maven build tool when you go and create the actual,
+
+193
+00:18:09,620 --> 00:18:15,580
+um, uh, project, when you go and compile it, go and get this, go and download it because you need it.
+
+194
+00:18:15,780 --> 00:18:21,900
+So you don't have to manually do it. Now if you do, put it in manually, this is one of the times when probably things will look a bit weird.
+
+195
+00:18:22,220 --> 00:18:29,100
+It might say I can't find 5.12.2, and that's where you need to do the right click and click the sync and other things to say no, go and look properly.
+
+196
+00:18:29,540 --> 00:18:33,460
+Okay. But this time it hasn't done it. It's put it in, it's fine.
+
+197
+00:18:34,580 --> 00:18:43,490
+Okay. And we've created this thing called bank account test. So now we want to go and actually create some tests.
+
+198
+00:18:43,970 --> 00:18:48,370
+And at this point you try and need to be a bit systematic and think and plan ahead.
+
+199
+00:18:48,650 --> 00:18:53,570
+So don't kind of randomly do this. Try and think about what kind of tests you want to do.
+
+200
+00:18:54,050 --> 00:18:58,490
+And I've kind of done that already that I've put a comment at the top here.
+
+201
+00:18:58,890 --> 00:19:02,330
+And I thought, well, there's four basic things we're going to want to test.
+
+202
+00:19:02,690 --> 00:19:10,330
+Okay. And I'm going to suggest you use the kind of mental, uh, pattern given when then.
+
+203
+00:19:11,050 --> 00:19:13,610
+Okay. And that's the fact that I want you to use.
+
+204
+00:19:13,850 --> 00:19:20,730
+That is one reason that makes it a bit difficult to test the individual methods, because what I'm saying is, given a particular situation,
+
+205
+00:19:22,570 --> 00:19:30,810
+when we do this, this should happen, then this should be true, or then this should be false, or then that should equal that, something like that.
+
+206
+00:19:31,130 --> 00:19:35,600
+That's what we're saying here. So let's have a look at that.
+
+207
+00:19:35,760 --> 00:19:37,280
+The first one is depositing money.
+
+208
+00:19:37,560 --> 00:19:50,800
+So given if we create a bank account with an initial balance of 100, some things when we deposit 50 then the balance should be 150 okay.
+
+209
+00:19:51,000 --> 00:19:54,960
+It should actually then after that that's the conditions we want to check okay.
+
+210
+00:19:55,120 --> 00:19:57,760
+So we're trying to think through these are the specific steps.
+
+211
+00:20:00,320 --> 00:20:05,120
+Pretty much always in a real test you're going to have to do some kind of setting up okay.
+
+212
+00:20:05,320 --> 00:20:10,000
+You're going to have to basically say, you know, uh, this is how I'm going to do this.
+
+213
+00:20:10,280 --> 00:20:14,680
+I'm going to create some account with some money in it, and then I'm going to perform some action.
+
+214
+00:20:15,240 --> 00:20:20,600
+This is one reason why it's a bit difficult in particularly in examples like this to test the individual method.
+
+215
+00:20:20,960 --> 00:20:26,600
+So suppose you said I just want to test the withdrawal method. I don't want to I just want to test that solely on its own.
+
+216
+00:20:27,440 --> 00:20:31,240
+The problem is you're trying to withdraw some money from an account.
+
+217
+00:20:31,720 --> 00:20:36,910
+Well, what account? Has it got any money in it? You've got to at least create the account to start with.
+
+218
+00:20:37,470 --> 00:20:43,030
+Once you've withdrawn the account, you've got to use the check balance method to check whether the accounts change.
+
+219
+00:20:43,630 --> 00:20:46,710
+You can't so easily do these things individually. Okay.
+
+220
+00:20:47,150 --> 00:20:52,550
+So I would say think in terms of this given these things, when I do this, this is what I want to happen.
+
+221
+00:20:53,070 --> 00:20:59,150
+The trick is to not miss stuff out here. Okay. But I can show you some things that will help with that in a minute.
+
+222
+00:21:00,150 --> 00:21:05,990
+All right. So let's go. And actually I'm going to because it's going to be easier I'm going to copy that comment.
+
+223
+00:21:07,670 --> 00:21:11,510
+I'm going to put it in here rather than put it. Oh yeah.
+
+224
+00:21:11,710 --> 00:21:16,430
+One thing this really annoys me. Um, please don't leave it like this.
+
+225
+00:21:16,950 --> 00:21:24,710
+Please change this to public. Okay. It doesn't make any difference in terms of how it works, but it's just a, you know, tidiness thing.
+
+226
+00:21:25,310 --> 00:21:29,990
+Not putting public on means a specific thing which we have not done.
+
+227
+00:21:31,140 --> 00:21:34,780
+right. So let's do this in the most simple way we can.
+
+228
+00:21:35,060 --> 00:21:39,300
+So the first thing is to remember that we had these annotations. We had the one called overwrite.
+
+229
+00:21:40,580 --> 00:21:46,660
+That's another one called test okay. And typically what we would do is public void.
+
+230
+00:21:48,140 --> 00:21:53,180
+Let's just call it test one okay. That's not a great name, but we can actually call it something a bit better.
+
+231
+00:21:53,380 --> 00:21:59,420
+But it does say test one up here. Test one deposit. We'll call it that okay.
+
+232
+00:22:00,140 --> 00:22:03,500
+So given right.
+
+233
+00:22:04,300 --> 00:22:10,980
+This is what we this is the setup. And it says it up here a bank account with an initial balance of 100.
+
+234
+00:22:12,060 --> 00:22:19,420
+So it's called basic bank account. Account equals new basic bank account 100 okay.
+
+235
+00:22:20,940 --> 00:22:26,660
+This is calling this constructor here the only one we've provided.
+
+236
+00:22:27,220 --> 00:22:31,810
+This is the only way we can create one of these basic accounts because we haven't got any other way of doing it,
+
+237
+00:22:32,610 --> 00:22:37,250
+so we have to provide it with an initial balance. Okay.
+
+238
+00:22:39,250 --> 00:22:43,170
+When. Oops. When.
+
+239
+00:22:47,170 --> 00:22:51,490
+We add 100 to it. Now really? Perhaps I could, I could just written these out.
+
+240
+00:22:51,810 --> 00:23:07,170
+Right. Maybe it'd be better to, to be very systematic. I'm not suggesting you do this every time.
+
+241
+00:23:07,330 --> 00:23:14,290
+And we won't do it at time. So account dot deposit 50, wasn't it?
+
+242
+00:23:16,490 --> 00:23:26,890
+And then. Well what?
+
+243
+00:23:27,330 --> 00:23:33,950
+Okay, so how do we do this? Okay. So we could just say oh if balance not equal 150 then print out.
+
+244
+00:23:34,230 --> 00:23:38,590
+I went wrong or something like that. We could do that. But that isn't the way we do it, right?
+
+245
+00:23:38,870 --> 00:23:44,150
+It's just there's actually a keyword in Java that allows us to do this,
+
+246
+00:23:44,510 --> 00:23:49,750
+and there's a whole bunch of additional things built on that keyword to make things easier for us.
+
+247
+00:23:49,910 --> 00:23:52,470
+The keyword is called assert. Okay.
+
+248
+00:23:53,390 --> 00:24:01,070
+What we're basically saying with the keyword assert is we're putting after this something that could be true or could be false, okay.
+
+249
+00:24:01,510 --> 00:24:14,710
+And we're asserting it's true. So we could just write assert uh what's it account dot get balance equals equals uh, 150.
+
+250
+00:24:15,710 --> 00:24:19,430
+We could write that. See what I mean about the fact you can't easily test these separately.
+
+251
+00:24:20,150 --> 00:24:26,310
+We've had to put the constructor in here. So we're kind of testing that to make the account we've got here.
+
+252
+00:24:26,620 --> 00:24:31,020
+We're testing the deposit method in a sense, or we're calling it, and here we're calling the get balance method.
+
+253
+00:24:31,340 --> 00:24:36,100
+Okay. So we can't do them individually right. So this this is a keyword that's built into Java.
+
+254
+00:24:36,860 --> 00:24:43,180
+Okay. And we'll basically say well if this is not true at this point then at this point I am going to complain.
+
+255
+00:24:43,860 --> 00:24:52,340
+Right. So if we run this. Then of course I haven't run this thing before, so it'll take a while to do it.
+
+256
+00:24:52,660 --> 00:25:01,220
+Get its act together down here. Stuff appears nice, green ticks appear okay, and nothing appears in this thing.
+
+257
+00:25:01,500 --> 00:25:04,460
+One test passed. Okay, that's quite good, right? Okay.
+
+258
+00:25:04,860 --> 00:25:11,180
+And also because this window has appeared, if we wanted to rerun it, we can, uh, and there's various other things we can do.
+
+259
+00:25:11,340 --> 00:25:15,980
+We can, uh, get it to rerun automatically. I suggest not messing with that up here.
+
+260
+00:25:16,580 --> 00:25:21,900
+Nice green ticks have appeared saying this is all fine ones appeared next to the deposit method.
+
+261
+00:25:22,340 --> 00:25:26,370
+And what's more, if you wanted to you can actually just run that test.
+
+262
+00:25:26,890 --> 00:25:31,210
+Okay. If you click up here, you run everything. If you click click up here, you run everything.
+
+263
+00:25:31,810 --> 00:25:35,050
+If I just wanted to rerun the test deposit method, I can. Right?
+
+264
+00:25:35,250 --> 00:25:38,530
+There's no problem with that. All right.
+
+265
+00:25:38,930 --> 00:25:45,770
+Okay, well, let's see what happens if I make it fail. Okay.
+
+266
+00:25:46,170 --> 00:25:50,170
+That's the easiest way of doing that, I'd say. And let's just rerun them all.
+
+267
+00:25:58,010 --> 00:26:02,570
+One test failed. Okay. And down here at the bottom now, obviously you'll have a nice bigger screen.
+
+268
+00:26:03,210 --> 00:26:09,090
+It's telling us assertion error. Okay. And it's telling us what line it went wrong on okay.
+
+269
+00:26:09,730 --> 00:26:15,610
+Which is line 31. And if we go back up here to, uh, what?
+
+270
+00:26:15,810 --> 00:26:19,570
+I've made that really big line. 31 it is in fact on line 31.
+
+271
+00:26:20,250 --> 00:26:24,880
+Right. Okay. So this is helpful. You can use this keyword normally.
+
+272
+00:26:25,240 --> 00:26:28,320
+Anyway, if you want to basically put something in and just use it,
+
+273
+00:26:28,480 --> 00:26:33,920
+but don't leave it in code you're going to let run with with actual, you know, real people in practice.
+
+274
+00:26:34,480 --> 00:26:38,720
+But if you're writing code and testing it and you want to think, oh, okay, at this point I think this should be true,
+
+275
+00:26:39,120 --> 00:26:43,160
+it's quite a good idea to put it in your actual code, not necessarily just in the separate testing.
+
+276
+00:26:43,760 --> 00:26:46,160
+Just make sure you take it out before you actually use it for anything,
+
+277
+00:26:46,440 --> 00:26:50,480
+because the last thing you want is something like randomly going wrong and random messages appear.
+
+278
+00:26:51,080 --> 00:26:57,840
+All right. So this is helpful, but there are better things we can do here because there's a whole set of libraries built on this.
+
+279
+00:26:58,480 --> 00:27:07,160
+And I'm going to replace this with another one, because what we would like to have is a little bit more information as to why this has failed or not.
+
+280
+00:27:09,040 --> 00:27:15,880
+And when I type start typing a search, you notice as well as the keyword at the top, it's suggesting all these possible things.
+
+281
+00:27:16,440 --> 00:27:18,800
+There's also a whole other library called assertions.
+
+282
+00:27:19,600 --> 00:27:29,390
+If I started typing assertions, Uh, then it will pick this thing here, and then I can type dot and then again, a whole load of other things.
+
+283
+00:27:29,630 --> 00:27:33,950
+Okay. These are essentially libraries built on top of this assert thing,
+
+284
+00:27:34,350 --> 00:27:38,910
+which are basically provide us with things that are a bit more convenient in practice.
+
+285
+00:27:39,510 --> 00:27:43,990
+Okay. So I'm going to just use the other one. There's both examples in the notes.
+
+286
+00:27:44,230 --> 00:27:47,270
+You can see, you know, list of all them assert equals.
+
+287
+00:27:48,350 --> 00:27:51,950
+Okay. That allows us to then say what things we want to be equal.
+
+288
+00:27:52,430 --> 00:27:58,910
+Okay. Well we want to be equal. 150 and account.
+
+289
+00:28:03,110 --> 00:28:11,190
+Dot get balance. Now that on its own may not seem very useful, but actually we can then also add a third thing which is a message.
+
+290
+00:28:11,870 --> 00:28:22,260
+Okay. Uh so balance should be equal to initial balance plus deposit for example.
+
+291
+00:28:23,300 --> 00:28:27,220
+Okay. Run it again. Okay, now notice it's gone red up here.
+
+292
+00:28:27,380 --> 00:28:30,620
+That's because this last time I ran this test, it failed. Okay. That's what it basically means.
+
+293
+00:28:31,260 --> 00:28:40,020
+But I can run it again. And down here, it's passed again.
+
+294
+00:28:41,100 --> 00:28:44,140
+Okay. Passing is basically no news is good news.
+
+295
+00:28:44,540 --> 00:28:51,820
+Okay. If it doesn't give you any messages, it's fine. This is kind of a principle of the history of the kind of operating system, you know.
+
+296
+00:28:51,980 --> 00:29:00,940
+So the operating systems that are the ancestors of, uh, macOS and Linux, Linux, Linux, Linux have basically used this.
+
+297
+00:29:01,220 --> 00:29:06,940
+No news is good news. Nothing appears. Then it's all right. Okay. Windows not quite so much, but even then, sometimes.
+
+298
+00:29:07,740 --> 00:29:12,980
+So. Okay, if we change it now and we run it again.
+
+299
+00:29:19,690 --> 00:29:22,970
+Then we get failed. But also we now get a message as to why.
+
+300
+00:29:23,410 --> 00:29:26,970
+Provided we've written a sensible message as to why, you know this is on us to do that.
+
+301
+00:29:27,210 --> 00:29:31,610
+Okay, so you can see it's a little bit more informative rather than it went wrong on line 31.
+
+302
+00:29:32,330 --> 00:29:36,450
+It went wrong on line 31. And here's why. Yeah that's why we tend to prefer this.
+
+303
+00:29:37,690 --> 00:29:40,930
+Okay. So basically that's it. Right.
+
+304
+00:29:41,490 --> 00:29:44,010
+We can now write some more tests. Okay.
+
+305
+00:29:44,490 --> 00:29:50,330
+And at this point I'm slightly regretting not having pre-written a bunch in a file because I'm going to have to go and put them in.
+
+306
+00:29:50,930 --> 00:29:53,290
+Uh, but let's change that back to 150, right?
+
+307
+00:29:53,810 --> 00:29:59,450
+Okay, so let's look at the other test at the top, though, before we do any more, if we make life a bit more difficult for ourselves.
+
+308
+00:30:00,050 --> 00:30:06,010
+And one of the things to notice about these is that the given part is the same for all of them.
+
+309
+00:30:06,450 --> 00:30:12,850
+In each particular case, we're saying create an account with 100 something or another in it.
+
+310
+00:30:13,130 --> 00:30:20,360
+Yeah. So we can simplify our life a bit by saying before every test, just do that.
+
+311
+00:30:20,760 --> 00:30:26,040
+So rather than having this separate um, where is it bank account here.
+
+312
+00:30:26,200 --> 00:30:33,000
+So rather than having this separate given part, create me a bank account with 100 in it, which we're going to have to do every single time.
+
+313
+00:30:33,440 --> 00:30:37,080
+Okay. Now, in this case, that might not be such a big deal because it's only one line.
+
+314
+00:30:37,280 --> 00:30:40,400
+But remember that this is only a simple test. This is a really simple test.
+
+315
+00:30:40,920 --> 00:30:44,920
+In a complex test, you might say, right, I've got to set up all this stuff right.
+
+316
+00:30:45,680 --> 00:30:49,680
+It's not just one thing. It's a load of things. Having to do that every time is a bit of a pain.
+
+317
+00:30:50,000 --> 00:30:55,120
+So luckily someone's thought that. And there's other things you can type rather than just at test.
+
+318
+00:30:55,480 --> 00:31:01,960
+Although that's by far and away the most common thing you can type before there's a before all and before each.
+
+319
+00:31:02,280 --> 00:31:10,800
+Okay. But we're going to do before each because that is the most, um, that is the most in line with the principle of this unit testing.
+
+320
+00:31:11,360 --> 00:31:19,870
+Okay. Because before all basically it allows you to set up something that happens once, and then you run all the tests before each.
+
+321
+00:31:20,310 --> 00:31:27,350
+You set it up every time. It's normally a principle of this unit testing that the tests are separate from each other.
+
+322
+00:31:27,870 --> 00:31:32,030
+It's not the case of ah, okay. Well, for this to work, this test has to pass.
+
+323
+00:31:32,390 --> 00:31:35,870
+And then based upon the fact that this test got to pass, then this test gets to pass.
+
+324
+00:31:36,430 --> 00:31:44,630
+You try and make them independent and separate. That is why at the top it doesn't say create an account with a balance of 100.
+
+325
+00:31:45,350 --> 00:31:48,150
+And then it then goes through now deposits at money.
+
+326
+00:31:48,510 --> 00:31:52,950
+And then once you've deposited money, try withdrawing money from that one and then try doing something else to that one.
+
+327
+00:31:53,350 --> 00:31:56,830
+In each case it set up the conditions before this test.
+
+328
+00:31:57,310 --> 00:32:02,550
+Okay. This is another key difference to the examples I've shown you before, because there's a there isn't one here.
+
+329
+00:32:02,790 --> 00:32:07,270
+But previously we've had like a class called something like, you know, book test or book demo or something.
+
+330
+00:32:07,870 --> 00:32:15,540
+And it does a whole load of things one after another. And each thing it does is usually based upon the fact that you've done the previous bits.
+
+331
+00:32:16,180 --> 00:32:18,540
+In this case, the idea is to do them separately.
+
+332
+00:32:19,100 --> 00:32:29,900
+So really the before um, before all is sort of breaking that and it's somewhat discouraged, I would say.
+
+333
+00:32:30,540 --> 00:32:33,860
+Okay. So before each what what are we going to do. Well we want to create a bank account.
+
+334
+00:32:35,620 --> 00:32:42,220
+Okay. So what we're going to do is private basic bank account account okay.
+
+335
+00:32:42,580 --> 00:32:47,980
+And then we're going to have uh public void setup.
+
+336
+00:32:52,900 --> 00:32:59,860
+Account and an assert. Okay.
+
+337
+00:33:01,660 --> 00:33:10,700
+We're going to do that every time. So in a sense this is now the given part for all tests okay.
+
+338
+00:33:11,020 --> 00:33:14,570
+So we set it up the same. So if you can set things up that they require the same conditions.
+
+339
+00:33:15,330 --> 00:33:19,170
+This is helpful because now I can just delete this bit.
+
+340
+00:33:22,530 --> 00:33:26,250
+Okay. So let's do some of the other tests.
+
+341
+00:33:27,090 --> 00:33:31,210
+Withdrawing money. Okay. A bank with an initial balance of 100.
+
+342
+00:33:31,890 --> 00:33:35,410
+When 30 is withdrawn the balance should be 70. So.
+
+343
+00:34:00,410 --> 00:34:04,490
+We're going to do a equals again there's a bunch of other things you can do.
+
+344
+00:34:04,690 --> 00:34:07,730
+Assert not equals. You can do assert true assert false.
+
+345
+00:34:08,570 --> 00:34:11,970
+You can do a certain null assert not null. There's loads of them okay.
+
+346
+00:34:12,530 --> 00:34:15,280
+You can do a search which say check all the things in this array.
+
+347
+00:34:16,080 --> 00:34:24,640
+There's a bunch of things, but for now we're going to say, well, 70 uh account dot get balance.
+
+348
+00:34:26,880 --> 00:34:34,160
+And the message is uh, balance should be.
+
+349
+00:34:42,320 --> 00:34:50,320
+Minus withdrawal. As you can see, the lines are getting a bit long here, but partly that's because the font is a bit big.
+
+350
+00:34:51,520 --> 00:34:54,680
+Right. So now we can run this again and we can run all of them.
+
+351
+00:34:57,120 --> 00:35:01,600
+I have a typo. Thank you. Oh as well.
+
+352
+00:35:02,200 --> 00:35:09,400
+Oh yes I have. Yeah. We. Are right.
+
+353
+00:35:09,880 --> 00:35:18,270
+Thank you very much. Okay.
+
+354
+00:35:21,510 --> 00:35:26,030
+Right. So again, now it's got two tests in the past.
+
+355
+00:35:26,310 --> 00:35:28,990
+And I think you're beginning to get the idea right. Okay.
+
+356
+00:35:30,270 --> 00:35:33,790
+I am going to put the other ones in simply because there's something else I want to actually know.
+
+357
+00:35:33,870 --> 00:35:37,550
+What I'm going to show you this now, okay. Because one of the things is, well, how do I know when I've done all the testing?
+
+358
+00:35:37,990 --> 00:35:41,790
+And the answer is, well, that can be quite tricky. Okay. And to some extent it comes down to experience.
+
+359
+00:35:42,470 --> 00:35:48,470
+And if you are doing this design work properly, you should have worked through with the specification of what you're doing,
+
+360
+00:35:48,990 --> 00:35:52,430
+what it means that this thing is actually correct,
+
+361
+00:35:52,990 --> 00:35:59,550
+because there should be a specification as to what this is going to do, and it should be clear from the specifications what it's supposed to do.
+
+362
+00:35:59,790 --> 00:36:02,150
+And therefore you can write tests to test those things.
+
+363
+00:36:02,790 --> 00:36:09,310
+In practice, though obviously then it's helpful to use tools to show you whether you have tested all things properly.
+
+364
+00:36:09,980 --> 00:36:14,780
+Now, one of the things that can help with that is we can still use this run with coverage.
+
+365
+00:36:15,380 --> 00:36:20,420
+Okay, that we showed you earlier, you can actually do that and it will come up here and it will tell you.
+
+366
+00:36:20,700 --> 00:36:28,620
+And this is a bit small. And it's saying that now we've actually already at this point reached 100% coverage of all the lines in the code,
+
+367
+00:36:29,220 --> 00:36:38,140
+but we've only covered 50% of the branches. Okay. So this allows us to then start thinking in terms of if I go and look at basic bank account,
+
+368
+00:36:38,780 --> 00:36:45,540
+then remember the green bits are the bits that have been run, the red bits of which there are none.
+
+369
+00:36:45,780 --> 00:36:51,300
+Here are the bits that have not been run, and the yellow bits are the bits that have partially been run.
+
+370
+00:36:51,540 --> 00:36:55,380
+So in other words, we have run this line here. Balance equals balance minus account.
+
+371
+00:36:55,860 --> 00:36:59,900
+But because this is yellow we've only tested one outcome of this.
+
+372
+00:37:00,100 --> 00:37:08,420
+We've only tested the outcome of this when the actual balance is, um, greater than the amount that we want to take out.
+
+373
+00:37:08,890 --> 00:37:14,090
+We haven't tested it for the case when the balance is less than the amount.
+
+374
+00:37:14,410 --> 00:37:21,810
+So what we would normally do if we look back here, you'll see that test three is attempting to withdraw too much money.
+
+375
+00:37:22,370 --> 00:37:25,970
+Okay. So we can test that here.
+
+376
+00:37:27,610 --> 00:37:42,050
+And I will do that. Void test three with draw.
+
+377
+00:37:42,570 --> 00:37:48,250
+I'll call it overdraft. And its account.
+
+378
+00:37:51,730 --> 00:37:55,490
+Dot. Withdraw. How much did we say we were going to draw? 150.
+
+379
+00:37:56,130 --> 00:38:03,570
+Was it. And we're going to assert equals.
+
+380
+00:38:06,370 --> 00:38:12,920
+Uh, 150. Sorry. 100. Account dot.
+
+381
+00:38:13,680 --> 00:38:36,840
+Get balance. I'm just gonna write.
+
+382
+00:38:37,000 --> 00:38:40,280
+Blah. I gotta do all the typing. Okay. Right. So, really, you should have a proper message.
+
+383
+00:38:40,640 --> 00:38:44,480
+Now, at this point, if we run it, then we're testing the other half.
+
+384
+00:38:44,720 --> 00:38:48,800
+I haven't actually done this, by the way. Just to check, just to tell you, I. Oops.
+
+385
+00:38:49,040 --> 00:38:52,160
+We don't want to turn debugging on run with coverage.
+
+386
+00:38:56,360 --> 00:39:01,760
+And we are replace. Now we're at 100% okay.
+
+387
+00:39:02,520 --> 00:39:09,910
+100% lines, 100% uh, branches. If I get rid of that, and I get rid of that because I can't really scroll it down, can't really see very well enough.
+
+388
+00:39:10,470 --> 00:39:14,790
+Now we've got green, green, green, green, green. So we think haha, at that point we're perfectly all right, aren't we?
+
+389
+00:39:14,950 --> 00:39:18,550
+Okay, we've done, we've tested it. It's perfect. There's no problems folks, for that.
+
+390
+00:39:21,310 --> 00:39:25,190
+You are very sensible. Okay. The thing is that this coverage stuff.
+
+391
+00:39:25,950 --> 00:39:29,910
+Well, it's one thing to bear in mind here, is it only checks the code you've got.
+
+392
+00:39:30,470 --> 00:39:37,710
+If you've left out some code that should be doing something, or that the code there has been tested and passes the test you've been given.
+
+393
+00:39:38,150 --> 00:39:43,910
+But there are some other things you should be testing that perhaps would require you to have some additional code.
+
+394
+00:39:44,670 --> 00:39:50,710
+Then this does not work. Okay. And in particular, this is why I put test four in okay.
+
+395
+00:39:51,270 --> 00:39:54,950
+So test four is attempting to add a negative amount okay.
+
+396
+00:39:55,510 --> 00:40:01,710
+So if we try and deposit -50 then it should not work as a withdrawal okay.
+
+397
+00:40:01,910 --> 00:40:07,420
+It's not supposed to do that. It's supposed to remain the same. So in practice then.
+
+398
+00:40:11,540 --> 00:40:19,220
+Now, if I do a test. Public void test.
+
+399
+00:40:19,620 --> 00:40:26,580
+I'm just going to call it test false. I'm getting bored with typing account dot deposit -50.
+
+400
+00:40:27,700 --> 00:40:31,020
+And at this point we should we are assert equals.
+
+401
+00:40:32,100 --> 00:40:36,500
+Um, well we're saying it doesn't do anything. It should be the same.
+
+402
+00:40:47,540 --> 00:40:53,980
+A meaningful error messages okay. So let's see what again I haven't actually tried this, but my belief is that the code will.
+
+403
+00:40:54,500 --> 00:41:00,900
+Oops. Let's just run it, not run with coverage. One test failed.
+
+404
+00:41:01,180 --> 00:41:08,330
+Yes okay. Test. Test four is failed because although we've run every single line of our code, we've run every possible way.
+
+405
+00:41:08,530 --> 00:41:10,290
+Every branch could work, which is good.
+
+406
+00:41:10,650 --> 00:41:17,690
+Don't get me wrong, it's still the case that the code does not actually do what it's supposed to do because we've simply left it out.
+
+407
+00:41:17,930 --> 00:41:26,410
+We can't check this bit. We can't check that this works properly because we haven't got the code in here.
+
+408
+00:41:26,810 --> 00:41:33,930
+To do it properly, we would have to change this to if amount greater than nought.
+
+409
+00:41:36,050 --> 00:41:46,730
+That's what we should do. Okay. And I'm hoping that that will fix it. I don't know why I clicked run with coverage, but I did.
+
+410
+00:41:54,050 --> 00:41:58,450
+Think we're about to take off or something. Yes, this works okay.
+
+411
+00:42:00,410 --> 00:42:04,640
+Okay. Just to let you know there are known issues with the heating and ventilation
+
+412
+00:42:05,240 --> 00:42:07,960
+system in this building about which we have been complaining for many years.
+
+413
+00:42:08,200 --> 00:42:11,440
+Probably shouldn't have put that on the lecture recording, but stuff will happen occasionally.
+
+414
+00:42:11,840 --> 00:42:15,160
+You'll be in a room which gets a bit warm, and occasionally you'll be in a room that gets a bit cold.
+
+415
+00:42:16,680 --> 00:42:24,240
+Um, okay, so now I've got a larger example I want to talk a bit about, but I don't want to start it now because I will just be starting it now.
+
+416
+00:42:24,720 --> 00:42:29,040
+But fundamentally, this is what you need to be doing.
+
+417
+00:42:29,280 --> 00:42:36,240
+You need to be thinking through what do my does my code need to be able to to do try and think in this,
+
+418
+00:42:36,520 --> 00:42:40,600
+given this condition, if I do this, this is supposed to happen.
+
+419
+00:42:41,360 --> 00:42:44,520
+By all means check the coverage, but don't think.
+
+420
+00:42:44,960 --> 00:42:48,520
+And it's an easy mistake to make that you get to the point where I've tested everything.
+
+421
+00:42:48,960 --> 00:42:51,000
+Everything looks green on whatever tool I'm using.
+
+422
+00:42:51,640 --> 00:42:56,640
+All my tests to pass it may mean that you haven't actually got all the possible tests you're supposed to do.
+
+423
+00:42:56,800 --> 00:43:03,190
+Still, you do need to be thinking about that right now. One of the things to be clear about this, and this would be more clear in the other example,
+
+424
+00:43:03,590 --> 00:43:10,830
+and I'm not actually sure if it is going to be true in this case. So basic bank account has got 42 ish lines, 41 really.
+
+425
+00:43:11,430 --> 00:43:14,830
+And bank account test has now got 62 lines.
+
+426
+00:43:15,270 --> 00:43:24,390
+Right. You do end up with more test code than real code, but bear in mind that the work you're doing is to make sure that the real code is correct.
+
+427
+00:43:25,270 --> 00:43:31,390
+It's not a waste of time. However, I do know that people are reluctant to do this.
+
+428
+00:43:32,270 --> 00:43:36,430
+If you're going to use AI to write code for you, get it to write the test code.
+
+429
+00:43:37,190 --> 00:43:41,990
+Don't get it to write the code you're going to submit for any assessment, because that's academic misconduct.
+
+430
+00:43:42,670 --> 00:43:51,350
+And also you still need to learn how to do this code well, because you're still going to have to in whatever world you work in in the future,
+
+431
+00:43:51,990 --> 00:43:56,750
+you're still going to have to be responsible for whether the code does what it's supposed to do, okay?
+
+432
+00:43:57,070 --> 00:44:02,820
+It's not going to be taken out of your hands. So you've got to be able to actually go through, check it and fix the issues.
+
+433
+00:44:03,580 --> 00:44:10,260
+It's good at this stuff okay. It can generate stuff quite well, but it does leave stuff out okay.
+
+434
+00:44:10,660 --> 00:44:13,180
+You know, even when it says, yes, I've covered this, I've written coverage,
+
+435
+00:44:14,020 --> 00:44:18,260
+test coverage, and I've generated J unit and I've done it to a coverage level, C2.
+
+436
+00:44:19,020 --> 00:44:23,460
+You look through and you think, well you haven't done those two methods, okay. Or you've missed this branch condition here.
+
+437
+00:44:23,900 --> 00:44:31,460
+Okay. Uh, you do need to check it. But on the other hand, it will do stuff for you that you otherwise might not bother to do.
+
+438
+00:44:31,780 --> 00:44:36,220
+And it does give you an opportunity to have a look at some more code and help learn,
+
+439
+00:44:36,420 --> 00:44:42,300
+particularly if you're a bit new to this and you're still like, you know, need more things to look at and understand and examples.
+
+440
+00:44:43,380 --> 00:44:48,100
+If you do it, make sure you get it. You are specific about what you ask.
+
+441
+00:44:48,700 --> 00:44:52,980
+Okay. Don't just say generate me some tests for this code. This is just a waste of time.
+
+442
+00:44:53,180 --> 00:44:56,620
+You'll end up with nothing useful. You need to be specific about what you want to test.
+
+443
+00:44:57,180 --> 00:45:00,290
+You want to be specific about what coverage level you want to reach.
+
+444
+00:45:01,130 --> 00:45:05,290
+You want to be specific about the fact you need it to explain why it's putting these tests in.
+
+445
+00:45:05,490 --> 00:45:16,410
+So when you read it, you can check the logic. Some people are very much of the view that each test method should only have one assertion in it.
+
+446
+00:45:16,530 --> 00:45:23,490
+Personally, I think it's a bit much. Okay, and there are examples I'll show you next week where there's more than one assertion in each test method,
+
+447
+00:45:23,930 --> 00:45:27,690
+but if you want that to be the case, you need to tell it. Otherwise it won't do it.
+
+448
+00:45:28,490 --> 00:45:34,530
+So bear that in mind. Okay? If you if you want to start playing with this properly and in a safe way,
+
+449
+00:45:34,770 --> 00:45:38,930
+where we will not come after you if we if we catch you doing stuff we think you shouldn't do,
+
+450
+00:45:39,410 --> 00:45:42,410
+this is the place to do it, because you're not going to submit the test code.
+
+451
+00:45:42,930 --> 00:45:47,490
+You're just going to use the test code to help make sure your actual code works properly.
+
+452
+00:45:48,250 --> 00:45:51,930
+Okay. Make sense? All right. Okay. All right.
+
+453
+00:45:52,130 --> 00:45:53,890
+I will see you tomorrow. I hope.
+

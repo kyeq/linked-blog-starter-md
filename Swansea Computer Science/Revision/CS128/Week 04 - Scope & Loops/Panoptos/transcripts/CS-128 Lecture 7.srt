@@ -1,0 +1,2065 @@
+1
+00:00:02,160 --> 00:00:05,440
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So, first of all, um, for lab for coming up this week.
+
+2
+00:00:05,680 --> 00:00:12,400
+I know not everyone's got to lab four, but for lab four, uh, one of the optional tasks is to submit a solution to auto grader.
+
+3
+00:00:13,160 --> 00:00:18,680
+I do strongly suggest people have a go at this, because it's important practice for the coursework and the exam,
+
+4
+00:00:19,560 --> 00:00:24,160
+both of which will require you to submit code to auto Grader, which will test it for you.
+
+5
+00:00:24,320 --> 00:00:27,720
+Okay, so you won't see anything quite as complicated as this,
+
+6
+00:00:27,920 --> 00:00:32,560
+but if you log into CS Auto Grader, you should see coursework and labs and practice exams.
+
+7
+00:00:33,480 --> 00:00:38,360
+These other things will pick. Some of these other things will become a, you know, visible to you as things progress.
+
+8
+00:00:39,240 --> 00:00:44,800
+And within here lab, for what you'll need to do is drag your code and drop it into there essentially.
+
+9
+00:00:45,360 --> 00:00:48,840
+And then at that point submit, wait, see what happens.
+
+10
+00:00:49,240 --> 00:00:55,400
+There's also um, there's also a practice task for the coursework as well, which are published when the coursework is released.
+
+11
+00:00:56,240 --> 00:01:04,450
+Not for a while though. Okay. So we're going to do, uh, start on loops and iteration today.
+
+12
+00:01:04,770 --> 00:01:09,490
+But before that I'm just going to mention something that is in the notes. But I've seen people doing a few times in the labs.
+
+13
+00:01:10,450 --> 00:01:14,090
+When you declare variables, you should declare them all on a line on their own.
+
+14
+00:01:14,410 --> 00:01:19,810
+Okay. Now, Java does allow you to write things like this to put a bunch of them on a line separated by commas.
+
+15
+00:01:20,210 --> 00:01:23,290
+You don't have to give them an initial value. You could just do some value.
+
+16
+00:01:23,570 --> 00:01:28,610
+Semicolon or int, another value. Comma another. You know another other value of comma semicolon.
+
+17
+00:01:29,290 --> 00:01:33,090
+Sorry. Um it's just considered to be bad practice. So don't do it.
+
+18
+00:01:33,330 --> 00:01:38,490
+Okay. Okay. Other than that moving on.
+
+19
+00:01:38,890 --> 00:01:46,490
+We're going to be talking today about loops, which is essentially when you get the code to do more than, you know, something more than once.
+
+20
+00:01:46,770 --> 00:01:52,090
+It repeatedly does the same thing over and over again. There's three fundamental things you need to write programs.
+
+21
+00:01:53,010 --> 00:01:54,930
+You need to be able to do one thing after another.
+
+22
+00:01:55,290 --> 00:02:00,590
+So that's the, you know, lab one, lab two, where you do one line, then another line, then another line, then another line.
+
+23
+00:02:01,190 --> 00:02:05,790
+You need to be able to do choice. So that was lab three. That was if statements if this do that.
+
+24
+00:02:06,230 --> 00:02:11,310
+And this is the last thing you absolutely need. Loops keep doing this until something happens that tell you to stop.
+
+25
+00:02:11,510 --> 00:02:17,150
+That is all you need to write every program. It's not very convenient, which is why we have a bunch of other stuff for the rest of the module.
+
+26
+00:02:17,590 --> 00:02:21,590
+And it's not very practical, but in theory it's all you need. So this is kind of important.
+
+27
+00:02:22,550 --> 00:02:27,230
+Okay, so Java's got three ways of doing this okay.
+
+28
+00:02:27,550 --> 00:02:33,790
+And in a sense they're all exactly equivalent in that they can all be turned into each other.
+
+29
+00:02:34,110 --> 00:02:36,190
+You know you don't need all three there.
+
+30
+00:02:36,510 --> 00:02:42,830
+Again, there are three largely for convenience and also for signalling what you're doing to other programmers.
+
+31
+00:02:43,430 --> 00:02:51,230
+There are, again, conventions. Okay. So starting at the top, actually let's start at the middle because somehow it's a bit easier.
+
+32
+00:02:51,590 --> 00:02:57,840
+Okay. So essentially while okay, while some condition is true, that is while some boolean thing.
+
+33
+00:02:58,080 --> 00:03:03,640
+X is greater than y. Um inputs not equal to yes or something like that.
+
+34
+00:03:04,080 --> 00:03:13,240
+Then it. While this condition is true, you repeatedly do the code between this opening curly bracket and this opening curly bracket.
+
+35
+00:03:13,560 --> 00:03:22,720
+So we will call this the loop body. I've put in here end loop action, if any, to go back to talking about the for loop example in a minute.
+
+36
+00:03:23,160 --> 00:03:27,760
+Okay. But this is essentially fundamentally the basic simplest kind of loop.
+
+37
+00:03:28,040 --> 00:03:31,280
+We have you do some stuff to set it up. You have some code before it.
+
+38
+00:03:31,480 --> 00:03:36,840
+Then you have your while loop, you have your condition. As long as that condition is true, you keep doing this loop.
+
+39
+00:03:37,600 --> 00:03:41,920
+If this condition never becomes false, the loop will never stop.
+
+40
+00:03:42,520 --> 00:03:52,280
+So a fundamental thing to to, to kind of like make sure of is that when you write a loop that something in the code in here changes this.
+
+41
+00:03:52,840 --> 00:03:58,250
+Okay. So in that eventually this will become false and eventually it will stop.
+
+42
+00:03:58,730 --> 00:04:03,050
+Okay, okay. The next kind of loop up here is a for loop.
+
+43
+00:04:03,330 --> 00:04:06,690
+And in really in Java it's just a rewriting of this.
+
+44
+00:04:06,890 --> 00:04:08,890
+It's just another way of writing this thing here.
+
+45
+00:04:09,290 --> 00:04:16,970
+So instead of saying while we say for instead of having the initialisation code before the loop, we have it in the brackets with a semicolon.
+
+46
+00:04:18,210 --> 00:04:23,130
+Then after that we have the condition. Okay. And then we have this end loop action.
+
+47
+00:04:23,410 --> 00:04:30,810
+That is something that happens right at the very end of the loop body here, just before this, um, closing curly bracket.
+
+48
+00:04:31,490 --> 00:04:33,250
+It'll do the loop body. Then it will do that.
+
+49
+00:04:33,810 --> 00:04:40,330
+The reason I've put this in here is to illustrate that fundamentally, this is this can be made the same as that.
+
+50
+00:04:40,530 --> 00:04:46,450
+We can turn one into the other. And that's one of the lab tasks to do, is essentially take one kind of loop and turn it into the other kind of loop.
+
+51
+00:04:48,850 --> 00:04:53,490
+If the condition is false to start with, the loop will not execute at all.
+
+52
+00:04:53,890 --> 00:04:57,060
+And that actually is quite a common thing to do, you know?
+
+53
+00:04:57,500 --> 00:05:00,820
+Basically, you've got a loop that only executes if something is like, you know,
+
+54
+00:05:01,020 --> 00:05:05,020
+wrong and you've got to ask someone to, like, enter something to fix it or something like that.
+
+55
+00:05:05,300 --> 00:05:13,780
+Okay. The last kind of loop here is basically slightly different in that we've put the wire at the bottom and we've got do at the top,
+
+56
+00:05:14,820 --> 00:05:21,500
+and this loop will always execute at least once. It'll get to the do, it'll do the loop body and then it will check the condition.
+
+57
+00:05:22,100 --> 00:05:25,900
+Okay. So handy for things. You know they've got to happen at least once.
+
+58
+00:05:26,340 --> 00:05:30,980
+But it is always possible to rewrite one of these into the into one of the others.
+
+59
+00:05:31,500 --> 00:05:36,580
+Okay. So we have them really for style and convenience reasons only.
+
+60
+00:05:37,300 --> 00:05:44,380
+And in particular, um, you'll find that these do while loops are handy for things when you're dealing with user input,
+
+61
+00:05:44,820 --> 00:05:48,100
+because the user has got to input the input at least once. Okay.
+
+62
+00:05:48,540 --> 00:05:52,260
+And then you can check have they done it properly? No. Go back and do it again.
+
+63
+00:05:52,580 --> 00:06:02,200
+Something like that. Okay. Um, the wire loops we use when we do not know how many times the loop is going to execute by the time we get to here,
+
+64
+00:06:02,680 --> 00:06:06,680
+by the time we get to this wire statement, we don't know how many times it's going to go around.
+
+65
+00:06:07,000 --> 00:06:14,120
+Okay. And we've got some examples of that coming up. The for loop is for when we do know how many times this is going to come around.
+
+66
+00:06:14,360 --> 00:06:17,800
+And typically this might be useful like going through a list of things or something.
+
+67
+00:06:18,160 --> 00:06:22,680
+We haven't done lists or arrays yet. Uh, Jay Paul, who's going to be giving the lectures next week?
+
+68
+00:06:22,920 --> 00:06:24,360
+We'll be telling you about them then.
+
+69
+00:06:25,640 --> 00:06:34,960
+So in a sense, we're basically saying that we're using a different kind of loop in each case to tell someone who's reading our code what is going on.
+
+70
+00:06:35,200 --> 00:06:41,320
+We're kind of signalling to them, as well as making it, in some cases, a little bit more convenient for us to write the code.
+
+71
+00:06:42,120 --> 00:06:47,680
+I think, yeah, I don't want to do slides anymore. I'm going to switch to, uh, some actual examples.
+
+72
+00:06:48,360 --> 00:06:55,890
+All right. So I've written here some actual examples of these kinds of loops.
+
+73
+00:06:56,210 --> 00:06:59,770
+And we've started at the top with we've got a scanner.
+
+74
+00:07:00,410 --> 00:07:05,850
+The only reason I've got the scanner here is because I want to be able to stop each loop after it executes.
+
+75
+00:07:06,730 --> 00:07:09,930
+So I'm just simply asking for some input. Okay.
+
+76
+00:07:10,330 --> 00:07:13,650
+So when it gets to this point, the code will stop because it's waiting for me to.
+
+77
+00:07:13,810 --> 00:07:17,410
+Type something and it doesn't matter what I type. It just waited for me to.
+
+78
+00:07:17,530 --> 00:07:21,730
+Type something before it goes on and does the next one. So the first one is a for loop.
+
+79
+00:07:22,090 --> 00:07:27,010
+Okay. So the initialisation we're going to do is this okay.
+
+80
+00:07:27,210 --> 00:07:34,810
+Because all of these loops are going to do the same thing. They're all going to count up from 0 to 3 in practice.
+
+81
+00:07:35,130 --> 00:07:41,610
+And they're going to output from 0 to 3. And um that means we've got to do some setting up.
+
+82
+00:07:41,890 --> 00:07:44,410
+So the first thing we're going to do is we're going to create some counter,
+
+83
+00:07:45,330 --> 00:07:50,530
+some variable to be a counter to actually count how many times we've done this and this,
+
+84
+00:07:51,290 --> 00:07:55,620
+this idiom int I equals zero is massively common and you will write this a lot.
+
+85
+00:07:56,220 --> 00:07:58,260
+Now at this point you might be going on and say, hang on.
+
+86
+00:07:58,460 --> 00:08:03,260
+He has told us not ever to use single letter variable names to use meaningful variable names.
+
+87
+00:08:03,740 --> 00:08:09,580
+And yes, if you want to, you could change that to counter. And that's another thing you might do or count or whatever.
+
+88
+00:08:10,780 --> 00:08:20,060
+However, for long historical reasons, going back to about 1955, you are sort of allowed to use I, J and K for loop counters.
+
+89
+00:08:20,820 --> 00:08:24,180
+People understand them, so they're an exception to the rule if you like.
+
+90
+00:08:24,500 --> 00:08:28,180
+Okay. And I do tend to do that. Probably some old but anyway.
+
+91
+00:08:28,580 --> 00:08:35,780
+But it doesn't it doesn't matter. This is an exception. So we're saying essentially create an integer called I set it to zero.
+
+92
+00:08:37,260 --> 00:08:42,180
+Then the condition continue doing this loop while I is less than four.
+
+93
+00:08:42,540 --> 00:08:47,900
+Initially of course I is zero. So initially it's going to start off doing the loop okay.
+
+94
+00:08:48,180 --> 00:08:53,920
+Because it's not um It's not greater or equal to four.
+
+95
+00:08:54,320 --> 00:08:59,480
+And then the loop end action if you like is I plus plus add one to I.
+
+96
+00:08:59,720 --> 00:09:03,240
+And we're going to be doing that after we've done the body of the loop.
+
+97
+00:09:03,600 --> 00:09:07,640
+So if I run this it just prints out.
+
+98
+00:09:09,160 --> 00:09:14,200
+Come on hurry up. It's actually building quite a few things here.
+
+99
+00:09:14,440 --> 00:09:19,240
+So that's why it takes a little bit okay okay. 0123. That's what it's printing out okay.
+
+100
+00:09:19,400 --> 00:09:25,160
+So it's doing the loop four times. And this is a very common structure to write okay.
+
+101
+00:09:25,680 --> 00:09:30,880
+Now you could write for I equals one. You could write I less than or equal to four.
+
+102
+00:09:31,080 --> 00:09:37,600
+There's various variations in here. And actually one of the common bugs in programming is what's called an off by one era
+
+103
+00:09:38,120 --> 00:09:42,480
+where you have loops that go around either one time too many or one time too few.
+
+104
+00:09:42,880 --> 00:09:49,970
+So you do have to keep an eye on that. But generally speaking, if you want to do something n times, in this case n equals four.
+
+105
+00:09:50,610 --> 00:09:55,050
+Then for I equals zero. I less than n is the normal way we would write this.
+
+106
+00:09:56,930 --> 00:10:07,610
+Okay I can do this with the debugger. And at this point now we're going to um we get to this line here.
+
+107
+00:10:08,570 --> 00:10:11,810
+And I click the next line there and it says I equals zero.
+
+108
+00:10:13,090 --> 00:10:17,970
+I click this again, it will go and it will have printed out zero in the console there.
+
+109
+00:10:18,530 --> 00:10:22,250
+And it will then go back to the for loop at the top there.
+
+110
+00:10:22,650 --> 00:10:29,570
+And now it's going to be telling me after I've clicked this again that I equals one because it's added one to it and you get the idea.
+
+111
+00:10:29,970 --> 00:10:36,610
+Each time it goes around the loop, it's going to add one to I and it's going to do this body of the loop, and it's going to keep doing that.
+
+112
+00:10:36,770 --> 00:10:40,890
+It's going to keep going from there back to there as long as this condition is true.
+
+113
+00:10:41,530 --> 00:10:46,330
+So let's just continue with this one. I is two is three.
+
+114
+00:10:47,690 --> 00:10:52,980
+And now it's finished Because now the next thing would happen is that I became four and it said, right, well, I've finished the loop.
+
+115
+00:10:53,180 --> 00:10:56,580
+I go on to the next thing. That's how this works. Okay.
+
+116
+00:10:57,220 --> 00:11:00,580
+The next one. Why is it complaining about that check style?
+
+117
+00:11:02,220 --> 00:11:08,300
+Right. Fix that. Oh, the next one I've done exactly the same loop as a wire loop.
+
+118
+00:11:08,540 --> 00:11:15,020
+Now, normally you shouldn't write a while loop to do this because we know how many times this is going to go around.
+
+119
+00:11:15,260 --> 00:11:23,460
+We know it's going to go around four times. Okay. So and this is why stylistically in this case the for loop is the correct choice.
+
+120
+00:11:24,140 --> 00:11:29,580
+But um sorry, screen just disappeared here.
+
+121
+00:11:29,820 --> 00:11:36,420
+And I know the connection is a bit dodgy. So so but but I'm just writing this to show that essentially they are fundamentally equivalent.
+
+122
+00:11:37,140 --> 00:11:48,590
+So here rather than writing the int I equals zero in these brackets before this first semicolon, we're declaring it Immediately before the loop.
+
+123
+00:11:49,030 --> 00:11:54,510
+Okay. So that if I go back to my slides. This was initialise.
+
+124
+00:11:56,030 --> 00:12:02,430
+Uh initialises here. And in the while loop, it's immediately before the wire statement.
+
+125
+00:12:03,230 --> 00:12:08,590
+Okay, then we've got the statement we had before.
+
+126
+00:12:09,230 --> 00:12:11,670
+Oh, sorry. We've got the condition first I less than four.
+
+127
+00:12:12,110 --> 00:12:20,910
+And then in this case, rather than doing the, um, uh, i++ between this semicolon and the bracket,
+
+128
+00:12:21,470 --> 00:12:26,110
+because this is the action, if you remember, that happens immediately before this closing bracket here.
+
+129
+00:12:26,670 --> 00:12:29,950
+That is where we put it. And I'm not really sure that's very helpful okay.
+
+130
+00:12:30,550 --> 00:12:33,990
+All right. So if I run this then you'll find that it does exactly the same thing.
+
+131
+00:12:34,870 --> 00:12:39,230
+Um. I'm not going to run it with debugging.
+
+132
+00:12:39,670 --> 00:12:43,030
+I'm going to stop that okay. So we're just going to run it.
+
+133
+00:12:44,110 --> 00:12:47,290
+And the output from the first one is going to be zero.
+
+134
+00:12:47,610 --> 00:12:50,890
+One. Two three. That's the output from the for loop. And now it's asking for some input.
+
+135
+00:12:51,330 --> 00:12:56,810
+It doesn't matter what I type. And now it's going to output the result of doing the while loop.
+
+136
+00:12:57,090 --> 00:13:01,090
+But it does exactly the same thing as the for loop. And in fact I can click on that.
+
+137
+00:13:01,410 --> 00:13:07,010
+Click on that one. Sorry. And I can do the do debugging here I'm going to have to type go again.
+
+138
+00:13:09,650 --> 00:13:13,250
+I don't know why I'm insisting that I type that right now. We get to the start here.
+
+139
+00:13:13,650 --> 00:13:22,530
+We're creating this variable I if I step over that line then just drag that up a bit and scroll that up a bit, tiny bit.
+
+140
+00:13:23,210 --> 00:13:29,850
+Then we get I equals zero. We just created that line. We go to the next line there and I is zero.
+
+141
+00:13:30,330 --> 00:13:34,330
+And we're going to print out I which will appear here zero.
+
+142
+00:13:35,650 --> 00:13:40,370
+And now we're going to do I plus. Plus we click that and we go back to the loop.
+
+143
+00:13:41,130 --> 00:13:46,300
+Now I is one. And it's we're basically saying is I less than four and it's helpfully put in there.
+
+144
+00:13:46,540 --> 00:13:50,340
+True. It's still true. And you can see that we're just going to keep going around this.
+
+145
+00:13:51,180 --> 00:13:54,940
+It's still true, and it's still true because I was three.
+
+146
+00:13:55,780 --> 00:13:58,940
+And then finally we get back and we check and now I is four.
+
+147
+00:13:59,420 --> 00:14:03,260
+Well I has to be less than four. This is false. Okay. All right.
+
+148
+00:14:03,540 --> 00:14:10,060
+So then we go on to the next one. Okay. The last one.
+
+149
+00:14:10,860 --> 00:14:14,500
+The only difference is we're not checking that.
+
+150
+00:14:15,660 --> 00:14:18,780
+Uh, in this case, I've used J rather than I. You can use J as well.
+
+151
+00:14:19,060 --> 00:14:24,340
+K l I'm not checking the while condition until the end of the loop.
+
+152
+00:14:24,700 --> 00:14:31,860
+So even if I change this. So suppose I change this one to I less than zero.
+
+153
+00:14:32,540 --> 00:14:39,220
+And I change this one to I less than zero. And I change this one to I less than zero.
+
+154
+00:14:40,940 --> 00:14:45,510
+Right. In this particular case, because I've changed it, the condition to I is less than zero.
+
+155
+00:14:46,230 --> 00:14:49,630
+That means this condition is false. To start with means we're not doing the loop.
+
+156
+00:14:49,950 --> 00:14:53,150
+It's saying nope. Okay. It's already, it's already. It's zero. That's not less than zero.
+
+157
+00:14:53,590 --> 00:14:57,710
+I'm not going to I'm going to do the I'm not going to do the loop. Same here with the while one.
+
+158
+00:14:58,230 --> 00:15:02,310
+The do one though. The do while which is how you'd normally say do loop or do while loop.
+
+159
+00:15:02,790 --> 00:15:08,110
+It basically will always do it once and then it'll get to here and said, oh, actually no it isn't okay, it isn't less than zero.
+
+160
+00:15:08,670 --> 00:15:13,670
+So if I run this again, then it's outputs nothing.
+
+161
+00:15:14,030 --> 00:15:17,190
+If I type go because that's done. The for loop hasn't done anything.
+
+162
+00:15:18,990 --> 00:15:26,590
+Now it's done, the while loop hasn't done anything. But now the do loop will actually print out zero before it realises other condition is false.
+
+163
+00:15:26,830 --> 00:15:30,550
+I'm not going to do it again. So those are the basic things you've got to to use.
+
+164
+00:15:30,910 --> 00:15:35,910
+And fundamentally there are some people who pretty much never use dual loops and that's kind of okay.
+
+165
+00:15:36,550 --> 00:15:44,490
+But you should always differentiate between for loops and while loops based upon how much
+
+166
+00:15:45,050 --> 00:15:49,490
+you know about how many times the loop is going to go around by the time you get it.
+
+167
+00:15:49,650 --> 00:15:54,730
+So if you know, by the time you'll get your code gets to the start of a loop, then it should be a for loop.
+
+168
+00:15:55,010 --> 00:16:01,610
+If you do not know, it should be a while loop. Okay, so let's have a look at some examples.
+
+169
+00:16:02,090 --> 00:16:05,690
+What do I mean about this. Well let's have a while loop example. Okay.
+
+170
+00:16:06,370 --> 00:16:13,490
+So this is essentially one in which we're going to start off with 1000 somethings pounds, euros dollars.
+
+171
+00:16:13,850 --> 00:16:19,890
+What does it really matter how long before you have £1,300, assuming you have an interest rate of 10%.
+
+172
+00:16:20,650 --> 00:16:25,770
+Now that's a bit of an optimistic interest rate, but I don't want this loop to go around too many times because I want to show you in the debugger.
+
+173
+00:16:26,490 --> 00:16:32,570
+That's an important tip, by the way. If you're being asked to say, okay, go and do this thing 100 times,
+
+174
+00:16:33,290 --> 00:16:39,730
+then the first thing I would do probably is change it from 100 to some, meaning some number like three.
+
+175
+00:16:40,370 --> 00:16:46,220
+So you can start off with like, well the loop's going to go around three times and then it's going to stop rather than go around 100 times,
+
+176
+00:16:46,460 --> 00:16:48,300
+because that's much harder to manage,
+
+177
+00:16:48,540 --> 00:16:53,900
+particularly if you're trying to do this single stepping through with the debugger or every time you go around the loop,
+
+178
+00:16:54,060 --> 00:17:00,460
+you've got to type some input in or something. So just shorten it until you get it to work and then make it as long as it's supposed to be.
+
+179
+00:17:01,300 --> 00:17:05,540
+Okay. So I've created some variables. So I've created a target amount okay.
+
+180
+00:17:06,180 --> 00:17:12,060
+Which is what we were aiming for I've created a starting amount which is what we've had I've created an interest rate.
+
+181
+00:17:12,220 --> 00:17:17,220
+These are all constants. And because this has to be um, uh,
+
+182
+00:17:17,740 --> 00:17:26,500
+because by definition a percent is a fraction of a hundred and we want a fraction of one because we need to multiply by two to add 10%,
+
+183
+00:17:27,140 --> 00:17:28,380
+we need to multiply by 0.01.
+
+184
+00:17:29,700 --> 00:17:38,140
+Then I've got another constant which basically calculates the actual interest rate here as a fraction of one just by dividing the percentage by 100.
+
+185
+00:17:38,620 --> 00:17:45,910
+Okay. So this is ten. This is going to be Point nought one. Okay, so this I keep doing style errors.
+
+186
+00:17:46,550 --> 00:17:50,910
+This is an example of something where we do not know how many times it's going to go around,
+
+187
+00:17:51,310 --> 00:17:58,310
+because we do not know how many years it's going to take before we've got £1,300, when we're adding 10% a year.
+
+188
+00:17:58,630 --> 00:18:02,150
+Now there is actually a formula for this, which means we can just do it in one line.
+
+189
+00:18:02,430 --> 00:18:07,870
+But I'm trying to illustrate the point. We do not know how many times it will go around, so this is a while loop.
+
+190
+00:18:08,790 --> 00:18:11,790
+So at this point then we've got the initialisation phase.
+
+191
+00:18:12,190 --> 00:18:18,310
+So we need to set up whatever kind of variables we need to make this thing work okay.
+
+192
+00:18:18,750 --> 00:18:23,350
+And in this case we need to keep track of the amount of money we've got so far.
+
+193
+00:18:23,630 --> 00:18:27,030
+We need a running total. Okay. That's a very common thing to need.
+
+194
+00:18:27,230 --> 00:18:31,030
+So we're going to create a variable for that called double amount so far.
+
+195
+00:18:31,510 --> 00:18:34,510
+Okay. And we're going to set that initially equal to the starting amount.
+
+196
+00:18:34,830 --> 00:18:39,600
+Now this is going to change as we go along. We also need to keep track of how many years it's taking us.
+
+197
+00:18:40,120 --> 00:18:43,680
+So we need a counter for the years. Okay. And at this point, I am going to call it a year.
+
+198
+00:18:44,080 --> 00:18:50,720
+Okay. Um, now. This is the loop we're going to write.
+
+199
+00:18:51,120 --> 00:18:57,960
+Okay. The condition we're after is while the amount we've got so far is less than the amount we want.
+
+200
+00:18:58,440 --> 00:19:04,200
+We want to keep going. Okay. So as long as this is true, keep doing the loop.
+
+201
+00:19:07,080 --> 00:19:13,440
+Then we're going to calculate how much interest we have earned so far this year.
+
+202
+00:19:13,920 --> 00:19:18,400
+Okay. So what we do is we multiply the amount so far by the interest rate.
+
+203
+00:19:18,600 --> 00:19:25,200
+So basically we multiply this by 0.1. And then we add that on to the amount so far.
+
+204
+00:19:25,760 --> 00:19:32,160
+Okay. So we add it on to the total we've got. And then we add one to the year.
+
+205
+00:19:32,480 --> 00:19:35,640
+And finally down here we're just going to print out the result. Okay. Okay.
+
+206
+00:19:35,920 --> 00:19:40,540
+There's a few things to point out about this loop before this body of this loop before we go any further.
+
+207
+00:19:41,100 --> 00:19:48,660
+First is I've written this out in this form here, and it's fine if you do that, but we can actually abbreviate this to that.
+
+208
+00:19:50,420 --> 00:19:55,340
+Again, it's in the notes and I didn't mention it a couple of lectures ago. Second this here.
+
+209
+00:19:55,940 --> 00:20:08,180
+Okay. Again, I could have just basically made this all one line by combining the, um, the taking this and just essentially putting it in here.
+
+210
+00:20:08,740 --> 00:20:15,020
+Okay. But I wanted to deliberately calculate the interest separately because I wanted to illustrate something called scope.
+
+211
+00:20:16,300 --> 00:20:24,060
+So this variable interest this year is a is a variable we only need inside these brackets okay.
+
+212
+00:20:24,740 --> 00:20:27,820
+That's the only place we need it. We don't need it outside here.
+
+213
+00:20:28,580 --> 00:20:34,540
+We just needed to work out what we're going to add to this to calculate how much money we've got after another year.
+
+214
+00:20:35,300 --> 00:20:38,750
+Now because of that, I've declared it inside these brackets.
+
+215
+00:20:39,270 --> 00:20:44,430
+I've said double interest this year, and it's basically declared inside these brackets.
+
+216
+00:20:45,070 --> 00:20:49,310
+And the scope of this variable is just inside these brackets.
+
+217
+00:20:49,750 --> 00:20:57,390
+If I try and do something like down here, um, interest, it doesn't even start suggesting it.
+
+218
+00:20:57,550 --> 00:21:02,390
+Right. Interest this year equals nought.
+
+219
+00:21:02,710 --> 00:21:05,990
+Suppose I do that. It's just it's just saying I have no idea what this is. It's in red.
+
+220
+00:21:06,190 --> 00:21:11,870
+Can't resolve it. Okay. I think I've spelt it right. Yeah. And that's because it only exists between these brackets.
+
+221
+00:21:12,550 --> 00:21:17,150
+Okay. So the scope of the variable is the brackets that surround it.
+
+222
+00:21:18,430 --> 00:21:22,710
+It's good practice where you can to limit the scope of variables okay.
+
+223
+00:21:22,950 --> 00:21:29,270
+You can always but in this case we can do that. It's also a good practice.
+
+224
+00:21:30,190 --> 00:21:36,840
+Again I have mentioned this before but I've seen people in the labs. It's good practice to declare variables only where you need them.
+
+225
+00:21:37,240 --> 00:21:41,120
+Okay, so some people are declaring them all at the top of the code. Do that for constants.
+
+226
+00:21:42,120 --> 00:21:47,480
+But for all these other things, you know, the doubles, the ints, the things you actually need, declare them where you need them.
+
+227
+00:21:48,080 --> 00:21:53,480
+Do not declare them all at the top. Okay, that's the professional style that people should be adopting.
+
+228
+00:21:55,000 --> 00:21:59,640
+Okay. So I can basically again run this with the debugger on.
+
+229
+00:21:59,920 --> 00:22:04,360
+Okay. So we're going to start with that and we're going to get to this line so far.
+
+230
+00:22:04,520 --> 00:22:07,720
+And I click that and it will say okay amount so far. Is now a thousand.
+
+231
+00:22:08,320 --> 00:22:14,680
+The next line I'm going to do is create year. Year is equal to is zero amount so far less than target amount.
+
+232
+00:22:15,120 --> 00:22:22,080
+True okay. We haven't got what we want so far. And at this point then if I skip over this line I get to the double interest.
+
+233
+00:22:22,440 --> 00:22:28,280
+So far you notice double this double interest. This interest so far doesn't appear in the list of variables we've got down here yet.
+
+234
+00:22:28,560 --> 00:22:31,960
+But if I click it again it gets created and it gets set to 100.
+
+235
+00:22:32,800 --> 00:22:37,220
+Okay. That's how much interest we've earned in the first year, and then I can.
+
+236
+00:22:37,740 --> 00:22:42,300
+Next thing I'm going to do year is zero. I'm going to click it again. Year suddenly becomes one.
+
+237
+00:22:43,140 --> 00:22:49,780
+We get to the very end of the loop here, and then I click again and we go back to the wild statement to check.
+
+238
+00:22:50,100 --> 00:22:55,620
+Okay, is that condition true now? Well, yeah, still is true because we've only got 100.
+
+239
+00:22:56,500 --> 00:23:03,260
+And notice another thing that the double so far this interest this year variable has gone okay.
+
+240
+00:23:03,500 --> 00:23:10,300
+It's disappeared because we've kind of finished this block of code in the brackets down here that only exists in that bracket.
+
+241
+00:23:10,900 --> 00:23:13,140
+As soon as we get to the end of it it goes okay.
+
+242
+00:23:13,620 --> 00:23:20,900
+And when we click on the next line and then the next line, it comes back again, a new one is made with a new value okay.
+
+243
+00:23:21,380 --> 00:23:29,260
+So it's only exists when we're executing the code that is in the brackets that surround it.
+
+244
+00:23:31,420 --> 00:23:36,310
+Okay. So we can carry on with this. And eventually I think.
+
+245
+00:23:39,150 --> 00:23:43,510
+Eventually now amount so far is 1331. Well our target was 1300.
+
+246
+00:23:44,430 --> 00:23:48,230
+So if I click to the top again now the condition is false.
+
+247
+00:23:48,670 --> 00:23:52,350
+So if I do this it will jump to the bit where it's going to start printing things out.
+
+248
+00:23:52,710 --> 00:23:58,110
+Okay. And again I've got a bunch of style errors there. Oops okay so that is a while loop.
+
+249
+00:24:01,950 --> 00:24:08,110
+So for loop how would we use a for loop. Well you've got to you've got to be thinking in terms of a slightly different version of the problem okay.
+
+250
+00:24:08,590 --> 00:24:12,830
+Because the first one was how many years is it going to be until I've got this amount of money?
+
+251
+00:24:13,270 --> 00:24:19,230
+So we do not know how many years that's going to be. We can recast this to say, well, how much money have I got after four years?
+
+252
+00:24:19,670 --> 00:24:22,790
+Okay. At that point? Well, okay. You do know you're going to do it four times.
+
+253
+00:24:23,190 --> 00:24:27,310
+So this is a for loop okay. This is exactly the same.
+
+254
+00:24:30,830 --> 00:24:41,760
+Except that we Rather than creating this int year separately with a separate decoration, we put it in this part here before this semicolon.
+
+255
+00:24:42,640 --> 00:24:46,560
+Okay. If you want to you can leave that. You can make that blank.
+
+256
+00:24:47,000 --> 00:24:52,040
+And you could have just put it here. That will work too. But we kind of don't do that.
+
+257
+00:24:54,680 --> 00:24:58,080
+Okay. Then there's the condition. Year is less than years.
+
+258
+00:24:58,520 --> 00:25:04,600
+Because now, rather than counting an amount of money, we're counting has the value of year reached for as long as it hasn't reached for.
+
+259
+00:25:05,280 --> 00:25:13,480
+Then we can carry on. Um, we carry on doing the loop, and every time around we add one to it.
+
+260
+00:25:14,240 --> 00:25:19,840
+Okay, so this then again we're going to run this with the debugger.
+
+261
+00:25:21,360 --> 00:25:26,360
+So. We're going to get to here amount so far as 1000.
+
+262
+00:25:27,200 --> 00:25:33,090
+Now we're going to create year which has got value zero. We're going to calculate and create interest this year, which is 100.
+
+263
+00:25:34,050 --> 00:25:39,210
+Then we're going to go back again here, and we're going to now change the year to one.
+
+264
+00:25:39,770 --> 00:25:43,610
+Because, you know, we've done this year plus plus. But it's still less than four.
+
+265
+00:25:44,290 --> 00:25:47,610
+And now we're going to again recreate interest this year. Now it's 110.
+
+266
+00:25:48,450 --> 00:25:51,970
+And you get the idea okay. This is going to produce the same answer as the last time.
+
+267
+00:25:54,770 --> 00:25:58,290
+And now a year is three. Well this is the last time we're actually going to do this.
+
+268
+00:25:58,610 --> 00:26:02,490
+Because when we get back to the for loop at the top year is three.
+
+269
+00:26:02,890 --> 00:26:07,010
+When we add one to it, it's going to be four. That means it's not less than four anymore.
+
+270
+00:26:07,690 --> 00:26:11,050
+So when I click this it's going to go to the print statement at the end okay.
+
+271
+00:26:11,930 --> 00:26:23,610
+All right. So that's the basic difference between them. Now the reason I have put this code in here is to illustrate a common misunderstanding.
+
+272
+00:26:24,610 --> 00:26:32,750
+So if I take that out quite often I see people, they say oh okay, well I haven't written any of these things as while loops.
+
+273
+00:26:33,630 --> 00:26:38,670
+As for loops, because I don't know how many times this loop is going to go around because the number in here,
+
+274
+00:26:38,870 --> 00:26:43,550
+the number of times I'm going to go around, I've read it from user input, or it comes from some calculation or something else.
+
+275
+00:26:43,790 --> 00:26:49,910
+Right? That doesn't matter. Okay, I changed this here so that we're now reading in the input.
+
+276
+00:26:50,590 --> 00:26:54,110
+Okay. And I would have to change that to years. Okay.
+
+277
+00:26:54,710 --> 00:26:59,110
+So rather than being four years we might enter ten years 100 years, 90 years whatever.
+
+278
+00:26:59,710 --> 00:27:04,990
+Okay. But the point is, by the time we get to this line here, by the time we're actually executing that code,
+
+279
+00:27:05,670 --> 00:27:09,510
+even though we didn't know when we wrote the code how many times it it's going to go around.
+
+280
+00:27:10,110 --> 00:27:12,590
+We know now by the time we've got to it.
+
+281
+00:27:12,870 --> 00:27:18,270
+And that's what we mean by we know how many times the loop is going to execute by the time we're running the program.
+
+282
+00:27:18,750 --> 00:27:22,910
+When we get to the loop, if we know how many times it's going to go around, it's a for loop.
+
+283
+00:27:23,310 --> 00:27:29,390
+If we don't, it's a while loop, or if we know it has to happen at least once, it can be a do while loop.
+
+284
+00:27:31,040 --> 00:27:36,200
+right? Okay, so a few things to.
+
+285
+00:27:36,360 --> 00:27:40,880
+Else to show you. And, uh, we'll move on to a bit of a bigger example in the next lecture.
+
+286
+00:27:41,560 --> 00:27:45,320
+Okay. So this is something that you've been doing quite a lot.
+
+287
+00:27:45,800 --> 00:27:51,480
+You've been reading integers okay. In again it's whingeing about something.
+
+288
+00:27:55,960 --> 00:28:03,320
+No magic numbers. All right okay. So um, so far there's been two things you've, you've haven't been able to do.
+
+289
+00:28:03,440 --> 00:28:08,400
+You haven't been able to say, okay, I want to input a number within the range of x to y.
+
+290
+00:28:08,760 --> 00:28:14,600
+Okay. Also you haven't been able to deal with the case if someone type something that isn't a number like lemon is my typical example.
+
+291
+00:28:15,120 --> 00:28:21,040
+Okay. At that point the program crashes. We can use loops to handle those kinds of problems.
+
+292
+00:28:21,960 --> 00:28:26,000
+Now before I'm going to go, go on. There's another way we can handle these problems.
+
+293
+00:28:26,360 --> 00:28:33,330
+And it's something called exception handling or try catch. Some people will tell you to use exception handling or try catch for this.
+
+294
+00:28:33,850 --> 00:28:35,210
+Do not ever do that in this module.
+
+295
+00:28:35,730 --> 00:28:41,770
+It is generally considered to be bad practice for reasons that are beyond this, but it does say a little bit about it in the notes.
+
+296
+00:28:42,130 --> 00:28:47,570
+Okay. All right. So what we're going to do is we're going to work out how we can actually write some code.
+
+297
+00:28:47,890 --> 00:28:54,650
+That means that if you type a number that's not in the range you want or doesn't meet the conditions you want, you get asked for it again.
+
+298
+00:28:55,050 --> 00:29:00,770
+And also, if you type something that doesn't happen to be a number, Java doesn't actually crash on you.
+
+299
+00:29:01,130 --> 00:29:05,290
+It kind of basically says that's not a number. Try again. So we're going to do this in two stages.
+
+300
+00:29:06,050 --> 00:29:10,050
+And here's where I think you mainly want to use the do while loop.
+
+301
+00:29:10,410 --> 00:29:18,250
+Because when you're getting user input and you want to check the user input has certain properties, you've actually got to get the user input first.
+
+302
+00:29:18,530 --> 00:29:21,890
+You've got to kind of do it once and then check was it okay? Okay.
+
+303
+00:29:22,490 --> 00:29:28,030
+If it was okay, fine. You don't need to do anything else. If it wasn't okay, you got to go back and ask for it again.
+
+304
+00:29:28,390 --> 00:29:32,550
+Okay. And there's various ways you can make this a bit snazzy by like, you know, well,
+
+305
+00:29:32,750 --> 00:29:37,670
+if they've made certain kind of errors, print out certain kind of guidance. But we're going to keep it fairly simple here.
+
+306
+00:29:39,830 --> 00:29:44,000
+Right. So we want to enter a number in the range of 0 to 4.
+
+307
+00:29:44,550 --> 00:29:50,150
+That's exactly what we want to do. So we've created a scanner so we can do that.
+
+308
+00:29:51,870 --> 00:29:56,550
+And we've got a variable an integer which is going to be the value we're going to store.
+
+309
+00:29:56,830 --> 00:30:04,870
+Now I've declared that outside these brackets here rather than put if I, if I put int here and I didn't declare it there,
+
+310
+00:30:05,670 --> 00:30:13,110
+then those scope rules I mentioned would mean that later on down here when we want to actually check stuff, I is this value within this range.
+
+311
+00:30:13,590 --> 00:30:16,830
+And we want to print it out because we're outside these brackets.
+
+312
+00:30:17,670 --> 00:30:22,430
+It doesn't know about it. So in this case we've got to declare the integer before the loop.
+
+313
+00:30:26,110 --> 00:30:29,360
+But we do it immediately before the loop. We don't do it right at the top of the code, okay?
+
+314
+00:30:29,520 --> 00:30:32,600
+We just do it as soon as when we need it. Okay. Right.
+
+315
+00:30:32,960 --> 00:30:34,240
+So we're going to read the value in.
+
+316
+00:30:34,400 --> 00:30:41,000
+Now we're not at this point dealing with someone typing lemon because we've basically said treat the input as an integer okay.
+
+317
+00:30:41,320 --> 00:30:50,280
+And this next int will fail will crash with an input mismatch exception the technical term provided you don't type an integer.
+
+318
+00:30:50,680 --> 00:30:53,480
+So if you type a double or a string or something else, that's what will happen.
+
+319
+00:30:54,880 --> 00:31:01,760
+Now at this point here, we're going to print out a nice message saying if the value is less than zero or it's greater than four,
+
+320
+00:31:02,200 --> 00:31:06,480
+that's out of the range. We'll print out another message and ask them to enter it again.
+
+321
+00:31:07,800 --> 00:31:12,400
+And later down at the bottom we've got the wild condition, which again is the same as this one.
+
+322
+00:31:12,600 --> 00:31:17,160
+It basically says, right, while the value is less than zero or it's greater than four.
+
+323
+00:31:17,800 --> 00:31:26,690
+Go back and do it again. Okay, so this is a standard idiom of dealing with like checking if input meets certain conditions.
+
+324
+00:31:27,250 --> 00:31:32,250
+And I've got here a number between the value of zero and four. But it could be like you're reading in a word.
+
+325
+00:31:32,610 --> 00:31:38,410
+And it has to be one of two options, yes or no. For example, there's various things we can use this kind of thing for.
+
+326
+00:31:38,930 --> 00:31:45,370
+So if I run it then I can type five.
+
+327
+00:31:46,410 --> 00:31:51,010
+I can take minus one. But and if I type three it's fine okay.
+
+328
+00:31:51,370 --> 00:31:57,370
+If I run it again though and I type lemon it doesn't like it.
+
+329
+00:31:57,490 --> 00:32:07,090
+It will crash. So it's not a complete solution to the problem. But we can solve the problem by adding another loop okay.
+
+330
+00:32:07,610 --> 00:32:12,850
+We want to divide the problem into two parts. First of all, make sure they've actually typed an integer okay?
+
+331
+00:32:13,490 --> 00:32:19,490
+Right. If they haven't typed an integer, ask for an integer. Secondly, once it once it is an integer.
+
+332
+00:32:19,930 --> 00:32:25,350
+Once you've definitely typed in an integer at that point, is it an integer that meets the conditions we wanted.
+
+333
+00:32:28,150 --> 00:32:35,910
+So that's why we have this one here. And this is a bit more complicated, mostly because it's got another loop inside it.
+
+334
+00:32:36,070 --> 00:32:43,910
+So just like you can have nested if statements, one if statement and inside another one, you could have nested loops, one loop inside another loop.
+
+335
+00:32:45,790 --> 00:32:48,550
+And what this loop is doing is it's saying right.
+
+336
+00:32:52,190 --> 00:32:59,670
+While the next thing that the user is going to type in in the future is not an integer, then tell them to enter an integer.
+
+337
+00:33:00,030 --> 00:33:03,830
+Now that sounds insane. Okay, it sounds like well, well, how can you, like read ahead.
+
+338
+00:33:05,030 --> 00:33:09,550
+That's not what's really happening. Okay, at this point, the user has already typed something.
+
+339
+00:33:10,310 --> 00:33:13,310
+Okay. Java's read it basically as a string.
+
+340
+00:33:13,990 --> 00:33:20,470
+Okay. And it's got it. And this has next next int basically says check to see if it was an integer.
+
+341
+00:33:21,030 --> 00:33:24,400
+Okay. It's either going to be true or it's going to be false. Okay.
+
+342
+00:33:25,080 --> 00:33:34,760
+If it's false, i.e. they've typed lemon or something else, then you print out, enter an integer and then you do this and I will.
+
+343
+00:33:35,240 --> 00:33:41,680
+And what this basically I'm going to get rid of that. What this basically does is says take what they typed and throw it away.
+
+344
+00:33:42,080 --> 00:33:49,760
+So you're used to writing things like string my value equals like that right.
+
+345
+00:33:50,040 --> 00:33:51,200
+Reading it in and storing it.
+
+346
+00:33:51,680 --> 00:34:00,360
+If you don't put somewhere of some variable to store the result of reading the output from the scanner that they typed in,
+
+347
+00:34:00,840 --> 00:34:04,320
+it just gets ignored and thrown away. Okay, so you don't have to put anything there.
+
+348
+00:34:04,600 --> 00:34:08,760
+If you're finding that's a bit you don't like that you can actually do. And I think you might say this in notes.
+
+349
+00:34:09,520 --> 00:34:12,680
+Throw this away. You can actually just do that. It doesn't matter.
+
+350
+00:34:12,920 --> 00:34:17,440
+Right. For now, basically saying I'm just not interested in what they typed because what they typed wasn't a number.
+
+351
+00:34:17,680 --> 00:34:22,650
+I know it wasn't a number because this told me it wasn't a number.
+
+352
+00:34:23,850 --> 00:34:28,690
+While it's not a number, keep asking for a number. That's what this loop is doing, okay?
+
+353
+00:34:29,170 --> 00:34:33,970
+Keep asking for a number. Well, they don't type a number. Keep going round and round and round this loop until they do.
+
+354
+00:34:35,250 --> 00:34:38,450
+Okay. After that loop is finished.
+
+355
+00:34:40,250 --> 00:34:44,450
+Because this condition is false. Not scanner has an extent.
+
+356
+00:34:45,370 --> 00:34:49,970
+That means scanner has an extent. Must be true, which means they must have typed an integer.
+
+357
+00:34:50,690 --> 00:34:54,090
+So at this point it is safe to type to read it in.
+
+358
+00:34:54,890 --> 00:35:00,770
+As I said, you'll find other ways of doing this which amount to let the thing crash and then undo the crash.
+
+359
+00:35:01,330 --> 00:35:06,370
+It's called exception handling. Don't do that. So at this point we can safely read it.
+
+360
+00:35:07,970 --> 00:35:14,250
+Then I'm going to explain what this line does in a minute. And then the rest of the code is exactly the same as the last one.
+
+361
+00:35:14,450 --> 00:35:18,130
+It's say okay, if now our integer is not in the range we wanted,
+
+362
+00:35:19,210 --> 00:35:26,260
+then print out a message saying it's not in the range we wanted and go back to the beginning and ask for the whole thing again.
+
+363
+00:35:26,620 --> 00:35:30,380
+So now I can run this and I can type whatever I like.
+
+364
+00:35:38,980 --> 00:35:43,820
+You can type whatever you want and it will not crash. Okay. It's much better as a user experience.
+
+365
+00:35:45,180 --> 00:35:48,420
+Those people who study user experience and user interfaces will say, well,
+
+366
+00:35:48,540 --> 00:35:51,620
+there's one thing wrong with it, which means that if you if you ended up here and,
+
+367
+00:35:52,020 --> 00:35:58,860
+and you weren't supposed to be here and you want to back out to the previous stage because you you can't, it will insist you type in an integer.
+
+368
+00:35:59,300 --> 00:36:02,460
+But it's certainly one step at a time, certainly better than it was.
+
+369
+00:36:03,500 --> 00:36:09,220
+Okay. This line here is a bit funny. It is explained in the lecture notes in chapter seven.
+
+370
+00:36:10,020 --> 00:36:18,460
+What basically it's for is because when you read a number, you don't read the new line character after it.
+
+371
+00:36:19,480 --> 00:36:23,040
+And putting this in here gets rid of that new line character.
+
+372
+00:36:23,440 --> 00:36:30,000
+If you take it out, it starts to behave a bit weirdly, and it looks as if you've kind of like it thinks you've typed something in, but you haven't.
+
+373
+00:36:30,400 --> 00:36:33,760
+Okay, so worth experimenting and taking it out and putting the debugger on.
+
+374
+00:36:33,920 --> 00:36:39,960
+But generally speaking, when you mix reading integers and lines of text with scanners in Java,
+
+375
+00:36:40,760 --> 00:36:45,480
+after you read an integer, it's generally a good idea to put that in okay, right side point.
+
+376
+00:36:46,800 --> 00:36:50,680
+Okay, I like this approach because it's the nearest we can do to that.
+
+377
+00:36:50,880 --> 00:36:53,240
+Don't get sucked in divide the problem up thing.
+
+378
+00:36:53,560 --> 00:37:01,000
+Remember we did that in last lecture and we ended up with a solution which did one thing, then it did the next thing, then it did the next thing.
+
+379
+00:37:01,200 --> 00:37:05,920
+It didn't do lots of things inside each other in some big nested, complicated spider's web of horribleness.
+
+380
+00:37:06,880 --> 00:37:14,160
+Now, it's not quite as good at that because we have got one loop inside another loop, but we have separated out one part of it.
+
+381
+00:37:14,280 --> 00:37:17,680
+This part is essentially get me an integer.
+
+382
+00:37:18,320 --> 00:37:23,410
+I don't care what integer it is, gets me an integer and then the bit surrounding it is okay.
+
+383
+00:37:23,930 --> 00:37:32,330
+Is it the right kind of integer? I'm not getting you won't be doing a coursework which has this this year, which is one reason why I'm telling you.
+
+384
+00:37:32,410 --> 00:37:41,210
+But what people often do instead is they make a slight variation on this and they basically say, okay, right, I've got my do loop.
+
+385
+00:37:41,930 --> 00:37:52,970
+And what I'll do is I'll say, if it is an integer, I'll read it, and then I'll check to see whether it's the right value or not.
+
+386
+00:37:53,690 --> 00:37:58,170
+Else I'll say it's not an integer, okay.
+
+387
+00:37:59,490 --> 00:38:06,410
+And then I'll do my this funny next line thing, which kind of like either throws away the, um, uh,
+
+388
+00:38:06,770 --> 00:38:12,210
+the thing that you typed that was wrong or it does the business that does this kind of like the thing here.
+
+389
+00:38:12,530 --> 00:38:17,860
+Okay. Now this actually has slightly less lines of code, but it does mix up the two tasks.
+
+390
+00:38:18,420 --> 00:38:24,140
+You're not separating it. Separating out the get me an integer and the get me an integer in a certain range.
+
+391
+00:38:24,460 --> 00:38:28,780
+They're kind of all joined together in one, and for that reason it is less good.
+
+392
+00:38:30,300 --> 00:38:33,580
+Okay. Right.
+
+393
+00:38:34,140 --> 00:38:38,660
+So I'm just going to say a few more things before we've finished, because there's a few more things on the slide, okay.
+
+394
+00:38:43,980 --> 00:38:48,420
+There are things to never, ever, ever do. I will be really sarcastic with you if you do.
+
+395
+00:38:48,620 --> 00:38:53,500
+And they are very bad practice. Do not write loops that are while true, okay?
+
+396
+00:38:54,060 --> 00:38:57,820
+Remember the condition in here essentially within the brackets is.
+
+397
+00:38:59,220 --> 00:39:05,620
+As long as this is true, keep doing this loop. Okay, if you write while true, it means the loop will never end.
+
+398
+00:39:06,220 --> 00:39:13,140
+Okay? You're not ever going to need to do that. No loop really ever is like that, even in ones that you know, on the face of it, seem to be.
+
+399
+00:39:13,260 --> 00:39:16,920
+So please don't do it if you do it.
+
+400
+00:39:17,240 --> 00:39:23,720
+If we call that an infinite loop. And you will find that you will accidentally write infinite loop, sometimes even without writing.
+
+401
+00:39:24,120 --> 00:39:30,680
+While true and an important insight. Something I mentioned earlier is when you go back to the while loop example,
+
+402
+00:39:31,760 --> 00:39:40,080
+something in the body of the loop has to change this condition here, so it stops being true and eventually becomes false.
+
+403
+00:39:40,440 --> 00:39:46,720
+And this one is because, well, every time we go around the loop we're going to add something to amount so far amount so
+
+404
+00:39:46,960 --> 00:39:50,600
+far we'll get bigger and eventually it will be greater than or equal to the target amount.
+
+405
+00:39:51,000 --> 00:39:54,200
+Okay. But that's kind of a mistake that is easy to make sometimes.
+
+406
+00:39:54,800 --> 00:40:02,320
+Okay. And you're sitting there thinking why is this never ending? And usually it's because you haven't done something that changes the condition.
+
+407
+00:40:03,080 --> 00:40:07,200
+Or maybe it changes the condition in a way that isn't helpful. One thing I couldn't do.
+
+408
+00:40:07,560 --> 00:40:11,800
+You could say, well, I could change that to equals. Equals, right? And you might think, well, okay, this is still getting bigger.
+
+409
+00:40:12,040 --> 00:40:15,610
+But the problem is unless it ends up being exactly or Sorry,
+
+410
+00:40:15,850 --> 00:40:21,450
+not equal going mad unless it ends up exactly equal to the target amount, which it doesn't.
+
+411
+00:40:21,810 --> 00:40:28,490
+In this case, the loop will carry on forever. So you've got to be thinking, okay, is my loop ever going to stop?
+
+412
+00:40:28,970 --> 00:40:32,850
+Okay. Is something in the in the loop body changing the condition?
+
+413
+00:40:33,930 --> 00:40:37,130
+Is it changing it in a way that will eventually make it false? Okay.
+
+414
+00:40:38,370 --> 00:40:44,130
+This doesn't do that. This for, you know, semicolon, semicolon semicolon is exact.
+
+415
+00:40:44,650 --> 00:40:51,450
+That's exactly the same thing. Okay. That that's that's exactly the same idiom as before.
+
+416
+00:40:51,850 --> 00:40:56,690
+Okay. It's basically saying that's that's the four equivalent of while true do not do it.
+
+417
+00:40:58,050 --> 00:41:01,890
+Now the reason people do it is because the two other things that you can do that you shouldn't.
+
+418
+00:41:02,530 --> 00:41:08,090
+Okay. There's a keyword in Java called continue. Never use this in this module okay.
+
+419
+00:41:08,530 --> 00:41:13,450
+You do not need to use it in this module or probably ever in your career as a student here.
+
+420
+00:41:13,890 --> 00:41:17,820
+And you will rarely, if ever, need to use it professionally. There are.
+
+421
+00:41:18,340 --> 00:41:23,380
+There are uses for it, which is why it's present. They are quite rare and unfortunately it's easily possible to abuse.
+
+422
+00:41:23,900 --> 00:41:28,020
+And I'll show you that in a minute. Similarly, there's something called the break statement.
+
+423
+00:41:28,380 --> 00:41:31,980
+So what the continue statement does, it says, okay, I've got to this point.
+
+424
+00:41:32,260 --> 00:41:39,900
+I've checked something I'm just going to say continue, which this basically means go back to the start of the loop, go back to the while or the four.
+
+425
+00:41:40,300 --> 00:41:46,460
+Okay. And you might think, well, that's handy, but it does break, um, principles of good programming practice.
+
+426
+00:41:46,860 --> 00:41:54,340
+And I've got some examples coming up. Break is worse because what break does is it says I'm going to jump out of this loop at this point.
+
+427
+00:41:54,820 --> 00:42:00,140
+Okay. And the usual way this is used is people write while true da da da da da da da da da.
+
+428
+00:42:00,500 --> 00:42:07,500
+If some condition break. Okay, so rather than exiting the loop at the four or the while, they kind of jump out of the middle.
+
+429
+00:42:07,940 --> 00:42:14,550
+And again that's considered bad practice. Now there is a bit of an exception to that which I'll mention here.
+
+430
+00:42:15,030 --> 00:42:21,350
+Okay. But we'll get back to some examples of why this is bad. So here is continue is bad.
+
+431
+00:42:24,350 --> 00:42:31,980
+This is a basically an example of something that prints the odd numbers in the range of 0 to 20.
+
+432
+00:42:32,470 --> 00:42:39,470
+Okay. So what we're basically saying is we're creating ourselves a for loop I equals one I less than 20.
+
+433
+00:42:40,350 --> 00:42:45,310
+And what we're going to say is well if the number is even we'll continue.
+
+434
+00:42:45,870 --> 00:42:51,030
+Which means we, we go back to here, we skip back to the four and we don't do the rest of the loop.
+
+435
+00:42:51,870 --> 00:42:55,910
+If it's odd, we'll do this. We'll do this print statement.
+
+436
+00:42:57,190 --> 00:43:00,470
+Now this is provably through studies and things.
+
+437
+00:43:01,110 --> 00:43:04,590
+Research on this started in about 1968. So this is well understood.
+
+438
+00:43:04,990 --> 00:43:12,770
+This is provably harder to understand as an idiom and more error prone than the obvious alternative, which is to say okay,
+
+439
+00:43:13,170 --> 00:43:20,490
+rather than check if the numbers even and don't do something, check if the number is odd and do something.
+
+440
+00:43:20,890 --> 00:43:24,930
+And that's what this means. If you if you take the remainder of I divided by two.
+
+441
+00:43:25,690 --> 00:43:32,090
+If it's one basically then it's an odd number. Okay. If the remainder of I divided by two is zero, it's an even number.
+
+442
+00:43:32,610 --> 00:43:37,330
+So this is how you need to rewrite it. So if you're thinking oh this this I need to skip all this loop.
+
+443
+00:43:37,810 --> 00:43:44,810
+Generally speaking you need to either invert some loop condition or alternatively you need some kind of else to attach to it.
+
+444
+00:43:45,090 --> 00:43:57,050
+But do not use this. Okay. Actually, break is worse.
+
+445
+00:43:57,690 --> 00:44:02,690
+And usually because break is often present multiple times.
+
+446
+00:44:06,050 --> 00:44:18,260
+So this is essentially allow a um, Something that basically asks you to input numbers and it doesn't allow you negative numbers.
+
+447
+00:44:18,700 --> 00:44:23,140
+If you type in negative numbers, it stops. And but it's meant to stop when you get to zero.
+
+448
+00:44:23,580 --> 00:44:27,020
+Okay. And this is the way you might write this. You might say well okay, well true.
+
+449
+00:44:28,660 --> 00:44:31,700
+Reading a number. If the number is less than zero.
+
+450
+00:44:32,340 --> 00:44:36,140
+Oh that's wrong. Break I'll jump out of this loop now and finish because that's not allowed.
+
+451
+00:44:36,780 --> 00:44:40,860
+And then I might say if the number is equal to zero again I'm going to break.
+
+452
+00:44:41,300 --> 00:44:44,340
+But this isn't an error condition. So I don't print this message. Okay.
+
+453
+00:44:44,740 --> 00:44:48,420
+And then otherwise I print out the number you entered.
+
+454
+00:44:48,780 --> 00:44:59,820
+Okay. So if I run this the behaviour is. And I type zero.
+
+455
+00:45:00,740 --> 00:45:09,580
+It ends. Okay. If I, if I do it again. Does the same.
+
+456
+00:45:09,780 --> 00:45:15,950
+Only it says negative numbers are not allowed. Okay. How many people are thinking, ah, the logic of this.
+
+457
+00:45:16,430 --> 00:45:25,790
+Uh. Hands up. How many people think this is really straightforward and easy and massively obvious because I don't.
+
+458
+00:45:26,430 --> 00:45:30,190
+Right. This is not good. Right.
+
+459
+00:45:30,510 --> 00:45:42,590
+So let's comment that out. And then I'll just manually do this one.
+
+460
+00:45:42,750 --> 00:45:48,270
+It's probably quicker. This is an alternative version.
+
+461
+00:45:48,870 --> 00:45:54,550
+Okay. In this case we read in the number while the number is greater than zero.
+
+462
+00:45:56,590 --> 00:46:00,230
+We say you entered a particular number. Read the next number.
+
+463
+00:46:00,750 --> 00:46:04,550
+And then after the loop we print out if it was less than zero.
+
+464
+00:46:05,230 --> 00:46:09,690
+Sorry that was negative. It's not allowed. There's several reasons this is better.
+
+465
+00:46:10,090 --> 00:46:14,810
+One is. It's kind of shorter, actually. Secondly, it divides the problem into two parts.
+
+466
+00:46:15,450 --> 00:46:18,890
+Okay. So we've broken it up. We've not got sucked in to solving multiple problems.
+
+467
+00:46:19,370 --> 00:46:23,290
+We just said, okay, keep getting a number while it's great and then zero and keep printing it out.
+
+468
+00:46:23,490 --> 00:46:27,210
+And at the end of it, if it was less than zero print that it wasn't allowed.
+
+469
+00:46:27,650 --> 00:46:34,530
+Okay, that's two separate tasks. The other thing, and more critically is we can look at this and we can say, okay, right.
+
+470
+00:46:35,210 --> 00:46:38,570
+While the number is greater than zero, that's how that's what we're going to do.
+
+471
+00:46:38,650 --> 00:46:45,890
+We're looking for things that stop the number being greater than zero. Up here we're saying oh well true okay.
+
+472
+00:46:46,170 --> 00:46:49,850
+When is this loop ever going to end then punt hunt. Oh there's a break there.
+
+473
+00:46:50,050 --> 00:46:54,330
+It ends there okay. Ah but later on there's another break there. Oh it could end there.
+
+474
+00:46:54,650 --> 00:46:59,930
+So again do not write code that uses this okay.
+
+475
+00:47:00,130 --> 00:47:03,730
+I've got a quick exception coming up which I'm going to tell you in the last two minutes of the lecture.
+
+476
+00:47:04,570 --> 00:47:10,620
+But in practice the Again, break is something that isn't, um,
+
+477
+00:47:11,460 --> 00:47:16,460
+absolutely off the table for professional programmers, but it is something that when you're learning to program,
+
+478
+00:47:17,140 --> 00:47:21,820
+you do tend to overuse and abuse because it's like you're writing code as you're going along, you're not thinking about it.
+
+479
+00:47:21,940 --> 00:47:25,140
+You kind of think, oh, okay, right, I've got to get out of here. I've got to jump out. I'll break.
+
+480
+00:47:25,660 --> 00:47:27,260
+Okay. But actually, at that point,
+
+481
+00:47:27,620 --> 00:47:34,620
+it's almost always the case that you need to rethink what you're doing because loops should be controlled by the loop condition.
+
+482
+00:47:35,260 --> 00:47:40,300
+Okay. There's a very famous publication which is normally called Go to Considered Harmful.
+
+483
+00:47:40,780 --> 00:47:44,860
+It's not its actual title. It's written in 1968 by a Dutch computer scientist.
+
+484
+00:47:45,620 --> 00:47:50,060
+Caused a lot of fuss at the time, but go to was the then equivalent of break.
+
+485
+00:47:50,500 --> 00:47:58,860
+Okay. And after that we've acknowledged the value of what we call structured programming in terms of readability less bugs,
+
+486
+00:47:59,500 --> 00:48:04,020
+better maintainability, so do not do it in the coursework. Both these things are in the marking scheme.
+
+487
+00:48:04,260 --> 00:48:10,630
+You do get penalised for using them. So all right. I did say there was an exception and there is.
+
+488
+00:48:12,150 --> 00:48:19,510
+Okay. We haven't got to it yet. But Jay Paul next week is going to be teaching you about arrays and array lists, lists of data.
+
+489
+00:48:20,150 --> 00:48:24,110
+And one of the things you often want to do with those is you want to go through them, say looking for something okay.
+
+490
+00:48:24,630 --> 00:48:27,750
+Now the problem with that is that it might be there or it might not be there.
+
+491
+00:48:28,070 --> 00:48:34,590
+Okay, now suppose it's not there. Well, you know how long you're going to be doing that because suppose there's like a hundred things in the list.
+
+492
+00:48:35,150 --> 00:48:38,670
+It's 100 things. Okay. So that in a sense is a for loop.
+
+493
+00:48:39,110 --> 00:48:43,070
+But suppose you find the thing you're looking for at 0.45 or something.
+
+494
+00:48:43,510 --> 00:48:50,150
+At that point you really want to stop there. Okay. And um, so is this a for loop or is this a while loop.
+
+495
+00:48:51,110 --> 00:48:59,750
+So you can do stuff like this, you can say, well, I is less than zero while I start I0 is less.
+
+496
+00:48:59,910 --> 00:49:05,640
+And the size of the list of data. If the i'th thing is in the list you're looking for, do whatever you need to do.
+
+497
+00:49:05,800 --> 00:49:10,280
+And break. Okay. And provided it is like that, it is those few lines.
+
+498
+00:49:10,720 --> 00:49:12,400
+It's like, you know, five, six line thing.
+
+499
+00:49:12,760 --> 00:49:23,200
+I think that's okay because the alternative is to do stuff like this, to say, um, is sorry, I've screenshotted something on there.
+
+500
+00:49:23,680 --> 00:49:27,000
+Essentially it's say, well, it's a while loop. Okay, I need boolean. It might have finished.
+
+501
+00:49:27,320 --> 00:49:32,840
+It might not have done. I've got to like going through this. And while it's less than 100 and in fact actually this this needs to be a bit
+
+502
+00:49:33,000 --> 00:49:37,120
+shorter because I need to also say well not found and I less than 100 in this case,
+
+503
+00:49:37,880 --> 00:49:43,600
+this one case in this module that I think is acceptable use of break every other use of break.
+
+504
+00:49:44,120 --> 00:49:52,280
+It's not acceptable in this module. And I would say if you feel you need to use it, alarm bells should go off in your head.
+
+505
+00:49:54,680 --> 00:50:01,680
+Okay. That's basically it. But I do want to mention that sometimes people get very clever and start to think, look at me, look at me.
+
+506
+00:50:02,440 --> 00:50:09,060
+And for loops particularly are very easily abused because you can put any code you want in these sections with semicolons.
+
+507
+00:50:09,780 --> 00:50:14,460
+So typically I've written I equals zero, but you could print something out if you wanted to okay.
+
+508
+00:50:15,100 --> 00:50:21,300
+Then you could actually put some. You can actually read input in the, you know the I plus plus you could read some input.
+
+509
+00:50:22,100 --> 00:50:27,740
+You can actually cram these things in and do really bad structurally things do not do it when
+
+510
+00:50:27,900 --> 00:50:33,940
+you write a for loop for now for counter equals zero counter less than something counter plus.
+
+511
+00:50:34,140 --> 00:50:37,740
+But that's what it should be like. Later on we're going to see another variation of for loops.
+
+512
+00:50:38,100 --> 00:50:42,300
+I think Paul will probably do them next week. If not, I'll show you then the week after.
+
+513
+00:50:42,780 --> 00:50:45,780
+But don't try and be clever with any of this stuff, okay?
+
+514
+00:50:45,980 --> 00:50:50,180
+It just makes it hard to read and stuff like this is even worse.
+
+515
+00:50:50,540 --> 00:50:55,500
+Yeah, I try and put this up on canvas to show you what I mean by this kind of abuse.
+
+516
+00:50:56,380 --> 00:50:57,100
+Okay, I'll see you tomorrow.
+

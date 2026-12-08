@@ -1,0 +1,1493 @@
+1
+00:00:02,520 --> 00:00:07,600
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Okay, so we didn't get through everything I wanted to get through last week because of the AV issues.
+
+2
+00:00:07,960 --> 00:00:14,800
+So we need to do that today. So there's three basic things I'm going to I want to work on, two of which are directly relevant to the coursework.
+
+3
+00:00:15,720 --> 00:00:19,160
+Now I've basically just taken the existing code we had last week,
+
+4
+00:00:19,720 --> 00:00:23,760
+and I've just put some extra stuff in it in comments, which we'll progressively get to.
+
+5
+00:00:24,200 --> 00:00:31,440
+It's not really that that I'm bothered about at the moment. Now this is just really a style point, but it's quite an important one.
+
+6
+00:00:32,480 --> 00:00:39,160
+Remember what I said about sometimes when you create an object of a class, you don't ever expect to change it, okay?
+
+7
+00:00:39,640 --> 00:00:45,360
+And in that case, if you're never going to change it, then you won't actually have any set methods.
+
+8
+00:00:46,280 --> 00:00:50,480
+So in this particular case we've got a book class which has got a bunch of set methods.
+
+9
+00:00:51,280 --> 00:00:56,400
+And if we decide now to say, well, okay, we're never going to change this, we're going to go and take these things out.
+
+10
+00:00:56,600 --> 00:01:00,370
+Now, the one thing I'm not going to take out is the set reading speed. Because that's static.
+
+11
+00:01:01,090 --> 00:01:05,010
+Okay. That's. That's about changing something that's related to all books.
+
+12
+00:01:05,610 --> 00:01:09,530
+How fast you read them. I'm talking about when we've created a book.
+
+13
+00:01:10,090 --> 00:01:13,730
+We're not going to want to change the title, the author, the year, the pages and so on.
+
+14
+00:01:14,170 --> 00:01:18,170
+So in this particular case, I'm going to take out some of this stuff. Now.
+
+15
+00:01:18,330 --> 00:01:20,090
+It's going to cause a couple of errors to start with.
+
+16
+00:01:29,970 --> 00:01:36,610
+The errors it's going to cause are at the top, because we've taken out the set year and we've taken out the set pages method.
+
+17
+00:01:36,970 --> 00:01:43,530
+So we have to because we can't um, um, so we can't now call them in here.
+
+18
+00:01:44,010 --> 00:01:54,290
+So in practice I'm just going to rewrite this to say this dot year equals if the year zero equals equal to zero, that's an error.
+
+19
+00:01:55,010 --> 00:01:58,630
+And that's lie re doll arrival.
+
+20
+00:02:03,790 --> 00:02:10,150
+Or here. And similarly we can do the same with this one.
+
+21
+00:02:10,470 --> 00:02:30,830
+Okay. Now if it turns out that you got to do something complicated here, you know, it's not just as simple, is it?
+
+22
+00:02:30,990 --> 00:02:33,790
+Zero. Set it to one thing. If it's not zero set, it's something else.
+
+23
+00:02:34,190 --> 00:02:37,990
+Then if it's something more complicated and you want to have a method because you want to basically say,
+
+24
+00:02:38,070 --> 00:02:42,190
+well, it's too much code to put here, then you just have to write a method that returns the value.
+
+25
+00:02:42,670 --> 00:02:49,430
+Okay. You can't have a set method okay. So this is now simpler and this is now completely reasonable okay.
+
+26
+00:02:49,990 --> 00:02:56,240
+The thing is that if you're going to do this, if you're going to say I am never going to change these, you must make these final.
+
+27
+00:02:56,760 --> 00:03:00,680
+Now, it's not that it won't work if you don't. Why is it complaining about that?
+
+28
+00:03:03,120 --> 00:03:08,160
+It may not have been initialised. Okay. Yeah. We're going to have to give it a.
+
+29
+00:03:12,600 --> 00:03:20,640
+Listen to all three calls also. Oh yeah.
+
+30
+00:03:21,160 --> 00:03:25,400
+Got to take away the note because that's a constructor that doesn't set anything. I have to take that away okay.
+
+31
+00:03:26,280 --> 00:03:33,280
+Right. Because what you're saying is I make this thing when I start, I'm going to make a book.
+
+32
+00:03:33,600 --> 00:03:40,880
+I'm going to make it. I'm going to start now complaining about those two, and I'm going to have to put in some dummy value.
+
+33
+00:03:41,760 --> 00:03:57,980
+This year equals nought. Not great. Okay, so we've got some hacky things going on,
+
+34
+00:03:58,140 --> 00:04:03,460
+some of which we'll be able to fix as we progress this today and others of which are more advanced things.
+
+35
+00:04:03,860 --> 00:04:10,180
+But generally, I would say that if you're going to say I am never going to change any of these things in here,
+
+36
+00:04:11,140 --> 00:04:19,020
+I'm not therefore going to provide set methods. If you do that, the fields must be final, okay.
+
+37
+00:04:20,100 --> 00:04:23,660
+The error happens or the others that are not laziness, that might be a bit stronger.
+
+38
+00:04:24,020 --> 00:04:30,060
+But the kind of like mistake happens when people say, well, okay, I'm not I'm not deciding whether I'm going to change this or not.
+
+39
+00:04:30,220 --> 00:04:38,500
+I haven't decided, but the particular application I am writing or the particular coursework I'm writing doesn't involve me calling any Get methods,
+
+40
+00:04:39,180 --> 00:04:43,140
+therefore I'm not providing them. So there's two distinct decisions here.
+
+41
+00:04:43,460 --> 00:04:48,380
+One is I'm not writing get methods because I don't think this will ever change,
+
+42
+00:04:49,100 --> 00:04:53,910
+or I'm not writing Get methods because I'm not actually going to call them in.
+
+43
+00:04:54,030 --> 00:04:57,150
+The thing I'm writing now. Okay, don't do the second one.
+
+44
+00:04:57,750 --> 00:05:00,990
+Make a decision. Decide. Well, yes.
+
+45
+00:05:01,470 --> 00:05:07,310
+It's reasonable that these might be changed in the future. Therefore, I will write get methods and I won't make the final.
+
+46
+00:05:07,990 --> 00:05:11,750
+Or. No, I have decided these aren't going to be changed in the future.
+
+47
+00:05:12,430 --> 00:05:15,830
+Therefore, I'm going to make them final. And I'm not going to provide get methods.
+
+48
+00:05:16,550 --> 00:05:19,630
+Okay, don't leave the get methods out and don't make them final.
+
+49
+00:05:20,190 --> 00:05:25,950
+This is a hint, right? I tend to give hints to in lectures when not all that many people show up,
+
+50
+00:05:26,070 --> 00:05:29,470
+because there's got to be some benefit to getting here at 10:00 in the morning, isn't there?
+
+51
+00:05:29,630 --> 00:05:33,470
+So. Okay, so that's one fairly minor point.
+
+52
+00:05:35,950 --> 00:05:42,510
+Another point relates to this method in here called.
+
+53
+00:05:46,590 --> 00:05:52,160
+Is a book in a library. Is in library okay. And I've written this comment at the top Is there?
+
+54
+00:05:52,440 --> 00:05:55,200
+Is this the best we can do? And the answer is no, it isn't.
+
+55
+00:05:56,160 --> 00:06:02,320
+So what we're doing here is we're looking for a book by going through the entire list from the beginning,
+
+56
+00:06:03,760 --> 00:06:10,320
+and we are checking to see whether the book we have been asked to look for is the book.
+
+57
+00:06:10,600 --> 00:06:14,320
+We've got two so far. So is it the first book? Is it the second book? Is it the third book?
+
+58
+00:06:14,560 --> 00:06:18,840
+And so on. Now there's much more efficient ways to do this in general.
+
+59
+00:06:19,880 --> 00:06:23,600
+Okay. But in practice there's a much nicer way for us to do it.
+
+60
+00:06:23,720 --> 00:06:26,680
+Now. Later on, you'll get to deal with algorithms and you'll get to see, well,
+
+61
+00:06:26,880 --> 00:06:31,760
+actually, this is like, you know, this is what's called a linear time algorithm. And you can actually do this in what's called log time.
+
+62
+00:06:32,080 --> 00:06:36,920
+But for now I'm talking about features of the language which allow us to simplify what we write here.
+
+63
+00:06:37,560 --> 00:06:42,400
+Okay. So this is using this for each style of loop.
+
+64
+00:06:42,680 --> 00:06:46,120
+That's what we generally call it. I know we don't write for each, but commonly we call it that.
+
+65
+00:06:46,280 --> 00:06:53,300
+And I know that Jay's told you this okay. And this is a way where you can essentially write the same code for looping through arrays and array list.
+
+66
+00:06:53,620 --> 00:06:58,140
+Right. He told you that? Yeah. He did great.
+
+67
+00:06:58,540 --> 00:07:06,460
+Okay. Well, it turns out you can use this to loop through lots of other kinds of data structures and ways of organising data in Java, too.
+
+68
+00:07:06,860 --> 00:07:13,100
+And provided you are careful and you do it properly, you can use it to write through stuff you write yourself.
+
+69
+00:07:14,100 --> 00:07:17,260
+Now this seems to be a little bit like impossible.
+
+70
+00:07:17,900 --> 00:07:23,300
+You know, how could it be if I come up with some new way of organising data that I specifically need for my particular application,
+
+71
+00:07:24,260 --> 00:07:25,980
+which is surprisingly common, by the way.
+
+72
+00:07:26,460 --> 00:07:34,700
+How can it be that a feature of the language will actually work when that feature was created before I wrote this code?
+
+73
+00:07:35,860 --> 00:07:40,020
+And the answer is, again, it's an aspect of object oriented programming,
+
+74
+00:07:40,780 --> 00:07:48,630
+one which you'll get to more in more detail after Christmas, provided you supply certain things in the code you write,
+
+75
+00:07:49,310 --> 00:07:59,870
+which the language feature here expects to be present, so it can call them and do what it needs to do with your data to make this work.
+
+76
+00:08:00,550 --> 00:08:06,110
+You can do that. Now, what you need to do for the for each time of loop is actually pretty complicated.
+
+77
+00:08:06,670 --> 00:08:09,590
+And you know, you've got to do things called iterators and we haven't got to them.
+
+78
+00:08:09,950 --> 00:08:15,670
+But there is something else we can do instead here, because it turns out that array lists have a, um.
+
+79
+00:08:20,670 --> 00:08:23,070
+Have a method called contains.
+
+80
+00:08:30,870 --> 00:08:38,590
+So we can actually write that we can just simply rather than writing this loop, we can just say, is it in the library call the contains method.
+
+81
+00:08:39,310 --> 00:08:46,970
+Or rather we will be able to when we've provided one thing that is required for this to work and the one
+
+82
+00:08:47,330 --> 00:08:54,170
+thing we require for this to work is a method that checks whether one book is equal to another book.
+
+83
+00:08:56,210 --> 00:09:00,130
+Okay. Now, I suspect that my book test code has broken now, yet has.
+
+84
+00:09:00,490 --> 00:09:04,730
+Okay, because I've taken out all those set methods. So I'm just going to comment some of this out.
+
+85
+00:09:06,570 --> 00:09:11,210
+Okay. So over here I've got a class which basically just goes through.
+
+86
+00:09:11,930 --> 00:09:17,810
+It creates a bunch of books it loops through. And it essentially calls all the methods that are we created in the previous one.
+
+87
+00:09:17,970 --> 00:09:26,610
+So if I run this it'll go and do a bunch of stuff. Except of course, at the moment there's still an error which is cannot resolve symbol book two.
+
+88
+00:09:26,890 --> 00:09:36,130
+All right. Okay. Just comment that out. Those are all things that are a problem because we took away the ability to call set methods okay.
+
+89
+00:09:36,330 --> 00:09:40,890
+We don't we can only now create books by calling the constructor.
+
+90
+00:09:41,930 --> 00:09:48,540
+Yeah. Which is a common thing to to to only allow by the way. So if I run this, then it goes away and it does a bunch of things.
+
+91
+00:09:55,220 --> 00:09:59,340
+And of course, I made the big mistake of not running this on this morning. So it's actually going to work.
+
+92
+00:09:59,500 --> 00:10:04,580
+Brilliant. Okay. So essentially it's going to call everything. So it goes through creating individual books.
+
+93
+00:10:05,260 --> 00:10:09,340
+It creates a library and adds a bunch of books to it. It prints out the library.
+
+94
+00:10:10,220 --> 00:10:13,380
+It looks up books by title. It looks up books by author.
+
+95
+00:10:14,380 --> 00:10:15,460
+It checks it for books in the library,
+
+96
+00:10:16,140 --> 00:10:22,220
+and it messes around with the reading speed and makes sure that the time you take to read the book changes when you change the reading speed.
+
+97
+00:10:22,700 --> 00:10:25,940
+I'll make give you a copy of the final version of all this code.
+
+98
+00:10:26,180 --> 00:10:29,260
+I'll put it in an announcement in canvas when we've got to the point that it's done.
+
+99
+00:10:30,220 --> 00:10:38,660
+What I've done at the top, though, which I've commented out, is a test to see if two books are equal.
+
+100
+00:10:39,540 --> 00:10:45,360
+Okay, so at the top I've created book one, Which is all but the Greek.
+
+101
+00:10:45,800 --> 00:10:50,080
+And I've created book one A, which is also Zorba the Greek. It's exactly the same values.
+
+102
+00:10:50,640 --> 00:10:56,120
+Right. And we are going to print out is book one a equal to book one?
+
+103
+00:10:57,640 --> 00:11:03,480
+Any guesses? Guesses for true. Guesses for false.
+
+104
+00:11:05,040 --> 00:11:09,760
+Oh, good. More people are being committing. That's good. I don't mind if you get wrong.
+
+105
+00:11:10,000 --> 00:11:15,200
+I just want you to have an opinion, okay? Because like I said before, that's basically what you ultimately get paid for.
+
+106
+00:11:18,320 --> 00:11:21,440
+Right. Well, it turns out that it is false. Okay.
+
+107
+00:11:21,920 --> 00:11:28,400
+And the reason it's false is. Okay.
+
+108
+00:11:29,080 --> 00:11:38,560
+Well what equals equals does is it checks basically to see is this thing is book one and book one a exactly the same thing,
+
+109
+00:11:39,080 --> 00:11:42,210
+i.e. are they stored in exactly the same place in memory,
+
+110
+00:11:42,810 --> 00:11:52,090
+not do they contain the same values, but are they actually identical in the sense that they are the same data in the same space in memory?
+
+111
+00:11:52,610 --> 00:11:59,090
+Now, obviously they're not, because we've created two separate ones and they will take up two separate chunks of memory.
+
+112
+00:11:59,810 --> 00:12:06,530
+And unlike the snazzy string class, which manages to work out whether things are the same, the stuff we've written does not do that.
+
+113
+00:12:07,850 --> 00:12:16,050
+Okay, well, what happens if I try and use and assume that this equals method works?
+
+114
+00:12:16,730 --> 00:12:22,410
+Okay? Because with strings, remember we've got this equals method which actually does go and check.
+
+115
+00:12:22,970 --> 00:12:26,330
+Not that they're in the same place in the memory, but are they actually the same.
+
+116
+00:12:26,610 --> 00:12:33,250
+Do they contain the same data. So presumably this would work okay because it looks like it exists.
+
+117
+00:12:33,770 --> 00:12:37,890
+I've uncomment this line and it's compiling. Therefore it must exist.
+
+118
+00:12:38,770 --> 00:12:47,700
+Okay. So we're going to run it. And unfortunately it doesn't work.
+
+119
+00:12:48,180 --> 00:12:58,700
+It's false again. So what's going on and why. Well remember I talked about this method called two string.
+
+120
+00:12:59,500 --> 00:13:04,780
+Okay. And I said that what actually happens when you create a class is that even if you
+
+121
+00:13:04,940 --> 00:13:08,980
+don't say it inherits from another class and you'll do inheritance after Christmas,
+
+122
+00:13:09,580 --> 00:13:12,740
+it automatically inherits from a base class called object.
+
+123
+00:13:13,660 --> 00:13:22,060
+An object's got a bunch of stuff in it, some of which is useful, some of which is expected to be replaced by you.
+
+124
+00:13:22,420 --> 00:13:25,340
+Okay. And one of the things it has is a two string method.
+
+125
+00:13:25,740 --> 00:13:31,340
+And because no one has any idea when they created Java, what kind of things people would write afterwards,
+
+126
+00:13:31,860 --> 00:13:39,200
+they couldn't anticipate what format of output you'd want when you treated, uh, a an object as a string.
+
+127
+00:13:39,880 --> 00:13:43,480
+Therefore, the expectation was you provided your own version of it,
+
+128
+00:13:43,680 --> 00:13:49,320
+and therefore you write this public string two string method which returns whatever string you want.
+
+129
+00:13:49,840 --> 00:13:54,720
+And you can, if you want, put override in front of it to tell Java that you think,
+
+130
+00:13:55,360 --> 00:13:59,640
+and therefore it can check that actually it's replacing one that already exists.
+
+131
+00:14:00,080 --> 00:14:05,360
+The basic one that comes in, um, the, uh, what do you call it?
+
+132
+00:14:05,440 --> 00:14:10,200
+Object class. Okay. Well, turns out there's an equals method as well.
+
+133
+00:14:10,600 --> 00:14:13,600
+Okay. There's an equals method that's present in that object class.
+
+134
+00:14:14,240 --> 00:14:19,960
+That's the good news. The bad news is all it does is exactly this.
+
+135
+00:14:20,600 --> 00:14:26,960
+Okay. Does just checks. Is it the identical method? And the reason for that is that they cannot know.
+
+136
+00:14:27,400 --> 00:14:29,880
+They could not know when they wrote that base object class.
+
+137
+00:14:30,640 --> 00:14:42,130
+What you might want to consider to be equal right now we when we wrote this method further down in library when we wrote this one that said,
+
+138
+00:14:43,290 --> 00:14:47,730
+where are we? That's book test. We basically are assuming that books match.
+
+139
+00:14:49,490 --> 00:14:54,530
+If the the title and the author are the same, we're not bothered about the year and the pages.
+
+140
+00:14:54,890 --> 00:14:58,530
+So your definition of equals might depend upon what you're doing.
+
+141
+00:14:58,930 --> 00:15:04,090
+Okay. So again they couldn't provide a version of that. But of course we can do that.
+
+142
+00:15:05,370 --> 00:15:12,490
+We can go away to book and we can say let's write a version of equals.
+
+143
+00:15:16,770 --> 00:15:20,930
+So we've written a public boolean equals which takes a book as an argument.
+
+144
+00:15:21,410 --> 00:15:29,530
+And the idea is that this method is going to check whether the book we're in at the moment is the same as the one we're being passed as an argument.
+
+145
+00:15:30,330 --> 00:15:33,890
+And this is why we have this funny notation for checking strings are equal.
+
+146
+00:15:34,490 --> 00:15:41,550
+String one dot equals bracket string two. It's because you're calling the equals method that is belongs to string one.
+
+147
+00:15:41,950 --> 00:15:48,510
+Okay. So it's string one dot. Now I've written here clunky F version because a lot of people write code.
+
+148
+00:15:48,870 --> 00:15:52,390
+Like when you do something like this, they say, well, if, uh, this.
+
+149
+00:16:01,750 --> 00:16:07,470
+This is just a style point. Return true. Else turn false.
+
+150
+00:16:07,990 --> 00:16:11,430
+But generally speaking, when you've got something that does something true, something false,
+
+151
+00:16:12,110 --> 00:16:16,110
+then it's based upon the fact that you've checked to see whether there's something. True or something false.
+
+152
+00:16:16,630 --> 00:16:22,710
+And you don't need to say, well, if that's true, return true. If it's false, return false because this is already either true or false.
+
+153
+00:16:23,070 --> 00:16:26,430
+So we can just write that okay.
+
+154
+00:16:26,630 --> 00:16:31,390
+This is the star return. The title is equal to the title, and the author is equal to the author.
+
+155
+00:16:31,750 --> 00:16:36,920
+Okay. So this now is a new function that we have written.
+
+156
+00:16:38,000 --> 00:16:43,200
+And if I go back to book test. Now unfortunately the IntelliJ JS what's called build system.
+
+157
+00:16:43,760 --> 00:16:47,240
+And that's something I'm going to get on to either tomorrow or possibly the end of today
+
+158
+00:16:47,840 --> 00:16:52,160
+is not clever enough to work out that we have just written a new method called equals,
+
+159
+00:16:52,680 --> 00:16:57,800
+with exactly the same arguments as the one that we are currently.
+
+160
+00:16:58,800 --> 00:17:01,160
+Where is it all the way at the top? We are currently using here.
+
+161
+00:17:01,600 --> 00:17:09,680
+Okay, it thinks we're still using the same equals method which takes a book as an argument because actually, you know, it looks exactly the same.
+
+162
+00:17:09,880 --> 00:17:14,480
+So I've got to tell it to recompile this, okay.
+
+163
+00:17:15,760 --> 00:17:24,080
+Otherwise it won't work. And now if I run it and I scroll back up to the top, it still false.
+
+164
+00:17:24,520 --> 00:17:29,920
+Why? What have I done wrong? I can always just cheat.
+
+165
+00:17:34,130 --> 00:17:51,610
+That's the one we want. True.
+
+166
+00:17:52,410 --> 00:17:56,290
+Yay! Okay, so it's calling the correct method now. And now it's working.
+
+167
+00:17:57,090 --> 00:18:02,890
+So it looks as if we're progressing. We've worked out how to write something that checks whether two books are true.
+
+168
+00:18:03,250 --> 00:18:06,490
+And we got to decide what that meant. Okay.
+
+169
+00:18:07,010 --> 00:18:11,650
+If we wanted to say, oh no, no, it's got to be the same year as well or have the same pages,
+
+170
+00:18:12,250 --> 00:18:15,610
+or in a more realistic example, has the same ISBN number or whatever.
+
+171
+00:18:16,050 --> 00:18:21,090
+We could have written that. Okay. We could do that. So it looks as if we're all right here.
+
+172
+00:18:21,530 --> 00:18:27,250
+Okay. So the next thing to do is to say, well I've put override in here for this particular one.
+
+173
+00:18:27,610 --> 00:18:32,310
+And I'm guessing you're guessing because it says nearly right there what's going to happen at this point.
+
+174
+00:18:37,510 --> 00:18:42,350
+Red lines. It's saying no.
+
+175
+00:18:43,150 --> 00:18:48,470
+The method does not override method from its superclass. The superclass in this case is object.
+
+176
+00:18:49,110 --> 00:18:53,190
+Okay. So this is not really quite correct.
+
+177
+00:18:53,750 --> 00:19:03,710
+And although it will work with our equals here with book one dot equals book one, it won't work when we try and do this.
+
+178
+00:19:05,310 --> 00:19:09,910
+Where are we when we try and do this contains thing.
+
+179
+00:19:10,310 --> 00:19:22,870
+Okay. Because it's not the right method. The reason it's not the right method is because the method we want to override belongs to the object class.
+
+180
+00:19:24,030 --> 00:19:32,720
+Okay. There's no way they knew when the object class was written that we were going to write something called book here.
+
+181
+00:19:33,200 --> 00:19:38,760
+Okay. So the one you've got to override has got to have that object in there.
+
+182
+00:19:40,120 --> 00:19:43,480
+And if only it was as simple as that. Now, at the moment this is gone.
+
+183
+00:19:44,120 --> 00:19:49,680
+You know, it's happy with that, but it's suddenly not happy with this because this suddenly becomes a bit more complicated.
+
+184
+00:19:50,400 --> 00:19:58,080
+That's the bad news. Because for one thing, when you call it, you have to check to see whether, well, is this thing actually a book?
+
+185
+00:19:58,640 --> 00:20:03,440
+You've said it's an object. Okay. On the way Java works is that everything can be an object.
+
+186
+00:20:03,920 --> 00:20:11,840
+It can be something else as well. When we create a book object, it's a book object, but it's also an object object because object is the superclass.
+
+187
+00:20:12,720 --> 00:20:16,920
+Okay. Everything is also an object, but we've got to do some checking in some way.
+
+188
+00:20:17,120 --> 00:20:22,320
+So the bad news is there's more code to write. The good news is we don't have to write it, okay.
+
+189
+00:20:23,120 --> 00:20:26,480
+It can put it in for you. And I would suggest you do that.
+
+190
+00:20:26,640 --> 00:20:29,900
+The slightly less good news is it slightly messes it up.
+
+191
+00:20:31,140 --> 00:20:35,460
+So at this point we want to go refactor, extract, introduce.
+
+192
+00:20:36,460 --> 00:20:44,220
+Okay. Uh. And where is it?
+
+193
+00:20:51,620 --> 00:21:00,060
+Where is it? On here. Ah.
+
+194
+00:21:05,860 --> 00:21:15,260
+Sorry. I'm playing around with the. Windows version when I tested this on the Mac version, these are the two I want.
+
+195
+00:21:15,660 --> 00:21:22,780
+Okay, I want these two here equals an hashCode. Um, normally it just basically gives you the choice of equals and hashcode.
+
+196
+00:21:23,220 --> 00:21:27,750
+I'm just not looking in the right place for it. Now, I've picked hashCode when you're thinking at this point.
+
+197
+00:21:28,030 --> 00:21:31,390
+What on earth is hashCode? I will explain in a minute.
+
+198
+00:21:31,750 --> 00:21:39,870
+You will never use it, but you have to do it. Not because it will stop anything working, but because it's one of those big, big style no no's.
+
+199
+00:21:41,390 --> 00:21:46,590
+Okay, so it's going to go away and it's going to create the wrong one.
+
+200
+00:21:47,950 --> 00:21:52,070
+Okay. If you'll excuse me a minute, I just need to work out how to do this properly in this particular version of IntelliJ.
+
+201
+00:21:52,630 --> 00:21:58,630
+My apologies for that. Why do we stop recording it while I kind of stop messing about?
+
+202
+00:21:59,321 --> 00:22:06,601
+I bet start recording again. I'm going to say that again. Let's cancel that and do that again.
+
+203
+00:22:06,841 --> 00:22:11,681
+Right. So what you do is you go code generate and you pick equals and hashcode.
+
+204
+00:22:12,121 --> 00:22:19,101
+And I'm going to pick this one here. And also if you want to you can generate your code using any getters that you've written.
+
+205
+00:22:19,421 --> 00:22:24,821
+But you don't have to. It doesn't make any difference. Next. Right I don't want to include the year and the pages.
+
+206
+00:22:25,181 --> 00:22:28,781
+I don't want those to count towards something being equal next.
+
+207
+00:22:29,421 --> 00:22:38,701
+Now at this point it then says, what fields do you want to include in this mysterious thing I haven't explained called hashCode and absolutely always,
+
+208
+00:22:39,181 --> 00:22:42,461
+always, always leave them the same. Okay. It's not leaving them the same.
+
+209
+00:22:42,701 --> 00:22:48,981
+That's the big problem. So do not mess with them. They use the same ones and it goes away.
+
+210
+00:22:49,221 --> 00:22:54,541
+And it creates two methods. This one is the equals method.
+
+211
+00:22:56,901 --> 00:23:01,341
+And this messes things up by not putting the brackets in.
+
+212
+00:23:01,581 --> 00:23:06,141
+So I'm going to put the brackets in okay. Always put the brackets in remember. Okay.
+
+213
+00:23:06,421 --> 00:23:11,311
+So what this does is it says I am going to check whether some object oh of some
+
+214
+00:23:11,631 --> 00:23:17,431
+random thing is actually the same book as the one that we are talking about here.
+
+215
+00:23:17,831 --> 00:23:24,871
+Okay, so the first thing it does is it checks to make sure that the book, the object is not null, okay.
+
+216
+00:23:25,351 --> 00:23:34,071
+And it must do that first, because if it doesn't do that and it then tries to do something with the book to try and call a method on it,
+
+217
+00:23:34,551 --> 00:23:38,991
+you'll end up with an error called a null pointer exception, which is a very common thing.
+
+218
+00:23:39,391 --> 00:23:42,551
+It basically means you've tried to do something with something that does not exist.
+
+219
+00:23:43,231 --> 00:23:50,231
+Okay, so you check to see is it null? Okay. If it's not null then it will then do this.
+
+220
+00:23:51,311 --> 00:24:00,111
+Okay. It basically says check that the class of the current object is the same as the actual class of oh,
+
+221
+00:24:00,391 --> 00:24:04,871
+there is a method, another one that's provided for for you called get class.
+
+222
+00:24:05,631 --> 00:24:10,931
+So if we create a book and do System.out.println.
+
+223
+00:24:14,251 --> 00:24:21,251
+Line. Book one dot get class. It will print out the class of book.
+
+224
+00:24:21,691 --> 00:24:27,971
+Okay. Java is quite good at having code that allows you to poke about what the running code is doing.
+
+225
+00:24:28,451 --> 00:24:33,051
+It's called reflection. It's not something we're going to do in this module. Okay.
+
+226
+00:24:33,491 --> 00:24:34,971
+So it says here class book. Okay.
+
+227
+00:24:36,251 --> 00:24:47,331
+So at that point it's basically saying if the thing you're checking up is null or it's not a book, then it cannot be equal.
+
+228
+00:24:48,611 --> 00:24:53,011
+Therefore return false. Okay. Can't be the same thing.
+
+229
+00:24:55,331 --> 00:25:02,931
+Otherwise, create a new book by taking the object O and forcing it to be a book.
+
+230
+00:25:03,251 --> 00:25:06,051
+If you remember from the notes putting this in front of it. Brackets.
+
+231
+00:25:07,131 --> 00:25:13,901
+Something is called casting and it says force that thing or try and force that thing to be a book.
+
+232
+00:25:14,341 --> 00:25:21,861
+We know it will work, because if it did not, this would have been true and we would have already returned false.
+
+233
+00:25:22,261 --> 00:25:25,301
+We wouldn't be doing this code if that was not safe to do.
+
+234
+00:25:26,141 --> 00:25:32,381
+And at that point, we basically just check to see if the titles and the authors are equal.
+
+235
+00:25:32,661 --> 00:25:41,341
+And rather than doing like author dot equals book author title or equals book title, it generates these more basic objects dot versions.
+
+236
+00:25:41,901 --> 00:25:48,261
+It's the same though doesn't make any difference. Okay, so this is the kind of thing you have to write or you have to get IntelliJ to generate.
+
+237
+00:25:49,261 --> 00:25:52,581
+Right now I'm going to delete all that and I'm going to do it again.
+
+238
+00:25:59,981 --> 00:26:08,911
+And this time I'm not going to I'm going to use this first one. Okay, this is slightly shorter.
+
+239
+00:26:11,991 --> 00:26:16,111
+I'm just going to put the brackets in again. It just simplifies this first bit here.
+
+240
+00:26:16,551 --> 00:26:20,511
+Okay. By introducing this new thing called instance of okay.
+
+241
+00:26:20,951 --> 00:26:30,271
+So what this essentially does is it compresses into one line checking to see whether oh is null, checking to see whether O is actually a book.
+
+242
+00:26:30,831 --> 00:26:35,871
+And it also creates the book object which is essentially O turned into a book.
+
+243
+00:26:36,231 --> 00:26:38,951
+All in one go. So it's shorter as fewer lines.
+
+244
+00:26:39,631 --> 00:26:44,751
+On the other hand, I think people find this bit a bit weird because we've created this book thing up here,
+
+245
+00:26:45,311 --> 00:26:49,511
+and then suddenly we're weirdly using it down here. Okay. But either it's fine.
+
+246
+00:26:49,991 --> 00:26:53,831
+Okay. But remember, if you're going to do this, put the brackets in okay.
+
+247
+00:26:54,471 --> 00:26:56,631
+It will be a style issue for you if you don't.
+
+248
+00:26:58,271 --> 00:27:04,751
+Now I haven't mentioned this much down here, but it's put this thing in called a hashCode which has got this object's hash in it.
+
+249
+00:27:05,531 --> 00:27:08,731
+I'm not going to go into why we need this, because it's a more advanced thing.
+
+250
+00:27:09,131 --> 00:27:15,931
+But there's a required contract in Java that the things in a class that you use to decide
+
+251
+00:27:16,491 --> 00:27:21,691
+if it's equal are the same things you use to create something called the hash code.
+
+252
+00:27:22,451 --> 00:27:26,371
+And the hash code is used in various kinds of data structures.
+
+253
+00:27:27,691 --> 00:27:33,851
+Hash tables and hash maps, which you will do later. Just give you an example of why they might be useful.
+
+254
+00:27:34,371 --> 00:27:36,891
+It's useful usually for efficiently looking stuff up.
+
+255
+00:27:37,291 --> 00:27:44,891
+Okay, so you could, for instance, list every single person in the UK in alphabetical order of surname.
+
+256
+00:27:45,491 --> 00:27:51,731
+And then when you wanted to find what someone, you then start the beginning and you go through and you look for them, okay.
+
+257
+00:27:52,291 --> 00:27:55,731
+Or worse, you don't even have them in alphabetical order. You just list them all.
+
+258
+00:27:56,011 --> 00:27:59,451
+Okay. That would take you a long time, right? Yeah.
+
+259
+00:28:00,971 --> 00:28:07,061
+Okay. Alternatively, you could categorise them by their postcode and provided you knew their postcode.
+
+260
+00:28:07,781 --> 00:28:14,101
+You could then just immediately select the people who lived in the same postcode, and it would be a lot easier to find them.
+
+261
+00:28:14,381 --> 00:28:21,541
+That's essentially what we're talking about here. Now you're never going to do that, but if you use this kind of equals method,
+
+262
+00:28:22,221 --> 00:28:27,101
+you absolutely must provide the hashCode method and the things you hash on.
+
+263
+00:28:27,381 --> 00:28:31,941
+In this case, author and title have to be the same things that you use here.
+
+264
+00:28:32,221 --> 00:28:36,021
+Now, like I said, IntelliJ would do all the stuff for you with except for the brackets.
+
+265
+00:28:36,901 --> 00:28:42,381
+Just don't go and start deleting stuff or changing stuff or messing with it because that will be a problem.
+
+266
+00:28:42,861 --> 00:28:49,981
+Okay, now as soon as we've done that, then this will work.
+
+267
+00:28:51,021 --> 00:28:56,461
+This contains will now be able to find the correct equals method, which is what it needs.
+
+268
+00:28:56,941 --> 00:29:01,841
+And rather than looping through all these books, we could just simply say Return.
+
+269
+00:29:04,121 --> 00:29:09,601
+Booklist contains and hopefully this is if I look at if I undo all this.
+
+270
+00:29:12,401 --> 00:29:15,521
+If I run it now. So this is checking whether the books in the library.
+
+271
+00:29:18,041 --> 00:29:21,721
+I'm taking the risk of running some code that I haven't bothered running lately.
+
+272
+00:29:22,001 --> 00:29:24,361
+Is the book in the library true? This one false.
+
+273
+00:29:24,841 --> 00:29:30,721
+If I go back to this particular code here, and I change it from the loop style to just simply say return.
+
+274
+00:29:34,921 --> 00:29:40,201
+Get rid of all that. Then it should still work.
+
+275
+00:29:44,881 --> 00:29:52,681
+True. False. It does. Okay. So in terms of where you might use this, well, if you've been reading stuff you should be reading, you should know, okay.
+
+276
+00:29:53,241 --> 00:29:57,401
+If you don't want to go and say, oh, I don't want to deal with this object and override stuff.
+
+277
+00:29:57,641 --> 00:30:02,131
+If you just want to write something that says, okay, check to see if this thing is equal to this thing.
+
+278
+00:30:02,571 --> 00:30:07,771
+Okay. For this particular case, that would be fine for the coursework. You don't need to do any of the contains or fancy stuff.
+
+279
+00:30:08,411 --> 00:30:14,371
+It's just kind of slightly better if you do, but it's not some massive show stopping thing.
+
+280
+00:30:16,091 --> 00:30:23,531
+All right. Okay. Not related to the coursework, but there's something else I want to talk about because it's a useful thing to be able to do.
+
+281
+00:30:24,971 --> 00:30:35,451
+And these are things called factory methods. Now, I've got some stuff in here that's commented out that relates to audiobooks.
+
+282
+00:30:37,771 --> 00:30:41,891
+Okay. So I've got a different formatting string, although I don't think I'm going to use that.
+
+283
+00:30:42,531 --> 00:30:48,411
+And I've got two more fields. One of which is called is audiobook.
+
+284
+00:30:49,131 --> 00:30:52,851
+And I'm going to make it final like the other one's probably big a big mistake.
+
+285
+00:30:55,011 --> 00:31:01,461
+And I've got another one called Playing Time. And the idea is that if it's an audio book, it's not going to have pages,
+
+286
+00:31:02,341 --> 00:31:06,661
+and therefore it's not really going to have a reading time, but it is going to have a playing time.
+
+287
+00:31:06,941 --> 00:31:09,701
+And we're going to use a boolean variable to tell the difference.
+
+288
+00:31:10,421 --> 00:31:16,261
+Now, in reality, as you will find when you do more advanced stuff, there are nicer ways of doing this.
+
+289
+00:31:16,621 --> 00:31:27,461
+But this is something that will, um, be a problem at the moment because to make an audio book,
+
+290
+00:31:29,821 --> 00:31:35,861
+I need a constructor that's slightly different from the one to create a non audiobook.
+
+291
+00:31:37,181 --> 00:31:46,461
+It's going to do. So I've got another constructor here, and this has still got the set gear and set pages in.
+
+292
+00:31:46,581 --> 00:31:53,381
+So I'm going to copy that. Note that one.
+
+293
+00:31:57,721 --> 00:32:01,721
+And we're going to do the set page as we're going to be setting to nought.
+
+294
+00:32:03,681 --> 00:32:11,561
+Um. And we'll do something similar for the playing time.
+
+295
+00:32:12,281 --> 00:32:30,361
+Okay. Okay.
+
+296
+00:32:31,561 --> 00:32:35,961
+So stop playing time. Why is it have already been assigned?
+
+297
+00:32:37,681 --> 00:32:41,081
+Where might it already have been assigned? Oh, yeah.
+
+298
+00:32:41,241 --> 00:32:44,241
+Oh, yeah. There. Okay. All right.
+
+299
+00:32:44,441 --> 00:32:53,241
+So basically these things are almost exactly the same. Okay. The only difference is that the the constructor for book ends in an int for pages.
+
+300
+00:32:54,201 --> 00:33:01,131
+Okay. And the constructor for an audio book, which is also a kind of book, ends in a double with playing time.
+
+301
+00:33:01,491 --> 00:33:08,011
+Okay, the chances are when you call those, you're not going to be calling them with actual number, you're going to be calling them with a variable.
+
+302
+00:33:08,531 --> 00:33:12,011
+So one of them is going to be called with a variable called I don't know P maybe.
+
+303
+00:33:12,291 --> 00:33:16,491
+And this one might be called with the variable called p in worst case. So how do you tell what you're doing.
+
+304
+00:33:16,811 --> 00:33:23,931
+How do you tell which one you're creating. And the answer is not very easy because it's both of them are say book with a bunch of arguments.
+
+305
+00:33:24,691 --> 00:33:33,211
+So that's makes it harder to understand. The second thing is, I did say I'd promise to deal with this nasty error value business.
+
+306
+00:33:33,611 --> 00:33:37,731
+All right. Okay, I pointed that I think I said that earlier, guys.
+
+307
+00:33:37,971 --> 00:33:40,811
+It didn't. We don't like this. We want to do something about it.
+
+308
+00:33:42,611 --> 00:33:51,811
+The reason we've got this is because the constructor for a class, when you call it it has to create an object of that class.
+
+309
+00:33:52,371 --> 00:33:55,511
+Okay. It has to write. There's no way of it saying no.
+
+310
+00:33:56,231 --> 00:33:59,271
+Sorry. Actually, you've passed me dodgy data.
+
+311
+00:33:59,991 --> 00:34:05,151
+I'm not going to do it. I'm going to pass you back null or something else that more meaningfully does this.
+
+312
+00:34:05,631 --> 00:34:13,351
+It will actually create a book or an audiobook, but instead of having a legitimate value for a year or pages or whatever,
+
+313
+00:34:13,671 --> 00:34:17,071
+it'll have this error val, which means we'd have to like, check afterwards.
+
+314
+00:34:17,951 --> 00:34:26,031
+And it's just not nice. We'd like some way of basically saying, right, check this stuff first.
+
+315
+00:34:27,351 --> 00:34:30,671
+If it turns out to be fine, create the object.
+
+316
+00:34:31,711 --> 00:34:37,591
+Otherwise don't create the object. And we can do that with these factory methods.
+
+317
+00:34:39,751 --> 00:34:45,471
+So I'm going to write one here. Now the point of them is they're going to make objects okay.
+
+318
+00:34:46,191 --> 00:34:53,241
+So they're have to be static. Because remember that the methods in a class that are not static.
+
+319
+00:34:54,081 --> 00:34:57,641
+Cannot be called until you've made an object of that class.
+
+320
+00:34:58,401 --> 00:35:01,601
+And the whole point of this method is to make the object of the class.
+
+321
+00:35:02,361 --> 00:35:07,681
+So it's like a chicken and egg problem. Okay. If you don't have the thing already, you can't call it.
+
+322
+00:35:08,041 --> 00:35:14,361
+You can't call it if you haven't got the thing already, unless it has this property that it is static, in which case it's there automatically.
+
+323
+00:35:15,881 --> 00:35:20,361
+Static book. Make print book.
+
+324
+00:35:20,881 --> 00:35:26,521
+So there's another advantage of this is we're going to be able to give them sensible names like make print book or make audiobook or whatever.
+
+325
+00:35:26,921 --> 00:35:30,921
+Okay. So it's much more obvious rather than make new book.
+
+326
+00:35:31,441 --> 00:35:35,161
+Da da da da. Well, is that last argument pages or is it playing time?
+
+327
+00:35:35,961 --> 00:35:44,441
+The name will tell you. I'm just going to copy the arguments.
+
+328
+00:35:47,841 --> 00:35:57,621
+Right. Oh, yeah.
+
+329
+00:35:57,861 --> 00:36:00,941
+Brackets would help. All right.
+
+330
+00:36:01,141 --> 00:36:06,461
+Okay. Let's try to the code up a minute. Uh.
+
+331
+00:36:30,261 --> 00:36:34,621
+If there's anything wrong with it, we can just return null.
+
+332
+00:36:35,301 --> 00:36:38,621
+We can just say no. Not doing it. Okay. The dodgy.
+
+333
+00:36:39,061 --> 00:36:59,551
+It's dodgy data. Otherwise return a new book.
+
+334
+00:37:00,751 --> 00:37:06,511
+Okay. At this point, we know this must be fine, because we've already checked the things that could be a problem.
+
+335
+00:37:07,231 --> 00:37:10,311
+Okay. And the way we would call this would be.
+
+336
+00:37:21,311 --> 00:37:40,351
+And then we put the arguments in. It's not -15.
+
+337
+00:37:41,071 --> 00:37:44,951
+Let's put some real. Let's put -15 in. Okay.
+
+338
+00:37:54,001 --> 00:37:59,401
+Let's print book two. Okay. Now it should be again.
+
+339
+00:37:59,681 --> 00:38:02,961
+This is me going off piste and doing things I didn't check. Where are we now?
+
+340
+00:38:05,201 --> 00:38:26,121
+Are comma. Okay, we're just going to make them not final for now, because I haven't written the one for audiobook and I'm not going to.
+
+341
+00:38:26,321 --> 00:38:33,161
+And that's what's making that. Not like that okay. And I've missed a semicolon okay.
+
+342
+00:38:33,441 --> 00:38:36,481
+All right. Of course I have. Right. So if we go and run this now.
+
+343
+00:38:42,641 --> 00:38:48,461
+So now our attempt to create a book with dodgy data just didn't work right.
+
+344
+00:38:48,701 --> 00:38:53,781
+We don't have. Oh, here's the book. Oh, by the way, when you look up the pages, it's minus arrival or whatever, you know.
+
+345
+00:38:53,941 --> 00:38:57,341
+It doesn't have that weird stuff in. It just didn't work at all in the first place.
+
+346
+00:38:57,741 --> 00:39:02,581
+We much prefer that there is a nicer, newer thing than this, but for now, this is great, right?
+
+347
+00:39:02,821 --> 00:39:07,941
+This works much better. And also you can see that I'm making a.
+
+348
+00:39:09,821 --> 00:39:13,381
+Why has it got final in the name? Because. Did I put final in the name?
+
+349
+00:39:16,381 --> 00:39:23,981
+I did. We don't find that's just me being.
+
+350
+00:39:26,421 --> 00:39:35,141
+And the final needs to be here doesn't it. Okay, so it says make print book.
+
+351
+00:39:35,461 --> 00:39:41,501
+We can see book dot make print book. If there was an audiobook version it would say bookmark audiobook.
+
+352
+00:39:42,261 --> 00:39:48,351
+Okay. It's much more obvious that it's not the which one it is because you can put it in the name,
+
+353
+00:39:48,791 --> 00:39:54,791
+and also you can get it to check and not to make the thing if there's something wrong with the data in the first place.
+
+354
+00:39:55,231 --> 00:40:04,871
+Now, what you would typically do in that case is you'd say, well, all right, this is how I want to make books, okay, I want to do this checking.
+
+355
+00:40:05,591 --> 00:40:10,351
+I do not want people to actually be able to directly call this okay.
+
+356
+00:40:10,871 --> 00:40:14,511
+Because if they directly call it, they're bypassing my checking.
+
+357
+00:40:15,231 --> 00:40:20,631
+So normally you would make that private. You'd say the actual constructor is private,
+
+358
+00:40:21,111 --> 00:40:27,591
+and you use the factory method to actually go ahead and make the thing because it can check first if it's okay.
+
+359
+00:40:28,311 --> 00:40:31,511
+It can have a nice readable name. Okay. It's much clearer.
+
+360
+00:40:32,031 --> 00:40:37,831
+Okay. Now this is going to mess up a bunch of things in book test because it's going to because I haven't,
+
+361
+00:40:38,111 --> 00:40:41,551
+I'd have to go and change every time I created a book to use the factory method.
+
+362
+00:40:41,871 --> 00:40:43,971
+And I'm not going to do that because I haven't got time.
+
+363
+00:40:44,331 --> 00:40:51,251
+This is not directly relevant to the coursework, but is a very useful technique, although you don't see it used much in the Java library files.
+
+364
+00:40:51,611 --> 00:40:59,571
+You see, as soon as you start moving on to use more complex third party library files, you'll see this kind of thing a lot.
+
+365
+00:40:59,851 --> 00:41:03,531
+It's the standard thing. In the second year, I do stuff with something called Spring Boot.
+
+366
+00:41:04,251 --> 00:41:07,291
+It's everywhere, you know, you'd never, ever see the constructor directly.
+
+367
+00:41:08,011 --> 00:41:16,251
+It's always this factory method approach. So it's definitely worth thinking about as a as a style quality and readability technique.
+
+368
+00:41:17,371 --> 00:41:20,971
+Okay. At that point I'm going to stop because I want to move on to start next.
+
+369
+00:41:21,811 --> 00:41:23,931
+The next lecture should normally be in something called Java Doc,
+
+370
+00:41:24,291 --> 00:41:30,131
+but because we're running a bit behind and because you haven't had the stuff about testing yet and the labs coming out soon for that,
+
+371
+00:41:30,691 --> 00:41:33,611
+we're going to swap those over and we're going to do testing tomorrow. Okay.
+
+372
+00:41:34,131 --> 00:41:37,851
+Also, that may be helpful for you for the coursework, depending on how you've chosen to do it.
+
+373
+00:41:38,611 --> 00:41:39,491
+Okay. Right. Thanks.
+

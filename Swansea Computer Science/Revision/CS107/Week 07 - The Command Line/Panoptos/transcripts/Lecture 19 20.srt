@@ -1,0 +1,3149 @@
+1
+00:00:00,480 --> 00:00:06,800
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Good afternoon everybody. Welcome to CS 107. It is lecture 19.
+
+2
+00:00:08,080 --> 00:00:14,680
+We are now past the two thirds point in the module, and I hope you are all excited about that.
+
+3
+00:00:15,120 --> 00:00:18,120
+Are you waving at me? No. Okay. Uh, right.
+
+4
+00:00:18,680 --> 00:00:22,800
+So today we talk about shells. Um, my mic is too fine.
+
+5
+00:00:24,360 --> 00:00:29,320
+That's better. Right? Uh, what do we mean by shells?
+
+6
+00:00:30,200 --> 00:00:34,160
+Well, we've talked a bit about operating systems.
+
+7
+00:00:35,480 --> 00:00:43,560
+Uh, we did that last week. And, uh, in operating systems, there are kind of two major software components.
+
+8
+00:00:44,520 --> 00:00:53,960
+There is the kernel, um, with a K and an R, and that interfaces with the hardware of the computer, which is running the operating system.
+
+9
+00:00:54,560 --> 00:01:00,240
+And there is the shell, which is the part that the user interacts with.
+
+10
+00:01:01,120 --> 00:01:06,920
+Um, and, uh, the sort of metaphor here is the kernel is at the centre of the software, which is sort of surrounding the hardware,
+
+11
+00:01:07,560 --> 00:01:14,800
+and the shell is a layer over the top that somehow nicer, prettier, easier to use something for the user to interact with.
+
+12
+00:01:15,880 --> 00:01:21,200
+Now, the word shell, um, is still used in that context in a kind of technical sense.
+
+13
+00:01:21,720 --> 00:01:25,520
+More colloquially, it refers to a command line interface.
+
+14
+00:01:26,440 --> 00:01:31,040
+And actually we're going to be talking about, um, a few different.
+
+15
+00:01:32,120 --> 00:01:36,000
+No. One thing that has a few different names, uh, it gets called a terminal.
+
+16
+00:01:36,520 --> 00:01:49,000
+It gets called, um, by the name of the program bash or zsh or just sh sh um, and, um, these are all examples of command line, uh,
+
+17
+00:01:49,800 --> 00:01:59,000
+interfaces where you can interact with your computer running programs, um, by typing in commands and getting typically text as your feedback.
+
+18
+00:02:00,200 --> 00:02:05,040
+Um, and, uh, this is what we're going to be looking at in detail over the next 2 or 3 lectures.
+
+19
+00:02:06,080 --> 00:02:10,080
+Um, and, um, a lot of those words are historic.
+
+20
+00:02:10,920 --> 00:02:16,840
+So, um, the fact that it's called a terminal, for example, did I mention that last week?
+
+21
+00:02:17,520 --> 00:02:24,080
+I think I maybe did. The terminal was the terminal point of a small network where you had a mainframe in the middle,
+
+22
+00:02:24,280 --> 00:02:29,200
+and then the terminals were the things that the users used that were just a screen and a keyboard,
+
+23
+00:02:29,520 --> 00:02:31,520
+and all the processing was done on the mainframe, on the computer.
+
+24
+00:02:32,560 --> 00:02:36,280
+Um, and the terminals were the points of the network, hence terminals at the end of the thing.
+
+25
+00:02:37,000 --> 00:02:42,400
+Uh, and the way you interacted with that was by writing some commands and running some programs and getting some text back.
+
+26
+00:02:42,800 --> 00:02:45,840
+And so the thing that I'm going to be using a whole bunch today.
+
+27
+00:02:48,040 --> 00:02:51,920
+Uh, come on, come on. Spotlight. Ooh, is called terminal.
+
+28
+00:02:52,600 --> 00:02:56,880
+It's the app that it's called on Mac OS. Um, and it's the same sort of thing.
+
+29
+00:02:58,120 --> 00:03:01,120
+Uh, now, really, what I should have done is created a folder for this.
+
+30
+00:03:01,280 --> 00:03:02,520
+But never mind. We'll do that as we go.
+
+31
+00:03:03,280 --> 00:03:12,680
+Um, typically people talk about a command line interface in opposition to or juxtaposition with a graphical user interface or GUI.
+
+32
+00:03:13,680 --> 00:03:19,640
+Um, and um, this was one of the things that I was really excited about learning how to use.
+
+33
+00:03:20,640 --> 00:03:26,520
+Um, back when I was first starting to use computers, I thought that people that could use command line interfaces were like wizards.
+
+34
+00:03:27,240 --> 00:03:30,360
+They were amazing gurus who could speak to the computer in its own language.
+
+35
+00:03:31,280 --> 00:03:34,560
+It's not quite as straightforward as that. It's really just another way to run programs.
+
+36
+00:03:35,360 --> 00:03:39,440
+And programs are just things that you shove data into. They do some stuff and give you some data back.
+
+37
+00:03:40,240 --> 00:03:45,280
+Um, and with a command line, you're doing it purely with text. Uh, but it's a different way of interacting with the computer,
+
+38
+00:03:46,000 --> 00:03:50,840
+and it's typically something that more advanced users will do on occasion when necessary,
+
+39
+00:03:51,680 --> 00:03:56,400
+and that most standard users don't bother with because it's a bit of a hassle, but good to know.
+
+40
+00:03:57,160 --> 00:04:01,600
+Uh, and I think I mentioned particularly useful if you are working with remote servers.
+
+41
+00:04:02,200 --> 00:04:06,360
+So I have a server that, uh, runs a website for a research group that I'm in.
+
+42
+00:04:06,800 --> 00:04:17,480
+And the most common way that I interact with it is I open up a secure shell, ssh, um, over a network to that terminal, um, to that server.
+
+43
+00:04:17,880 --> 00:04:21,520
+And then I can run commands on my computer that gets sent over there and executed there.
+
+44
+00:04:21,800 --> 00:04:24,920
+So that's a very common use case. Uh, there are others.
+
+45
+00:04:25,400 --> 00:04:29,680
+Now, um, we talked a little bit about the Unix based operating system,
+
+46
+00:04:30,040 --> 00:04:35,200
+I think a slightly mix up what I do at each of the two modules, because I also talked about Unix in my other module.
+
+47
+00:04:36,080 --> 00:04:39,560
+Um, but Unix operating systems, uh, or Unix based OS,
+
+48
+00:04:40,520 --> 00:04:46,560
+are those that use certain features of the historic Unix system, which was developed in the 1970s.
+
+49
+00:04:48,440 --> 00:04:53,240
+Um, initially this Unix system was was um, built for internal use.
+
+50
+00:04:53,520 --> 00:04:56,800
+It was built at Bell Labs, but it gradually spread and became more comprehensive.
+
+51
+00:04:58,080 --> 00:05:03,800
+The more you look into the history of Unix, the more you see its fingerprints on so many aspects of modern computing,
+
+52
+00:05:04,560 --> 00:05:08,960
+from the C programming language that was developed in order to write the kernel for Unix.
+
+53
+00:05:09,920 --> 00:05:14,880
+Um, through to a lot of the names for these common command line utilities and some
+
+54
+00:05:15,040 --> 00:05:19,400
+of the important metaphors in how we think about our computers being organised,
+
+55
+00:05:20,360 --> 00:05:28,800
+such as a hierarchical file system where you have, um, a root folder and then things in subfolders underneath that folder.
+
+56
+00:05:29,760 --> 00:05:35,440
+Um, they weren't necessarily called folders initially, but that idea of hierarchically organising your files comes from Linux.
+
+57
+00:05:36,760 --> 00:05:42,280
+Now the Linux family of operating systems are derived from Unix, but they have some key differences.
+
+58
+00:05:43,560 --> 00:05:48,600
+Um, uh, Linux is a fully open source.
+
+59
+00:05:49,360 --> 00:05:53,920
+Well, mostly open source. There are some variations which aren't fully open sourced, but at its core,
+
+60
+00:05:54,160 --> 00:06:00,240
+the Linux kernel is an open source reimplementation of Unix systems and doesn't explicitly have an operating system,
+
+61
+00:06:00,920 --> 00:06:10,240
+although many you will typically get the Linux kernel along with an operating system distribution, which is some sort of shell or other kind of,
+
+62
+00:06:11,000 --> 00:06:17,680
+um, uh, graphical user interface and like kernel management software that runs above the Linux kernel.
+
+63
+00:06:18,280 --> 00:06:23,440
+So I have a home, I have a kubuntu machine, which maybe I should have brought with me to wave at you, but never mind.
+
+64
+00:06:23,840 --> 00:06:31,120
+It's a little laptop. Um, and, uh, it is running the Linux kernel with the ubuntu operating system.
+
+65
+00:06:31,520 --> 00:06:36,880
+And specifically the desktop manager is the KDE Desktop manager, which is why it's k kubuntu.
+
+66
+00:06:37,680 --> 00:06:43,680
+Everything is k in KDE. Um, and that's definitely the best Linux interpretation.
+
+67
+00:06:45,080 --> 00:06:51,320
+Uh, Linux flavour. Kubuntu is the best. Um, and I won't even bother fighting anybody who disagrees with it because I'm right.
+
+68
+00:06:52,360 --> 00:06:58,400
+Uh, okay. Typically, this is the sort of thing about which a certain kind of computer geek is very opinionated.
+
+69
+00:07:00,160 --> 00:07:09,800
+I don't really think it's the best. It's just the one I like. Right. So, um, the core philosophy or one of the core philosophies of the Unix system,
+
+70
+00:07:10,120 --> 00:07:15,360
+when you're thinking about, um, doing things with the computer is everything is a file.
+
+71
+00:07:15,720 --> 00:07:21,680
+This is one of the tenets is everything is a file. So, um, pieces of data on your computer are files.
+
+72
+00:07:22,120 --> 00:07:27,680
+That's straightforward enough. Programs are files. That's maybe slightly more confusing, but maybe you can get your head around that.
+
+73
+00:07:28,320 --> 00:07:37,680
+Um, peripherals are files. Uh, if I were to, um, connect a USB stick to my, uh, kubuntu machine, it itself is considered as a file.
+
+74
+00:07:38,600 --> 00:07:44,800
+Um, the display is considered as a file. So you are writing stuff to that file when you are outputting stuff.
+
+75
+00:07:46,880 --> 00:07:51,520
+Um, and there are a few different kinds of file types that are distinguished.
+
+76
+00:07:52,800 --> 00:07:58,560
+Um, and this is separate to the kind of idea of a file extension, which is the more common sort of file type.
+
+77
+00:07:59,440 --> 00:08:03,640
+Um, but primarily your your file is divided into text files and binary files.
+
+78
+00:08:04,040 --> 00:08:08,960
+Those are data files. Text, if you can read it, the source and it's readable as text.
+
+79
+00:08:09,560 --> 00:08:16,440
+Binary if it's not. Um, but then there are other kinds of files, like a directory on your computer which contains files is itself a file.
+
+80
+00:08:17,040 --> 00:08:24,280
+It just contains a list of the files that are in it. Symbolic links are also files, and they are, uh, like pointers.
+
+81
+00:08:25,000 --> 00:08:30,560
+So you have something in one location on your computer, but you also want to be able to write to it through another location.
+
+82
+00:08:31,360 --> 00:08:37,360
+You create a symbolic link that can be pretty useful when you've got some complicated file structure,
+
+83
+00:08:37,800 --> 00:08:41,680
+or when you want to group things together for ease of manipulating them.
+
+84
+00:08:43,360 --> 00:08:50,240
+Um, and then there are also other types of files which are used for sort of more meta things like pipes which link together commands,
+
+85
+00:08:52,880 --> 00:08:56,520
+and then commands or programs are defined, which interact with file types.
+
+86
+00:09:00,400 --> 00:09:05,640
+Here's a sort of overall look at a basic Unix system, and I should say as well.
+
+87
+00:09:05,840 --> 00:09:13,160
+By the way, uh, Unix like systems, um, include Linux, of course, but also all the variations of Linux.
+
+88
+00:09:14,120 --> 00:09:23,880
+Mac OS is a Unix like system. It's ultimately based on, um, the BSD, uh, the Berkeley Soft Berkeley software distribution.
+
+89
+00:09:24,560 --> 00:09:28,640
+It's the original influence for that kind of the Darwin core of Mac OS.
+
+90
+00:09:29,720 --> 00:09:33,080
+Um, so it's been through a number of changes, but it's still fundamentally Unix like.
+
+91
+00:09:33,600 --> 00:09:43,080
+And Android is also Unix like. Um, and you can recognise Unix file paths because they start with a slash where slash means root.
+
+92
+00:09:44,640 --> 00:09:51,640
+And then you have these top level folders. And this will vary a bit from operating system to operating system.
+
+93
+00:09:51,920 --> 00:09:59,920
+But you'll generally find this overall structure here. Um, and most of the time you spend your time in the home directory instead.
+
+94
+00:10:02,240 --> 00:10:09,600
+That's where you keep most of your user files. But depending on what you're using this system for, like if you're running something as a web server,
+
+95
+00:10:09,920 --> 00:10:13,000
+you might spend a lot of time in the place where where that is.
+
+96
+00:10:13,440 --> 00:10:22,040
+So do I remember where Apache goes? I think it normally goes in var opt, um, and you get various other places, right?
+
+97
+00:10:23,160 --> 00:10:29,200
+Um, so the directory is just a special file type which contains information about files below it.
+
+98
+00:10:29,600 --> 00:10:33,320
+And a directory also contains pointers to both its parent and itself.
+
+99
+00:10:33,960 --> 00:10:37,760
+So I'm actually going to be doing a lot of showing you things here.
+
+100
+00:10:38,920 --> 00:10:46,200
+Uh, so I'll bring my terminal onto this window. And what I think I'll probably do is make the text a bit bigger.
+
+101
+00:10:46,480 --> 00:10:52,560
+Can I do it like this? Yeah. Okay. Is this readable enough, or shall I make it bigger?
+
+102
+00:10:53,120 --> 00:10:57,320
+Wave your hand if you want me to make it bigger. Okay.
+
+103
+00:10:57,640 --> 00:11:00,840
+It's big enough. Good. So I'm currently sitting in my home directory.
+
+104
+00:11:01,520 --> 00:11:04,440
+I'll show you a bit more. What some of these commands mean when we get into it later.
+
+105
+00:11:04,720 --> 00:11:09,480
+But for now, I'm going to make myself a folder and then hop into that folder.
+
+106
+00:11:10,920 --> 00:11:18,120
+Um, and from here we can see the directory contains, um, nothing at the moment.
+
+107
+00:11:18,440 --> 00:11:28,320
+Total zero. There are no files in this. Um, but there is, um, still a pointer to its parent, which is dot, dot and itself.
+
+108
+00:11:29,480 --> 00:11:37,720
+So these particular special characters in file path in Unix like systems, dot means the current directory dot dot means the parent directory.
+
+109
+00:11:39,120 --> 00:11:45,320
+Um, so, Ooh. Uh. Is there a way to do this?
+
+110
+00:11:46,200 --> 00:11:49,560
+So if I do change directory dot dot. That means go back up one level.
+
+111
+00:11:50,240 --> 00:11:53,720
+And I'm now back in the folder I was in before. We'll we'll cover all of this in more detail.
+
+112
+00:11:54,720 --> 00:11:58,120
+Uh, I think I can do this. Yeah.
+
+113
+00:11:58,680 --> 00:12:04,360
+Okay. Now, if I open this in this view.
+
+114
+00:12:05,400 --> 00:12:11,000
+Good. So I have here a CS 107 folder, which is currently empty.
+
+115
+00:12:11,520 --> 00:12:15,640
+That's where I am. Nope. That's where I am now on the command line.
+
+116
+00:12:16,160 --> 00:12:21,240
+And if I were to make a file. There you'll see.
+
+117
+00:12:21,360 --> 00:12:24,640
+It appears here. And I could open it in a text editor.
+
+118
+00:12:26,200 --> 00:12:36,720
+Put something in it. And if I list the files, I should have, should have lifted the files first.
+
+119
+00:12:37,000 --> 00:12:43,080
+But never mind. Um, you can see that I've got this first file Here and I'll tell you what these things mean.
+
+120
+00:12:43,360 --> 00:12:46,440
+But this part here is showing, you know. Which bit is it?
+
+121
+00:12:49,000 --> 00:12:54,000
+I forgot which bit it is. One of these bits tells you how big it is, but remember which one are.
+
+122
+00:12:59,160 --> 00:13:03,800
+Five bytes. So it's the five. It is the five. I thought it was so five bytes.
+
+123
+00:13:04,080 --> 00:13:07,320
+What I can do is I do that.
+
+124
+00:13:08,480 --> 00:13:16,640
+Yeah five bytes. That's how big this text file is. So we're at the same place in the terminal and in the normal finder file browser.
+
+125
+00:13:18,120 --> 00:13:21,280
+You can access files using relative or absolute path names.
+
+126
+00:13:22,480 --> 00:13:27,960
+Um, where the absolute path describes the path from the route, and the relative path is the path in relation to the current directory.
+
+127
+00:13:28,720 --> 00:13:36,440
+So if I have this first file thing in here, I can, uh, get some info on it by doing cat.
+
+128
+00:13:37,760 --> 00:13:47,960
+Or rather I can output its contents with cat and I can do first file dot txt because I'm in this current folder and you can see it says hello.
+
+129
+00:13:48,240 --> 00:13:51,680
+And then there's a new line character there. Is that a new line character.
+
+130
+00:13:53,240 --> 00:13:54,440
+And you clear what that character is.
+
+131
+00:13:55,400 --> 00:14:06,000
+Um, but I could also get at it by doing dot slash to show something that's in the current folder is the dot and then a forward slash,
+
+132
+00:14:06,640 --> 00:14:07,600
+and I still see that there.
+
+133
+00:14:08,360 --> 00:14:17,400
+Or I could do it with the path from the home which is from the root which is going to be home slash or users or just straight into TCA.
+
+134
+00:14:18,720 --> 00:14:24,000
+Is that it? Okay, I haven't memorised it entirely off the top of my head.
+
+135
+00:14:24,240 --> 00:14:28,600
+How does it go? What's in here? Is it slash user? Yes. It's slash user. Slash user.
+
+136
+00:14:29,080 --> 00:14:32,280
+Slash TCA. No, that's not it.
+
+137
+00:14:34,120 --> 00:14:39,160
+Okay. User isn't right. Its users.
+
+138
+00:14:40,360 --> 00:14:45,720
+Okay. This is the fun thing about doing a command line, is you have to remember exactly what the right names of all the things are,
+
+139
+00:14:45,880 --> 00:14:56,040
+all the commands, all of the files, all of the folders. You have to get the name right. Users slash TCA slash CS 107 slash first file dot txt.
+
+140
+00:14:56,920 --> 00:15:00,440
+There we go. Now I can cut it with the absolute file path.
+
+141
+00:15:02,160 --> 00:15:06,760
+Okay. Some files can be indicated as hidden.
+
+142
+00:15:07,520 --> 00:15:12,640
+If you put a dot in front of them. So I'm going to do that here.
+
+143
+00:15:15,440 --> 00:15:21,400
+And. Now I should just keep it the same as the ones first file dot txt.
+
+144
+00:15:22,120 --> 00:15:25,160
+So m v is the name enabling me to rename it.
+
+145
+00:15:27,040 --> 00:15:32,120
+And you can see oh it's vanished. That's because finder isn't showing the hidden files and folders by default.
+
+146
+00:15:33,280 --> 00:15:36,520
+Uh, there is a way to make it show them, but I always forget how to do it in finder.
+
+147
+00:15:37,000 --> 00:15:42,960
+It's irritating. Is it few options? No, it's not bad.
+
+148
+00:15:44,520 --> 00:15:50,880
+And if I do a normal list of files, I can't see anything. But if I list all files here, I can see that first file dot txt.
+
+149
+00:15:51,600 --> 00:15:56,200
+And then if I do the same thing again, take away the dot.
+
+150
+00:15:56,680 --> 00:16:01,200
+It reappears quick. Panopto is definitely recording this.
+
+151
+00:16:01,640 --> 00:16:04,880
+Yes it is great. Okay.
+
+152
+00:16:05,760 --> 00:16:06,280
+That's what we saw.
+
+153
+00:16:08,160 --> 00:16:15,280
+So a shell then is the outer layer of the operating system and an interface between the user and the internal parts of the operating system.
+
+154
+00:16:18,400 --> 00:16:25,840
+The kernel addresses the hardware directly through its various system resources.
+
+155
+00:16:26,320 --> 00:16:34,800
+We talked about all of that a lot last week. Um, it's at the heart of all of your different operating systems, um, and must work effectively.
+
+156
+00:16:35,400 --> 00:16:38,880
+We kind of talked about some of its functionality last week.
+
+157
+00:16:40,680 --> 00:16:48,320
+Um, you can download and compile your own Linux kernel. You can also get disk images to install an entire Linux kernel.
+
+158
+00:16:49,240 --> 00:16:57,120
+You can also get specific variations of Linux, which are designed to run off a, um, removable medium like a USB stick or something.
+
+159
+00:16:57,560 --> 00:17:05,000
+And then, um, you can try these things, uh, without having to install a whole new operating system on your computer if you.
+
+160
+00:17:05,520 --> 00:17:12,400
+Excuse me. If you do decide to just be careful when you're managing the partition map and changing things about on your hard drive.
+
+161
+00:17:13,320 --> 00:17:16,320
+Um, usually most things can be recovered from.
+
+162
+00:17:16,520 --> 00:17:22,240
+But you can very, very quickly get into very complicated situations when you're trying to manage partition tables.
+
+163
+00:17:23,360 --> 00:17:29,720
+Typically, adding Linux to an existing Windows or Mac OS install is relatively easy.
+
+164
+00:17:30,440 --> 00:17:37,120
+Taking it off is very hard. You essentially have to reinstall windows to get the boot manager to work, but never mind.
+
+165
+00:17:37,920 --> 00:17:43,720
+Um, so a number of different kinds of shell have been developed for Unix like operating systems.
+
+166
+00:17:44,960 --> 00:17:50,480
+Um, and they share similarities. And we're talking about shell in the context of a command line interface here.
+
+167
+00:17:50,840 --> 00:17:52,120
+But there are also some differences.
+
+168
+00:17:53,480 --> 00:17:58,120
+But we're essentially going to treat them as basically the same because the differences between them are pretty minor.
+
+169
+00:17:59,800 --> 00:18:03,280
+Um, and every Unix like operating system has multiple. Many have several.
+
+170
+00:18:04,160 --> 00:18:08,240
+The one that I have built in in the terminal app is z s h.
+
+171
+00:18:12,160 --> 00:18:20,760
+Okay. Uh, so a shell prompt is the set of characters at the start of the command line that indicate the shell is ready to receive commands.
+
+172
+00:18:21,440 --> 00:18:25,560
+It's this little percentage here. There are a few other things here.
+
+173
+00:18:26,120 --> 00:18:30,400
+TCA is the current user. Uh, Marjory is the name of my computer.
+
+174
+00:18:32,120 --> 00:18:39,000
+CS 107 is my current folder, and this is the symbol that says, um, now everything after this is a command.
+
+175
+00:18:39,480 --> 00:18:41,680
+You can customise all of this stuff as well. By the way.
+
+176
+00:18:44,520 --> 00:18:53,360
+Uh, usually it's a dollar sign for ordinary users and a pound sign, uh, or a hash symbol for the root administrative user.
+
+177
+00:18:55,400 --> 00:18:58,920
+Uh, I talked about that already. Interchangeable. Right.
+
+178
+00:19:00,120 --> 00:19:04,640
+The Bourne shell is the original Unix shell. SH. And it's still in widespread use today.
+
+179
+00:19:05,640 --> 00:19:11,560
+Uh, it was written in 1974 by Steven Bourne. It's a very simple shell with a small size and few features.
+
+180
+00:19:12,160 --> 00:19:18,400
+This is one of the other very core philosophies of Unix and its successors, to a greater or lesser extent.
+
+181
+00:19:19,320 --> 00:19:23,400
+Um, you build a system by having simple things.
+
+182
+00:19:23,920 --> 00:19:31,240
+Lots of simple things, maybe, but simple things. So when you're making a shell, you make it do just as much as you need and nothing more,
+
+183
+00:19:31,680 --> 00:19:35,080
+and then let the user add additional functionality to it if desired.
+
+184
+00:19:35,840 --> 00:19:40,120
+The same is true of all of these various little command line programs, like the ones that I've been using here,
+
+185
+00:19:40,400 --> 00:19:46,080
+like cat and move and lift files and change directory and make directory.
+
+186
+00:19:46,760 --> 00:19:51,760
+These are all simple programs that do one thing and do it effectively. This is the design philosophy.
+
+187
+00:19:54,000 --> 00:19:59,680
+Uh, what is there to say about Bell Labs? I'd love to tell you loads more about them because they're a really, really fascinating company.
+
+188
+00:20:03,000 --> 00:20:09,400
+But I don't have time here. Um, take the invention and innovation module in year three if you want to learn more.
+
+189
+00:20:09,640 --> 00:20:16,080
+I guess, uh, all look it up yourself. But, um, essentially AT&T was the US equivalent of BT, British Telecom.
+
+190
+00:20:16,800 --> 00:20:25,960
+They were a state monopoly. Um, sort of not exactly a state, but they were an authorised monopoly on telephones and telegraphs,
+
+191
+00:20:26,520 --> 00:20:31,760
+and they owned all of the infrastructure in the USA, and they had a research and development arm called Bell Labs.
+
+192
+00:20:32,080 --> 00:20:37,560
+But because they were part of that monopoly, they weren't allowed to make large amounts of money by creating products.
+
+193
+00:20:38,320 --> 00:20:41,800
+So typically they were researching and developing things to improve the network.
+
+194
+00:20:42,280 --> 00:20:43,200
+That's what they were supposed to do.
+
+195
+00:20:43,480 --> 00:20:49,080
+But along the way, they happened to come up with a whole bunch of cool computer stuff that they then couldn't turn into commercial products.
+
+196
+00:20:49,520 --> 00:20:54,640
+And so they tended to be released as sort of open source, although that's really anachronistic.
+
+197
+00:20:55,520 --> 00:21:01,680
+Open source name didn't exist then, but the sort of the hacker philosophy of you make it work and you share it with people.
+
+198
+00:21:04,040 --> 00:21:09,080
+Uh, okay. So the bash shell, the born again shell is the default shell on many Linux versions,
+
+199
+00:21:10,080 --> 00:21:12,800
+and it runs on a whole bunch of others, including some available on windows.
+
+200
+00:21:13,320 --> 00:21:17,600
+And the one that we've got installed on the through Xen works is a variation of bash.
+
+201
+00:21:18,720 --> 00:21:24,720
+Um, it has a few other things other than just QT, and it's a slightly more powerful shell.
+
+202
+00:21:26,760 --> 00:21:32,400
+Um, and it was originally written for the GNU project.
+
+203
+00:21:33,160 --> 00:21:38,760
+This is the other major component to all of the operating systems that people today think of as Linux operating systems.
+
+204
+00:21:39,520 --> 00:21:47,680
+Really, what they mean is the Linux kernel and the GNU GPL series of programs that sit on top of it,
+
+205
+00:21:48,000 --> 00:21:53,400
+and it was their goal to develop a complete, high performance, entirely free operating system.
+
+206
+00:21:54,600 --> 00:21:58,720
+Um, and Brian Fox and Chet Raimi were involved in developing it.
+
+207
+00:21:58,960 --> 00:22:00,960
+Another very major contributor was Richard Stallman.
+
+208
+00:22:02,840 --> 00:22:10,760
+Um, and, uh, so a whole bunch of the utilities that you get if you install something like ubuntu come from the GNU project.
+
+209
+00:22:11,960 --> 00:22:16,840
+Uh, okay. I think we've talked about this.
+
+210
+00:22:18,080 --> 00:22:27,160
+Punch cards, batch operating systems. Um, so instead of a whole a whole batch of punch cards or paper tapes.
+
+211
+00:22:28,000 --> 00:22:36,560
+These days, our interfaces, files or scripts which are run from a command line or a shell or invoke through a graphical user interface,
+
+212
+00:22:37,000 --> 00:22:40,120
+of course, or remotely through API calls and various other things.
+
+213
+00:22:40,360 --> 00:22:43,920
+But in the context of doing things from a command line situation.
+
+214
+00:22:45,280 --> 00:22:49,520
+Batch files and scripts. What is a GUI?
+
+215
+00:22:50,920 --> 00:22:56,640
+It's a visual user experience with a navigation device such as a mouse or a touch screen.
+
+216
+00:22:57,680 --> 00:23:03,440
+Um, and uh, the idea behind the development of the GUI,
+
+217
+00:23:04,000 --> 00:23:15,680
+which comes out of a research and development centre of the Xerox Corporation called the Palo Alto Research Centre, so it was called Xerox Parc.
+
+218
+00:23:16,640 --> 00:23:22,360
+Um, the idea is that you have a visual metaphor. It's like you're looking at your desk, and your desk has a bunch of things on it.
+
+219
+00:23:22,520 --> 00:23:28,720
+It has some files, it has some I know, some cups of coffee, some small plastic toad toys.
+
+220
+00:23:29,680 --> 00:23:34,400
+Um, and, uh, your computer is like this. It's a it's a virtual equivalent of this.
+
+221
+00:23:34,760 --> 00:23:40,280
+So, uh, you move things about on your, on your, on your desk as you're working with them.
+
+222
+00:23:40,440 --> 00:23:43,480
+So you also move your windows about on your desktop, on your computer.
+
+223
+00:23:44,200 --> 00:23:53,440
+And by having icons which have some kind of visual, uh, symbolism to them, uh, or menus that have precise names,
+
+224
+00:23:54,160 --> 00:24:00,000
+then somebody can click on things and know what they do without having to memorise commands.
+
+225
+00:24:00,760 --> 00:24:05,480
+So we will see very clearly when we're doing more CLI stuff that we have to.
+
+226
+00:24:05,720 --> 00:24:08,440
+In fact, you already saw, I have to know a lot of the stuff already.
+
+227
+00:24:08,760 --> 00:24:13,080
+I have to know what the program is called, the command is called and also what the arguments are called.
+
+228
+00:24:13,600 --> 00:24:16,880
+That's not the same as if I may sort of exploring more in a GUI.
+
+229
+00:24:18,520 --> 00:24:25,240
+So that was the design of the GUI is a sort of an early 1980s, um, invention, really.
+
+230
+00:24:26,160 --> 00:24:30,840
+Uh, and prior to that, and also in many other contexts. Uh, command line interfaces use text.
+
+231
+00:24:32,200 --> 00:24:34,400
+Uh, and just a keyboard is needed. You don't need a mouse.
+
+232
+00:24:36,160 --> 00:24:41,040
+So, uh, we're now going to go through a whole bunch of things where there are some screenshots on the slides.
+
+233
+00:24:41,960 --> 00:24:45,520
+Um, but I will also try to recreate as much as possible using my own terminal here.
+
+234
+00:24:46,320 --> 00:24:50,480
+Okay, so the starting directory, every user has a home directory.
+
+235
+00:24:51,280 --> 00:24:57,480
+And mine, uh, we saw. Is here.
+
+236
+00:24:58,920 --> 00:25:03,000
+Um, this little tilde is an indication of the home directory.
+
+237
+00:25:03,440 --> 00:25:09,280
+This is a short hand for home. And I am here in the same way that Mike was there.
+
+238
+00:25:11,320 --> 00:25:16,040
+Okay. And my home directory is located at Slash Users TCA.
+
+239
+00:25:18,440 --> 00:25:24,070
+And that's where there are personal files and information. That's also where you first appear when you log into a shell.
+
+240
+00:25:26,070 --> 00:25:31,070
+Actually, that's not necessarily the truth. It's usually the case, but you can reconfigure your starting directory to be something else.
+
+241
+00:25:32,190 --> 00:25:34,910
+Generally speaking, with most Unix like systems there are defaults,
+
+242
+00:25:35,270 --> 00:25:39,070
+but you can configure basically anything that you want as long as you know what you're doing.
+
+243
+00:25:42,110 --> 00:25:43,310
+This is a command line interpreter.
+
+244
+00:25:44,630 --> 00:25:50,630
+This is something the shell is an interactive program that's going to wait for input from me and then do something when,
+
+245
+00:25:51,030 --> 00:25:55,190
+when I when it gets that input in the same way as you might have used Python in interactive mode,
+
+246
+00:25:55,430 --> 00:26:00,550
+or maybe built some interactive interfaces in Java, maybe you'll come to that a little bit later.
+
+247
+00:26:01,110 --> 00:26:11,190
+But if you're using scanner system in in in Java, then you're, you've got an interactive text based interface in much the same way as the shell is.
+
+248
+00:26:13,110 --> 00:26:19,350
+You can also execute much larger programs than just little commands, as well as applications and user defined code.
+
+249
+00:26:19,830 --> 00:26:24,150
+You saw at one point I actually used a command here called open. Where was that?
+
+250
+00:26:26,270 --> 00:26:31,710
+There we are. That bit there, open, open is something that works in Mac OS.
+
+251
+00:26:32,070 --> 00:26:36,030
+I don't know if it's a zsh command or if it's something that's macOS specific,
+
+252
+00:26:36,670 --> 00:26:40,230
+but what it does is it invokes whatever the default program is for that file type.
+
+253
+00:26:40,590 --> 00:26:45,310
+And CS 107 was a directory, and the default program for that is finder, which is why it opened finder.
+
+254
+00:26:45,830 --> 00:26:51,750
+So it actually launched a much bigger program. And commands come in the following form.
+
+255
+00:26:52,710 --> 00:26:57,550
+So do you know what I might do is I might change my character if I can.
+
+256
+00:27:00,350 --> 00:27:04,190
+Is there an easy way for me to change this? Uh.
+
+257
+00:27:09,990 --> 00:27:13,910
+No, I don't remember the quick way to change it.
+
+258
+00:27:14,030 --> 00:27:18,350
+There is a way to change it in bash, But I wanted to change it.
+
+259
+00:27:18,430 --> 00:27:22,630
+So I had a dollar sign. I have a percent sign instead, but it doesn't make any significant difference.
+
+260
+00:27:23,790 --> 00:27:25,550
+My percent sign is the same as this dollar sign.
+
+261
+00:27:26,070 --> 00:27:32,950
+So commands following form are you get the name of the command and then a certain number of arguments.
+
+262
+00:27:33,710 --> 00:27:38,710
+Each command can accept a certain number of arguments, usually an unlimited number of arguments, but not always.
+
+263
+00:27:40,230 --> 00:27:44,310
+And they are separated by spaces. That's very important to notice.
+
+264
+00:27:44,710 --> 00:27:50,390
+They are separated by spaces. And some commands have no arguments.
+
+265
+00:27:50,990 --> 00:27:54,510
+So LZ has no arguments.
+
+266
+00:27:55,350 --> 00:28:06,110
+I'm in my home folder. But if I can also do LZ 107 and give it an argument and it will list the files that is in that folder, no arguments.
+
+267
+00:28:06,630 --> 00:28:16,550
+It will list the files in the current folder. Okay, so one of the hallmarks of Unix like systems is terse.
+
+268
+00:28:17,470 --> 00:28:26,230
+Concision. Brevity. Commands are often short and cryptic and don't contain many vowels, and you just have to memorise them so you come up.
+
+269
+00:28:26,470 --> 00:28:29,790
+There are some mnemonics, some ways of remembering them.
+
+270
+00:28:30,590 --> 00:28:33,750
+Um, like LLS is short for list.
+
+271
+00:28:34,790 --> 00:28:39,230
+Um, and people typically come up with their own ones as well at home because like,
+
+272
+00:28:40,430 --> 00:28:44,270
+I don't know, a lot of people learn these at home rather than in a lecture.
+
+273
+00:28:44,790 --> 00:28:51,230
+So although I, for example, say, um, LZ, some people I've heard say plus or list,
+
+274
+00:28:52,510 --> 00:28:57,830
+um, and I say CD and some people say could um, depends how you want to pronounce it.
+
+275
+00:28:58,670 --> 00:29:05,310
+CD has changed directory. And um, a nice one.
+
+276
+00:29:05,590 --> 00:29:09,230
+Grep is for globally search and regular expression and print.
+
+277
+00:29:09,830 --> 00:29:13,030
+That's a very useful program for finding text within files.
+
+278
+00:29:16,830 --> 00:29:19,910
+Yes. They're not always particularly memorable, but you can pick them up as you go.
+
+279
+00:29:20,630 --> 00:29:23,670
+Um, now I did cat. Why was it Cat?
+
+280
+00:29:24,630 --> 00:29:30,710
+Maybe you'll find out at some point. It's probably not in this, uh, slide deck, but maybe I'll talk about Cat if I have a bit of time.
+
+281
+00:29:32,350 --> 00:29:37,870
+So commands also tend to have optional, um, flags or option switches.
+
+282
+00:29:39,270 --> 00:29:42,550
+You saw me use, uh, one of these or a few of these here.
+
+283
+00:29:43,110 --> 00:29:47,590
+They are preceded by this dash. Or hyphen.
+
+284
+00:29:48,670 --> 00:29:55,510
+Um, they also tend to be concise, and they are usually denoted with either a dash or a double dash to indicate functionality.
+
+285
+00:29:57,590 --> 00:30:02,990
+Um, although they do have that special behaviour, they are just inputs passed to the command in the same way as,
+
+286
+00:30:03,910 --> 00:30:09,390
+um, giving the folder in which to list the files. Again, I'm just passing this additional parameter to this program.
+
+287
+00:30:10,790 --> 00:30:16,190
+Um, question Notice here that I have a.
+
+288
+00:30:18,750 --> 00:30:22,870
+Weight. Why can I? I'll do them both. So I've got LHS CS 107.
+
+289
+00:30:24,390 --> 00:30:29,910
+I'll quickly change into the directory. So we don't have loads of stuff on the screen. And I can also do LZ la.
+
+290
+00:30:30,630 --> 00:30:36,110
+So why is it the case that this dash LA indicates that these are options?
+
+291
+00:30:36,590 --> 00:30:40,070
+But this Dash 107 is not being treated like options.
+
+292
+00:30:42,230 --> 00:30:46,070
+Yeah. Is it because it doesn't. It has things in front of it.
+
+293
+00:30:46,630 --> 00:30:54,150
+Exactly. Yeah. So there's some stuff in front of the dash. And so this is treated not as an option but rather as a parameter.
+
+294
+00:30:55,630 --> 00:31:00,230
+So it could be the case that you think that there's an option for something and you type it wrong.
+
+295
+00:31:00,430 --> 00:31:05,470
+And then you get some strange output out because there happens to be a folder with that name or something.
+
+296
+00:31:08,350 --> 00:31:13,630
+And it's this space that acts as the delimiter. So if I were to do, I mean it isn't going to work for our last,
+
+297
+00:31:13,870 --> 00:31:18,910
+but if I were going to do something like that, it would treat each of these things as being separate.
+
+298
+00:31:22,230 --> 00:31:33,470
+Okay. Right. So LZ has, um, uh, a number of different options associated with it.
+
+299
+00:31:34,230 --> 00:31:43,030
+Um, we saw a couple of those already, so, um, I should probably go to a folder that has some files in it, but not an enormous amount.
+
+300
+00:31:45,150 --> 00:31:51,190
+I don't know what's in my documents folder. I did think I should prepare a folder in advance.
+
+301
+00:31:51,510 --> 00:31:56,230
+That would be a good idea. Uh, but let's have a list.
+
+302
+00:31:58,670 --> 00:32:01,830
+Okay. Things are fine here. This is fine. This is fine. Okay.
+
+303
+00:32:02,190 --> 00:32:08,150
+So I'm in my documents folder here, and, um, if I do just LZ by itself,
+
+304
+00:32:08,510 --> 00:32:11,430
+it gives me this list of the things that are here, but not much information about.
+
+305
+00:32:12,310 --> 00:32:17,950
+If I do RLS, RLS, L it's going to give me some more information about them.
+
+306
+00:32:18,110 --> 00:32:25,110
+It's going to tell me things like the owner and the group and the permissions and the file size,
+
+307
+00:32:25,430 --> 00:32:33,190
+and when it was created, um, and then the file name over at the end, uh, is it created or last updated?
+
+308
+00:32:35,150 --> 00:32:39,150
+Unclear. I don't remember one of the two. Maybe there'll be a slide about it.
+
+309
+00:32:40,070 --> 00:32:44,390
+Uh, and then this dash r is recursively list the contents.
+
+310
+00:32:45,190 --> 00:32:49,310
+So this could be big depending on how big some of these are. I don't think any of these are massive.
+
+311
+00:32:50,550 --> 00:32:51,350
+Uh, no, I shouldn't do this.
+
+312
+00:32:51,470 --> 00:32:57,510
+I've just remembered that this survey contains confidential data, so I definitely shouldn't list the things that are in there.
+
+313
+00:32:57,950 --> 00:33:05,310
+Maybe what I could do is. There's probably nothing untoward in the zoom folder.
+
+314
+00:33:10,390 --> 00:33:14,430
+But each of these doesn't have anything else in it. These are just. Hmm.
+
+315
+00:33:18,550 --> 00:33:22,390
+Where could I go? Where could I go? That's not going to have anything problematic in it.
+
+316
+00:33:24,190 --> 00:33:30,190
+I'd make something work. I could make something very quick. I'm sure I already did make something very quick.
+
+317
+00:33:30,710 --> 00:33:32,150
+The question is, where did I make it?
+
+318
+00:33:35,830 --> 00:33:41,950
+Because when I was preparing the the the worksheet for the lab, there's a whole bunch of stuff where you're making subdirectories and things.
+
+319
+00:33:42,550 --> 00:33:45,630
+Maybe. But I think it's probably my teaching folder, and that's buried away.
+
+320
+00:33:46,950 --> 00:33:53,110
+That's so far away. Um. Okay.
+
+321
+00:33:53,830 --> 00:34:07,030
+I'm going to try it. Uh. Oh, no, I know I'll do.
+
+322
+00:34:07,230 --> 00:34:11,630
+I'll do the Native Instruments folder. This is just a whole bunch of files associated with my DJ controller,
+
+323
+00:34:12,150 --> 00:34:17,070
+so there's not going to be anything untoward here that no personal data or anything like that.
+
+324
+00:34:17,430 --> 00:34:26,670
+So if I say if I go back to my previous place and I say list dash l r whatever is in Native Instruments,
+
+325
+00:34:27,390 --> 00:34:31,950
+now spot that the Native Instruments folder has a space in the file name.
+
+326
+00:34:32,470 --> 00:34:37,790
+If I were to, I also should say I keep autocomplete with tab because I'm just so used to doing it.
+
+327
+00:34:37,910 --> 00:34:43,790
+I should write some of these things out. If I do this, it's going to treat each of these as separate arguments,
+
+328
+00:34:44,830 --> 00:34:47,790
+and it's going to say no such file or directory because there's nothing called native.
+
+329
+00:34:48,710 --> 00:34:57,230
+So this backslash says ignore or rather treat this space as being part of the name rather than as a delimiter.
+
+330
+00:34:59,830 --> 00:35:06,070
+There we go. Now it's shown me a whole bunch of stuff, uh, where there's I mean, I have no idea what these things are.
+
+331
+00:35:06,310 --> 00:35:09,950
+Some transients. Whatever. This is so much stuff.
+
+332
+00:35:12,750 --> 00:35:18,550
+Uh, it's a whole bunch of sort of metadata stuff that gets recorded when you're mixing with a tractor controller, I guess.
+
+333
+00:35:19,190 --> 00:35:24,630
+Ah, there's some history files there. All the times that I have played music with my tractor software.
+
+334
+00:35:26,390 --> 00:35:30,150
+Uh, anyway. And I could do those commands in any order.
+
+335
+00:35:30,470 --> 00:35:34,790
+I could do dash l r or I could do dash LR, and that would do the same thing.
+
+336
+00:35:36,870 --> 00:35:43,390
+Okay. The ordering of the flags doesn't matter. And conventionally, you have the flags before any arguments of the command.
+
+337
+00:35:43,710 --> 00:35:47,710
+So you'll notice that I put the flags in. There's the program.
+
+338
+00:35:48,270 --> 00:35:54,190
+There's the flags. There's the argument. Um, again I should explain what I'm doing here.
+
+339
+00:35:54,830 --> 00:36:00,870
+I'm using my arrow keys to go. So I was there. I go up on the arrow key, shows me my last command up.
+
+340
+00:36:01,150 --> 00:36:07,790
+Shows me the one before that. Down, down. and then back to a blank prompt and I can go within the file with left and right
+
+341
+00:36:08,070 --> 00:36:12,310
+arrow keys and tab will auto complete the names of files or folders where you are.
+
+342
+00:36:12,870 --> 00:36:17,110
+Well files because folders or also files. Okay.
+
+343
+00:36:18,750 --> 00:36:22,270
+Uh oh gosh. It's 1438 already. Hatchie matchy.
+
+344
+00:36:23,350 --> 00:36:28,870
+Okay, I'm going to have to crack on a bit more. Um, how can you learn more about these commands and their options?
+
+345
+00:36:29,630 --> 00:36:34,270
+Uh, there is documentation built in, uh, and the man command provides documentation.
+
+346
+00:36:35,070 --> 00:36:41,910
+And there is also usually a help flag. So you can do ls double dash help and it will.
+
+347
+00:36:43,310 --> 00:36:48,790
+Okay. That doesn't. Interesting. There is no help flag like that LZ h.
+
+348
+00:36:49,150 --> 00:36:54,070
+Nope. Can I do man LZ. Yes.
+
+349
+00:36:54,550 --> 00:36:57,750
+There we go. That tells me something about the that opens the manual.
+
+350
+00:36:58,910 --> 00:37:08,710
+Uh, once I've got the manual open, if I want to close it, I press Q um, and maybe there is a help for change directory.
+
+351
+00:37:10,190 --> 00:37:14,990
+No. Okay. I don't know which commands have that and which don't.
+
+352
+00:37:15,230 --> 00:37:20,110
+It also depends on the shell that you're using. So man displays, um, help pages.
+
+353
+00:37:20,550 --> 00:37:24,470
+You can supply it to itself. Even look at the manual for the manual with man man.
+
+354
+00:37:26,630 --> 00:37:37,110
+And you may also find some, uh, additional help provided outside of the manual with dash H or double dash help, um, or dash question mark as well.
+
+355
+00:37:38,990 --> 00:37:48,030
+Okay. So, um, the shell lets us run commands, um, and we require a number of built in commands.
+
+356
+00:37:48,390 --> 00:37:51,790
+So there's a whole bunch of programs that I've been using there that ship with the shell.
+
+357
+00:37:52,390 --> 00:37:54,750
+And they tend to include things like changing directory.
+
+358
+00:37:55,470 --> 00:38:05,750
+We saw that that kind of moves my, uh, A little file browser explorer character about within this place.
+
+359
+00:38:06,150 --> 00:38:10,830
+So I was here. I went up at one point up.
+
+360
+00:38:12,910 --> 00:38:15,910
+Okay. I've gone up to many times now where was I?
+
+361
+00:38:16,070 --> 00:38:22,750
+I was here, so there's my CS 107 and then I went into documents and then I went into Native Instruments.
+
+362
+00:38:23,470 --> 00:38:26,950
+And that is similar to moving about with CD. Yeah.
+
+363
+00:38:27,150 --> 00:38:32,510
+At the command line. And we saw PWD for print working directory to show you where you currently are.
+
+364
+00:38:32,830 --> 00:38:36,870
+And exec will execute a particular external command.
+
+365
+00:38:40,030 --> 00:38:44,230
+Right. Um, there are plenty that are built into the shell.
+
+366
+00:38:44,470 --> 00:38:48,030
+Already clear is a useful one. Just gets rid of everything that you've done before,
+
+367
+00:38:48,350 --> 00:38:54,790
+but it basically just prints a bunch of blank space so you can still scroll up and see what you did previously to an extent.
+
+368
+00:38:55,190 --> 00:38:58,350
+At least change directory and make directory.
+
+369
+00:38:59,030 --> 00:39:04,110
+We saw that as well. Um, I, uh, in CS 107.
+
+370
+00:39:06,190 --> 00:39:12,270
+Nope, I'm not in CS 107 is in my home folder, so I need to change directory up one level.
+
+371
+00:39:12,630 --> 00:39:16,190
+Now I'm in my home folder and now I can change directory into CS 107.
+
+372
+00:39:17,710 --> 00:39:22,350
+Okay. Uh, and I can make another directory like lecture files.
+
+373
+00:39:23,510 --> 00:39:27,430
+I like to use hyphens as separators uh, in my file names.
+
+374
+00:39:27,870 --> 00:39:31,870
+And uh, now I can see both that file and that folder.
+
+375
+00:39:32,830 --> 00:39:40,150
+Um, and I can use nano, which is a text editor which runs in the command line.
+
+376
+00:39:41,270 --> 00:39:47,150
+So nano is extremely useful for letting you do small amounts of text editing on the command line.
+
+377
+00:39:48,150 --> 00:39:55,510
+Um, so I could change this to say hello, world. And then if I want to write it out, this little carrot means control.
+
+378
+00:39:56,230 --> 00:40:01,910
+So control. Oh to write out. And I can press enter and then control X to close.
+
+379
+00:40:03,110 --> 00:40:11,150
+Where's X exit. Bottom left. And now if I were to cat first file you can see it says hello world.
+
+380
+00:40:13,110 --> 00:40:19,990
+Hello. Um services can also be started and stopped using the Linux command line.
+
+381
+00:40:20,470 --> 00:40:25,470
+A service is a program which you decide not to terminate. So you run it and it just keeps on going until you tell it to stop.
+
+382
+00:40:26,390 --> 00:40:33,950
+Um, those things are very useful to do, um, when you are, um, uh, doing some remote things.
+
+383
+00:40:34,510 --> 00:40:38,630
+So I could even. Am I going to do this?
+
+384
+00:40:39,430 --> 00:40:43,150
+Maybe I will, uh. Oh, yeah, I can, I can pick it up here.
+
+385
+00:40:43,510 --> 00:40:53,390
+So if I get my password manager open, uh, and not that one, not that one, which is the one that I want.
+
+386
+00:40:54,030 --> 00:40:58,030
+Is it this one? No, it's not that one.
+
+387
+00:41:01,830 --> 00:41:05,510
+Yeah. There we go. This one. So I can, uh.
+
+388
+00:41:05,950 --> 00:41:11,070
+SSH! Uh, to open a shell to a place.
+
+389
+00:41:12,550 --> 00:41:18,550
+Um, and, um, do I remember what the command is?
+
+390
+00:41:24,710 --> 00:41:28,110
+I think that's it. Okay, good.
+
+391
+00:41:30,430 --> 00:41:33,430
+I'm going to paste it down here just in case. Haha! Success!
+
+392
+00:41:34,510 --> 00:41:41,230
+And I have now, uh, landed at this remote server where you can see from the prompt.
+
+393
+00:41:42,030 --> 00:41:46,550
+It is also a Unix like system, but I'm in a completely different thing now.
+
+394
+00:41:46,710 --> 00:41:49,830
+This is my server running a website somewhere. Who knows where it is.
+
+395
+00:41:50,270 --> 00:41:52,470
+Maybe somewhere in Cambridge. That's where Mythic Beast is based.
+
+396
+00:41:53,390 --> 00:42:01,750
+Uh, And if I lift files, you can see that there's this w WW folder which has got some stuff in it belonging to this server.
+
+397
+00:42:02,430 --> 00:42:09,030
+Oops. Which I've been running. So you see this, some of the stuff there has some server files in it.
+
+398
+00:42:09,670 --> 00:42:12,950
+Uh and I'm going to end that. SSH. Close it.
+
+399
+00:42:15,590 --> 00:42:22,470
+Good. Uh, so some basic commands to get you started making directories.
+
+400
+00:42:23,230 --> 00:42:29,550
+We already saw that, uh, making a directory. Uh, it should no longer be there.
+
+401
+00:42:30,310 --> 00:42:34,990
+Let's clear that. I mean, my CS 107, I could do make directory or I did that recently.
+
+402
+00:42:35,350 --> 00:42:39,470
+Make directory lecture files. We saw that change directory.
+
+403
+00:42:39,950 --> 00:42:45,270
+We saw that plenty only if it exists. Uh so we see in here we have lecture files.
+
+404
+00:42:45,590 --> 00:42:50,590
+If I try to change directory to a folder which doesn't exist it's going to say nope, can't do that.
+
+405
+00:42:52,950 --> 00:42:59,230
+Change into the parent directory. That gets me up to home, and then I can change directory back down into this one.
+
+406
+00:43:02,150 --> 00:43:05,870
+Listing directories contents with RLS. List the current visible contents.
+
+407
+00:43:06,990 --> 00:43:12,470
+List the contents of a particular directory or with dash A that will show you all of them.
+
+408
+00:43:12,830 --> 00:43:16,190
+That's the dash A is for all, including hidden ones. Um.
+
+409
+00:43:16,990 --> 00:43:20,510
+Touch. Here's a useful one. Create a file if it doesn't yet exist.
+
+410
+00:43:20,990 --> 00:43:23,990
+So, uh, if I get my finder open as well.
+
+411
+00:43:26,910 --> 00:43:32,630
+Let's open this. I want to view it in the other other way icons.
+
+412
+00:43:34,350 --> 00:43:41,190
+Okay. So I currently could create a new file called second file.
+
+413
+00:43:43,670 --> 00:43:48,630
+Ah, I didn't give it an extension which Mac OS doesn't like, but it's perfectly fine in the Unix like system.
+
+414
+00:43:49,750 --> 00:43:52,950
+Um, so this second file is empty.
+
+415
+00:43:53,750 --> 00:44:00,150
+Zero bytes. You see, when it was last created and last modified. I can also update the access time.
+
+416
+00:44:00,390 --> 00:44:05,710
+So if we look at this one we can see the last time it was modified was 1442.
+
+417
+00:44:06,910 --> 00:44:12,430
+And if I try giving it a quick touch first file dot txt it should update that.
+
+418
+00:44:12,670 --> 00:44:20,150
+Yeah you see it now says 1446. So it's very very very easy to edit metadata like this.
+
+419
+00:44:20,390 --> 00:44:29,990
+You can edit it in much more complicated ways. But like last updated metadata file metadata, last updated time is very easy to change.
+
+420
+00:44:34,990 --> 00:44:39,270
+I've done that. Oh, nice animation, but don't need to do that.
+
+421
+00:44:40,430 --> 00:44:48,870
+Um, okay, so suppose you have the same set of commands that you want to do repeatedly over and over again.
+
+422
+00:44:49,750 --> 00:44:53,790
+Um. Writing it out every time is going to get boring.
+
+423
+00:44:54,870 --> 00:45:02,750
+Um, and often what we want to do is bundle them together, um, into a series of commands that all get executed together as one.
+
+424
+00:45:03,070 --> 00:45:10,230
+Like defining a function in a programming language. And excuse me, these get called batch files in windows type operating systems.
+
+425
+00:45:10,670 --> 00:45:15,030
+Dot bat or shell script files. Normally in Unix and Linux.
+
+426
+00:45:17,390 --> 00:45:21,110
+Oh, there's some stuff about compiling your own Linux kernel. Uh oh.
+
+427
+00:45:21,310 --> 00:45:27,310
+A bit of motivation that compiling your own Linux kernel, um, may help improve your salary.
+
+428
+00:45:28,510 --> 00:45:31,390
+Um, kernel development can be pretty lucrative business.
+
+429
+00:45:32,750 --> 00:45:39,510
+Uh, so this was slightly old now, but you can still see the, uh, the relationship between the different salaries there.
+
+430
+00:45:40,550 --> 00:45:47,510
+Um, and, uh, a case of guessing how much a computer science lecturer salary is.
+
+431
+00:45:48,710 --> 00:45:58,190
+It's already down at the bottom of the table. You can see it is less than a whole bunch of these and much less than IT program managers anyway.
+
+432
+00:45:58,710 --> 00:46:05,630
+Never mind. Um, so, um, we've looked at most of those.
+
+433
+00:46:06,990 --> 00:46:12,350
+Locate can be an interesting one. It's not always as useful as you would hope, but it does work on occasion.
+
+434
+00:46:13,310 --> 00:46:21,510
+So if we go back to the home directory and I try to locate first dash file dot txt, I'm really at the end of this lecture.
+
+435
+00:46:21,790 --> 00:46:28,590
+And then we'll have a little break by the way. Ah I have not created the location database.
+
+436
+00:46:29,070 --> 00:46:30,670
+I'm not going to do this. This will take a long time.
+
+437
+00:46:30,990 --> 00:46:38,870
+But basically there is this, uh, this this this demon is another word for a service, basically a thing that runs in the background.
+
+438
+00:46:39,990 --> 00:46:48,470
+Um, and, uh, this creates a database of where the various different files on your computer are located and you can search that quickly with locate.
+
+439
+00:46:49,070 --> 00:46:53,630
+I guess it's operated and created and updated automatically in the next.
+
+440
+00:46:54,030 --> 00:46:57,030
+More Linux systems, but not in this. Not in macOS, it seems.
+
+441
+00:46:58,270 --> 00:47:09,470
+Alas. Uh, okay. There's a reference manual linked here, um, and also linked from the canvas page where you can find a bunch of these useful things.
+
+442
+00:47:09,950 --> 00:47:15,310
+We're going to talk about more of these things, uh, in the next lecture or lecture and a half, by the way.
+
+443
+00:47:16,070 --> 00:47:19,230
+Um, so don't worry that you don't yet know what those things are.
+
+444
+00:47:21,110 --> 00:47:29,510
+Some more useful links there as well. So today began to introduce you to the idea of a Unix like system and its way of structuring files.
+
+445
+00:47:30,470 --> 00:47:39,390
+Um, the shell as a way to interact with that and how a particular type of shell, the command line shell is heavily used in Unix like systems.
+
+446
+00:47:39,790 --> 00:47:43,070
+And we've looked at some of the basic examples of those commands.
+
+447
+00:47:43,830 --> 00:47:49,150
+And then we will be doing manipulating files in ten minutes.
+
+448
+00:47:50,270 --> 00:47:53,750
+Uh, and, uh, on Friday we will look at scripting.
+
+449
+00:47:54,350 --> 00:48:00,201
+That's the order we're going to do things in. Okay. So yep, that is the end of lecture alarm.
+
+450
+00:48:00,942 --> 00:48:04,262
+Welcome back everybody. It is CS 107 lecture 20.
+
+451
+00:48:05,022 --> 00:48:09,822
+We are working with files um and we're going to look at a bunch of file related commands
+
+452
+00:48:10,422 --> 00:48:14,782
+that we can run in our shell on our Unix like systems and do some things with them.
+
+453
+00:48:15,622 --> 00:48:21,622
+Um, and we're going to introduce the concept of standard out stood out, um, not STD out.
+
+454
+00:48:22,022 --> 00:48:27,622
+And um, uh, we'll also be talking about file ownerships and permissions, uh,
+
+455
+00:48:27,942 --> 00:48:32,622
+as well as some of these special characters that we can use to, uh, push data around.
+
+456
+00:48:34,342 --> 00:48:37,342
+So, uh, we're going to go through some directory commands.
+
+457
+00:48:37,782 --> 00:48:41,902
+We've seen some of these already. You remember ls for listing files.
+
+458
+00:48:43,062 --> 00:48:47,062
+Um, we can list the contents of the current directory. Mhm.
+
+459
+00:48:48,022 --> 00:48:51,582
+Clear that with just ls.
+
+460
+00:48:52,262 --> 00:48:56,702
+But we can also do ls dot because RLS will take as an argument the name of a folder.
+
+461
+00:48:57,102 --> 00:49:01,142
+And dot means the current folder. So we can do ls dot and we will get the same result.
+
+462
+00:49:02,742 --> 00:49:09,582
+We could also list the contents of the parent directory if we wanted. And we can see everything that's in my home folder.
+
+463
+00:49:11,222 --> 00:49:11,982
+Uh which has.
+
+464
+00:49:15,662 --> 00:49:24,662
+More of these strangely named files that are just a bunch of hacks that I've really wanted, but I'm not going to worry about them too much.
+
+465
+00:49:26,702 --> 00:49:31,102
+Uh. What about this list?
+
+466
+00:49:31,782 --> 00:49:36,622
+I don't know if I can do this. There probably isn't a forward slash route here.
+
+467
+00:49:37,902 --> 00:49:44,142
+No. Maybe in some other, um, uh, directory system.
+
+468
+00:49:45,422 --> 00:49:48,142
+Oh, no. I see what this is. This is because they're currently in the home folder.
+
+469
+00:49:48,662 --> 00:49:56,862
+So if I go to my home folder, can I do what is in the parent directory there is shared in TCA.
+
+470
+00:49:58,262 --> 00:50:04,102
+Can I do the same thing and show me hidden files? Oh no.
+
+471
+00:50:04,342 --> 00:50:12,542
+I've done it the wrong way around. List A there is no there is no root user on this system, at least not in the user's folder.
+
+472
+00:50:13,182 --> 00:50:16,862
+There probably would have been on that, um, that Linux server that I was in.
+
+473
+00:50:18,622 --> 00:50:21,822
+Um, right. Changing directory CD.
+
+474
+00:50:22,582 --> 00:50:27,782
+Change the directory to a specified folder. If you don't specify anything then you will go to home.
+
+475
+00:50:28,102 --> 00:50:31,662
+So if we go to, I don't know, something in documents.
+
+476
+00:50:33,702 --> 00:50:38,622
+Uh, we could go into the Native Instruments and then into something to do with Traktor, I guess.
+
+477
+00:50:40,182 --> 00:50:43,742
+So we're in the Native Instruments folder. If we just do CD. It takes us back to home.
+
+478
+00:50:44,262 --> 00:50:47,342
+Remember this little wavy line? This tilde means the home folder.
+
+479
+00:50:49,742 --> 00:50:55,062
+Uh. Yeah, that's what we just did.
+
+480
+00:50:56,102 --> 00:51:03,022
+Making a new directory. So I will go back to my CS 1007 folder, and I can make a directory.
+
+481
+00:51:03,622 --> 00:51:10,182
+What I've got in here if I've got another, I think uh, less dash l.
+
+482
+00:51:11,542 --> 00:51:15,702
+This d here indicates that this is a directory. So I've only got one directory in here called lecture files.
+
+483
+00:51:16,022 --> 00:51:21,462
+I could make another one uh called um test files.
+
+484
+00:51:23,982 --> 00:51:31,622
+And now we see a slight problem with my um, my naming scheme is you can't easily tell what, uh, whether these are files or folders.
+
+485
+00:51:32,142 --> 00:51:35,982
+Exactly. But you can tell from the, the D here at the beginning.
+
+486
+00:51:36,342 --> 00:51:39,542
+This tells you that this is a directory, the current directory and the parent directory of both directories.
+
+487
+00:51:40,262 --> 00:51:42,262
+And there are two subdirectories which makes sense.
+
+488
+00:51:42,702 --> 00:51:50,222
+There's also this mysterious DS underscore store uh, which has a dot at the beginning of it, which is a hidden file.
+
+489
+00:51:50,462 --> 00:51:55,262
+And this is just something that macOS loves to put in various places. macOS loves its DS store.
+
+490
+00:51:55,782 --> 00:52:02,622
+I don't actually know what's in there. Uh. It's a binary file.
+
+491
+00:52:03,022 --> 00:52:06,022
+Okay. Who knows?
+
+492
+00:52:07,822 --> 00:52:10,822
+Well, I could probably find out, but it's not relevant right now.
+
+493
+00:52:12,382 --> 00:52:20,102
+Uh, yeah. So if we wanted to make a directory name that has spaces in it, remember, we can't just put spaces into it.
+
+494
+00:52:20,422 --> 00:52:29,422
+What would happen if we did make directory? Uh, and I'm going to call it space folder where I'm going to put my space images and it's done something.
+
+495
+00:52:29,782 --> 00:52:42,182
+But what has it done. Uh, it's made a folder called space in another folder called folder because there was a space here and that's the delimiter.
+
+496
+00:52:42,742 --> 00:52:46,182
+So if you supply multiple arguments to make directory, it's going to make you multiple directories.
+
+497
+00:52:47,142 --> 00:52:51,182
+If what I actually wanted was a name with spaces in it, then I could do make directory.
+
+498
+00:52:52,142 --> 00:53:01,702
+I could use quotation marks. And now I have space folder and space folder folders.
+
+499
+00:53:02,862 --> 00:53:06,302
+Um can I put a backslash in. Let's find out.
+
+500
+00:53:10,542 --> 00:53:18,102
+A folder for all of my slash fic that is fan fictions, about the guitarist from Guns and Roses.
+
+501
+00:53:19,502 --> 00:53:24,622
+Uh. It did not do that.
+
+502
+00:53:25,182 --> 00:53:28,462
+Yes it did. It made a slash folder. There it is. That's my slash folder.
+
+503
+00:53:30,382 --> 00:53:34,102
+Um, you won't believe the hats he wears.
+
+504
+00:53:34,662 --> 00:53:39,622
+So removing directories we can do with the deer or rum deer or.
+
+505
+00:53:40,022 --> 00:53:46,862
+I don't know, I don't have a handy mnemonic. They don't use it often enough. Um, and you can only do that if it's empty.
+
+506
+00:53:47,382 --> 00:53:54,622
+So I can get rid of my slash folder easily enough. Uh.
+
+507
+00:53:55,742 --> 00:53:59,582
+That's done. But if I try to get rid of the one lecture files has stuff in it, I think.
+
+508
+00:54:00,662 --> 00:54:04,062
+Oh, that's not what I meant to do. Yes it does.
+
+509
+00:54:04,462 --> 00:54:09,462
+So if I try to do get rid of the lecture files directory, it's going to say, no, I can't do that.
+
+510
+00:54:09,662 --> 00:54:18,342
+Sorry, the directory isn't empty. There are ways to get rid of directories that are that have files in them.
+
+511
+00:54:20,022 --> 00:54:25,982
+We can use the pwd, pwd. I suppose that's the Welsh way of pronouncing it.
+
+512
+00:54:26,502 --> 00:54:31,382
+Put um to print working directory that tells us where we are in the file system.
+
+513
+00:54:31,742 --> 00:54:35,062
+We are in slash users slash TCA, slash 107.
+
+514
+00:54:37,142 --> 00:54:40,742
+Uh, and symbolic links.
+
+515
+00:54:40,982 --> 00:54:42,382
+I don't think that's going to make a difference here.
+
+516
+00:54:46,502 --> 00:54:55,342
+No, uh, but in some cases there are uh, if there are symbolic links in a folder structure, then you can show them or not show them.
+
+517
+00:54:55,902 --> 00:54:59,822
+This is like a kind of a niche edge case where you might get strange results with PWD,
+
+518
+00:55:00,822 --> 00:55:04,902
+PWD, um, and so you could try using one of those commands to help out.
+
+519
+00:55:08,742 --> 00:55:12,462
+Okay. Oh, and you will see this syntax used quite a lot when describing commands.
+
+520
+00:55:12,982 --> 00:55:18,222
+This square brackets around something indicates the optional um the optionality.
+
+521
+00:55:18,902 --> 00:55:22,142
+So PWD optionally with dash L or dash p.
+
+522
+00:55:24,702 --> 00:55:35,702
+Write some file commands then uh touch changes file stamps uh file timestamps which we already looked at.
+
+523
+00:55:36,262 --> 00:55:41,022
+Or create a file if it doesn't exist. So we are currently in this route.
+
+524
+00:55:41,262 --> 00:55:48,662
+Let's move into lecture files. And as a reminder, at the moment I start typing this and then press tab to auto complete it.
+
+525
+00:55:49,382 --> 00:56:01,662
+If I had another one called. And I did CD let, it would autocomplete as far as it could and then stop.
+
+526
+00:56:02,942 --> 00:56:08,462
+Uh, and then if I press tab again it's going to show me what my options are and then let me do either lecture,
+
+527
+00:56:09,302 --> 00:56:12,902
+in which case it's going to do the rest of it there. Or I could put the s and then it will complete it to that.
+
+528
+00:56:14,182 --> 00:56:18,182
+Uh, but that's not actually what I want to do. And I want to get rid of that because it's going to irritate me.
+
+529
+00:56:19,902 --> 00:56:31,142
+Uh, so I could say, um. I could touch this in the lecture files place.
+
+530
+00:56:32,422 --> 00:56:39,302
+So if I put it in, uh, lecture dash files, slash touch, hyphen, demo,
+
+531
+00:56:39,902 --> 00:56:46,502
+and then list things that are in lecture files, then you can see that the file is in there.
+
+532
+00:56:49,262 --> 00:56:54,582
+Uh, and there's an example here. But I'm not going to go through that because I did it uh, with my app.
+
+533
+00:56:55,622 --> 00:56:58,822
+So the cat command concatenates things.
+
+534
+00:56:59,462 --> 00:57:08,462
+It joins things together. And what it does is it joins them together and then prints them to a thing called standard out and standard out.
+
+535
+00:57:08,982 --> 00:57:18,342
+Is this here? So this output from the list files command appears here in standard out.
+
+536
+00:57:19,502 --> 00:57:26,542
+Um and so when I say cat uh letter file slash some text,
+
+537
+00:57:28,142 --> 00:57:35,742
+um it is joining together the text that's in this file with the standard out and showing it to me.
+
+538
+00:57:37,702 --> 00:57:44,902
+Um, you can also use the dash flag by itself to read standard input instead, uh, which I've never actually done.
+
+539
+00:57:45,822 --> 00:57:52,302
+Let's see how that works. I'm going to do the same thing again and put a dash, and it's going to let me enter something.
+
+540
+00:57:57,382 --> 00:58:06,382
+That's not what I expected to happen at all. I guess it's just going to let me repeatedly enters stuff and it will keep appending it until I stop.
+
+541
+00:58:11,702 --> 00:58:15,022
+Okay, that's not it. It's probably not going to be exit either, is it? I'm gonna have to kill the command.
+
+542
+00:58:15,902 --> 00:58:21,222
+Uh, Ctrl C will stop whatever is currently running. So that happened to be something that would just keep accepting input.
+
+543
+00:58:22,302 --> 00:58:27,022
+Um, and there are various different commands like this that will just keep accepting input and you're like, oh no, I've got to terminate this.
+
+544
+00:58:27,382 --> 00:58:32,302
+And you can do Ctrl C to end it. Uh, but it hasn't saved any of that.
+
+545
+00:58:32,502 --> 00:58:38,182
+That's just been outputting it to the standard. And I could also join some files together.
+
+546
+00:58:38,542 --> 00:58:43,062
+Do I have any files in here that have stuff in them? First file looks like it has stuff in it.
+
+547
+00:58:44,782 --> 00:58:49,702
+So I could do cat first file with whatever is in lecture files.
+
+548
+00:58:50,382 --> 00:58:52,982
+Slash I've already forgotten what the name of the file was.
+
+549
+00:58:53,902 --> 00:59:00,502
+Some text and it has concatenated or joined both of them together and put it into standard app.
+
+550
+00:59:04,782 --> 00:59:12,262
+Right. Uh, the copy command, um, moves so it doesn't move.
+
+551
+00:59:12,462 --> 00:59:17,422
+It copies something from a source to a destination. So if I wanted to copy my first file.
+
+552
+00:59:18,782 --> 00:59:23,502
+Uh, cp first file into the lecture files folder.
+
+553
+00:59:23,862 --> 00:59:30,502
+I could do that. Now, if I did it without the slash, it should move it into the folder.
+
+554
+00:59:31,622 --> 00:59:39,702
+Um, you want to be careful because sometimes you end up accidentally copying something into a new place rather than.
+
+555
+00:59:40,262 --> 00:59:45,582
+And creating a new thing. No, I've explained that quite poorly.
+
+556
+00:59:46,662 --> 00:59:51,142
+Um, you need to watch out for the difference between files and folders,
+
+557
+00:59:51,542 --> 00:59:55,342
+because you can copy a file into a folder, but you can't copy a file into another file.
+
+558
+00:59:55,742 --> 01:00:00,742
+That's what I'm saying. Or rather, you can only copy a file into another file if the second file is a folder.
+
+559
+01:00:01,982 --> 01:00:13,542
+So you can copy from a source to a destination. So. If I look in lecture files you can see that I have those that has been moved there now already.
+
+560
+01:00:14,422 --> 01:00:27,142
+What I could also do is I can move another copy of it into lecture dash files, but give it a new name like uh, dupe text dot txt.
+
+561
+01:00:28,582 --> 01:00:36,542
+And then if I were to uh, cat lecture files dupe text, you will see that same text is there.
+
+562
+01:00:39,382 --> 01:00:44,222
+Right. And there's some example there.
+
+563
+01:00:45,022 --> 01:00:48,142
+Uh moving is move or rename.
+
+564
+01:00:48,902 --> 01:00:59,342
+Now based on the way that Unix systems treat files, renaming something is just moving it in its current place to be in a slightly different place,
+
+565
+01:00:59,582 --> 01:01:06,742
+which is the same folder but with a different name. So at first I remember being very confused about why moving and rename with the same command.
+
+566
+01:01:07,262 --> 01:01:13,702
+But if you think about the way that it treats files as uh, so we have this directory.
+
+567
+01:01:14,502 --> 01:01:23,062
+So the name of a file. The fully qualified name of a file in this folder is something like, um, slash users.
+
+568
+01:01:23,622 --> 01:01:33,502
+If I do do cat slash users slash dk slash CS 107 slash first file dot txt.
+
+569
+01:01:34,942 --> 01:01:42,142
+So that is the full name of this file right now if I were to move this.
+
+570
+01:01:46,582 --> 01:01:54,142
+So I do this m v and. Do that.
+
+571
+01:01:54,542 --> 01:02:02,422
+You can see I'm moving it to have a different file path, which is, oh, what have I done?
+
+572
+01:02:03,862 --> 01:02:06,902
+Oh, I need to give both the source and the destination. Of course I do.
+
+573
+01:02:15,742 --> 01:02:20,422
+CS 107. First first file dot txt.
+
+574
+01:02:20,902 --> 01:02:24,342
+Okay, so I am moving it to have instead of this full name.
+
+575
+01:02:24,582 --> 01:02:28,462
+It has this full name and that is the same as renaming it.
+
+576
+01:02:28,622 --> 01:02:34,982
+So you see it's now called first file mov txt. And I could also do the same thing to move it from.
+
+577
+01:02:36,182 --> 01:02:44,982
+I wish I didn't have this thing called folder. I'm going to get rid of it. I'm going to move this first file moved into lecture files folder.
+
+578
+01:02:46,422 --> 01:02:54,262
+And if I list files here it's no longer here. But if I list the contents of lecture files it is now in there.
+
+579
+01:02:57,822 --> 01:03:05,222
+Right. You can use mm to remove things.
+
+580
+01:03:06,462 --> 01:03:09,982
+So, uh, what do I have in here that I decided I don't like anymore?
+
+581
+01:03:11,422 --> 01:03:15,062
+Second file. I've had enough of second file so I can get rid of it using.
+
+582
+01:03:15,462 --> 01:03:19,062
+Mm. Oh, good. It's gone now. You remember. Mm.
+
+583
+01:03:19,702 --> 01:03:23,422
+Dear. Does not remove. Um. Uh.
+
+584
+01:03:24,302 --> 01:03:29,462
+Oh. I'll tell you what I'll do. I'm going to move some things into test files because I don't think there's anything currently in test files.
+
+585
+01:03:29,822 --> 01:03:33,862
+Is they not files. Test files. No there's nothing in there.
+
+586
+01:03:34,222 --> 01:03:39,102
+So I'm going to copy everything from lecture files into test files.
+
+587
+01:03:40,022 --> 01:03:44,102
+What's that? Star. We'll get to that. Uh, so I do that.
+
+588
+01:03:44,342 --> 01:03:47,942
+And now if I list the files that's in test files, we can see there's some files in it.
+
+589
+01:03:48,262 --> 01:03:52,412
+If I want to get rid of the folder, it's not empty.
+
+590
+01:03:54,052 --> 01:03:58,292
+Can't do that. Can I use. Mm. No, it's a directory.
+
+591
+01:03:58,772 --> 01:04:06,412
+I can't do that either. But what I can do is the dash r option for recursively delete.
+
+592
+01:04:07,292 --> 01:04:11,612
+And now it will delete that folder and everything it contains. And it's now gone.
+
+593
+01:04:11,892 --> 01:04:23,452
+And we don't have to see it like again. Uh, and there is this is not a safety data deletion shred is for that some example things.
+
+594
+01:04:24,412 --> 01:04:28,532
+Uh, okay. Suppose you have a very long file. Oh. Do I have any very long files?
+
+595
+01:04:30,052 --> 01:04:33,132
+I bet some of those things in the Native Instruments files are very long.
+
+596
+01:04:35,212 --> 01:04:41,732
+Uh. Now, where were they?
+
+597
+01:04:42,012 --> 01:04:45,332
+Are they in the Traktor 3.17.1?
+
+598
+01:04:49,532 --> 01:04:53,412
+Mhm. Probably. History files are pretty long.
+
+599
+01:04:55,772 --> 01:04:59,092
+Let's try this. Find out what's here.
+
+600
+01:04:59,452 --> 01:05:03,652
+Okay. Can I actually look at these files? That's the first thing to check.
+
+601
+01:05:06,452 --> 01:05:11,612
+Uh oh, no. Thank you. Uh, 2026 y 11.
+
+602
+01:05:12,252 --> 01:05:21,532
+Oh, this is annoying. Y 1105. Okay.
+
+603
+01:05:22,012 --> 01:05:25,012
+Yes. Good. It's a long ish.
+
+604
+01:05:26,892 --> 01:05:35,372
+It's a file that's long ish. Fine. Okay. Uh, so I can instead use head to output some of this.
+
+605
+01:05:36,852 --> 01:05:40,892
+Uh, so instead of cutting it, I'm going to do head.
+
+606
+01:05:43,012 --> 01:05:46,492
+We better if I did one from a longer session. Just from a punching session, but never mind.
+
+607
+01:05:46,892 --> 01:05:50,372
+So this has shown me the first ten fight.
+
+608
+01:05:50,772 --> 01:05:59,212
+The first ten lines. So you'll notice that the previous one where I did the whole thing ended at this V2 line.
+
+609
+01:05:59,852 --> 01:06:07,652
+This one has just shown me the first ten lines by default, but I could do, um, something else.
+
+610
+01:06:08,052 --> 01:06:13,932
+I could actually do the first ten lines of everything that has history in it, which is probably too much, but let's do this.
+
+611
+01:06:15,052 --> 01:06:17,452
+So I get the first ten lines that you probably didn't see the command.
+
+612
+01:06:17,732 --> 01:06:26,492
+I did head history for everything that matches 2026 Y 11 M, which means it's going to be a whole bunch of these getting printed.
+
+613
+01:06:28,132 --> 01:06:37,932
+Uh, there you go. It's showing me this history thing begins with, well, uh, this particular file and then this particular file.
+
+614
+01:06:39,052 --> 01:06:42,452
+These are log files which show which music tracks I played on a particular session.
+
+615
+01:06:43,372 --> 01:06:50,172
+Um, yeah, but those were big files. So you can see it's showing me the first ten lines a better.
+
+616
+01:06:51,452 --> 01:06:58,292
+Is the less command. So what I'm going to do is figure out which something that's particularly long here.
+
+617
+01:07:01,252 --> 01:07:05,692
+Uh, this one is big, I guess. So let's do that one.
+
+618
+01:07:06,092 --> 01:07:17,612
+So let's do less. History 2026 y 11 m0 m0 for sure.
+
+619
+01:07:18,772 --> 01:07:23,532
+And now this starts me looking through the file. You can see it started at the top here.
+
+620
+01:07:23,972 --> 01:07:31,692
+And then I can page through it like one line at a time or one screen full at a time with the space key.
+
+621
+01:07:32,932 --> 01:07:38,292
+And then I can sort of scroll my way through this very long, um, file,
+
+622
+01:07:39,692 --> 01:07:46,452
+which is useful for examining log files or useful to an extent, and then Q to quit that kind of thing.
+
+623
+01:07:49,092 --> 01:07:57,932
+Uh, okay. And there's some ways that you might combine some of those.
+
+624
+01:07:59,452 --> 01:08:12,012
+Right. Um. You can, uh, output, um, strings to stand it out with echo.
+
+625
+01:08:12,972 --> 01:08:16,532
+So we can just simply say echo. Hello, world.
+
+626
+01:08:19,492 --> 01:08:22,972
+Ah. That's interesting.
+
+627
+01:08:23,492 --> 01:08:32,012
+I wasn't expecting that. What's this quote? It didn't like the quote thing.
+
+628
+01:08:32,212 --> 01:08:37,452
+Maybe I'll try with a single quote. Yeah.
+
+629
+01:08:37,732 --> 01:08:42,452
+There we go. That word, obviously the double quote thing is slightly more complicated in this particular shell.
+
+630
+01:08:43,492 --> 01:08:47,212
+Normally the shells I'm used to, they treat double quotes and single quotes is the same.
+
+631
+01:08:47,452 --> 01:08:48,932
+But okay, this one does not.
+
+632
+01:08:50,012 --> 01:09:02,332
+Um, okay, so, uh, if you wanted to output multiple lines here, then you can include a new line escape character which is backslash n.
+
+633
+01:09:02,612 --> 01:09:07,332
+Have you come across backslash n in Java. Yes. You can do the same thing here as well.
+
+634
+01:09:07,972 --> 01:09:11,492
+Or maybe I didn't want to have the space there. Maybe I wanted it just to look like that.
+
+635
+01:09:11,812 --> 01:09:16,172
+Hello, world. Hello. Terminal. Right.
+
+636
+01:09:21,452 --> 01:09:32,172
+This is really useful only in scripts, but you can, uh, have comments with a.
+
+637
+01:09:35,012 --> 01:09:38,172
+Pound symbol or hash symbol. Not a common comment.
+
+638
+01:09:40,492 --> 01:09:44,132
+Oh, that didn't work. Maybe that only works when you're on interpretive mode.
+
+639
+01:09:48,012 --> 01:09:55,212
+Curious. This is not what I expected at all.
+
+640
+01:09:56,812 --> 01:10:00,572
+The joys of working across multiple different shells. Okay.
+
+641
+01:10:01,292 --> 01:10:07,452
+When we get to the scripting part, comments will become much more obviously useful than when we're doing commands at a command line.
+
+642
+01:10:08,172 --> 01:10:13,692
+So skip scripts, skip comments for now, and let's talk about permissions and ownership.
+
+643
+01:10:14,732 --> 01:10:20,132
+So this is a really important part of the way that security is managed in Unix like systems.
+
+644
+01:10:23,852 --> 01:10:34,972
+Pausing briefly for a drink. You can have Unix like systems with very large numbers of users.
+
+645
+01:10:36,252 --> 01:10:41,412
+And you need to keep track of who and how users can access files and folders.
+
+646
+01:10:42,092 --> 01:10:46,012
+These are through so-called permissions rules. Users do not need to be humans.
+
+647
+01:10:47,332 --> 01:10:56,412
+In fact, often when you are doing system administration work, um, then a lot of your users will not be humans, but will instead be demons or demons.
+
+648
+01:10:57,452 --> 01:11:06,812
+Um, like, um, if you are running the Apache web server program, for example, then it has a demon and you can manage the permissions.
+
+649
+01:11:08,452 --> 01:11:15,692
+Excuse me separately for the web server user compared to yourself when you're administering it.
+
+650
+01:11:15,932 --> 01:11:22,572
+Which makes sense because you might want to be able to edit configuration files, but not let the web server program edit those configuration files.
+
+651
+01:11:23,092 --> 01:11:31,532
+And you do that with the Linux permission system. And the three common types of users are standard user.
+
+652
+01:11:34,772 --> 01:11:43,132
+Um, and you can apply a user to a file which gives them particular privileged access, and they are then the owner of the file.
+
+653
+01:11:44,572 --> 01:11:52,492
+You can also apply permissions at a group level, and all users in Linux systems are arranged in groups.
+
+654
+01:11:53,772 --> 01:11:57,172
+And there is a so-called owning group here.
+
+655
+01:11:57,532 --> 01:12:04,252
+So if I show you some of this, I'm in a very big, uh, folder on time.
+
+656
+01:12:04,492 --> 01:12:08,172
+Let's go back to home. Slash CS 107.
+
+657
+01:12:12,612 --> 01:12:18,612
+We can see here the user associated with this file. The owner of the file is me, the TCA user.
+
+658
+01:12:19,052 --> 01:12:21,572
+And the group that I'm in is the staff group.
+
+659
+01:12:25,412 --> 01:12:32,012
+And then there is another very important user group which is called the other group, which just means all other users.
+
+660
+01:12:32,692 --> 01:12:39,132
+So when you are applying file permissions you do it based on the permissions for the owner.
+
+661
+01:12:39,652 --> 01:12:49,692
+The permissions for a group and the permissions for everybody else. And a common way to define these permissions is with a numerical representation.
+
+662
+01:12:50,732 --> 01:12:54,252
+So some of this table you've recognised here.
+
+663
+01:12:54,932 --> 01:12:58,692
+So if we look at this string of characters ignore the d.
+
+664
+01:12:59,172 --> 01:13:06,212
+The d is directory or not. So ignore that we look at everything else. This expresses um the various different permissions.
+
+665
+01:13:06,812 --> 01:13:12,052
+So um each type of permission is either read write or execute.
+
+666
+01:13:13,652 --> 01:13:19,772
+And they go which way do they go. Do they go user.
+
+667
+01:13:22,492 --> 01:13:27,732
+I don't remember what do you what do they go in? Uh, I can figure it out uh, if I.
+
+668
+01:13:30,892 --> 01:13:34,252
+Take away the execute permission from users for the space.
+
+669
+01:13:35,012 --> 01:13:44,572
+The folder that's called space. So it goes.
+
+670
+01:13:45,092 --> 01:13:48,132
+User group. Everybody else. That's the order.
+
+671
+01:13:48,452 --> 01:13:52,812
+It goes in user group. Others. Ugo. Yes, that's right.
+
+672
+01:13:52,972 --> 01:14:00,092
+I've seen that before. The Ugo model users group. Others. So, um, the user is this three.
+
+673
+01:14:00,612 --> 01:14:06,692
+This triad. The group is this triad. Cannot highlight them.
+
+674
+01:14:08,012 --> 01:14:11,332
+That triad and everybody else is that triad.
+
+675
+01:14:11,892 --> 01:14:16,412
+And so by default with these folders, if we ignore the one that I've just modified, let's get rid of that.
+
+676
+01:14:18,812 --> 01:14:27,892
+Uh, then of course. So for space folder it's going to irritate me that it, that it has a space in it.
+
+677
+01:14:29,692 --> 01:14:36,972
+Um, we can see that the user can read, write and execute and everybody else can read and execute, but not write for that particular folder.
+
+678
+01:14:38,532 --> 01:14:44,692
+When we look at files. Uh.
+
+679
+01:14:47,292 --> 01:14:51,212
+Um, we can see that the default file permissions are different.
+
+680
+01:14:52,052 --> 01:14:55,492
+The user can read and write and everybody else can read. Nobody can execute.
+
+681
+01:14:59,172 --> 01:15:03,012
+Okay. And that is because I don't know how deep we're going to get into this.
+
+682
+01:15:03,372 --> 01:15:09,732
+So I'll just cover this very briefly. Um, execute permission on a directory means that you have the ability to change into it.
+
+683
+01:15:10,252 --> 01:15:14,452
+So if I go back here, do I still have that?
+
+684
+01:15:15,692 --> 01:15:27,732
+Yeah. No, I got rid of it. Okay. So. If I take away the user's ability to execute space folder, then I should not be able to change into it.
+
+685
+01:15:28,132 --> 01:15:31,972
+It says permission denied. You can't do that. Give myself it back.
+
+686
+01:15:34,132 --> 01:15:38,732
+Well I can now change into space folder. Good.
+
+687
+01:15:40,852 --> 01:15:45,332
+Okay, so you saw me there using the mod C-H mod.
+
+688
+01:15:46,172 --> 01:15:49,732
+C-H mod is how I always pronounce it, but it's probably not the best one to mod.
+
+689
+01:15:50,652 --> 01:15:53,732
+Uh, changes the mode of the file or changes those access permissions,
+
+690
+01:15:54,572 --> 01:16:00,812
+and you can do it with sort of symbolic mode or numeric mode, or the way I usually prefer to do it.
+
+691
+01:16:01,652 --> 01:16:05,292
+Uh user plus execute. User minus execute.
+
+692
+01:16:06,132 --> 01:16:11,812
+I could also do it number wise. So uh this uses a binary system.
+
+693
+01:16:12,492 --> 01:16:18,652
+So seven. Is the first triad.
+
+694
+01:16:19,572 --> 01:16:29,932
+So if I did C-H mod you minus x on space folder, uh we can see space folder doesn't have that x.
+
+695
+01:16:30,812 --> 01:16:34,092
+But if I did C-H mod seven.
+
+696
+01:16:36,452 --> 01:16:40,212
+Uh. I guess. What's that?
+
+697
+01:16:41,732 --> 01:16:48,332
+Five. Five. That should put it back to where it was.
+
+698
+01:16:49,892 --> 01:16:55,012
+Seven. Five. Five. So we're treating those like little, uh, three bit digits.
+
+699
+01:16:58,892 --> 01:17:08,932
+Okay. For files, execute gives you the ability to run a script or some other executable file.
+
+700
+01:17:09,372 --> 01:17:16,612
+By default, all files are created without the ability to be executed. You can also change the ownership.
+
+701
+01:17:17,372 --> 01:17:23,172
+So I'm going to have a bit of an issue here, because I don't remember how many of the users there are on this machine, if indeed any.
+
+702
+01:17:27,972 --> 01:17:34,492
+Users. Mhm. Yes. Um, so it's not going to be easy for me to change to show you how you do it.
+
+703
+01:17:35,372 --> 01:17:50,732
+Um, but. You can add groups and then you can change the ownership of a file to be a user or a group or a particular user in a particular group.
+
+704
+01:17:53,252 --> 01:17:57,332
+Um, that's not something that we're going to do, uh, an enormous amount.
+
+705
+01:17:57,972 --> 01:18:02,852
+So I'm not going to spend a great amount of time on that, because redirection is something that happens a lot more often.
+
+706
+01:18:03,092 --> 01:18:11,852
+It's a lot more useful. So you can direct data, um, from a file into a command or from a command into a file.
+
+707
+01:18:13,412 --> 01:18:19,252
+Um, so I could let me see where am I if I go into lecture files.
+
+708
+01:18:20,492 --> 01:18:25,132
+Some of these have some text in them. I think some text has text in it.
+
+709
+01:18:25,572 --> 01:18:30,052
+So I could say if I say echo some text dot txt,
+
+710
+01:18:30,932 --> 01:18:39,652
+it's just going to give me back the string some text dot txt which is not what I want, but if I get the use this it will get.
+
+711
+01:18:41,012 --> 01:18:45,132
+Oh that's not what I thought would happen. Ha!
+
+712
+01:18:50,132 --> 01:18:55,532
+I really thought that's how it worked. Maybe it doesn't.
+
+713
+01:19:00,972 --> 01:19:06,132
+No, that's not going to do it is it? That is doing the same thing.
+
+714
+01:19:06,292 --> 01:19:13,012
+But that isn't really showing us anything particularly useful. Hmm. I know you can get text into files going that way.
+
+715
+01:19:15,812 --> 01:19:18,932
+Maybe the, um, maybe the slides are going to tell me something more useful.
+
+716
+01:19:20,052 --> 01:19:29,892
+Okay. Um, so there are always three files open by default standard in which is the keyboard standard out, which is the,
+
+717
+01:19:30,972 --> 01:19:37,492
+uh, writing out to the screen, and standard error, which is something that you don't often see that much.
+
+718
+01:19:38,212 --> 01:19:43,692
+You typically see things appearing in standard error. I sorry, standard out and standard error is usually used for debugging reasons.
+
+719
+01:19:45,852 --> 01:19:47,372
+Um and you can always redirect.
+
+720
+01:19:48,052 --> 01:19:56,372
+So instead of um characters or other data appearing on your screen in your terminal, you can get them to appear in a file.
+
+721
+01:19:57,052 --> 01:20:04,772
+And that is what redirection is capturing the output from a file command program script and sending it somewhere else.
+
+722
+01:20:08,852 --> 01:20:13,892
+Okay. So this is a very common thing if you want to redirect from standard out to a file.
+
+723
+01:20:14,652 --> 01:20:22,332
+So um, using the single right pointing arrow or the greater than sign.
+
+724
+01:20:23,252 --> 01:20:26,972
+Um, I could say I want to list the contents of the of the directory.
+
+725
+01:20:28,732 --> 01:20:34,132
+So I want something that's like that. LZ dash L I'm not going to do dash R because there's no subfolders here.
+
+726
+01:20:35,332 --> 01:20:47,012
+Or maybe I will. Maybe I'll go. I'll go back to the LZ l r and put it in a directory tree dot list file.
+
+727
+01:20:48,052 --> 01:20:51,772
+And it's going to create that if it didn't exist, which it didn't. And now it does exist.
+
+728
+01:20:52,612 --> 01:21:00,652
+So now if I look at that we can see that it has put the output into a file.
+
+729
+01:21:03,452 --> 01:21:10,132
+Which I could also open with which I could also open with Nano. You see it's just a text file.
+
+730
+01:21:13,732 --> 01:21:24,092
+Okay. Now we can also use the um, double uh greater than signs, which is append mode.
+
+731
+01:21:24,692 --> 01:21:33,292
+So if I wanted to add something to the bottom of that, uh, what do we have at the bottom of it already just says this at the bottom.
+
+732
+01:21:34,092 --> 01:21:38,652
+So I could say echo. Well, use a single quotation mark.
+
+733
+01:21:44,412 --> 01:21:51,172
+Into my directory tree list. And now if I look at the bottom of that chain, just go up.
+
+734
+01:21:51,452 --> 01:21:59,012
+At times we can see that that text has been appended to the bottom. Whereas if I were to do the same thing again, but just have the single arrow.
+
+735
+01:22:01,732 --> 01:22:05,212
+It just replaces whatever the contents was with this new text.
+
+736
+01:22:08,572 --> 01:22:20,652
+Accepting input from a file. Okay, so that would be searching for anything that matches that pattern from within there.
+
+737
+01:22:21,052 --> 01:22:26,492
+Okay. So let me try running this again. That's the one that we had.
+
+738
+01:22:27,092 --> 01:22:30,612
+This one. Okay. Uh, what do we have in it?
+
+739
+01:22:36,892 --> 01:22:40,732
+Okay. So grep is for searching for strings of text.
+
+740
+01:22:41,052 --> 01:22:48,252
+So if I say I want to look for anything that contains dot txt, I could look for it inside this particular file.
+
+741
+01:22:50,172 --> 01:22:57,452
+And we can see that the results are it's returned those lines of the file that match dot txt.
+
+742
+01:22:58,052 --> 01:23:07,452
+That's what grep has done here. Look back there we see some of them have dot txt some of them some of the lines don't.
+
+743
+01:23:07,692 --> 01:23:11,612
+And it's returned as just the lines that do. That's what grep does and it's pulled it from that file.
+
+744
+01:23:12,972 --> 01:23:18,772
+Great. Now piping is a really really important concept in Unix like systems.
+
+745
+01:23:19,372 --> 01:23:27,252
+This is one of the real fundamentals of what creates the, um, that makes small programs and make them do one thing and make them do well.
+
+746
+01:23:27,772 --> 01:23:32,572
+It's all very well saying that. But if all you have is tiny programs, then you can only get tiny things done.
+
+747
+01:23:33,052 --> 01:23:39,812
+But the pipe lets you join programs together. It lets you send output from one program into another program.
+
+748
+01:23:41,172 --> 01:23:44,852
+And this is very powerful. So this.
+
+749
+01:23:48,612 --> 01:23:54,932
+Suggests that you are going to take some output from here and pipe it into here.
+
+750
+01:23:55,932 --> 01:24:07,452
+Or perhaps it's the other way around. Uh, so let's see what is the I actually don't know what the command sort does.
+
+751
+01:24:09,892 --> 01:24:14,612
+Sort or merge records. Lines of text and binary files sorts text and binary files by.
+
+752
+01:24:15,012 --> 01:24:18,092
+Ah, okay. Cool. So what happens if I just run it by itself?
+
+753
+01:24:19,252 --> 01:24:27,652
+Nothing. Okay. Uh. I'm going to try running this, but I don't think it's going to work just by itself.
+
+754
+01:24:28,012 --> 01:24:36,852
+I think I'm going to need some files to operate this over. Oh, I see.
+
+755
+01:24:41,892 --> 01:24:49,412
+Okay. Okay, okay. Right. I see.
+
+756
+01:24:49,732 --> 01:24:57,212
+Okay. Nice. So what's happening here is, um, I've actually done that first.
+
+757
+01:24:58,652 --> 01:25:05,732
+So I've got the order of things wrong. So Cat is being run first, and then the output of cat is going to be pushed into sort.
+
+758
+01:25:06,292 --> 01:25:11,132
+So cat is what let me input these three lines.
+
+759
+01:25:11,732 --> 01:25:18,052
+So let me do this. Let me decompose this a little bit. So if I just run cat by itself it's going to let me write a few things.
+
+760
+01:25:19,092 --> 01:25:22,252
+Line one, line two, line zero.
+
+761
+01:25:22,572 --> 01:25:26,292
+And it's just cutting them every time with the standard output, which is why I'm seeing it again.
+
+762
+01:25:26,932 --> 01:25:34,612
+If I do control D, that's going to end. And um, control D for done, control C for cancel.
+
+763
+01:25:35,692 --> 01:25:38,812
+Um and then that hasn't done anything particularly useful.
+
+764
+01:25:39,532 --> 01:25:51,452
+But if I do, um, uh, if I pipe cat into sort then it's going to take some input.
+
+765
+01:25:54,692 --> 01:25:59,892
+And when I'm done it's going to output them to the standard out.
+
+766
+01:26:00,132 --> 01:26:03,612
+That's what sort has done is it has sorted these things that I've put in,
+
+767
+01:26:04,092 --> 01:26:08,212
+I have concatenated these three lines together and then sort to sorted them for me.
+
+768
+01:26:08,972 --> 01:26:17,132
+But because I am now, uh, redirecting the output of these two things into this file.
+
+769
+01:26:17,932 --> 01:26:21,932
+That's why I end up with this new file appearing.
+
+770
+01:26:22,532 --> 01:26:25,812
+So let me try something else. I'll put the name in the names of some cats, I guess.
+
+771
+01:26:27,452 --> 01:26:30,452
+Misty. Uh, Ezio.
+
+772
+01:26:32,812 --> 01:26:39,852
+Chloe. Leo. Layla. Um, are there any other cats?
+
+773
+01:26:40,252 --> 01:26:49,252
+Yes. Right. That's all the cats. Uh, now, if I, uh, which am I going to open it with?
+
+774
+01:26:49,372 --> 01:26:52,532
+I could open it with less. With more, with tail, with head.
+
+775
+01:26:52,812 --> 01:26:57,012
+Let's do tail because it's cat. Um, sort data two dot txt.
+
+776
+01:26:58,012 --> 01:27:01,092
+We can see that it has sorted those for me and saved it in this file.
+
+777
+01:27:02,412 --> 01:27:05,892
+And that is the order in which the cats have been sorted. Great.
+
+778
+01:27:07,452 --> 01:27:10,412
+So piping is very powerful because it lets you join things together.
+
+779
+01:27:11,012 --> 01:27:20,892
+And the um, particularly this single and the double right pointing arrow are very useful because they let you save results into files for use later.
+
+780
+01:27:22,612 --> 01:27:27,012
+Right. So we talked about some directory commands for working with directory files,
+
+781
+01:27:28,012 --> 01:27:31,292
+um, for listing the contents of files, moving about making and deleting files.
+
+782
+01:27:31,972 --> 01:27:35,812
+We had some file commands, creating files, looking at the contents of files,
+
+783
+01:27:36,132 --> 01:27:41,572
+joining them together, moving, copying, removing and examining the contents of files.
+
+784
+01:27:42,412 --> 01:27:45,332
+We talked about writing to stand it out with echo.
+
+785
+01:27:46,332 --> 01:27:52,412
+Uh, a little bit about file permission and ownership and how you can change them with ch modern ch own or modern.
+
+786
+01:27:52,812 --> 01:28:01,892
+Joan. Uh, and you can redirect the output of files with the, um, greater than and less than and join together commands with pipe.
+
+787
+01:28:02,852 --> 01:28:11,812
+And that is the end of the lecture. Thank you very much for your attention, and I will see you on Friday.
+

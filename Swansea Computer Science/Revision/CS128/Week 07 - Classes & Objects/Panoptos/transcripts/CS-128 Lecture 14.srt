@@ -1,0 +1,1541 @@
+1
+00:00:02,160 --> 00:00:09,000
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Right? So yesterday we went through the basics of starting to collect data together in a consistent way,
+
+2
+00:00:09,200 --> 00:00:13,680
+rather than like separating it across separate array lists of ints and strings and so on.
+
+3
+00:00:14,000 --> 00:00:21,800
+So we introduced this concept of a class where we could collect together, in this case for things representing a book author title, year of pages.
+
+4
+00:00:22,360 --> 00:00:29,800
+And we started to introduce methods into this class to allow us to do some kind of basic checking.
+
+5
+00:00:30,280 --> 00:00:34,360
+So year cannot be zero, page count cannot be less than zero.
+
+6
+00:00:35,000 --> 00:00:38,840
+And we can construct a book like this, okay.
+
+7
+00:00:39,200 --> 00:00:46,840
+By creating it here. And the first thing I'm going to say is I didn't mention this yesterday, but this should look very familiar to you.
+
+8
+00:00:47,000 --> 00:00:50,480
+You've been doing this since basically day one. Uh.
+
+9
+00:00:54,640 --> 00:00:59,120
+Essentially, that's the same kind of thing. Okay. Scanner is a class in is an object.
+
+10
+00:00:59,760 --> 00:01:03,600
+By doing this, we're creating an object of the scanner class called in.
+
+11
+00:01:03,760 --> 00:01:12,840
+Now the only real difference between this and ah this is that this has parameters where we get to them in a bit.
+
+12
+00:01:14,840 --> 00:01:24,780
+Okay. And the standard model we've got here, which is the one I want to stick to, is that we've created all our classes in separate files.
+
+13
+00:01:25,340 --> 00:01:34,020
+We've made them all public. We've said public class, whatever the name of the class is, there are alternative ways you can do this.
+
+14
+00:01:34,260 --> 00:01:38,900
+You can skip the public. You can put in that case more than one class in the same file.
+
+15
+00:01:39,180 --> 00:01:44,060
+You can put one class inside another file inside another class in a couple of different ways,
+
+16
+00:01:44,260 --> 00:01:47,580
+but they all refer to things that are not in this module and are not taught.
+
+17
+00:01:47,940 --> 00:01:51,460
+So please do not do it for the stuff you do here later on.
+
+18
+00:01:51,820 --> 00:01:56,620
+Then it'll become a bit clearer what these kinds of things mean. But for now this is the model stick to.
+
+19
+00:01:58,180 --> 00:02:08,700
+Okay, so we've got here a way of enforcing the properties we want in a sort of basic, simple way on those things where there are rules.
+
+20
+00:02:09,100 --> 00:02:14,700
+In this case, the rules are that the year can't be zero because there is no year zero and the page can't count.
+
+21
+00:02:15,620 --> 00:02:19,020
+Page count cannot be negative because obviously you can't have negative pages.
+
+22
+00:02:19,460 --> 00:02:21,460
+Okay. So that seems to be fine.
+
+23
+00:02:22,340 --> 00:02:32,180
+And when we run this then we get our like standard for now hacky error value of -1,000,000 for the autistics of the world.
+
+24
+00:02:32,380 --> 00:02:35,660
+First time we do this. Oh not again okay.
+
+25
+00:02:36,420 --> 00:02:36,660
+Hang on.
+
+26
+00:02:39,170 --> 00:02:40,410
+How this can actually do this.
+
+27
+00:02:40,650 --> 00:02:47,570
+Between not not being closed yesterday and being run again today, I'll have to go through and do all the faffing about again.
+
+28
+00:02:51,090 --> 00:03:39,650
+Where's that? Just let me just pause the recordings.
+
+29
+00:03:44,992 --> 00:03:48,392
+So we've got this minus million value here.
+
+30
+00:03:48,712 --> 00:03:52,632
+As I was saying, in relation to things that we've set that are errors.
+
+31
+00:03:53,272 --> 00:03:58,832
+So for example an illegal year in this case and an illegal page count in this case.
+
+32
+00:03:58,992 --> 00:04:03,752
+This seems to be like great, except that we can just go and do things like this.
+
+33
+00:04:13,752 --> 00:04:20,392
+We can just simply override them. So I've got this method, but this will work.
+
+34
+00:04:20,752 --> 00:04:26,072
+And suddenly the year is going to become. Zero.
+
+35
+00:04:27,952 --> 00:04:35,612
+Okay. So it's like, you know, the example of giving the notes and setting up some fancy security system on your door and leaving all the windows open.
+
+36
+00:04:36,212 --> 00:04:42,132
+Yes. If people use these methods, then it will stop them setting it to anything illegal you don't want,
+
+37
+00:04:42,732 --> 00:04:46,092
+but there's nothing to stop them just going and doing something they want to the data.
+
+38
+00:04:46,652 --> 00:04:51,292
+And this is historically the position we were in before object orientation came along,
+
+39
+00:04:51,812 --> 00:04:55,492
+when you wanted to say, hey, look, here's a great way of doing this. Here's a library of code.
+
+40
+00:04:55,972 --> 00:05:00,052
+What you have to do is, is essentially say to people that here's how your data is organised,
+
+41
+00:05:00,652 --> 00:05:04,132
+and then here's the code you should use to actually mess with your data.
+
+42
+00:05:04,612 --> 00:05:10,012
+But there was nothing to stop them just messing with the data. And there are many historical examples of that,
+
+43
+00:05:10,292 --> 00:05:15,492
+of people essentially subverting the way things were meant to work, which worked until it got outdated.
+
+44
+00:05:15,932 --> 00:05:20,652
+Then it all broke. Okay, which is one of the reasons why people didn't like this and why they didn't try.
+
+45
+00:05:21,012 --> 00:05:27,012
+They didn't really sort of release and try and develop, you know, reusable software because it was like, well, what's the point?
+
+46
+00:05:27,292 --> 00:05:31,312
+Someone will just work their way around it. So what do we do about this?
+
+47
+00:05:31,672 --> 00:05:37,232
+Well, what we're going to do about this is we're going to stop them having access to these things here.
+
+48
+00:05:37,512 --> 00:05:47,672
+The things that we have created, that we have got methods to set that check whether the values we're trying to set them to are appropriate or not.
+
+49
+00:05:48,072 --> 00:05:51,872
+We're going to deny access to them outside of this class.
+
+50
+00:05:52,472 --> 00:05:55,712
+So only code inside here will be able to mess with these.
+
+51
+00:05:56,152 --> 00:06:00,432
+And we can do that by putting private in front of them.
+
+52
+00:06:00,872 --> 00:06:05,232
+Now it says three related problems. There are going to be problems and we are going to have to fix them in a minute.
+
+53
+00:06:07,072 --> 00:06:14,112
+We're going to do that. One, two. Okay. Now if I go back to book test here, this is immediately not possible.
+
+54
+00:06:14,832 --> 00:06:19,112
+It's underlined in red. It says yea has private access in book.
+
+55
+00:06:19,352 --> 00:06:26,232
+I suddenly cannot do this. I cannot now directly access this variable and set it to what I want.
+
+56
+00:06:26,472 --> 00:06:29,862
+So I've essentially protected it. So we'll get rid of that.
+
+57
+00:06:33,262 --> 00:06:40,462
+Now there are still more problems I need to fix, but hopefully now it becomes a bit more obvious what public means.
+
+58
+00:06:40,902 --> 00:06:48,262
+Okay, so public is explicitly saying this is something that is visible basically to everybody okay.
+
+59
+00:06:48,742 --> 00:06:54,382
+And that's what you've been writing on the front of all of the programs you've written so far.
+
+60
+00:06:54,902 --> 00:07:00,662
+You're essentially saying anyone else in any other file part of this program can access this data.
+
+61
+00:07:01,142 --> 00:07:10,022
+Now, you don't always want to do that, and you can actually have other things in front of, um, uh, variables and other stuff.
+
+62
+00:07:10,742 --> 00:07:14,382
+But for now, we're just going to stick with public or private.
+
+63
+00:07:15,222 --> 00:07:18,182
+Those are the only things we're going to allow in this module.
+
+64
+00:07:18,622 --> 00:07:23,102
+There are others, but they mean things that relate to stuff that we're not being we're not teaching.
+
+65
+00:07:23,622 --> 00:07:32,642
+Okay. So we're. so leave them for now. The fact that this one here, the method says public should hopefully now make it clear that, well,
+
+66
+00:07:32,882 --> 00:07:41,482
+actually this means that it is accessible outside this book, this book class, so other code outside can access the things that are labelled public.
+
+67
+00:07:42,362 --> 00:07:48,242
+They cannot access the things that are labelled private. You'll notice I haven't put anything in front of these at the moment.
+
+68
+00:07:48,682 --> 00:07:53,002
+That means something different again, but we're going to fix that in a minute. We're not going to allow that, okay?
+
+69
+00:07:53,282 --> 00:07:57,962
+We're going to, you know, control what we do here. Um, okay.
+
+70
+00:07:58,682 --> 00:08:02,602
+So still problems though. Still related problems.
+
+71
+00:08:03,562 --> 00:08:12,042
+And the related problems are if we go back into book test and we scroll down to where we actually try and do something with our year and pages,
+
+72
+00:08:12,842 --> 00:08:16,522
+then it's complaining when we try and print out the books.
+
+73
+00:08:17,282 --> 00:08:24,502
+And the reason it's trying to is complaining about this is because this access to these variables year and pages,
+
+74
+00:08:24,902 --> 00:08:28,542
+which we've made private works both ways. We cannot set them directly.
+
+75
+00:08:29,262 --> 00:08:36,022
+We have to use the public methods we've created for this, but we also can't access them to read them either.
+
+76
+00:08:36,622 --> 00:08:39,942
+Okay, so it cuts both ways.
+
+77
+00:08:40,342 --> 00:08:44,662
+No. Read access directly to the variables. No write access directly to the variables.
+
+78
+00:08:45,302 --> 00:08:51,622
+Okay, well, obviously we do want to be able to actually read the values in them because we actually want to be able to do something with them here.
+
+79
+00:08:53,062 --> 00:08:59,462
+And so what we're going to have to do is we're going to have to add in some more methods in here to read these values.
+
+80
+00:09:00,182 --> 00:09:06,782
+Okay. And we would we're going to write to and probably this is going to auto suggest this public int get.
+
+81
+00:09:08,222 --> 00:09:13,542
+Yeah. And I imagine it's going to suggest it all because it's just basically a standard thing to do.
+
+82
+00:09:17,942 --> 00:09:18,422
+Yeah okay.
+
+83
+00:09:18,782 --> 00:09:26,802
+So we need to access these put these two methods hit in here, okay, that are public that just simply return the value of the private variable.
+
+84
+00:09:27,162 --> 00:09:32,842
+Now that's allowed even though year is private because we're accessing it via a public method.
+
+85
+00:09:33,602 --> 00:09:39,322
+That means we can return the value to to the outside world and we can access it here.
+
+86
+00:09:39,682 --> 00:09:49,122
+Okay. So we now change this from new book Dot get pages and new book Dot get.
+
+87
+00:09:49,482 --> 00:09:58,282
+Yeah. Okay.
+
+88
+00:09:58,682 --> 00:10:09,002
+And now all our problems go away. Okay. So notice that I've put these given these methods names that start with get and set.
+
+89
+00:10:09,922 --> 00:10:14,482
+Okay. And this is standard practice. Okay. We call them formally.
+
+90
+00:10:14,962 --> 00:10:19,862
+We call them uh accessors and mutator. But nobody really calls on that.
+
+91
+00:10:19,982 --> 00:10:23,542
+They just call them getters and setters because they get values and they set values, okay.
+
+92
+00:10:23,862 --> 00:10:27,662
+And you will generally find that your Gav have quite a lot of these kind of methods around.
+
+93
+00:10:28,502 --> 00:10:31,262
+You don't have to call them get X and set X.
+
+94
+00:10:31,622 --> 00:10:36,382
+But that's standard practice because once you see that you kind of understand what their they're meant for.
+
+95
+00:10:36,982 --> 00:10:41,582
+The only slight exception to that is that if the data item is a boolean, uh,
+
+96
+00:10:41,782 --> 00:10:47,902
+it's more normal to start the name of the getter with is because either it is or it isn't.
+
+97
+00:10:48,342 --> 00:10:51,422
+Okay. So is that okay? Yeah.
+
+98
+00:10:52,102 --> 00:10:56,302
+Fair enough. Right. Now, what about these two?
+
+99
+00:10:57,662 --> 00:11:04,342
+Well, on the face of it, there aren't really any clear rules about what the author and the title should be.
+
+100
+00:11:04,702 --> 00:11:11,862
+It's not like we can say, oh, okay, there's actually a syntactic set of values that a book title must correspond to.
+
+101
+00:11:12,022 --> 00:11:18,652
+Book titles can be anything or author names. You know, when you think about the name, variations globally can be very broad too.
+
+102
+00:11:18,892 --> 00:11:27,852
+So we're not actually going to start thinking about having, um, specific rules for what a title should be and an author should be.
+
+103
+00:11:28,012 --> 00:11:29,132
+Will allow anything there.
+
+104
+00:11:29,732 --> 00:11:41,612
+However, it is the fundamental principle of object oriented programming that you never, ever, ever allow direct access to these variables or fields.
+
+105
+00:11:42,132 --> 00:11:48,532
+We call them when they're up here at the top. Okay. They're the data that represent what an object in a class is about.
+
+106
+00:11:49,172 --> 00:11:56,612
+You never allow direct access to them. You always are absolutely always control access to them via methods.
+
+107
+00:11:57,452 --> 00:12:06,852
+Okay. So we need get and set methods for these two even though we're not going to do anything even though the set method is going to just say,
+
+108
+00:12:07,052 --> 00:12:10,092
+well, whatever they've said is the name of the author, that's what you set it.
+
+109
+00:12:10,372 --> 00:12:14,892
+You don't check if it's, you know, greater than zero or anything like that because it doesn't that doesn't make any sense.
+
+110
+00:12:15,252 --> 00:12:21,592
+So it does seem to be a little bit pointless, but it fundamentally isn't for reasons that I kind of get back to in a bit.
+
+111
+00:12:22,032 --> 00:12:27,352
+Now, if you think I'm going to have to go around writing lots of these methods, well, yeah, you kind of do.
+
+112
+00:12:27,592 --> 00:12:32,792
+But actually you don't because you can go to refractor and then you can click on Encapsulate fields.
+
+113
+00:12:33,352 --> 00:12:39,392
+That's the terminology we use here. Encapsulation means you're basically controlling access to it,
+
+114
+00:12:39,872 --> 00:12:48,472
+protecting access to it via methods both read access and write access that allow you to actually do various kinds of checks if necessary.
+
+115
+00:12:49,152 --> 00:12:52,392
+So you're not storing data that's inconsistent or wrong.
+
+116
+00:12:52,792 --> 00:12:56,592
+Okay, so up pops this and I can just click uh, author and title.
+
+117
+00:12:57,072 --> 00:13:02,192
+And then I'm going to I won't get access and set access. Now you might think, well why wouldn't you always want those.
+
+118
+00:13:02,872 --> 00:13:06,072
+Well we'll come back to that in a bit because there are times when you don't want both of them.
+
+119
+00:13:06,872 --> 00:13:10,272
+This you can leave as it own and leave and use it.
+
+120
+00:13:10,752 --> 00:13:18,852
+Yeah. Leave this encapsulated fields visibility as private because we want them to be private and we want the axis of visibility to be public.
+
+121
+00:13:19,532 --> 00:13:21,812
+Do not mess with any of these other ones down here, right?
+
+122
+00:13:23,092 --> 00:13:31,532
+Okay, if I click that, it'll go away and it'll make these private and it'll go away and it will put in here the get author and the set author methods.
+
+123
+00:13:33,212 --> 00:13:38,452
+Now of course, that immediately means that it's also done the same for book test as well.
+
+124
+00:13:38,692 --> 00:13:45,892
+It will do this everywhere in your code. So we haven't had to manually go through and say, oh, I've got to change new book title to new book,
+
+125
+00:13:46,332 --> 00:13:51,292
+get title brackets everywhere it happens, it will do it for you. It's one of the advantages of using something like this.
+
+126
+00:13:52,412 --> 00:13:58,172
+Okay. So that's the basic underlying concept here of object oriented programming.
+
+127
+00:13:59,012 --> 00:14:05,372
+We are creating code which consists of collections of data and code.
+
+128
+00:14:05,892 --> 00:14:15,032
+Together we're protecting access to the data. We're only allowing access to the data via the methods that we provide, okay.
+
+129
+00:14:15,392 --> 00:14:19,592
+And that allows us to do things like consistency checking and error checking.
+
+130
+00:14:21,152 --> 00:14:27,752
+All right. So well, maybe that's it then. But there are of course other things we can do.
+
+131
+00:14:28,992 --> 00:14:33,912
+And in fact, if that's all we were doing, it wouldn't be very helpful if all we were doing is essentially saying, well,
+
+132
+00:14:34,152 --> 00:14:39,832
+this is just a way of collecting data together and making sure it's consistent, then that would be minimally helpful.
+
+133
+00:14:40,312 --> 00:14:45,592
+But we can do more than that. So one of the things I've got here is I've got this variable called pages.
+
+134
+00:14:46,552 --> 00:14:53,392
+And uh, one of the things that might be helpful in the case of a book is some kind of estimate of how long it's going to take you to read it.
+
+135
+00:14:53,712 --> 00:14:58,672
+Okay. So we can work that out if we've got some estimate of pages of read per hour.
+
+136
+00:14:58,872 --> 00:15:04,992
+And of course, in reality that varies from person to person. But in this particular case, it's not going to vary from person to person.
+
+137
+00:15:05,232 --> 00:15:13,292
+We're just going to arbitrarily decide it's 60, right? That's it. So I can now add in here another method called I'll put it at the top.
+
+138
+00:15:14,292 --> 00:15:20,732
+Um, first of all, one thing I should say is that the order you put these get and set methods in is a bit up to you, but be consistent.
+
+139
+00:15:21,372 --> 00:15:26,892
+Either put all the get methods together and all the set methods together, or put the get and the corresponding set together.
+
+140
+00:15:27,372 --> 00:15:33,532
+Now that hasn't happened here because I manually put in get year and get pages, and IntelliJ has put the other ones in.
+
+141
+00:15:33,772 --> 00:15:39,572
+So I will when I've got time after this, do a tidied up version of it where they are consistently together, okay.
+
+142
+00:15:39,812 --> 00:15:45,452
+In a in appropriate pairs. As I said doesn't matter which one, but just don't randomly put them all over the place.
+
+143
+00:15:46,372 --> 00:15:50,012
+Okay, so I'm going to put it this at the top because it's a bit easier.
+
+144
+00:15:51,212 --> 00:15:57,572
+We can add in another method now public int uh get reading time.
+
+145
+00:15:58,052 --> 00:16:06,692
+Now it's going to be an approximation. So I'm going to say return pages slash 60.
+
+146
+00:16:07,532 --> 00:16:16,122
+Okay. And I can go and put that in here now as well for, uh, let's get rid of that.
+
+147
+00:16:16,682 --> 00:16:36,162
+Let's get rid of that. I'm not going to bother putting it in for this one for now.
+
+148
+00:16:36,682 --> 00:16:40,922
+Um, in fact, let's comment that stuff out for now. We'll get back to some of this stuff in a bit.
+
+149
+00:16:48,522 --> 00:16:51,762
+Okay, so it reckons it'll take you five hours to read this.
+
+150
+00:16:53,202 --> 00:16:56,842
+Yeah I think. Yeah, probably longer than that, to be honest. Uh.
+
+151
+00:16:58,722 --> 00:17:02,562
+All right. Okay. So this allows you to add in additional functionality.
+
+152
+00:17:03,442 --> 00:17:09,462
+And also it allows you to add in stuff that is not actually just directly reading back the data.
+
+153
+00:17:09,782 --> 00:17:13,982
+You had all the other methods in here were basically saying, well, okay, I've told you what the author is.
+
+154
+00:17:14,222 --> 00:17:16,182
+Get the author. I've told you what the title is, get the author.
+
+155
+00:17:16,582 --> 00:17:21,742
+But in this case it's like, well, I've told you num number of pages, tell me how long it's going to take me to read this.
+
+156
+00:17:21,942 --> 00:17:25,942
+Okay. It's additional functionality. And that's typically what we're looking for here.
+
+157
+00:17:26,102 --> 00:17:30,942
+We're not looking for just simple data okay. We're looking for and controlled access to data.
+
+158
+00:17:31,222 --> 00:17:37,222
+We're looking for functions built on the data that relates to the data, like in this case the reading time.
+
+159
+00:17:39,422 --> 00:17:42,582
+All right okay. So what else can we do then.
+
+160
+00:17:42,942 --> 00:17:45,422
+Well we can do a bunch of other things. And we're going to as well.
+
+161
+00:17:45,702 --> 00:17:58,502
+So if I go back to uh book test then um, one thing I commented out at the bottom because is this what happens when you print out a book?
+
+162
+00:17:58,942 --> 00:18:05,002
+Okay, currently we're printing out a book by setting up this particular, uh, formatting string,
+
+163
+00:18:05,402 --> 00:18:09,802
+and then going away and reading all the elements from the book and sticking them in the format string.
+
+164
+00:18:10,162 --> 00:18:12,002
+And that seems to be a little bit clunky, doesn't it?
+
+165
+00:18:12,162 --> 00:18:19,562
+Well, I showed you what happens if you print a book here and I'm going to show you again, you get this utter gibberish.
+
+166
+00:18:19,962 --> 00:18:23,282
+So this is not helpful. But we can change this.
+
+167
+00:18:25,642 --> 00:18:31,762
+Now you're not going to do inheritance until after Christmas. Okay. So, uh, but this relates to this property known as inheritance,
+
+168
+00:18:32,402 --> 00:18:36,362
+where you're essentially saying, right, I've got a whole bunch of code that does one thing.
+
+169
+00:18:36,762 --> 00:18:39,362
+I've got something else that's a kind of slight variation on that.
+
+170
+00:18:39,722 --> 00:18:44,882
+Rather than copying all the code, I'm basically going to say that this new code inherits from that code,
+
+171
+00:18:45,202 --> 00:18:47,922
+and I only then need to put in the new bits that are needed for this.
+
+172
+00:18:48,122 --> 00:18:54,362
+I don't need to rewrite everything else again, which saves me time and also saves me problems when I come to maintain it later,
+
+173
+00:18:54,882 --> 00:18:59,402
+because it means I don't have to change things in two different places, or 3 or 5, or however many it turns out to be.
+
+174
+00:19:00,242 --> 00:19:04,702
+Well, to write code that inherits from another class.
+
+175
+00:19:05,142 --> 00:19:08,782
+We would put the keyword in here inherits and then what it inherits from.
+
+176
+00:19:09,102 --> 00:19:14,702
+But actually you're automatically inheriting from something in Java, whether you say so or not.
+
+177
+00:19:15,142 --> 00:19:20,142
+If you don't put anything in, you are by default inheriting from a base class called object,
+
+178
+00:19:20,942 --> 00:19:28,102
+which has just got some basic fundamental things in it which we would normally end up replacing with something else.
+
+179
+00:19:28,342 --> 00:19:36,982
+Not always, but in most cases. Now one of the things it's got in it is the method that prints out what a class looks like when you try and print it,
+
+180
+00:19:37,102 --> 00:19:40,422
+when you try and turn it into a string. Okay, that's what we're talking about.
+
+181
+00:19:40,582 --> 00:19:46,942
+If I turn it into a string, how how is it represented? Well, obviously when they wrote that object class, they had no idea.
+
+182
+00:19:47,462 --> 00:19:53,742
+There's no way they could predict what other people would write after that. So they couldn't come up with anything that was meaningful in all cases.
+
+183
+00:19:54,462 --> 00:19:57,142
+So they basically just created something that said, well,
+
+184
+00:19:57,822 --> 00:20:02,522
+we'll put we'll make an output the name of the class an At sign and something called the hashCode.
+
+185
+00:20:03,122 --> 00:20:11,002
+Okay. Or basically that's it. Okay, so, uh, it's meaningless in both most cases, but we can replace it with our own.
+
+186
+00:20:12,682 --> 00:20:13,762
+So I'm going to do that now.
+
+187
+00:20:14,042 --> 00:20:19,202
+Again, normally this is something I would put towards the end of the class because it's kind of like an end of a class thing.
+
+188
+00:20:19,402 --> 00:20:23,562
+But I'm going to do it here at the front. Public string, two string.
+
+189
+00:20:26,042 --> 00:20:29,882
+That's what the method that's provided for you is called. It's called two string.
+
+190
+00:20:30,762 --> 00:20:33,762
+It has no arguments. It returns a string.
+
+191
+00:20:34,322 --> 00:20:38,402
+There's one of them in this object class that basically returns this.
+
+192
+00:20:39,282 --> 00:20:43,122
+We're putting our own in which will replace it with what we want.
+
+193
+00:20:43,722 --> 00:20:50,682
+And I'm going to suggest that we go back to book class and we fundamentally just copy this stuff.
+
+194
+00:21:02,592 --> 00:21:06,432
+I keep clicking alt C for copy for some reason.
+
+195
+00:21:07,392 --> 00:21:08,512
+Well, I know what reason it just.
+
+196
+00:21:23,392 --> 00:21:30,392
+Right now it's because I've copied it directly and I've got new book in new book is the name of the object we created in the book test class.
+
+197
+00:21:30,992 --> 00:21:37,552
+It doesn't make any sense here, so I can either just simply directly return title author, get yea, get pages.
+
+198
+00:21:37,992 --> 00:21:43,232
+And what I can't do get reading time because that's not stored up here.
+
+199
+00:21:43,552 --> 00:21:49,752
+But I can just simply delete the new book because within the actual class itself,
+
+200
+00:21:50,592 --> 00:21:57,212
+you can just directly access all the methods that you've written down here, like get Yeah.
+
+201
+00:21:57,612 --> 00:22:03,772
+Get pages. You can just directly access them with their name. You don't have to put the name of an object in front of them.
+
+202
+00:22:06,772 --> 00:22:13,532
+Okay. And now if we run this.
+
+203
+00:22:17,892 --> 00:22:24,052
+Suddenly, rather than printing out the gibberish we had before, it's printed it out in the format we want, right?
+
+204
+00:22:24,332 --> 00:22:32,972
+We only have to do this for once. So I can go back to book test, and I can just simply get rid of that.
+
+205
+00:22:35,972 --> 00:22:39,852
+And I can print the other one as well. Okay.
+
+206
+00:22:40,412 --> 00:22:45,652
+Notice I don't have to write new book two string. Sometimes you'll have to.
+
+207
+00:22:45,812 --> 00:22:51,052
+Sometimes it doesn't quite understand what you want. And you'll look at it and think, okay, what happens if I put 2.2 string in there?
+
+208
+00:22:51,172 --> 00:22:55,672
+What if I say go and call the two string method, but normally it's happy enough to say,
+
+209
+00:22:55,872 --> 00:22:59,712
+okay, you're treating this as a string because you're treating it as a string.
+
+210
+00:23:00,232 --> 00:23:03,672
+I am going to run the two string method. That's what's actually happening.
+
+211
+00:23:04,272 --> 00:23:08,392
+So if I run it now, obviously this is much simpler from the point of using this,
+
+212
+00:23:08,832 --> 00:23:14,952
+because it will print out the actual, um, values that we are interested in.
+
+213
+00:23:15,312 --> 00:23:21,792
+And it's printed a blank line, I think probably because I put a new line character on the end of it.
+
+214
+00:23:22,032 --> 00:23:25,352
+Yeah. Let's just take that off for no particularly good reason. All right.
+
+215
+00:23:26,152 --> 00:23:29,552
+Now, a slightly advanced thing.
+
+216
+00:23:30,712 --> 00:23:37,152
+You can do this. You can put that in front of it.
+
+217
+00:23:38,432 --> 00:23:44,392
+Doesn't really do anything in this case. So things beginning with assign are called attributes.
+
+218
+00:23:45,152 --> 00:23:50,792
+And they're basically kind of instructions to Java from you to either check something or do something.
+
+219
+00:23:51,672 --> 00:23:55,092
+This is the only one I'm going to show you if you do. My second year module. We've got loads of them.
+
+220
+00:23:55,292 --> 00:23:57,652
+Okay. But for now let's just this one here. Okay.
+
+221
+00:23:58,132 --> 00:24:07,332
+What we're basically saying is that we think that we are what's called overriding that is replacing a two
+
+222
+00:24:07,572 --> 00:24:13,492
+string method that already exists because although there's not another one written in here in this code,
+
+223
+00:24:14,212 --> 00:24:17,812
+remember what I said that this essentially inherits from this class called object.
+
+224
+00:24:18,732 --> 00:24:22,652
+And there's one in that class called object. And we are replacing it.
+
+225
+00:24:23,052 --> 00:24:29,292
+Okay. And by putting this in we're telling Java that that's what we think we are doing.
+
+226
+00:24:29,812 --> 00:24:34,052
+Okay. That we are replacing an existing, uh, existing method.
+
+227
+00:24:35,532 --> 00:24:41,892
+It's handy to do that because it's one of these things where you're communicating with the compiler, like using final okay,
+
+228
+00:24:42,732 --> 00:24:46,852
+where you can say, well, I don't think I'm ever changing this variable once I've created it, so I'll make it final.
+
+229
+00:24:47,532 --> 00:24:50,412
+If I'm wrong, the compiler will flag this up and tell me.
+
+230
+00:24:50,892 --> 00:24:56,482
+Similarly with this, I'm telling the compiler, I think that I am replacing something that already exists.
+
+231
+00:24:57,282 --> 00:25:01,682
+If I've made, say, a typo in here, then it'll say hang on, hang on.
+
+232
+00:25:01,802 --> 00:25:04,962
+There isn't one called T string and it will tell me about it. Okay.
+
+233
+00:25:05,722 --> 00:25:12,202
+Similarly, if I took override and I put it on one of these other methods, it say, well, there isn't something called get reading time, okay.
+
+234
+00:25:12,762 --> 00:25:16,642
+In the object class, so I will complain about it.
+
+235
+00:25:17,002 --> 00:25:22,842
+So it's a handy check to do. Okay, so we're making some progress here.
+
+236
+00:25:24,042 --> 00:25:27,042
+Things are getting, um, more usable.
+
+237
+00:25:27,722 --> 00:25:36,842
+Really. Okay. And over here now I can, uh, I've got methods to basically, uh, access the data I want.
+
+238
+00:25:37,162 --> 00:25:48,482
+I could put in here, um, system dot out, dot print line, new book dot get reading time.
+
+239
+00:25:49,042 --> 00:25:53,382
+So that would tell me what the reading time of new book is.
+
+240
+00:25:54,862 --> 00:25:59,662
+So I can and I can obviously add in other methods that have other functionality as well.
+
+241
+00:26:01,902 --> 00:26:07,542
+So this is now saying five. Okay. Which corresponds with the value that appears in the two string thing there.
+
+242
+00:26:08,822 --> 00:26:16,222
+So this is getting a bit more useful. But I would say this stuff is not great.
+
+243
+00:26:17,422 --> 00:26:23,342
+Okay. So to make a book I've got to first of all create it.
+
+244
+00:26:24,702 --> 00:26:29,222
+And then I've got to go away and call all these methods to add in all the data to it.
+
+245
+00:26:29,902 --> 00:26:34,542
+So I've got five lines of code to do that. And this is a bit clunky.
+
+246
+00:26:36,622 --> 00:26:42,502
+And we would like to do something about that there. Okay. So first of all I'm going to talk about what this line means here.
+
+247
+00:26:43,702 --> 00:26:51,682
+Okay. What we're doing in this line is we're creating an object called New Book of the class book.
+
+248
+00:26:52,362 --> 00:27:01,242
+And the way to think of this is that all of this stuff in book here is essentially doesn't exist in some sense,
+
+249
+00:27:01,762 --> 00:27:05,042
+until you actually do that, until you've actually gone away and done that.
+
+250
+00:27:06,122 --> 00:27:10,242
+Blah x equals new blah. Then this is just simply a plan.
+
+251
+00:27:10,602 --> 00:27:14,522
+It's a template. There are things you could possibly do, but you've got to work.
+
+252
+00:27:14,762 --> 00:27:20,682
+Go away and create an object of that class. I'm not going to say that these things don't exist until that happens.
+
+253
+00:27:20,922 --> 00:27:25,362
+So I think I might say that in the notes, but but in reality, they're not usable until that point.
+
+254
+00:27:25,602 --> 00:27:36,042
+You can't run them. You can't do anything. If I try and access the get reading time method in this class here, even though it's public, I can't do it.
+
+255
+00:27:36,122 --> 00:27:42,922
+There's no way I can access it except after I've created an object of the book class and then I can say,
+
+256
+00:27:43,122 --> 00:27:51,262
+well, take that object dot Get reading time, and at that point I can actually access that method.
+
+257
+00:27:51,742 --> 00:27:57,662
+But until then I can't. So this is like essentially the process of manufacturing an object.
+
+258
+00:27:58,422 --> 00:28:02,782
+Okay. And I'm going to come back to that term manufacturing either. Well probably early next week.
+
+259
+00:28:03,502 --> 00:28:11,542
+Um, uh, looking at the time. This thing here is the thing that makes that object.
+
+260
+00:28:12,142 --> 00:28:18,462
+Now, in reality, what's happening is it's going away and doing a whole bunch of stuff in the background, which we're not getting into.
+
+261
+00:28:19,062 --> 00:28:22,382
+Okay. But we haven't had to write that. Okay.
+
+262
+00:28:22,702 --> 00:28:30,022
+That has been created for us automatically. It's what's called a constructor, okay.
+
+263
+00:28:30,382 --> 00:28:34,302
+Because it constructs objects of the class. That's the term we use.
+
+264
+00:28:35,062 --> 00:28:38,422
+And we can write our own. And we're going to.
+
+265
+00:28:40,022 --> 00:28:43,862
+Okay. So again I'm going to put this at the top. Normally you would put constructors at the top.
+
+266
+00:28:44,022 --> 00:28:46,082
+I mean, that's the normal style constructor to the top.
+
+267
+00:28:46,602 --> 00:28:50,962
+Then the kind of more important methods, then maybe like the set and get method particularly they're not very important.
+
+268
+00:28:51,482 --> 00:28:54,802
+And then the two string and a couple of other things I'll get on to later on at the bottom.
+
+269
+00:28:56,362 --> 00:29:03,402
+Right. So public book and it's actually going to make some suggestions for me here, which is kind of handy.
+
+270
+00:29:04,882 --> 00:29:08,002
+And it probably actually just. Yep.
+
+271
+00:29:10,762 --> 00:29:28,202
+That's wrong though. Glad to see it's not perfect. All.
+
+272
+00:29:30,322 --> 00:29:34,202
+Right. So first of all let's look at the syntax at the start there. It looks very much like a method.
+
+273
+00:29:35,202 --> 00:29:35,962
+And there's two differences.
+
+274
+00:29:37,202 --> 00:29:46,552
+One is there's no return type unlike these methods down here which have string or int or void, then a constructor doesn't have one.
+
+275
+00:29:47,792 --> 00:29:58,432
+It also has the same name as the class. Then we can put a bunch of parameters, and then we can get code to get it to do things.
+
+276
+00:29:58,952 --> 00:30:05,912
+Why is that? Oh yeah. Pages. Then we can put code in here to get it to do things okay.
+
+277
+00:30:06,192 --> 00:30:10,952
+In this case what we want to do is we're saying I want to make a book with a particular author,
+
+278
+00:30:11,312 --> 00:30:21,272
+a particular title, a particular year, and a particular number of pages. And the code in here essentially is doing the same thing as this code here.
+
+279
+00:30:21,752 --> 00:30:21,752
+Okay.
+
+280
+00:30:22,032 --> 00:30:31,752
+Except that rather than actually, um, us doing it outside, uh, manually, we can just list it in those brackets, which we're going to do in a minute.
+
+281
+00:30:32,392 --> 00:30:36,232
+The author, the title, the year and the pages.
+
+282
+00:30:36,872 --> 00:30:39,792
+Okay. So that's what you were doing when you created a scanner.
+
+283
+00:30:40,192 --> 00:30:45,052
+So when you did la la La scanner system dot in, you were calling a constructor that expected one parameter,
+
+284
+00:30:45,812 --> 00:30:52,252
+which essentially was where are you going to get the input from for your scanner and system in just means keyboard.
+
+285
+00:30:52,972 --> 00:30:56,772
+Okay. So that's basically what you've been doing from day one pretty much.
+
+286
+00:30:58,052 --> 00:31:04,572
+Another thing to notice here is that suddenly I said that this book constructor was created for you automatically.
+
+287
+00:31:05,612 --> 00:31:11,812
+Suddenly it seems to not like it. Okay, if you don't write a constructor in your class,
+
+288
+00:31:12,332 --> 00:31:19,212
+it will automatically create one for you which accepts no arguments, which creates an empty object with nothing set up.
+
+289
+00:31:19,612 --> 00:31:25,852
+Okay. As soon as you write one, it will at that point say, fine, you've got one.
+
+290
+00:31:26,052 --> 00:31:29,092
+Now I'm not giving you the free one, okay? I won't create that.
+
+291
+00:31:29,532 --> 00:31:34,532
+So that's why it's suddenly complained about it. Now, you might still want that,
+
+292
+00:31:35,252 --> 00:31:40,832
+because one of the things you will find is as you progress and you do more programming and it gets
+
+293
+00:31:41,032 --> 00:31:45,592
+more sophisticated is you don't necessarily always create objects of a class in the same way.
+
+294
+00:31:46,072 --> 00:31:49,272
+Sometimes you provide more information than other times.
+
+295
+00:31:49,552 --> 00:31:54,832
+Sometimes you say, well, okay, at this point when I'm setting this up, I don't know everything that I need at this point.
+
+296
+00:31:55,112 --> 00:32:00,552
+Yeah, I'm going to have to find it out. I want to create it here, find stuff out, and then I want to add that information in later.
+
+297
+00:32:01,112 --> 00:32:04,832
+It's very common to have more than one constructor in a class okay.
+
+298
+00:32:05,312 --> 00:32:08,472
+And if you look through the program documentation of Java,
+
+299
+00:32:08,832 --> 00:32:13,872
+you'll find that often the library files have got a long list of ways to create things which
+
+300
+00:32:14,232 --> 00:32:18,112
+allow you to provide different information or provide the information in different ways.
+
+301
+00:32:18,712 --> 00:32:21,752
+Okay, we can actually write this empty one ourselves.
+
+302
+00:32:22,352 --> 00:32:30,312
+It's just the obvious. It's not that.
+
+303
+00:32:34,872 --> 00:32:40,692
+It's just basically that. Okay. And at this point it'll stop complaining because it says, right, fine, you've provided me one.
+
+304
+00:32:40,892 --> 00:32:45,492
+But you do have to explicitly do it if you want it and need it, you might not.
+
+305
+00:32:46,492 --> 00:32:51,292
+Okay. But for us, it's kind of a bit pointless, because what I want to do is I want to actually say, right is author title year.
+
+306
+00:32:51,572 --> 00:32:54,612
+Pages. Okay, so do do do do.
+
+307
+00:33:02,532 --> 00:33:06,052
+At this point I thought, why don't I think of some books with really simple names?
+
+308
+00:33:12,892 --> 00:33:30,332
+That's because I haven't copied it. Have I have. I'm not going to put in.
+
+309
+00:33:30,612 --> 00:33:33,932
+I just got to type the others in. Right.
+
+310
+00:33:34,172 --> 00:33:38,352
+And then we're going to get rid of that. Okay.
+
+311
+00:33:38,672 --> 00:33:43,072
+So now we can construct it just by listing the information we want to provide in the first place.
+
+312
+00:33:43,272 --> 00:33:48,912
+So again if I run this this should work. And here it is.
+
+313
+00:33:50,152 --> 00:33:53,592
+Okay. All right.
+
+314
+00:33:54,232 --> 00:34:06,552
+So. This is getting there in the sense that you can now create things with the data you want to start with.
+
+315
+00:34:07,432 --> 00:34:13,512
+You can make sure that that data has not got, um, uh, problems.
+
+316
+00:34:14,272 --> 00:34:23,592
+You haven't got like negative page counts and so on. Another thing you can do is that suppose you came along later on and you decided, oh, okay.
+
+317
+00:34:24,352 --> 00:34:28,712
+Um, I want to change the way I deal with reading time.
+
+318
+00:34:28,952 --> 00:34:35,102
+I want to change how this method, that how this book class works at the moment.
+
+319
+00:34:35,702 --> 00:34:42,782
+What I'm doing is I am calculating the reading time when I'm asked for it.
+
+320
+00:34:43,302 --> 00:34:52,302
+I'm basically being told when I'm asked for the reading time, take the number of pages and, uh, divide that by 60 and return it.
+
+321
+00:34:52,422 --> 00:34:54,982
+Now, in this case, it's a completely reasonable thing to do. It's no problem.
+
+322
+00:34:55,422 --> 00:35:02,822
+But in practice, you might find that there are situations where that is something that's computationally quite expensive, for example.
+
+323
+00:35:03,622 --> 00:35:09,902
+And if it turns out that you were doing that every time you called the method, it might be a bit resource intensive, okay?
+
+324
+00:35:10,302 --> 00:35:13,902
+And might slow things down. So what's an alternative thing I could do?
+
+325
+00:35:18,622 --> 00:35:22,022
+Yeah. To view it once and store it.
+
+326
+00:35:22,142 --> 00:35:25,222
+Or you compute it once and store it.
+
+327
+00:35:25,422 --> 00:35:33,882
+Yes. I could just compute it once and store it now in practice because I've got this set pages math set page count method that I can call.
+
+328
+00:35:34,602 --> 00:35:42,842
+Then I want some way of actually, um, making sure that if I update the number of pages, then I update the reading time.
+
+329
+00:35:43,322 --> 00:35:51,722
+But I'm just going to add in. I'm going to change this to be private int reading time.
+
+330
+00:35:53,802 --> 00:36:02,522
+And when I set the pages I'm going to say, well, if the page is less than nought, this dot set uh.
+
+331
+00:36:08,842 --> 00:36:12,562
+Equals minus million. We're going to deal with the -1,000,000 in a bit.
+
+332
+00:36:12,762 --> 00:36:22,042
+Not today. And I'm going to do this dot reading time equals oh no no I'm not going to set it to that page's slash 60.
+
+333
+00:36:22,802 --> 00:36:27,322
+Okay. So I'm going to set the variable and store it.
+
+334
+00:36:29,342 --> 00:36:35,182
+And now I'm going to change my get reading time to just return the reading time variable.
+
+335
+00:36:36,462 --> 00:36:42,742
+So rather than calculating it every time, I'm only calculating it when the pages are changed and I'm storing it.
+
+336
+00:36:43,182 --> 00:36:46,782
+Now in this particular example it's just going to make no difference whatsoever.
+
+337
+00:36:47,422 --> 00:36:52,182
+But in practice, often people will say, oh hang on, I need to kind of make changes to this.
+
+338
+00:36:52,382 --> 00:36:55,622
+We need we need to we need to change the way it's internally engineered.
+
+339
+00:36:56,262 --> 00:37:01,462
+Okay. We need to like, either store less or store more. Um, or we need to change some algorithms.
+
+340
+00:37:02,062 --> 00:37:08,902
+We need to mess with things. So what impact has this change on the way it's worked had on how we use it?
+
+341
+00:37:10,822 --> 00:37:16,502
+What difference has it made to the book? Test code? Some.
+
+342
+00:37:16,942 --> 00:37:20,782
+Someone's going to let you. So here you are. You've critically dependent your code.
+
+343
+00:37:21,262 --> 00:37:28,562
+Yeah. There's no there's no difference. Yeah okay. So but I was gonna say you know your, your situation where you're critically dependent.
+
+344
+00:37:29,122 --> 00:37:34,242
+Your book test code is critically dependent on the book class, and the people who wrote the book class have changed it.
+
+345
+00:37:34,682 --> 00:37:39,842
+They've changed internally the way it works, and it doesn't make any difference at all.
+
+346
+00:37:40,242 --> 00:37:42,402
+Okay, you can update the way things work.
+
+347
+00:37:42,642 --> 00:37:48,762
+And this is another key point about this, is that you can engineer and improve and change the way your code works.
+
+348
+00:37:49,962 --> 00:37:56,042
+Provided here we are, it still says five, still six five, provided you don't change what we would call the signature,
+
+349
+00:37:56,922 --> 00:38:02,282
+which is what the constructors are and what the public methods are and what their arguments are.
+
+350
+00:38:02,602 --> 00:38:08,442
+Okay, provided you leave them alone and provided you just simply change how the actual code internally works.
+
+351
+00:38:09,202 --> 00:38:12,602
+You can fix bugs, you can improve things, you can make it more efficient.
+
+352
+00:38:13,042 --> 00:38:17,322
+You can do all that kind of stuff without breaking code that already exists.
+
+353
+00:38:17,922 --> 00:38:22,562
+You can even add in new methods. Okay, the old code just won't call it.
+
+354
+00:38:22,962 --> 00:38:28,862
+It'll still work. Now you might think, well, I actually do want to change these methods.
+
+355
+00:38:29,222 --> 00:38:33,742
+I've kind of got to the point where I've realised that calling it get reading time was a big mistake.
+
+356
+00:38:34,382 --> 00:38:39,102
+And actually I need to change not only this, but also I need a parameter in here that is like,
+
+357
+00:38:39,342 --> 00:38:43,862
+I don't know, uh, user's estimate of how many pages they read per hour, for example.
+
+358
+00:38:44,422 --> 00:38:47,502
+You know, if I wanted to change that, that is more difficult.
+
+359
+00:38:48,102 --> 00:38:52,262
+Okay. And the typical way that happens is you essentially tell people good,
+
+360
+00:38:52,742 --> 00:38:57,062
+five years in advance that you're going to remove this at some time in the future,
+
+361
+00:38:57,582 --> 00:39:03,502
+and you really should be updating your code to take account of the new thing that your documentation is telling you.
+
+362
+00:39:03,742 --> 00:39:07,462
+And actually, you can put another one of those at things in there, which basically is at deprecated.
+
+363
+00:39:08,262 --> 00:39:12,302
+So deprecated is the term. It basically means now we don't think you should be using this anymore.
+
+364
+00:39:12,622 --> 00:39:16,062
+We're going to get rid of it soon. Where soon is at least several years.
+
+365
+00:39:17,462 --> 00:39:25,612
+Okay. So this is why one of the reasons why this is helpful in reusing code because it allows us to make these kind of code fragments,
+
+366
+00:39:26,612 --> 00:39:33,492
+which we can update and change, which can protect data, uh, which don't allow access to the way things work.
+
+367
+00:39:34,172 --> 00:39:37,172
+Okay. They just basically allow access to the things that are public.
+
+368
+00:39:37,492 --> 00:39:44,292
+They just do stuff. They don't let us work around the side and say, oh, okay, if I override that variable, I can get it to do this.
+
+369
+00:39:44,732 --> 00:39:51,172
+This is not possible anymore. Now, that's not to say that the code is somehow secret or hidden from you, because it isn't.
+
+370
+00:39:51,492 --> 00:39:56,732
+You can typically go and find the source code for pretty much most of the system libraries that are available.
+
+371
+00:39:57,412 --> 00:40:02,372
+IntelliJ will do that for you if you really want to see how the scanner library works,
+
+372
+00:40:02,692 --> 00:40:07,012
+for example, then you can go and have a look at it, but you still can't mess with it.
+
+373
+00:40:07,532 --> 00:40:14,812
+So an example I use in the notes is that you get those restaurants sometimes where the kitchens either got a glass wall or there's no wall,
+
+374
+00:40:14,972 --> 00:40:17,972
+and you can see in you can see the people cooking. You sin bin to those out of those.
+
+375
+00:40:18,212 --> 00:40:21,712
+Yeah, yeah. Anyone think they're going to let you walk in and start cooking?
+
+376
+00:40:23,112 --> 00:40:26,512
+No. So the fact that you can see how it works doesn't matter.
+
+377
+00:40:26,992 --> 00:40:31,112
+You still can't mess with it. Okay, so that's where we're going with this.
+
+378
+00:40:31,352 --> 00:40:36,872
+Now, there's a few other things I need to do. First of all, I still haven't told you what static means.
+
+379
+00:40:37,152 --> 00:40:46,592
+I'm going to do that next week as well. Um, I'm going to introduce another kind of thing here, which is also going to be overriding a couple of them.
+
+380
+00:40:47,272 --> 00:40:51,792
+We're going to introduce something that uses the book class. Well we'll kind of have a library class.
+
+381
+00:40:52,432 --> 00:40:56,272
+It'll be a bit of a limited library and it won't have many books in it. But we'll be able to show you this.
+
+382
+00:40:56,672 --> 00:40:59,032
+And I'm also going to tell you about something called factory Methods.
+
+383
+00:40:59,432 --> 00:41:02,872
+And because I think the coursework will be out by then, I'll tell you some stuff about the coursework.
+
+384
+00:41:03,312 --> 00:41:06,312
+Okay. So I'll see you next week. Well, I'll see you tomorrow, actually. Yeah.
+
+385
+00:41:06,792 --> 00:41:06,792
+Okay.
+

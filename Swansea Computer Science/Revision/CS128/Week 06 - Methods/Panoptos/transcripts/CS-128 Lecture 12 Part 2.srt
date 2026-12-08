@@ -1,0 +1,1333 @@
+1
+00:00:01,000 --> 00:00:05,640
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So in case anyone isn't here and is just listening to the recording, then we've just been invaded by wasps.
+
+2
+00:00:06,120 --> 00:00:09,240
+Okay. Hopefully they'll not come back again or annoyed anymore.
+
+3
+00:00:09,760 --> 00:00:14,560
+Okay. Anyway, so basically when you've got something like this, when you've got like, you know, something called data,
+
+4
+00:00:14,920 --> 00:00:21,160
+that's like a complicated thing, like an array, you can change the things in it, you know, because the key part is we've got data.
+
+5
+00:00:21,480 --> 00:00:29,520
+Square brackets. I, we're trying to change the AI thing in here. But if you try and change data itself, that is the actual copy of the reference.
+
+6
+00:00:30,280 --> 00:00:34,600
+And any changes you make to that in here, like, you know, setting it to null, right.
+
+7
+00:00:34,840 --> 00:00:40,080
+For example, if I did that, data equals, uh, null.
+
+8
+00:00:40,480 --> 00:00:44,760
+I don't know if it's going to let me do that. Yeah. Okay. This basically says delete the whole thing.
+
+9
+00:00:45,040 --> 00:00:52,680
+That's essentially what that does. When we and I kind of comment out the lines that make changes to it, and if I run it again.
+
+10
+00:00:57,680 --> 00:01:06,260
+The actual data still there and it's going to fall over at this point, because why is that data?
+
+11
+00:01:08,100 --> 00:01:13,140
+What if it. Gets data is null?
+
+12
+00:01:13,900 --> 00:01:17,820
+Oh yes. Because I've returned turned some data.
+
+13
+00:01:18,380 --> 00:01:26,420
+Okay. Right. Okay. So what I need to do is I need to do uh int Len equals.
+
+14
+00:01:30,420 --> 00:01:36,740
+I need to kind of like do that instead because I need to return this and I've destroyed it.
+
+15
+00:01:39,220 --> 00:01:46,940
+Okay. All right. So it's still the data is still there, even though we've gone and zapped the whole thing.
+
+16
+00:01:47,300 --> 00:01:50,820
+Okay. Right. So this is an important distinction, this call by value.
+
+17
+00:01:51,340 --> 00:01:56,260
+You're making a copy, but you might be making a copy not of the actual data but where the data is.
+
+18
+00:01:58,950 --> 00:02:04,310
+okay. All right, so, uh, that's kind of messed up my timing a bit.
+
+19
+00:02:04,470 --> 00:02:06,950
+So what I'm going to do is I'm going to move on to the thing I said in the lecture yesterday.
+
+20
+00:02:07,270 --> 00:02:13,950
+I definitely do to make sure I definitely get to it, which is talk about the fact that now we have done, um, methods,
+
+21
+00:02:14,510 --> 00:02:19,070
+then that's the last thing you need to know to really to understand what you're going to be asked to do in the exam.
+
+22
+00:02:20,070 --> 00:02:24,110
+So I'm going to just, uh, open up this.
+
+23
+00:02:24,350 --> 00:02:29,230
+So basically, one of the things I would strongly suggest you do in the exam is that you open up
+
+24
+00:02:29,550 --> 00:02:33,910
+whatever software you're going to use to write code before you click the start button,
+
+25
+00:02:34,350 --> 00:02:41,470
+okay? Because if you're sitting at one of the machines in the lab, that happens not to have had IntelliJ or whatever you're using,
+
+26
+00:02:41,830 --> 00:02:46,950
+run on it up to that point in the year, then you could be sitting there for ten minutes while your time counts down.
+
+27
+00:02:47,230 --> 00:02:52,110
+Okay, so start the things up you need first. Then click the start button, which is kind of what I've done here.
+
+28
+00:02:52,670 --> 00:02:58,050
+So there's various and you should now be able to see them sample exam questions up.
+
+29
+00:02:58,490 --> 00:03:01,810
+And there's also some various videos and other guidance. Okay.
+
+30
+00:03:02,130 --> 00:03:06,370
+But here's what I did yesterday. Now I apologise for the fact that the text is a bit small.
+
+31
+00:03:06,610 --> 00:03:11,490
+Obviously it won't be small for you. This is a single question of the style you will see.
+
+32
+00:03:11,970 --> 00:03:16,130
+And so what you're going to basically find is a description of what you're going to have to do,
+
+33
+00:03:16,530 --> 00:03:19,650
+and some code as a template that you're going to have to use.
+
+34
+00:03:20,290 --> 00:03:23,970
+And what this one essentially says is that there's an array here.
+
+35
+00:03:24,530 --> 00:03:27,690
+And lots of these will include arrays, not all of them of numbers.
+
+36
+00:03:28,170 --> 00:03:33,130
+And your job is to compute the average of this okay. So we've essentially just seen that example here.
+
+37
+00:03:33,770 --> 00:03:38,530
+Your job is to write the code for that. And down at the bottom are the possible answers.
+
+38
+00:03:38,970 --> 00:03:42,050
+And they're deliberately done to make it quite tricky to do this manually.
+
+39
+00:03:42,490 --> 00:03:46,530
+Now you could of course go away and look up online. What is the average of these numbers.
+
+40
+00:03:47,010 --> 00:03:51,450
+That's, you know, fine. And you could then get the right answer. But you have to submit the running code.
+
+41
+00:03:51,770 --> 00:03:56,500
+Because what will happen when you do that is that your code will be tested by replacing
+
+42
+00:03:57,140 --> 00:04:01,700
+the array of numbers you can see with a different array of numbers that you cannot see.
+
+43
+00:04:02,020 --> 00:04:07,940
+Okay, so if your code does not solve the problem in general, it doesn't pass the the actual test.
+
+44
+00:04:08,580 --> 00:04:13,380
+And that's the way to get the marks here. Okay. Yes. I would like you to click the right answer on canvas.
+
+45
+00:04:14,020 --> 00:04:17,980
+But mostly I want you to submit the working code because that's what's being tested.
+
+46
+00:04:19,500 --> 00:04:23,180
+One thing to be aware of, if you're not that familiar with canvas test quizzes,
+
+47
+00:04:24,500 --> 00:04:26,820
+and there's quite a lot which you should have had a go at by now online,
+
+48
+00:04:27,380 --> 00:04:31,700
+but there's a submit button and it's easy to think that that is submit the answer to this question.
+
+49
+00:04:32,340 --> 00:04:40,140
+But it's not. It's submit the quiz and go away and it's finished. Okay, so if you click that after you've done one question, you can't go back.
+
+50
+00:04:40,420 --> 00:04:45,180
+You've done one question, okay. And there's going to be five. So don't click that into the end.
+
+51
+00:04:45,700 --> 00:04:48,420
+If you run out of time it'll automatically submit for you.
+
+52
+00:04:48,740 --> 00:04:56,160
+And you will have the amount of time that you are entitled to if you have provisions that require you to have extra time, for example.
+
+53
+00:04:57,480 --> 00:05:04,160
+All right. Okay. So in this case, these are the possible answers. And we've got to work out what the answer to this average of this array is.
+
+54
+00:05:04,320 --> 00:05:07,400
+So the first thing you do is you essentially copy this code.
+
+55
+00:05:08,440 --> 00:05:13,120
+Okay. And I'm going to make a new.
+
+56
+00:05:19,120 --> 00:05:23,440
+And it's called average. And that's what it's called in the question. It's got to have the right name.
+
+57
+00:05:25,280 --> 00:05:29,120
+And then I can just control a control V copy all the code in.
+
+58
+00:05:29,440 --> 00:05:35,760
+And there's some instructions here. You can ignore any stuff to do with check style.
+
+59
+00:05:36,200 --> 00:05:38,800
+That's irrelevant. Okay. It's just about whether it works or not.
+
+60
+00:05:39,760 --> 00:05:45,040
+And at this point you can there's basically instructions in here that tell you what you need to do.
+
+61
+00:05:45,280 --> 00:05:48,360
+You can read these exact same instructions in the practice questions.
+
+62
+00:05:49,080 --> 00:05:52,410
+So there's no need to waste time reading them all again in the actual exam.
+
+63
+00:05:52,810 --> 00:05:57,810
+They're all the same. Fundamentally, what they're saying is you've got to write your code in a method here,
+
+64
+00:05:58,250 --> 00:06:02,130
+which is going to be called answer that will return the value that is required.
+
+65
+00:06:02,690 --> 00:06:06,490
+Okay. Don't print it out. You can if you want as well.
+
+66
+00:06:06,890 --> 00:06:16,930
+But the fundamental thing it must do is return the answer. And if you do that, you'll find that, um, it's again, that's a check style issue.
+
+67
+00:06:17,290 --> 00:06:20,210
+It will print out the answer on the screen for you.
+
+68
+00:06:20,490 --> 00:06:25,490
+But fundamentally it's important that it returns the answer because that's how the test stuff's going to work.
+
+69
+00:06:25,930 --> 00:06:30,610
+It's also important that you use the actual variables that are provided up here.
+
+70
+00:06:30,770 --> 00:06:34,530
+Now in this case it's just one array. There could be multiple different variables okay.
+
+71
+00:06:35,050 --> 00:06:42,450
+You've got to use those in your code. If if you find in a particular example it says public static int my value equals 13.
+
+72
+00:06:43,290 --> 00:06:49,590
+Don't write your code down here with just putting 13 in because that 13 will be replaced by something else in the test.
+
+73
+00:06:50,110 --> 00:06:53,190
+You've got to use the actual variables okay. Similarly,
+
+74
+00:06:54,110 --> 00:06:59,190
+you know in this I've seen people in similar question to this actually just write code that manually just
+
+75
+00:06:59,710 --> 00:07:05,190
+adds all these numbers up and divides them by the manually calculated number of elements in the array.
+
+76
+00:07:05,590 --> 00:07:10,070
+Again, that will not work. The numbers will be different. The number of numbers will be different.
+
+77
+00:07:11,790 --> 00:07:17,390
+So in here let's write the code to do this. Now of course I managed to get it wrong now.
+
+78
+00:07:17,590 --> 00:07:24,750
+So we're going to have uh int running total equals nought for int.
+
+79
+00:07:25,670 --> 00:07:29,350
+And it actually will do auto suggesting for you. Now you can look stuff up on the internet.
+
+80
+00:07:30,070 --> 00:07:34,550
+That's fine. You can look stuff up in the notes. You can use whatever you can find online to this.
+
+81
+00:07:35,150 --> 00:07:41,990
+What you cannot do is communicate with anyone or anything. So if you try, if you're caught like, you know, phoning or messaging someone, okay,
+
+82
+00:07:42,230 --> 00:07:46,690
+we will ask you not to have your phones out or to use the machines in the room to do that.
+
+83
+00:07:47,050 --> 00:07:51,770
+If you ask questions on things like StackOverflow, if you use an AI, absolutely.
+
+84
+00:07:52,530 --> 00:07:58,770
+That is misconduct and the originators will report you for that misconduct in an exam pretty much is,
+
+85
+00:07:59,450 --> 00:08:02,770
+you know, really, really taken much more seriously than misconduct in coursework.
+
+86
+00:08:03,250 --> 00:08:07,050
+It would be a big stressful experience for anyone in that position.
+
+87
+00:08:07,530 --> 00:08:10,650
+So please do not do it. Okay.
+
+88
+00:08:11,090 --> 00:08:18,330
+And at this point we're just going to again, this particular one is sufficiently simple that it's going to pretty much suggest what you need to do.
+
+89
+00:08:18,610 --> 00:08:29,010
+Okay. They won't all be that simple. Okay. And at the end of this we're going to do, um, return double.
+
+90
+00:08:33,650 --> 00:08:38,970
+And I've got to put this running this double in because the answer that's expected is a double.
+
+91
+00:08:39,530 --> 00:08:43,090
+And otherwise it would just do integer division okay. And it won't be correct.
+
+92
+00:08:43,570 --> 00:08:52,340
+Okay. So let's see what we get when we run that. Right.
+
+93
+00:08:52,660 --> 00:08:55,820
+We get that. At this point, I suggest you copy it.
+
+94
+00:08:56,220 --> 00:08:59,060
+If it's something long, complicated, some of them might have nice, simple answers.
+
+95
+00:08:59,300 --> 00:09:02,900
+And you could say, okay, yeah, it's five, but lots of them will not copy it.
+
+96
+00:09:04,540 --> 00:09:12,620
+Go to the actual question. And control F control V search in the page to find it.
+
+97
+00:09:12,740 --> 00:09:16,340
+And in this case once you've said aha the answer I've got is present.
+
+98
+00:09:16,940 --> 00:09:22,460
+You know you've got the answer right. Okay. That's a very positive thing to have.
+
+99
+00:09:22,740 --> 00:09:26,500
+You means you've calculated this answer correctly. And provided you've done it in the general terms,
+
+100
+00:09:26,820 --> 00:09:33,740
+I've suggested that you use the actual variables that provided you write the code to solve the general problem, right?
+
+101
+00:09:34,060 --> 00:09:36,540
+Rather than just writing code to solve the specific problem here.
+
+102
+00:09:37,060 --> 00:09:42,160
+I mean, I could just basically manually work this out and just written code that says return 533.....
+
+103
+00:09:44,000 --> 00:09:47,480
+But of course, that's not going to be the same data when I submit it to auto grader.
+
+104
+00:09:48,040 --> 00:09:51,920
+So that's the next thing you need to do. Now these are not these are the demo ones.
+
+105
+00:09:52,160 --> 00:09:57,200
+So these are not published. But you can find and you can see that the real ones are already written.
+
+106
+00:09:57,440 --> 00:10:03,640
+I'm not going to show you those, but there are in practice exams a whole bunch of ones that you can see.
+
+107
+00:10:04,120 --> 00:10:11,440
+Okay. So we go back to the demo and we want average and the way this works,
+
+108
+00:10:11,760 --> 00:10:16,920
+if you haven't done this already for lab four, is you need to drag the code you've written up to here.
+
+109
+00:10:17,400 --> 00:10:23,800
+So you need to find it. So whatever software you use, you need to know how to find where it's putting the code.
+
+110
+00:10:24,360 --> 00:10:29,360
+And in this case it's in a for me a folder called IntelliJ. I called the project average demo.
+
+111
+00:10:29,960 --> 00:10:36,040
+So it's in the folder called source. There it is. I drag it here and I drop it and I click submit.
+
+112
+00:10:37,440 --> 00:10:39,400
+Now you're going to use this for the coursework two for the coursework.
+
+113
+00:10:39,840 --> 00:10:45,170
+You're going to have to type in your name to acknowledge that you're not doing anything in the way of academic misconduct here.
+
+114
+00:10:45,490 --> 00:10:52,290
+You won't. It'll take a while. I suggest you get on with the next question and come back to it, rather than just wait to see what it does.
+
+115
+00:10:53,370 --> 00:10:57,010
+I'm going to adjust the feedback here to normal. You won't see that thing here.
+
+116
+00:10:57,170 --> 00:11:00,490
+Okay, now it's actually finished and you can see that blue means it's fine.
+
+117
+00:11:00,810 --> 00:11:04,210
+Tick, tick. It's worked. At that point, you can just safely assume. Right.
+
+118
+00:11:04,490 --> 00:11:13,250
+I've got that one right. Go on to the next one. Okay. If it comes up with an error in setup, it will not tell you what the error is.
+
+119
+00:11:13,570 --> 00:11:16,970
+And the reason for that is that it will tell you too much about the test code.
+
+120
+00:11:17,250 --> 00:11:21,490
+And you'll be able to fiddle the test. Okay. But it means your code has not compiled.
+
+121
+00:11:22,250 --> 00:11:31,090
+That's the only thing that it can be. So either your code here has not compiled that you've written or it's you've basically done something,
+
+122
+00:11:31,570 --> 00:11:33,890
+which means that the test code does not compile.
+
+123
+00:11:34,690 --> 00:11:40,750
+And the only thing you could have done really for that is deleted any variables that have been created at the top there.
+
+124
+00:11:41,030 --> 00:11:44,790
+Okay. So that's the only things that can go wrong at that point.
+
+125
+00:11:45,390 --> 00:11:52,990
+When it comes to the actual what's the result? It will tell you and you can click and you can see if it's saying, okay, what's wrong.
+
+126
+00:11:53,350 --> 00:11:58,950
+But in practice all it's doing is checking whether your output matches the output it expects.
+
+127
+00:11:59,870 --> 00:12:04,110
+Okay, it's an exam. You're not going to be able to ask people, what have I done wrong here?
+
+128
+00:12:04,790 --> 00:12:07,990
+You just need to kind of like either work on it or you need to go to the next one.
+
+129
+00:12:08,390 --> 00:12:13,150
+Now, the actual questions themselves is going to be a very simple one, and they're going to get progressively a bit more difficult.
+
+130
+00:12:13,870 --> 00:12:20,550
+There's five of these questions in total to solve for each case. Okay I don't know if anyone has any questions at this point okay.
+
+131
+00:12:21,070 --> 00:12:28,210
+Yeah. Do you get unlimited submissions? Yeah. You can submit as much as you want, but in practice you've got to write in an hour and 20 minutes.
+
+132
+00:12:28,470 --> 00:12:32,230
+You've got to write five things. So you're not really going to get all that many goes at this.
+
+133
+00:12:32,510 --> 00:12:38,040
+Yeah, okay. I mean, at some point if you're not getting sent to work and you're not seeing why.
+
+134
+00:12:38,280 --> 00:12:42,080
+It's a case of do the next one. That would be my suggestion. Okay.
+
+135
+00:12:42,440 --> 00:12:47,200
+And the other questions I strongly suggest people do the practice quizzes,
+
+136
+00:12:47,720 --> 00:12:52,840
+and I strongly suggest people read the information that I will be releasing about the problem types the day before.
+
+137
+00:12:53,520 --> 00:13:00,520
+Unlike traditional exams, where we cannot tell how many people have actually looked at the past papers for this, I can.
+
+138
+00:13:00,960 --> 00:13:06,200
+And I have to say, it's a shockingly low number of people who've actually bothered to do the practice quizzes or read the prior information.
+
+139
+00:13:06,840 --> 00:13:12,680
+So a whole load of people going to the exam completely blind, they have no idea what kind of questions they're going to get.
+
+140
+00:13:12,920 --> 00:13:18,920
+They have no idea what they're going to have to do. They're reading all the instructions, they're just playing catch up and they're costing time.
+
+141
+00:13:19,200 --> 00:13:23,320
+Okay, so do not do that. Make sure you go through the material beforehand.
+
+142
+00:13:24,440 --> 00:13:31,040
+Make sure you understand the format. Make sure you do read the pre-release information that will come out the day before the actual exam.
+
+143
+00:13:31,560 --> 00:13:35,080
+It's possible you're not all going to be doing the exact same exam on the same day,
+
+144
+00:13:35,440 --> 00:13:38,380
+and that means you won't all be doing the same exam if that happens.
+
+145
+00:13:38,860 --> 00:13:42,100
+We've got multiple different question types and we've got algorithms for balancing.
+
+146
+00:13:42,660 --> 00:13:45,940
+If it turns out that one's a bit harder than the other, so don't worry about that.
+
+147
+00:13:46,420 --> 00:13:49,980
+I know the exam timetable or I believe the exam timetable isn't out yet,
+
+148
+00:13:50,260 --> 00:13:55,820
+but in practice the main thing for you to do is do the practice stuff and read the information, okay?
+
+149
+00:13:57,300 --> 00:14:02,420
+Also, make sure that you can actually write programs based upon the stuff that has been taught so far.
+
+150
+00:14:02,940 --> 00:14:05,780
+Okay, because that's what it's going to be based on the stuff up to methods.
+
+151
+00:14:06,500 --> 00:14:09,980
+The stuff on class is an object oriented nurse that's going to be done in the coursework.
+
+152
+00:14:10,780 --> 00:14:15,980
+You'll have to use it for that. But so far you've been taught all the basic things you need to do.
+
+153
+00:14:16,220 --> 00:14:18,260
+And what we're trying to do here is work out.
+
+154
+00:14:18,740 --> 00:14:26,540
+Can people solve really what are fundamentally quite basic programming problems to make sure that when they're in semester two,
+
+155
+00:14:26,820 --> 00:14:30,420
+they're not going to be kind of like not able to do that? Yeah. Okay.
+
+156
+00:14:32,340 --> 00:14:36,040
+Right. Um, is the wasp gone or given up?
+
+157
+00:14:38,080 --> 00:14:41,840
+Good. All right. Okay, so let's get rid of that, then.
+
+158
+00:14:42,200 --> 00:14:46,440
+So the last thing I wanted to do, two other things.
+
+159
+00:14:46,760 --> 00:14:53,120
+Actually, one is to say, well, okay, let's go back to the problem we had yesterday, which was this example with all this very repetitive code.
+
+160
+00:14:54,200 --> 00:15:02,000
+And, uh, let's write something that's a bit more reasonable. So I'm going to oops I want.
+
+161
+00:15:10,560 --> 00:15:19,920
+We call this legal date. And at this point here we're going to actually copy in some of the methods we've written to simplify things before.
+
+162
+00:15:20,240 --> 00:15:23,520
+Now the obvious one is to copy in this get an int method.
+
+163
+00:15:24,120 --> 00:15:33,530
+Okay. One thing I should mention is you don't put methods inside methods, okay?
+
+164
+00:15:33,930 --> 00:15:38,770
+They have to be separate. Okay. And also, it should be fairly obvious to you now that.
+
+165
+00:15:42,410 --> 00:15:45,530
+Main is a method too. That's what we've got here. Okay.
+
+166
+00:15:45,970 --> 00:15:49,690
+So ignoring the public and the static which I haven't explained yet.
+
+167
+00:15:50,210 --> 00:15:53,210
+This is void doesn't return anything. It's called main.
+
+168
+00:15:53,810 --> 00:15:57,410
+And it has one argument which is a list of strings. Okay. An array of strings.
+
+169
+00:15:58,090 --> 00:16:04,130
+And the convention is that Java programs look for and start from the main method.
+
+170
+00:16:04,490 --> 00:16:07,930
+Okay. And that's been a convention in programming languages for many, many years now.
+
+171
+00:16:08,530 --> 00:16:13,690
+Now you might think, well, there's some things there that are parameters or arguments you can use either term.
+
+172
+00:16:14,690 --> 00:16:15,650
+How do we actually use those.
+
+173
+00:16:16,170 --> 00:16:22,610
+It's explained in the notes I don't want to go into it now, but it is possible to pass in parameters to this when you start it running.
+
+174
+00:16:23,170 --> 00:16:33,870
+Okay. So have a look in the notes to see. Okay. So we've just got get an INT here and I'm going to copy The other method I wrote in here, which is.
+
+175
+00:16:36,550 --> 00:16:48,710
+Is legal date. And we'll use these to write the code we need.
+
+176
+00:16:49,950 --> 00:16:55,670
+Okay. So I'm going to go back to the top. Now I personally put if there's a main method in my code.
+
+177
+00:16:56,110 --> 00:17:00,110
+And from next week we're going to be writing code where you will not have a main method everywhere.
+
+178
+00:17:00,790 --> 00:17:04,630
+I personally think you should put it at the top. Other people have a different opinion.
+
+179
+00:17:05,830 --> 00:17:09,350
+It's fine. Okay, just be consistent. Right?
+
+180
+00:17:09,710 --> 00:17:21,150
+So at this point then we might say get date information and I might say int uh.
+
+181
+00:17:23,830 --> 00:17:27,870
+Let's say day. Do.
+
+182
+00:17:30,400 --> 00:17:34,000
+day equals get an int.
+
+183
+00:17:34,360 --> 00:17:39,960
+And what we might say then is what basically we need to do is we need to pass in the messages that we're going to,
+
+184
+00:17:40,760 --> 00:17:49,210
+uh, want to be printed out, enter a day between 1 and 3031.
+
+185
+00:17:50,200 --> 00:17:56,600
+And there's a second parameter, two, which is must be an in.
+
+186
+00:17:58,320 --> 00:18:15,360
+Let's try and put these on separate lines to make it a bit. Oops I don't know.
+
+187
+00:18:15,480 --> 00:18:20,840
+I did that for many, many years. Right.
+
+188
+00:18:21,360 --> 00:18:31,260
+So basically the idea is we can just write that okay to get the day okay, which is much shorter than beforehand, and I can now do the same with month.
+
+189
+00:18:31,740 --> 00:18:35,380
+And as you can see, it's basically auto suggesting what I do here.
+
+190
+00:19:03,540 --> 00:19:10,700
+Now, at this point, you might reasonably think that, um, actually, aren't we still repeating code here?
+
+191
+00:19:10,900 --> 00:19:14,060
+Because this is very similar to this and this is very similar to this.
+
+192
+00:19:14,300 --> 00:19:20,340
+And the answer is yes. And perhaps we could have another method which basically is called get int between range or something.
+
+193
+00:19:20,700 --> 00:19:26,390
+And as well as having these two messages here, it also has an upper and a lower value that we're prepared to accept.
+
+194
+00:19:26,830 --> 00:19:31,230
+Okay, so the first one will be getting in between range this message, this message one and 31.
+
+195
+00:19:31,910 --> 00:19:34,030
+Then this gets reduced to one line okay.
+
+196
+00:19:34,430 --> 00:19:39,990
+And if you look at the examples in chapter seven and the ones I did in the lectures, it shows you how to write code to a,
+
+197
+00:19:40,190 --> 00:19:44,550
+make sure that it's an integer, and b make sure it's an integer between a particular range okay.
+
+198
+00:19:44,710 --> 00:19:49,190
+And that would then simplify this more. I would suggest I'll leave that as an exercise okay.
+
+199
+00:19:49,390 --> 00:19:52,710
+It's a very simple thing to do based upon information that's already in the notes.
+
+200
+00:19:53,310 --> 00:19:56,710
+And the last one which is um.
+
+201
+00:20:14,750 --> 00:20:21,150
+Right. So in this particular case, I am not actually going to specify what the range of the year is.
+
+202
+00:20:21,430 --> 00:20:22,510
+There's a number of reasons for that.
+
+203
+00:20:22,950 --> 00:20:30,010
+And basically this is based upon what's called Gregorian dates, which is the date formats that are used in, well, certainly in the UK.
+
+204
+00:20:30,410 --> 00:20:37,450
+And you know, much, but not all the world are strictly speaking, they're kind of valid from year one.
+
+205
+00:20:37,930 --> 00:20:42,170
+But in practice you could have them work out what the dates were.
+
+206
+00:20:42,490 --> 00:20:47,890
+For years prior to one, arguably there was no year zero, so we should eliminate that.
+
+207
+00:20:48,210 --> 00:20:56,090
+But we're not going to worry about that. Um, the, the that calendar was introduced at different years in different European countries.
+
+208
+00:20:56,570 --> 00:21:01,490
+So there isn't any kind of point at which it's sensibly starts. So I thought simpler just to ignore that.
+
+209
+00:21:01,730 --> 00:21:09,050
+Okay. And it's for this reason, the fact that this one works a bit differently, that I didn't bother writing a method for checking the range here.
+
+210
+00:21:09,450 --> 00:21:12,770
+Okay, so and now I can write.
+
+211
+00:21:16,250 --> 00:21:20,530
+Check and output if date is valid.
+
+212
+00:21:27,110 --> 00:21:34,550
+And now I would say I personally am going to use the, uh, is legal date year month day.
+
+213
+00:21:40,110 --> 00:21:41,590
+Oh, I've had suggesting it for me already.
+
+214
+00:21:41,910 --> 00:21:51,150
+So basically, if you remember, this is the tertiary operator where I put something here that can either be true or false.
+
+215
+00:21:52,270 --> 00:21:57,190
+And if it's true, it does that. And if it's false, it does that.
+
+216
+00:21:57,430 --> 00:22:02,110
+So this now reduces the whole of the previous lots of code into something that,
+
+217
+00:22:02,750 --> 00:22:10,110
+with a sensible size font and a sensible size screen, would all fit on one particular screen.
+
+218
+00:22:10,910 --> 00:22:17,590
+Okay. It's get the get. You know, we could we could change this to get the day, get the month, get the year check and, uh, show if it's valid.
+
+219
+00:22:18,110 --> 00:22:22,520
+And then we can have separately commented methods down here to say, well, okay, how do you get an int.
+
+220
+00:22:23,080 --> 00:22:24,720
+Okay. How do you check the dates valid.
+
+221
+00:22:25,000 --> 00:22:31,680
+So it's like three things three separate things to be thinking about one at a time rather than one thing all at once okay.
+
+222
+00:22:32,120 --> 00:22:36,120
+This is what we how we do this. Okay.
+
+223
+00:22:36,960 --> 00:22:43,600
+Um, I'm not going to run it, but I am going to do something else in a minute after I've skipped through a couple of other slides.
+
+224
+00:22:43,920 --> 00:22:45,040
+So this is the one I showed before.
+
+225
+00:22:45,640 --> 00:22:54,240
+Uh, someone asked me a question about strings, and I realised that strings are really the same problem as, um, arrays and other complicated things,
+
+226
+00:22:54,680 --> 00:23:00,480
+you know, because they are, uh, what gets stored is not the actual string, but where the string is in memory.
+
+227
+00:23:01,120 --> 00:23:08,400
+It's the same issue. So in the case of and I'm sorry the font is so small because again, I'm not a big expert at this.
+
+228
+00:23:08,840 --> 00:23:14,880
+So in the case of something simple like an integer okay, what gets stored in the memory is the actual value of the integer.
+
+229
+00:23:15,240 --> 00:23:19,300
+So if we've got two integers, one called num and one called another, and they both have the value 53.
+
+230
+00:23:20,020 --> 00:23:23,260
+Then when we use equals equals we're just checking. Does that equal that. Yes.
+
+231
+00:23:23,980 --> 00:23:30,300
+But in the case of a string then what gets stored there is not the string but where the string is.
+
+232
+00:23:30,460 --> 00:23:35,380
+Now in this case I counted down the number of memory cells here. And this one is in number 18.
+
+233
+00:23:35,940 --> 00:23:37,100
+And this one is in number 22.
+
+234
+00:23:37,940 --> 00:23:46,220
+So if we've got two strings, both of which have the same value, but one stored in location 18 and one stored in location 22,
+
+235
+00:23:47,060 --> 00:23:57,380
+when we use equals equals it's trying to compare the 18 to the 22, which is why we have to do the you know, a string dot equals another string.
+
+236
+00:23:57,740 --> 00:24:03,420
+That's what basically says no, no, no. I want you to go and find not the actual value stored directly in the memory,
+
+237
+00:24:03,900 --> 00:24:09,180
+but what they actually refer to and compare them character by character to see if they are actually the same.
+
+238
+00:24:09,660 --> 00:24:16,270
+Now, as I said, Java's clever enough that if you have two strings called Lemmon, it says, oh, you've got two, and they're exactly the same.
+
+239
+00:24:16,550 --> 00:24:22,110
+I'll share them and I'll make them the same. Um, so in those cases, the equals equals works.
+
+240
+00:24:22,830 --> 00:24:28,110
+But that's unfortunate because it really, really does. It really, really shouldn't work.
+
+241
+00:24:28,550 --> 00:24:36,310
+And it's definitely incorrect. Okay. And this is why it's incorrect is because we're comparing these references rather than the actual data.
+
+242
+00:24:38,310 --> 00:24:41,790
+Okay. All right.
+
+243
+00:24:41,990 --> 00:24:46,790
+So the other thing I was going to get to, um, was testing.
+
+244
+00:24:47,830 --> 00:24:53,430
+Okay. Now I'm kind of imagining that lots of people have been using AI to write bunches of their code.
+
+245
+00:24:53,950 --> 00:24:58,350
+Usually is. That's the case. Ultimately, professionally, many people will be doing that a lot.
+
+246
+00:24:58,950 --> 00:25:03,070
+And that's kind of fine provided that you actually understand what's happening.
+
+247
+00:25:03,510 --> 00:25:09,430
+And if I came along and took away the AI from you, you wouldn't be sitting there thinking, I do not know how to do this without it.
+
+248
+00:25:09,750 --> 00:25:14,810
+That's really what's going to happen in the exam. Okay. So that's why it's important to be able to do that.
+
+249
+00:25:15,450 --> 00:25:21,490
+Where I do think it is really useful and can actually be valuable, where both in terms of learning to program,
+
+250
+00:25:21,970 --> 00:25:29,530
+and also if you are already experienced and you want to be do more robust testing is to get it to create the test code for you, okay?
+
+251
+00:25:29,970 --> 00:25:36,010
+Because actually that's an under done thing in the initial stages of people's programming career.
+
+252
+00:25:36,330 --> 00:25:39,810
+So how many people have typically when they've written something in the lab or something,
+
+253
+00:25:40,250 --> 00:25:46,250
+you know, picked a couple of values, typed it in and said, that's all right, come on, be honest.
+
+254
+00:25:47,610 --> 00:25:51,330
+If you're not putting your hand up and you've done that because the alternative is you're saying, no,
+
+255
+00:25:51,730 --> 00:25:56,610
+I've come up with a robust industrial strength test strategy for every single thing I've written in the lab.
+
+256
+00:25:57,170 --> 00:26:00,970
+Anyone done that? No, but it's easy to do that.
+
+257
+00:26:01,170 --> 00:26:06,610
+It's easy to do things in a more systematic way. But you do have to be specific about what you're doing, okay?
+
+258
+00:26:07,130 --> 00:26:13,540
+Particularly at the moment when you haven't really done all the stuff that the AI will assume you have done so.
+
+259
+00:26:13,980 --> 00:26:19,460
+If you go and say, oh, write me a test, a strategy, a set of tests for this particular piece of code.
+
+260
+00:26:20,060 --> 00:26:25,740
+It'll go away and create a whole bunch of new classes for you. Introduce something called JUnit to which you've never even heard of.
+
+261
+00:26:26,060 --> 00:26:30,420
+Okay, we will later on and make some assumptions that at the moment aren't true.
+
+262
+00:26:30,620 --> 00:26:31,940
+So you do have to be quite specific.
+
+263
+00:26:32,780 --> 00:26:38,100
+And I had to go to this several times to get it to first time come up with, yeah, this is what I actually want to do.
+
+264
+00:26:39,060 --> 00:26:43,340
+So this the main thing is be specific and explicit about what you want.
+
+265
+00:26:43,700 --> 00:26:49,660
+Don't be vague. Okay, so I had to write this long prompt and I'm not going to go through and read it all.
+
+266
+00:26:50,020 --> 00:26:54,180
+But essentially it specifies the signature of the method I wanted to check.
+
+267
+00:26:54,860 --> 00:27:03,300
+Okay. And because I did this without giving the AI the code I had written, because that's an important test strategy as well,
+
+268
+00:27:03,820 --> 00:27:11,280
+to basically ask the AI or ask a test engineer if you've got human test engineers, or think about it yourself.
+
+269
+00:27:11,920 --> 00:27:18,000
+If you don't, if you're doing it yourself before you've written the actual code, you need to think, how am I actually going to test this?
+
+270
+00:27:18,640 --> 00:27:23,800
+Because that's another thing when it comes to testing. How many of you thought through when you actually typed in your tests?
+
+271
+00:27:24,600 --> 00:27:30,880
+Okay, what is the answer supposed to be okay. Because that's something you need to know before you run a test.
+
+272
+00:27:31,440 --> 00:27:36,120
+You can't run it and think, oh yeah, that kind of looks alright to me. I did that myself with that average one.
+
+273
+00:27:36,360 --> 00:27:41,520
+It's where it came out and it said seven. I said, well, it looks all right. Okay, really, you should know this stuff beforehand.
+
+274
+00:27:42,280 --> 00:27:50,160
+Okay. So I asked it based upon the fact that there is going to be a method which returned a boolean called is legal date with these parameters.
+
+275
+00:27:50,920 --> 00:27:53,520
+Okay. Then I had to be quite specific. Okay.
+
+276
+00:27:53,800 --> 00:28:00,800
+So I did actually tell it what the method was for kind of I told it it would check the range of month and day but not year.
+
+277
+00:28:01,160 --> 00:28:07,560
+I didn't say this needs to check if a date is illegal because it's clever enough to work that out from the name.
+
+278
+00:28:08,000 --> 00:28:14,500
+Okay, This is another reason to give things sensible names, because if I had called it method or something like that,
+
+279
+00:28:14,660 --> 00:28:16,620
+it would have looked at that and said, I have no idea what this is for.
+
+280
+00:28:16,900 --> 00:28:25,100
+Okay, you need to tell me what it's for, but if it's got a sensible name, it can generally infer that no is legal date returns a boolean, by the way.
+
+281
+00:28:25,340 --> 00:28:27,260
+Okay. It's either is legal or it isn't.
+
+282
+00:28:27,500 --> 00:28:33,940
+And we very commonly would start method names or names of things with is in that case because either it is or it isn't.
+
+283
+00:28:34,260 --> 00:28:40,620
+Okay, I also had to tell it do not use JUnit or assume unit testing, otherwise it will.
+
+284
+00:28:41,020 --> 00:28:47,660
+They will all do this. You'll find funny things beginning with at signs saying JUnit and at test and all other kind of stuff in your code,
+
+285
+00:28:47,820 --> 00:28:51,020
+and you'll be looking at and thinking, what is this for? And how do I get it to work?
+
+286
+00:28:53,060 --> 00:28:56,500
+Just create a main method with and any additional necessary test methods.
+
+287
+00:28:57,100 --> 00:29:00,580
+Assume that is legal date is in the same class as the test code.
+
+288
+00:29:00,740 --> 00:29:06,060
+We haven't really done class yet, but you know you've been writing this word class for all, all the time.
+
+289
+00:29:06,540 --> 00:29:14,470
+We will start doing this next week, so this will become a bit clearer, but otherwise it will start creating things that are not so helpful to you.
+
+290
+00:29:16,150 --> 00:29:20,430
+Then you need to be telling it what you want to do. So make sure the coverage is at least.
+
+291
+00:29:20,670 --> 00:29:24,630
+C1 is what I wrote here. This means that every single path through the program is tested.
+
+292
+00:29:25,230 --> 00:29:36,870
+Okay. Cover boundary cases. By boundary cases, I mean okay, so the 28th of February is legal, but unless it's a leap year, the 29th is not.
+
+293
+00:29:37,110 --> 00:29:46,510
+So you kind of check every side of these boundaries. Do not unnecessarily repeat tests within equivalence classes and equivalence classes basically.
+
+294
+00:29:46,950 --> 00:29:51,830
+Well, these are all kind of the same, right? Okay. So the 13th of May is a legal date in any year.
+
+295
+00:29:52,510 --> 00:29:58,110
+So it's kind of no point in checking the 14th of May. Right. Because it's sort of like one arrange in the middle.
+
+296
+00:29:58,430 --> 00:30:06,210
+Okay. That's there in the same equivalence class comment the resulting code explaining what the test or group of codes is four.
+
+297
+00:30:07,890 --> 00:30:13,410
+So it's gone and done a nice job of this actually. Okay. And it's created this method called test.
+
+298
+00:30:13,730 --> 00:30:21,130
+I'm not hugely keen on the name test, but if I don't like it, I can always right click and rename it and it'll rename it everywhere.
+
+299
+00:30:21,650 --> 00:30:27,130
+So that's not really a problem. And it's basically tested all of the things that I've asked it to basically do.
+
+300
+00:30:27,450 --> 00:30:32,650
+Okay. And it's given me a little bit of a blurb in each case to say what the tests are for.
+
+301
+00:30:33,050 --> 00:30:36,130
+And critically, at the bottom it's written a test method.
+
+302
+00:30:36,610 --> 00:30:44,650
+Okay. This is something you typically would do. Okay. So there's this is code that's written purely for the purpose of doing the testing.
+
+303
+00:30:45,370 --> 00:30:49,090
+It's not created for, um, any other purpose than that.
+
+304
+00:30:49,490 --> 00:30:55,490
+And uh, it's one of those things that people shy away from doing is saying, oh, I got it right, but I'm not going to do that.
+
+305
+00:30:55,610 --> 00:31:00,930
+I'll just kind of manually type things. But actually it's much better practice to to generate the test code.
+
+306
+00:31:01,410 --> 00:31:06,860
+And one of the reasons I'm suggesting using using AI to do this is because it makes it more likely
+
+307
+00:31:07,180 --> 00:31:12,340
+to do something that is very useful that you otherwise probably wouldn't get around to doing okay.
+
+308
+00:31:12,860 --> 00:31:17,060
+And you can have a look at this because generally speaking, most of the time it produces nice code.
+
+309
+00:31:18,300 --> 00:31:24,460
+Not always though. And in fact, when I've tried to get it to do the coursework, which it does a pretty good job of,
+
+310
+00:31:24,940 --> 00:31:30,660
+it makes some horrendous stylistic mistakes which will be penalised in the marking scheme, by the way.
+
+311
+00:31:30,860 --> 00:31:33,940
+So you're going to have to be careful about that. All right.
+
+312
+00:31:34,740 --> 00:31:40,900
+So this basically just says go away and work out what the result of running is.
+
+313
+00:31:41,140 --> 00:31:47,140
+Legal date is. And we've got as one of the parameters a boolean which basically says this is what I'm expecting,
+
+314
+00:31:47,860 --> 00:31:54,300
+the date that the result to be, it either is legal or it isn't. And they were just printing out whether it passes this or not.
+
+315
+00:31:54,780 --> 00:32:04,800
+Okay. So actually one thing I haven't done yet but I can do I can click run with coverage.
+
+316
+00:32:05,280 --> 00:32:16,080
+Remember that. Okay, so at this point it's gone and it's put green lines along everything down here.
+
+317
+00:32:16,800 --> 00:32:20,560
+The only ones it hasn't put green lines on really. Is that this case here.
+
+318
+00:32:21,160 --> 00:32:24,400
+This is the it hasn't actually ever run the code when the tests fail.
+
+319
+00:32:24,880 --> 00:32:29,920
+Okay. But that's in the test code. That doesn't really matter. The only bit I'm really interested in is in here.
+
+320
+00:32:30,240 --> 00:32:39,040
+And again, it's either green or yellow. And the reason it's yellow is because it hasn't completely tested all possible combinations of this.
+
+321
+00:32:39,200 --> 00:32:43,760
+It hasn't tested for month for and a separately for months six, month nine and month 11.
+
+322
+00:32:44,080 --> 00:32:49,800
+That would be C2 test coverage. Okay. Doing that having a test to say well what happens in month is four.
+
+323
+00:32:50,000 --> 00:32:53,400
+Does it work? What happens in month is six. Does it work? What happens in month is nine.
+
+324
+00:32:53,560 --> 00:32:59,040
+What happens if month is 11? It's just basically done. One of them to say, well, if this is true, it needs to do this.
+
+325
+00:32:59,320 --> 00:33:10,770
+If this is true, it needs to do that. Over here, we've got the actual, uh, coverage of the, um, legal date.
+
+326
+00:33:11,210 --> 00:33:17,570
+Okay. Test date. Okay. And we've basically managed to cover 96% of lines and 88% of branches.
+
+327
+00:33:18,050 --> 00:33:21,250
+The ones we haven't covered are the ones in the test method. Okay.
+
+328
+00:33:21,450 --> 00:33:23,010
+So this is helpful to be able to do.
+
+329
+00:33:23,410 --> 00:33:31,170
+And you can kind of run this relatively simply without too much trouble and get some confidence that things actually work,
+
+330
+00:33:31,610 --> 00:33:34,810
+or alternatively point out things that don't work. Okay.
+
+331
+00:33:35,250 --> 00:33:45,250
+That's really what this is for. And what's more, it's a legitimate, at this point, use of code generated for you rather than code written yourself.
+
+332
+00:33:47,450 --> 00:33:54,370
+All right. Okay. We're running a little bit ahead of schedule, despite the be, um, but, um, I'll see you in the lab tomorrow.
+
+333
+00:33:54,850 --> 00:33:56,530
+I hope. Sorry. The wasp, not the bee.
+

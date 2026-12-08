@@ -1,0 +1,2225 @@
+1
+00:00:00,000 --> 00:00:05,320
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Five and 26. Uh, and we are talking about searching and sorting.
+
+2
+00:00:07,480 --> 00:00:11,000
+Um. Oh, once again, I forgot to check the animations. Okay.
+
+3
+00:00:11,760 --> 00:00:19,200
+I don't quite know how this happens that we get one at the bottom, but anyway, uh, so we have been talking about, uh, algorithms.
+
+4
+00:00:19,840 --> 00:00:24,760
+We covered algorithms a little bit last week. Um, we'll talk a bit more about algorithms today.
+
+5
+00:00:25,480 --> 00:00:34,400
+Last week we talked about things like errors, error detection, error correction and um, uh, complexity and computability.
+
+6
+00:00:36,320 --> 00:00:42,040
+Uh, so um, today we're now going to talk more about algorithms, in fact this week.
+
+7
+00:00:42,400 --> 00:00:46,040
+This whole week we talk about algorithms and how we might compare them.
+
+8
+00:00:47,120 --> 00:00:52,160
+Um, we'll talk about uh, searching and sorting are our kind of major use cases.
+
+9
+00:00:52,480 --> 00:00:59,990
+And we'll look at a bunch of algorithms that achieve those things. Um, so we're going to start, uh, with looking at some searching things.
+
+10
+00:01:00,430 --> 00:01:03,910
+So we'll be looking at sequential searching and then binary searching.
+
+11
+00:01:05,830 --> 00:01:09,990
+Uh, and then begin to look at sorting and uh, selection sort and bubble sort.
+
+12
+00:01:10,510 --> 00:01:15,590
+And in both those cases we've got a kind of a bit more of a straightforward basic algorithm,
+
+13
+00:01:16,270 --> 00:01:20,710
+and then one that requires a bit more calculation and computation but gets better results.
+
+14
+00:01:22,270 --> 00:01:24,750
+Um, and we'll look at ways that we can compare that.
+
+15
+00:01:24,990 --> 00:01:29,150
+So I've said better and simpler, but how are we actually making that kind of judgement in comparison.
+
+16
+00:01:32,350 --> 00:01:36,990
+I can ask you not to talk during the lecture please. Okay.
+
+17
+00:01:37,310 --> 00:01:41,230
+Thank you. Right. So algorithms what is an algorithm?
+
+18
+00:01:42,350 --> 00:01:46,390
+Uh, okay. Quick quiz question. Does anybody know the etymology of the word algorithm?
+
+19
+00:01:51,510 --> 00:01:52,870
+No, it's named after a person.
+
+20
+00:01:57,510 --> 00:02:05,780
+Uh, if you take the first two letters, that might give you a hint as to what language or what kind of language set it comes from.
+
+21
+00:02:07,660 --> 00:02:10,940
+Does anybody have any thoughts? Okay.
+
+22
+00:02:11,580 --> 00:02:20,500
+So, um, it is, uh, the word comes from, uh, a mathematician who worked in Arabic who was called al-Khwarizmi.
+
+23
+00:02:21,660 --> 00:02:30,780
+And that's where we get this word algorithm. Um, who lived in, um, various parts of sort of Central Asia.
+
+24
+00:02:31,900 --> 00:02:38,940
+Um, I believe it's modern day Uzbekistan. Um, is the place that's given us the birthplace of al-Khwarizmi.
+
+25
+00:02:39,820 --> 00:02:49,300
+But, um, but certainly he worked across the kind of Islamic world around the, I wanna say, 1200s, something like that.
+
+26
+00:02:50,380 --> 00:03:01,490
+Um, and, uh, his name became associated with this idea of a set of steps or a sequence of steps to achieve some kind of goal.
+
+27
+00:03:02,650 --> 00:03:08,770
+Um, so, uh, an algorithm to achieve something, it's a way of breaking it down into steps that you can understand.
+
+28
+00:03:10,010 --> 00:03:12,850
+Um, and, uh, you're trying to address some kind of problem.
+
+29
+00:03:13,530 --> 00:03:19,890
+So, uh, in computer science, our problems, um, address sort of abstractions of the real world.
+
+30
+00:03:20,890 --> 00:03:26,250
+Um, and more historically, you might have an algorithm for computing, um, a square root,
+
+31
+00:03:26,530 --> 00:03:33,090
+for example, or for finding, um, the greatest common divisor of a pair of numbers.
+
+32
+00:03:34,530 --> 00:03:43,610
+Um, and um, algorithmic, uh, spelt well in a number of various different ways, appears in,
+
+33
+00:03:44,250 --> 00:03:50,450
+uh, in English in the early mathematical textbooks printed around the sort of 1516 hundreds,
+
+34
+00:03:51,410 --> 00:03:57,210
+um, often put alongside geometric, which is, uh, shape related mathematics and,
+
+35
+00:03:58,050 --> 00:04:02,930
+um, arithmetic, which would be your basic addition and subtraction done mentally.
+
+36
+00:04:03,610 --> 00:04:08,290
+So it's a kind of another way of, of of achieving mathematical practice.
+
+37
+00:04:09,730 --> 00:04:16,330
+Um, so the ways that we're going to be using it here is we'll be talking about, um, typically an algorithm, we'll have abstract steps.
+
+38
+00:04:17,370 --> 00:04:20,450
+Um, and it might have unspecified details,
+
+39
+00:04:20,890 --> 00:04:27,650
+in which case we would talk about this abstract step or more concrete steps and the kind of
+
+40
+00:04:27,810 --> 00:04:33,170
+classical approach in computing to solving a problem is you work out how to represent your data,
+
+41
+00:04:34,290 --> 00:04:36,890
+um, which we kind of covered when we talked about object oriented languages.
+
+42
+00:04:37,730 --> 00:04:45,610
+Then you work out how you're going to manipulate those data representations, and it's those manipulations that form these steps of an algorithm.
+
+43
+00:04:46,730 --> 00:04:50,970
+Once you've decided on that, then you might think about how am I going to implement it in a programming language?
+
+44
+00:04:51,650 --> 00:04:55,360
+This is a kind of classical algorithmic thinking or computational thinking.
+
+45
+00:04:55,840 --> 00:05:03,360
+View of problem solving. Um, more realistic these days is a is a more kind of quick and dirty.
+
+46
+00:05:04,080 --> 00:05:11,720
+Get started and begin to improve your results, which more accurately represents what people actually do most of the time when they're programming.
+
+47
+00:05:13,680 --> 00:05:21,680
+Okay. So um, there are two particular methodologies, regardless of which of the the kind of how hierarchical or,
+
+48
+00:05:22,480 --> 00:05:27,800
+um, how much planning you want to put into designing your computer solution.
+
+49
+00:05:28,600 --> 00:05:32,720
+You might think about tasks first, or you might think about data first.
+
+50
+00:05:33,240 --> 00:05:36,720
+And we call those top down and object oriented or bottom up.
+
+51
+00:05:37,600 --> 00:05:43,840
+Um, typically because if you're doing data first, then you're thinking about what my basic building blocks and then how am I going to manipulate them?
+
+52
+00:05:44,160 --> 00:05:48,040
+Or you could think, what do I need to move about? And then what are those things I'm going to move about?
+
+53
+00:05:50,400 --> 00:05:57,190
+Okay, probably, you know, about arrays. You've come across them in terms of programming languages, for the purposes of talking about algorithms,
+
+54
+00:05:58,270 --> 00:06:07,710
+all that we care about is that it's a collection of items which are somewhat homogeneous, which means that they are the same in some way that matters.
+
+55
+00:06:08,230 --> 00:06:15,990
+Like in this case, it's an array of numbers. Um, the opposite is heterogeneous, where you can get mixed arrays of different types.
+
+56
+00:06:16,990 --> 00:06:24,070
+Um, but we're going to look at homogeneous arrays, and we're going to say that they have an order and the order is ordinal.
+
+57
+00:06:24,710 --> 00:06:28,270
+These numbers go up. And then you can access an item via its index.
+
+58
+00:06:28,750 --> 00:06:29,110
+That's the position.
+
+59
+00:06:30,110 --> 00:06:39,590
+Arrays also have a length um and the length is uh depending on whether you're using 0 or 1 based indexing, it's either the final index.
+
+60
+00:06:40,270 --> 00:06:46,750
+The largest index is the length or the largest index minus one. We'll be doing zero based.
+
+61
+00:06:47,030 --> 00:06:52,300
+So it's largest indexed minus one. Sorry. The length is the largest index plus one.
+
+62
+00:06:52,620 --> 00:07:00,580
+My mistake. Okay, so we will be looking at performing operations on the data within the array.
+
+63
+00:07:01,660 --> 00:07:08,100
+Um, the usual kinds of things are, uh, what gets called Crud operations, creation up.
+
+64
+00:07:08,660 --> 00:07:12,140
+Uh, creation, reading, updating and deleting.
+
+65
+00:07:12,740 --> 00:07:18,820
+That's the crud. Um, those are the kind of the ones associated with databases, but that's what we've got here.
+
+66
+00:07:19,020 --> 00:07:27,900
+Creating, deleting, reading and writing. Uh, then more complex things we might want to do with an array, um, involves searching for an item, sorting.
+
+67
+00:07:28,740 --> 00:07:35,980
+Those are the major things. We'll focus on reshaping them somehow. So you might want to turn a one dimensional array into a two dimensional array.
+
+68
+00:07:36,980 --> 00:07:45,420
+Um, or other important things include like um mapping, for example, where you have a function and an array and you want to have, as a result,
+
+69
+00:07:45,780 --> 00:07:51,250
+an array where the function has been applied to every element in an array so that you have a square function,
+
+70
+00:07:51,690 --> 00:07:55,130
+you pass it an array of the natural numbers, and you get out an array of the square numbers.
+
+71
+00:07:57,490 --> 00:07:58,450
+So let's talk about searching.
+
+72
+00:08:01,050 --> 00:08:11,010
+Um, I briefly mentioned last week that the searching and sorting were the kind of, um, practical motivators for a lot of theoretical computer science,
+
+73
+00:08:11,530 --> 00:08:17,250
+particularly this question of how effective or efficient are the operations that we want to perform.
+
+74
+00:08:18,730 --> 00:08:23,650
+Time for the panicked Panopto check. Okay. That's good. Um, and, um,
+
+75
+00:08:23,970 --> 00:08:32,170
+because you want to be effectively and efficiently finding and dealing with your data in a business context where more time means more money.
+
+76
+00:08:33,090 --> 00:08:38,410
+Um, you want to be able to work out what is your best way of dealing with whatever particular characteristics your data has?
+
+77
+00:08:40,490 --> 00:08:43,290
+So searching is one of those major things you want to do.
+
+78
+00:08:43,530 --> 00:08:48,330
+You've got a bunch of customer records, and one of your customers has just said, I want to make an order.
+
+79
+00:08:48,650 --> 00:08:54,240
+You want to update their record, so you need to find their record in order to be able to change it.
+
+80
+00:08:55,080 --> 00:09:03,640
+And that is a searching problem. Um, we will be looking at two searching approaches in this, um, in this portion of the lectures.
+
+81
+00:09:04,800 --> 00:09:09,400
+Um, and we are, by the way, going to be giving these algorithms in something called pseudocode.
+
+82
+00:09:10,480 --> 00:09:14,120
+This is not code that is executed by a super user.
+
+83
+00:09:14,920 --> 00:09:17,600
+Um, that wouldn't have the P or the E in it.
+
+84
+00:09:18,360 --> 00:09:23,360
+Um, but rather it is something that is like a programming language, but not actually a programming language.
+
+85
+00:09:23,680 --> 00:09:25,200
+It's kind of a generic programming language.
+
+86
+00:09:26,240 --> 00:09:31,920
+Um, it should feel a bit like a program, but without having to worry about the specific syntactical requirements of,
+
+87
+00:09:32,360 --> 00:09:41,040
+I don't know, Java versus Python, for example. So sequential search is going to be one of the most intuitive ways to do searching.
+
+88
+00:09:43,600 --> 00:09:47,950
+I've got an array of things laid out in front of me, and I'm looking for one thing in particular,
+
+89
+00:09:48,670 --> 00:09:52,510
+and I'm just going to look at every single item in turn and say, is this the thing I'm looking for?
+
+90
+00:09:53,150 --> 00:09:56,510
+Yes. Great. I've done it. Not okay. I'm going to check the next one.
+
+91
+00:09:57,430 --> 00:10:01,790
+That's how this works. So what we have is a loop of here's all my things.
+
+92
+00:10:02,190 --> 00:10:04,470
+And I'm going to for every element in the loop,
+
+93
+00:10:04,750 --> 00:10:09,830
+every element in the array and therefore every iteration of the loop, check whether it's my thing or not.
+
+94
+00:10:11,030 --> 00:10:12,670
+Um, we have two ending conditions,
+
+95
+00:10:13,510 --> 00:10:19,190
+because we're going to stop either when we found the item or when we've looked at all the items and not found a match.
+
+96
+00:10:21,710 --> 00:10:25,510
+Right. So we're going to have a bunch of animation to help us see some of this now.
+
+97
+00:10:27,630 --> 00:10:36,870
+Ah, no. Not yet. First we're going to see the algorithm. So uh, we've got our array and position will be our index.
+
+98
+00:10:37,390 --> 00:10:44,990
+So we start at zero. We're going to start in the first item of the array. And we will have a little flag to keep track of whether we found it or not.
+
+99
+00:10:45,430 --> 00:10:54,180
+And we haven't found it when we begin. So it's false. Then we're going to say, until I've reached the end of the array or I've found it.
+
+100
+00:10:54,420 --> 00:11:04,180
+Or in other words, while the position is less than the final index and I have not yet found it, let's keep looking.
+
+101
+00:11:05,020 --> 00:11:08,380
+And let's keep looking means we've got a particular position.
+
+102
+00:11:08,980 --> 00:11:12,940
+Let's examine it. Is it the thing I'm looking for? If yes, great.
+
+103
+00:11:13,380 --> 00:11:19,940
+I've found it. Set it to true. Otherwise I'm going to update that position index.
+
+104
+00:11:20,380 --> 00:11:24,700
+That means that the next time the loop goes around, I'm going to check the next position in the array.
+
+105
+00:11:26,380 --> 00:11:31,020
+Ultimately I then return found. So I'm either going to be returning true or false.
+
+106
+00:11:31,980 --> 00:11:34,020
+So either I've found it or I haven't found it.
+
+107
+00:11:34,620 --> 00:11:41,500
+Variations of search algorithms might return the value if it's found, and some kind of special value like negative one.
+
+108
+00:11:41,780 --> 00:11:50,660
+If it isn't found, others might return the index where the item was found, and again some special value like negative one if it wasn't found.
+
+109
+00:11:51,660 --> 00:11:55,460
+In this case, we're simply returning. True or false, right?
+
+110
+00:11:57,500 --> 00:12:01,860
+We are looking for 15. We're going to start at position zero.
+
+111
+00:12:03,380 --> 00:12:07,500
+That's not correct. So we update position to be the next item.
+
+112
+00:12:08,060 --> 00:12:11,100
+The next index in the array. Again we still haven't found it.
+
+113
+00:12:11,780 --> 00:12:18,820
+So let's keep going. Checking another position each time as we go through until eventually.
+
+114
+00:12:22,540 --> 00:12:26,940
+Our boolean evaluates to true. We have found this and we are finished.
+
+115
+00:12:28,860 --> 00:12:33,900
+As another example, we're now looking for eight. Now you can see already eight is not in this array.
+
+116
+00:12:35,340 --> 00:12:41,020
+So we're going to keep looking. And we're checking every element of the array.
+
+117
+00:12:43,380 --> 00:12:49,930
+And every time we haven't found it. And then ultimately we get to the point where the final index is the last index of the array.
+
+118
+00:12:50,650 --> 00:12:54,450
+Sorry, the current index is the last index of the array, and therefore we haven't found it.
+
+119
+00:12:54,730 --> 00:13:04,730
+So we're going to return false. Now thinking back to our discussion of complexity, we want to ask ourselves what is the complexity of this algorithm.
+
+120
+00:13:05,490 --> 00:13:09,530
+How costly is it going to be for us to use this algorithm on a regular basis?
+
+121
+00:13:10,330 --> 00:13:15,130
+Because it's trivial on a little array of, I don't know how many elements that was ten or whatever,
+
+122
+00:13:15,730 --> 00:13:22,450
+but if you're looking through hundreds of thousands of records or you're doing it hundreds of thousands of times per day or even per,
+
+123
+00:13:23,250 --> 00:13:32,130
+I don't know, minute, um, then you're going to want to make sure you're getting the best possible performance that you can in the worst scenario,
+
+124
+00:13:32,690 --> 00:13:38,250
+which was that scenario we saw when we were looking for eight. We had to look at every single one of those elements and make a comparison.
+
+125
+00:13:39,410 --> 00:13:43,360
+That means that if there are n elements in the array.
+
+126
+00:13:43,800 --> 00:13:45,520
+We're going to have to make that check n times.
+
+127
+00:13:46,040 --> 00:13:55,400
+And therefore our complexity expressed in this Big-O notation that we saw last time is o n the order of n, or in other words, it's linear time.
+
+128
+00:13:57,360 --> 00:14:04,680
+Okay. Can we make it any better? So these are our two conditions on our while loop.
+
+129
+00:14:05,840 --> 00:14:09,680
+One of them is to check that we haven't gone off the end of the array, or reached the end of it, if you prefer.
+
+130
+00:14:10,120 --> 00:14:11,960
+And the other one is to check whether we found it or not.
+
+131
+00:14:13,400 --> 00:14:19,280
+Um, we have this upper bound on the length of the array so that we don't accidentally overshoot the end of the array.
+
+132
+00:14:19,680 --> 00:14:25,640
+And depending on how we're actually doing this, we could end up looking in some memory that isn't actually part of the array.
+
+133
+00:14:26,000 --> 00:14:29,360
+Or if we have a programming language that has guardrails against that,
+
+134
+00:14:29,520 --> 00:14:35,320
+we will get some kind of error that say something like index out of bounds to indicate that we can't keep looking anymore.
+
+135
+00:14:37,640 --> 00:14:42,150
+Okay. Does anybody know any ways that we could improve.
+
+136
+00:14:45,390 --> 00:14:48,790
+Or make any suggestions for what we could do with this. Regards to this check.
+
+137
+00:14:54,350 --> 00:14:58,590
+If we look at this particular example, we were looking for the search term of eight.
+
+138
+00:14:59,990 --> 00:15:04,190
+We really had to go a long way through, but maybe we could have found out sooner.
+
+139
+00:15:08,990 --> 00:15:15,230
+So one way to improve this is. Okay, this wasn't the one I was thinking for.
+
+140
+00:15:17,550 --> 00:15:21,910
+Maybe I'll do them in the other order. Okay. Why do we need to check every element?
+
+141
+00:15:22,670 --> 00:15:27,670
+If our array's contents are guaranteed to be sorted, then we can stop looking when we pass.
+
+142
+00:15:28,110 --> 00:15:36,590
+When we pass the place that we expect, we would have found it. So in that previous example here, the data is sorted.
+
+143
+00:15:37,070 --> 00:15:41,300
+If we know that the data is definitely kept sorted, then we know that if we reach nine.
+
+144
+00:15:41,780 --> 00:15:45,980
+Nine is greater than eight. We're never going to find eight in the array, and there's no point checking the rest of them.
+
+145
+00:15:46,300 --> 00:15:52,780
+This could really make it a lot. This could cut down on a lot of those, um, extraneous comparisons.
+
+146
+00:15:55,100 --> 00:15:59,340
+Uh. This one here.
+
+147
+00:16:05,820 --> 00:16:10,500
+Is this the same slide? No. Not quite. Okay. It's just another bullet at the bottom.
+
+148
+00:16:10,980 --> 00:16:15,780
+So, um, does this actually improve the complexity of sequential search?
+
+149
+00:16:16,780 --> 00:16:29,460
+That's a good question. Because, um, when we are talking about the complexity of an algorithm, we talk about the worst case.
+
+150
+00:16:30,140 --> 00:16:33,980
+We're not actually going to get an improvement in the worst case here.
+
+151
+00:16:37,380 --> 00:16:42,770
+Because the worst case could be we are looking for a value that is greater than every other value that's already in the array,
+
+152
+00:16:43,170 --> 00:16:46,490
+and therefore we still need to check all n elements of the array.
+
+153
+00:16:46,850 --> 00:16:55,490
+And our order of complexity is still order of n. Now, it might be the case that in average time, um, we're going to see a major improvement.
+
+154
+00:16:56,810 --> 00:17:03,610
+And maybe we know some other characteristics about the data. Like maybe we know that there's an upper bound on the, on the,
+
+155
+00:17:04,010 --> 00:17:08,570
+the number of items that could be in the array or the greatest value that could be in the array.
+
+156
+00:17:09,170 --> 00:17:17,130
+Like if this happens to be an array of people's ages, we could say, okay, well, we know that nobody's going to have an age greater.
+
+157
+00:17:17,410 --> 00:17:21,290
+Then let's be very generous and say 150 years, then, um,
+
+158
+00:17:22,210 --> 00:17:26,410
+we can be pretty sure that we're going to have more of our, um, searches are going to be somewhere in the middle.
+
+159
+00:17:27,090 --> 00:17:28,810
+In fact, we don't even need to know the maximum age.
+
+160
+00:17:28,970 --> 00:17:33,570
+All we need to know is that age distributes, in a particular way, some kind of normal distribution.
+
+161
+00:17:34,490 --> 00:17:39,600
+Therefore, we're probably going to be, in the average case, more of the time. So that would be an improvement.
+
+162
+00:17:42,640 --> 00:17:47,800
+So another improvement is the introduction of something that's called a sentinel.
+
+163
+00:17:51,680 --> 00:17:56,240
+What we do is we insert a copy of the value that we're searching for after the final item.
+
+164
+00:17:57,960 --> 00:18:04,920
+We pop it right at the end of the array. And therefore we know that we're always going to find the thing that we're searching for in the array.
+
+165
+00:18:05,480 --> 00:18:08,600
+And now we only have one condition to check in our while loop.
+
+166
+00:18:09,080 --> 00:18:13,160
+And we know that if the position is the length of the array, we've got to the end, we've got to that item.
+
+167
+00:18:14,240 --> 00:18:17,240
+Um, then we know that the value wasn't in the original array.
+
+168
+00:18:17,920 --> 00:18:23,360
+It stands guard at the end of the array and, uh, stops us overshooting the end.
+
+169
+00:18:26,920 --> 00:18:32,120
+How would we do this? The first thing that we do is we append the search item to the array.
+
+170
+00:18:32,560 --> 00:18:37,430
+And because appending is always a quick operation. This is going to be a relatively easy thing to do.
+
+171
+00:18:39,670 --> 00:18:45,230
+Now, we don't need in that while to check any more about the position being less than length being greater than length.
+
+172
+00:18:50,670 --> 00:18:53,830
+And therefore we've simplified the algorithm.
+
+173
+00:18:54,470 --> 00:19:04,630
+But have we actually improved the complexity? No, we haven't because we're still, in the worst case going to end up checking every single item.
+
+174
+00:19:05,470 --> 00:19:13,910
+Okay. So um, given that we saw some improvements in, uh, the kind of logical complexity of this algorithm,
+
+175
+00:19:14,550 --> 00:19:20,030
+how easy it is to understand by sorting, maybe we can come up with an algorithm that's more efficient than sequential search.
+
+176
+00:19:23,110 --> 00:19:28,990
+Maybe we use binary search. And the idea behind this is that we assume that we have an array which is sorted.
+
+177
+00:19:30,670 --> 00:19:32,590
+Then we look at the value that's in the middle of the array.
+
+178
+00:19:33,470 --> 00:19:42,270
+Either we found our answer great or we can eliminate half of the unexamined items because we can, um,
+
+179
+00:19:43,750 --> 00:19:50,430
+discount all of the items to one side if that side is greater than or less than the item that we're searching for.
+
+180
+00:19:50,910 --> 00:19:54,830
+So we're going to cut down our search space by half every time we call.
+
+181
+00:19:55,470 --> 00:20:02,990
+So rather than going and checking every item in order, we're going to sort of start in the middle and then hop to the left or to the right.
+
+182
+00:20:05,630 --> 00:20:08,910
+So here's a little, um, indication of the algorithm.
+
+183
+00:20:09,470 --> 00:20:15,150
+Then we will look at an example animation. So we're going to set our lower bound to be zero.
+
+184
+00:20:16,150 --> 00:20:20,550
+That's the beginning of the array. And our upper bound to be the end of the array.
+
+185
+00:20:20,990 --> 00:20:29,070
+So we now have two pointers rather than just having one pointer looking at one spot in the array, we are now characterising a chunk of the array.
+
+186
+00:20:29,310 --> 00:20:37,300
+And we begin with the whole. We haven't found it yet, so we initialise to false and we have that same wild condition whilst the upper.
+
+187
+00:20:38,140 --> 00:20:44,740
+Oh no, it's not the same wild condition whilst not found is the same, but while the upper is greater than or equal to the lower.
+
+188
+00:20:45,300 --> 00:20:49,220
+So what's going to happen, as you'll see in the animation, is that our two pointers,
+
+189
+00:20:50,660 --> 00:20:56,580
+our two little windows into the array, are going to get closer together as we repeatedly apply this algorithm.
+
+190
+00:20:57,380 --> 00:21:04,380
+And if we get to the point where they are on top of each other, then we have to finish because we don't have anywhere else to look anymore.
+
+191
+00:21:06,700 --> 00:21:13,020
+So what we will do is we will find out what the midpoint is between our upper and lower pointers.
+
+192
+00:21:14,540 --> 00:21:21,260
+And by the way, this particular symbol here means integer division or the floor of a over b.
+
+193
+00:21:22,380 --> 00:21:29,740
+So uh, the integer division of ten is five, but the integer division of 11 is also five.
+
+194
+00:21:32,020 --> 00:21:35,410
+Um, if we at that position in the array.
+
+195
+00:21:36,050 --> 00:21:39,410
+If we found it, then great, the algorithm terminates.
+
+196
+00:21:41,650 --> 00:21:47,810
+Otherwise, if the the point that we're looking at is greater than the search item,
+
+197
+00:21:49,210 --> 00:21:55,010
+then we are going to set our upper bound to be where the middle was, but just a little bit closer to the beginning of the array.
+
+198
+00:21:55,810 --> 00:22:01,810
+So this basically says okay, um, our search item is less than the midpoint.
+
+199
+00:22:02,290 --> 00:22:05,490
+So let's examine the left hand portion of what we have.
+
+200
+00:22:07,210 --> 00:22:10,370
+Otherwise we want to examine the other portion of the array.
+
+201
+00:22:10,690 --> 00:22:15,530
+So we move our upper bound to be at the middle or just past the middle because we don't need to check the middle again.
+
+202
+00:22:17,450 --> 00:22:21,290
+And then ultimately we'll return found it will be true or it'll be false.
+
+203
+00:22:24,530 --> 00:22:27,650
+Okay, so a slightly more complicated algorithm this time.
+
+204
+00:22:27,890 --> 00:22:31,170
+Let's see how this works. We're looking for 15 in this array.
+
+205
+00:22:32,520 --> 00:22:39,440
+And we start with our lower bound at zero and our upper bound at the length of the array, and therefore we're examining the whole array.
+
+206
+00:22:40,120 --> 00:22:43,480
+Figure out what our midpoint is and we find our middle here.
+
+207
+00:22:45,680 --> 00:22:49,080
+By the way, don't get confused between the indexes and the values.
+
+208
+00:22:49,600 --> 00:22:53,840
+They are both numbers in this case, but the data could be something other than numbers.
+
+209
+00:22:54,160 --> 00:22:59,240
+As long as it was sortable. It could be, it could be, um, it could be strings of characters,
+
+210
+00:23:00,160 --> 00:23:03,720
+or it could be more complex objects, as long as they have some kind of sorting criterion.
+
+211
+00:23:05,520 --> 00:23:14,040
+Um, so when we are performing this, um, these calculations here, these are on the indices, on the pointers, not on the values.
+
+212
+00:23:15,320 --> 00:23:19,000
+Okay. So we found our midpoint. Great. There it is. It's at position seven.
+
+213
+00:23:19,880 --> 00:23:25,360
+And now we ask ourselves how have we found it. Uh is the is the element at position 715.
+
+214
+00:23:26,440 --> 00:23:30,790
+No it isn't. Okay. We're going to have to look again. But are we going to look to the left or to the right.
+
+215
+00:23:31,390 --> 00:23:35,830
+What we will do is we will compare our search term.
+
+216
+00:23:36,790 --> 00:23:43,190
+15 is greater than 12. So we know that we're going to want to continue to search this portion of the array.
+
+217
+00:23:43,750 --> 00:23:49,110
+So we can discount entirely that half update our lower pointer.
+
+218
+00:23:50,030 --> 00:23:54,390
+No point pointing to this middle because we've already checked that. So we want to exclude that from our check.
+
+219
+00:23:55,030 --> 00:24:04,310
+And we're going to search in this portion. Now we find the midpoint again um midpoint the value is not correct.
+
+220
+00:24:04,830 --> 00:24:09,630
+So again we will compare. And we will say that this time our sought for value is less.
+
+221
+00:24:09,870 --> 00:24:12,550
+So we want to check to the left of this and we can discount that part.
+
+222
+00:24:14,750 --> 00:24:23,470
+Now our upper moves uh, one to the left of the previous middle and we have a new section to check in, and our midpoint is this one now.
+
+223
+00:24:24,590 --> 00:24:31,500
+Hurrah! We found it. The value is here. And the array the algorithm finishes.
+
+224
+00:24:36,340 --> 00:24:41,860
+Now we're going to see another example with six as our search term.
+
+225
+00:24:43,060 --> 00:24:47,340
+So we set our bounds. Find the midpoint not the right value.
+
+226
+00:24:48,180 --> 00:24:51,180
+Go to the left. Set our bounds.
+
+227
+00:24:51,660 --> 00:24:55,260
+Find the midpoint. Is it our value? Yes. Excellent. We're done.
+
+228
+00:24:56,380 --> 00:24:59,900
+What about if we are looking for a value that isn't in the array?
+
+229
+00:25:00,220 --> 00:25:04,380
+How is it going to end in the negative case? Set our bounds.
+
+230
+00:25:04,780 --> 00:25:11,220
+Find the midpoint. It's not the value we want. And we need to go lower new bounds.
+
+231
+00:25:11,660 --> 00:25:16,940
+Find the midpoint. Check the value. This should have been an extra step in there.
+
+232
+00:25:17,260 --> 00:25:21,300
+It's not six and we need to go higher. So move the lower again.
+
+233
+00:25:21,860 --> 00:25:26,580
+Set our bounds once more. Find the midpoint. It's not correct and we need to go lower.
+
+234
+00:25:27,900 --> 00:25:34,650
+Now we are left with setting our upper to be one less than the middle, and at this point lower and upper are the same value.
+
+235
+00:25:35,410 --> 00:25:39,090
+And you remember, if I were to go back to the algorithm slide,
+
+236
+00:25:39,650 --> 00:25:46,210
+that one of the termination criteria were that the lower in the middle were either equal or upper was lower than middle,
+
+237
+00:25:47,010 --> 00:25:53,170
+sorry, upper was less than lower. And if upper and lower are the same, then we terminate because we haven't found what we're looking for.
+
+238
+00:25:55,250 --> 00:26:02,650
+They all end up pointing at the same element. It isn't the one we look for. We have now checked or discounted all of the items in the array.
+
+239
+00:26:03,570 --> 00:26:09,330
+What we're looking for isn't here. Okay, so how do we determine the complexity of this approach?
+
+240
+00:26:10,970 --> 00:26:14,730
+Well, in our example, our input size our N is 16.
+
+241
+00:26:15,730 --> 00:26:20,850
+We only check the middle point four times. When the element wasn't in the array we could count them.
+
+242
+00:26:21,650 --> 00:26:29,610
+Um, but you can see that from the animation on the previous slides. So the worst case is, uh, is for for this input size of 16.
+
+243
+00:26:30,210 --> 00:26:32,570
+And it was less than that when we did find it.
+
+244
+00:26:35,890 --> 00:26:41,450
+In order to work out the complexity, we have to work out the relationship between the number of times that we calculate the middle point,
+
+245
+00:26:42,090 --> 00:26:45,530
+because that's when we are checking the value of an item in an array.
+
+246
+00:26:45,810 --> 00:26:49,290
+And that's what we care about when we're assessing complexity is memory lookups.
+
+247
+00:26:49,730 --> 00:26:52,770
+So we're we care about this um indexing into the array.
+
+248
+00:26:53,890 --> 00:26:57,330
+Um, so we need to work out how many times we do that.
+
+249
+00:26:57,850 --> 00:27:02,850
+And in other in other words, we're asking how many times can we divide our problem space by two.
+
+250
+00:27:03,290 --> 00:27:11,890
+How many times can we half it until we can't half it anymore? Or if n is two to the power of k, what is the value of k?
+
+251
+00:27:13,690 --> 00:27:25,600
+In other words, this is a logarithm. So um, there's a little equation there showing you the relationship between exponentiation and um Logarithms,
+
+252
+00:27:26,760 --> 00:27:33,880
+and this is a base two logarithm, um, uh, for the number of elements.
+
+253
+00:27:37,560 --> 00:27:47,040
+Okay. So um, if you want to properly calculate logarithms, you have to use some kind of algorithm for it, some kind of calculus.
+
+254
+00:27:47,680 --> 00:27:53,480
+But often we can get a good enough approximation just by working out how many times we can divide n by b,
+
+255
+00:27:54,640 --> 00:27:59,160
+uh, where b is the base, and n is the number that we're trying to find the logarithm of.
+
+256
+00:27:59,680 --> 00:28:09,880
+Uh, until we get a number which is less than or equal to one, uh, then that, uh, the integer is greater than or equal to that logarithm,
+
+257
+00:28:10,600 --> 00:28:16,120
+the base of that logarithm of that logarithm of n, where the logarithm has a base of b.
+
+258
+00:28:16,880 --> 00:28:18,720
+Slightly weird working out how to describe logarithms.
+
+259
+00:28:20,560 --> 00:28:26,470
+Uh, so in general we calculate the midpoint log two of n That many times for an unsuccessful search,
+
+260
+00:28:26,990 --> 00:28:32,470
+and between one and log two n times for an unsuccessful sorry for a successful search.
+
+261
+00:28:33,230 --> 00:28:39,310
+So therefore the binary search algorithm has a complexity in the order of second logarithm of n.
+
+262
+00:28:44,790 --> 00:28:54,270
+And you will see that the second logarithm of n grows as n grows, but not very rapidly, that much less rapidly than n.
+
+263
+00:28:54,470 --> 00:28:57,710
+So it's much better than a linear algorithm would be.
+
+264
+00:28:58,150 --> 00:29:05,030
+Sequential search. The complexity would be exactly the same as n, and you can see that this performs considerably better.
+
+265
+00:29:10,030 --> 00:29:13,390
+So having a sorted array is a brilliant help and we're searching for an item.
+
+266
+00:29:14,150 --> 00:29:17,230
+But that leads to the question of how do we make sure the array is sorted.
+
+267
+00:29:17,670 --> 00:29:23,900
+How do we sort that array? And um, if it's the case that sorting is extremely difficult and complex.
+
+268
+00:29:24,660 --> 00:29:27,700
+Then maybe we're not going to have a much better result. Excuse me.
+
+269
+00:29:28,060 --> 00:29:31,780
+Using binary search. If we have to do something very complicated to get it going.
+
+270
+00:29:33,060 --> 00:29:39,020
+So let's consider sorting. What does a sorting algorithm do?
+
+271
+00:29:39,580 --> 00:29:47,060
+It sorts it orders items in a particular collection according to something that's called the sort key or the sorting criteria,
+
+272
+00:29:47,940 --> 00:29:52,500
+or whatever way that you use to compare items you can use to sort them.
+
+273
+00:29:55,100 --> 00:30:03,820
+There is also a class of algorithms called stable sorting algorithms, which are algorithms that are guaranteed not to reorder sorted data.
+
+274
+00:30:04,380 --> 00:30:10,980
+So binary search is stable. Um, with regards to sorting because binary search isn't going to reorder those items.
+
+275
+00:30:13,740 --> 00:30:16,940
+Great. So in order to be able to sort we need to compare items.
+
+276
+00:30:17,540 --> 00:30:24,370
+We need to know if we're looking at two things which one is greater than the other or where they should go in the array.
+
+277
+00:30:24,730 --> 00:30:27,810
+As a result of that, because we order things in an array from least to most,
+
+278
+00:30:28,290 --> 00:30:31,930
+and therefore we want to be able to compare things and work out is at least or most.
+
+279
+00:30:34,410 --> 00:30:38,490
+Um, a lot of data types have inherent sorts.
+
+280
+00:30:38,930 --> 00:30:44,050
+Anything numerical has a comparison. Um, what about other types of data?
+
+281
+00:30:44,930 --> 00:30:52,010
+If you're comparing students and you want to be able to sort them, you might actually want to be able to sort by multiple different kinds of criteria.
+
+282
+00:30:52,850 --> 00:31:04,570
+So um, in our CIT database, our student information and something, something database, uh, then every student has a unique student number.
+
+283
+00:31:04,850 --> 00:31:09,890
+So we could sort by that. Um, do you know how student numbers are allocated by the way?
+
+284
+00:31:12,690 --> 00:31:15,090
+They are allocated when you make an application to the university.
+
+285
+00:31:16,810 --> 00:31:21,240
+So the first two digit should be the year that you made the application to the university.
+
+286
+00:31:22,760 --> 00:31:25,200
+Um, and then after that, they're just they're just given out sequentially.
+
+287
+00:31:26,320 --> 00:31:30,520
+So the smaller your student number, the earlier you applied to the university.
+
+288
+00:31:31,320 --> 00:31:34,800
+So if you look at a cohort of students and you can all you see is their student numbers.
+
+289
+00:31:35,760 --> 00:31:37,840
+You can get a sense of when in the year they applied.
+
+290
+00:31:39,120 --> 00:31:46,600
+Um, and that is, is relevant because you would think that sorting by student number would be somehow completely neutral.
+
+291
+00:31:47,240 --> 00:31:55,720
+It's just a unique identifier. It doesn't carry any information, but actually it shows you when in the year the student applied.
+
+292
+00:31:56,120 --> 00:32:00,160
+And I'm not going to make any individual pronouncements on people.
+
+293
+00:32:00,840 --> 00:32:07,760
+But this is how big data works, is that you can make inferences about a large group just just by having statistics.
+
+294
+00:32:08,760 --> 00:32:14,800
+Generally speaking, the earlier in the year you applied for university, the more likely you are to have been applying for the university.
+
+295
+00:32:15,280 --> 00:32:21,670
+That was your first choice. The more likely you are to be a bit more organised, the less likely you are to have arrived through clearing, for example.
+
+296
+00:32:22,390 --> 00:32:30,830
+So generally speaking, students with lower student numbers within a given cohort, you can maybe predict a few characteristics about them.
+
+297
+00:32:31,230 --> 00:32:38,630
+So that means, for example, if you're doing something like, um, marking all your students and you organise them by student number first,
+
+298
+00:32:39,230 --> 00:32:42,750
+then you may get the students who are a little bit more likely to do well first,
+
+299
+00:32:43,990 --> 00:32:46,670
+whereas the students who maybe have come through clearing and therefore don't
+
+300
+00:32:46,870 --> 00:32:50,430
+have such high grades would be later and might not have done quite as well.
+
+301
+00:32:50,870 --> 00:32:53,710
+And that can have implications on how fairly you assess the students.
+
+302
+00:32:54,430 --> 00:33:01,750
+So it's a really important part of working with data to interrogate where the data came from and how it was allocated,
+
+303
+00:33:02,350 --> 00:33:10,110
+even if it seems like it's a relatively arbitrary allocation because it might carry some some additional properties you weren't necessarily expecting.
+
+304
+00:33:11,790 --> 00:33:21,180
+Okay. Um, you could also organise students by names, for example, and this is maybe a bit more obvious that if you organise students by names,
+
+305
+00:33:21,740 --> 00:33:27,140
+then you are more likely to have Arabic students or students with Arabic names, I should say earlier in the alphabet,
+
+306
+00:33:27,780 --> 00:33:32,740
+because a lot of Arabic names begin with al when they're transliterated into Roman alphabets.
+
+307
+00:33:36,540 --> 00:33:42,460
+So these aren't completely necessary neutral ways of doing the sorting, even if they are useful and intuitive most of the time.
+
+308
+00:33:44,140 --> 00:33:56,380
+Right? So, um, the task of sorting is to arrange the items in the collection so that one or more of the fields of items have an order to them.
+
+309
+00:33:57,060 --> 00:33:59,660
+You might go for more because, um,
+
+310
+00:34:00,220 --> 00:34:07,700
+you might decide to sort students first by their degree program and then by their student number within that degree program.
+
+311
+00:34:08,220 --> 00:34:13,980
+So you might have clustering in a sense it would still be sorted, but it would be sorted by, um, a couple of different criteria.
+
+312
+00:34:14,620 --> 00:34:17,860
+You'd have to know what criteria the sorting were, we're done by.
+
+313
+00:34:19,940 --> 00:34:28,180
+Uh, yes. So the sort key or um, sort criterion is the, the bit of data on which the ordering is based.
+
+314
+00:34:29,660 --> 00:34:33,340
+Right. So here's our first sorting algorithm. It's called selection sort.
+
+315
+00:34:35,340 --> 00:34:43,220
+We have a list of values. And we want them to go in ascending order. First of all find the value that comes first and put it into a different array.
+
+316
+00:34:43,900 --> 00:34:47,460
+So you're going to start a whole second array. And that's going to be your sorted array.
+
+317
+00:34:47,860 --> 00:34:49,660
+And you're going to put stuff into that in sorted order.
+
+318
+00:34:50,540 --> 00:34:55,780
+So the first thing you do is you search through your first array, find the least item, put it in your new array,
+
+319
+00:34:56,660 --> 00:34:58,220
+delete that value from the original list,
+
+320
+00:34:58,540 --> 00:35:03,580
+and continue until you've removed everything from that original list and put everything into the second list.
+
+321
+00:35:03,940 --> 00:35:07,820
+And then everything in the second list has the same items, but now they're in sorted order.
+
+322
+00:35:08,940 --> 00:35:12,460
+Each time we're going to be selecting the smallest value to place in the current index.
+
+323
+00:35:14,580 --> 00:35:24,770
+Um, this is sometimes thought of as like, I'm going to throw ahead slightly to the intermezzo here, but um, yeah, sure.
+
+324
+00:35:25,010 --> 00:35:25,970
+Whatever. Quick show of hands.
+
+325
+00:35:26,730 --> 00:35:33,770
+Has anybody here played some kind of game that involves playing cards with your ace, jack, queen, king, all of that lot?
+
+326
+00:35:34,010 --> 00:35:36,810
+Okay, so a bunch of people have maybe not absolutely everybody.
+
+327
+00:35:37,650 --> 00:35:42,210
+So typically speaking, you've got some cards in your hand, you fan them out and you're going to sort them out.
+
+328
+00:35:42,570 --> 00:35:46,890
+A common way to do it is you go, okay, I'm going to put take, which is my lowest value.
+
+329
+00:35:47,250 --> 00:35:50,370
+I'll put that over to the left, which is the next lowest. Put that one next to it.
+
+330
+00:35:50,650 --> 00:35:56,890
+That's a kind of selection sort. Um, actually selection sort.
+
+331
+00:35:57,130 --> 00:36:00,210
+To make it more clear, you should be putting them into your other other hand, I guess.
+
+332
+00:36:01,810 --> 00:36:05,650
+Um, okay. So that's the way that selection sort works.
+
+333
+00:36:07,090 --> 00:36:11,730
+Um, with a slight adjustment to the approach, you don't need to duplicate the space of the array.
+
+334
+00:36:12,330 --> 00:36:21,880
+So a problem with that? Um, uh, the approach that I just outlined is, um, you need to have two hands available or enough space in your one hand.
+
+335
+00:36:22,600 --> 00:36:28,960
+Um, or if you're thinking in a computer context, you need to create a whole new array, which is going to double the amount of space required here.
+
+336
+00:36:29,560 --> 00:36:34,400
+And maybe this isn't the, uh, the most efficient way to use your resources as an alternative.
+
+337
+00:36:34,960 --> 00:36:41,480
+What you can do is instead of writing to a new list, you swap the things about in the array so you find the smallest,
+
+338
+00:36:42,000 --> 00:36:47,040
+and then you exchange it with whatever is in position zero. So you're just swapping the elements.
+
+339
+00:36:49,880 --> 00:36:55,200
+So if we're doing a selection, sort on these names here which are going to be sorted alphabetically,
+
+340
+00:36:57,560 --> 00:37:00,680
+the first thing you do is you find the least element which would be an.
+
+341
+00:37:01,200 --> 00:37:10,600
+And you put that at the beginning of the list and you swap an and sue about so that your list now begins with an and Sue is in the place where an was,
+
+342
+00:37:12,360 --> 00:37:19,630
+then your next least, uh, element. As you search through the remainder of the array, you find Beth, and you swap Cora and Beth.
+
+343
+00:37:20,750 --> 00:37:27,710
+Cora. You look at and discover she's already in the right place. And then finally, you discover that June comes before Sue.
+
+344
+00:37:27,990 --> 00:37:38,390
+And so Sue and June swap places. And now we have an array of names which is sorted, and we did not need a whole new array for this.
+
+345
+00:37:42,670 --> 00:37:49,230
+Okay. So an algorithm for this. Um, we will start with a zero as our first index.
+
+346
+00:37:50,910 --> 00:37:57,990
+Our termination criteria will be when the array is sorted. So we find the smallest unsorted item.
+
+347
+00:37:58,630 --> 00:38:05,630
+Swap current index with the item at the smallest, increase current index and repeat.
+
+348
+00:38:08,470 --> 00:38:11,470
+That's strange, but okay.
+
+349
+00:38:11,900 --> 00:38:16,940
+Sure. Is this the same? Yes. That was an old animation.
+
+350
+00:38:21,820 --> 00:38:26,780
+Okay. Now, what about swap?
+
+351
+00:38:27,620 --> 00:38:29,020
+We saw there that we used swap.
+
+352
+00:38:30,060 --> 00:38:39,620
+Um, and, um, if you've ever attempted to program a swap, uh, you will see that swapping is not as immediately straightforward as you would think.
+
+353
+00:38:40,300 --> 00:38:44,820
+Probably a little bit more. But chiefly, you need one extra place to store the swapped thing.
+
+354
+00:38:45,860 --> 00:38:50,740
+So you have a temporary place, you put whatever it is you're going to swap.
+
+355
+00:38:50,980 --> 00:38:56,100
+Put one of them into the temporary place, move the others between the two, and then put the temporary back in the first place.
+
+356
+00:38:58,340 --> 00:39:01,860
+So to swap A and B, there's your temp.
+
+357
+00:39:02,260 --> 00:39:07,300
+You move A into temp, put B where A was, and then go from temp to where B was.
+
+358
+00:39:08,420 --> 00:39:13,650
+So you need one extra memory place for this Okay, you need a bit more memory,
+
+359
+00:39:14,010 --> 00:39:19,530
+but it's not as much as needing a whole other array's worth of memory as in the first way I presented it.
+
+360
+00:39:21,330 --> 00:39:25,130
+Uh, I might go through this quite quickly because we saw it with the names.
+
+361
+00:39:26,810 --> 00:39:35,290
+But this is what's happening is we find the smallest and swap it to the front.
+
+362
+00:39:38,930 --> 00:39:41,930
+So we're repeatedly looking for the smallest and swapping it to the front.
+
+363
+00:39:42,370 --> 00:39:47,610
+And then ultimately we end up with a sorted array. So what is the complexity of this algorithm.
+
+364
+00:39:49,130 --> 00:39:52,970
+This is going to be slightly more complicated because we have two loops.
+
+365
+00:39:53,370 --> 00:40:00,890
+Now if we look back at our algorithm. Go it's across multiple slides.
+
+366
+00:40:01,370 --> 00:40:07,530
+I have to do so much scrolling. Okay. If we look back at our algorithm, you will see here that we have one outer loop,
+
+367
+00:40:08,130 --> 00:40:14,280
+which is the one of um, the position that we're going to put the smallest index in.
+
+368
+00:40:14,760 --> 00:40:20,720
+And then we have an inner loop, which is look in the remainder of the array for whatever is the smallest item in it.
+
+369
+00:40:22,880 --> 00:40:23,960
+Um, so we've got two loops.
+
+370
+00:40:24,280 --> 00:40:33,400
+Now this is going to increase our complexity because when you have two loops this means you're going to end up with some kind of, um, multiplication.
+
+371
+00:40:34,720 --> 00:40:44,040
+So the outer loop executes n minus one times and the inner loop executes well first one time,
+
+372
+00:40:44,320 --> 00:40:48,240
+then two times, and then ultimately up to n minus one times.
+
+373
+00:40:49,080 --> 00:40:56,960
+So the complexity then is if the inner loop is multiplied, is happening n minus one times, and the outer loop is happening n minus one times,
+
+374
+00:40:57,200 --> 00:41:02,640
+then overall we are doing those things n squared times, or at least in the order of n squared times.
+
+375
+00:41:07,320 --> 00:41:11,590
+This gives us the complexity of, um, quadratic time.
+
+376
+00:41:14,870 --> 00:41:21,310
+You can see then that if we were using this to sort our array and then do, um,
+
+377
+00:41:22,590 --> 00:41:28,430
+a binary search, we would have an overall complexity of at least n squared,
+
+378
+00:41:29,070 --> 00:41:37,430
+which is worse than doing the, um, the simple, um, uh, searching algorithm that we started with, sequential search.
+
+379
+00:41:39,070 --> 00:41:47,070
+So this wouldn't help us doing this, um, kind of sorting would not help us improve on the complexity of binary search.
+
+380
+00:41:52,910 --> 00:41:56,910
+Okay, so moving towards a better sorting algorithm.
+
+381
+00:41:58,270 --> 00:42:04,230
+Bubble sort uses a similar idea. Find the next item to be sorted and put it in its proper place.
+
+382
+00:42:04,750 --> 00:42:08,190
+But it uses a different scheme for that finding of the next item.
+
+383
+00:42:09,630 --> 00:42:16,630
+Instead, what we're going to do is look at pairs of elements and swap them whenever the elements of the pair are not sorted.
+
+384
+00:42:17,550 --> 00:42:25,630
+Thus, we have these little bubbles that are going to move through the array. Okay.
+
+385
+00:42:28,590 --> 00:42:35,190
+So our our variables will be our first and sorted position, which will start at one end of the array.
+
+386
+00:42:35,870 --> 00:42:40,070
+And this flag of swaps to indicate whether a swap has taken place.
+
+387
+00:42:43,790 --> 00:42:49,830
+So what we will try to do is whilst swapped is true, first of all set it to false.
+
+388
+00:42:50,350 --> 00:42:53,830
+Then we're going to bubble up the smallest item in the unsorted part.
+
+389
+00:42:55,470 --> 00:43:00,190
+We're going to try to bubble that element through by doing swaps until it reaches its correct place.
+
+390
+00:43:01,190 --> 00:43:05,820
+Uh, and then we will set the first unsorted to where it needs to be.
+
+391
+00:43:06,180 --> 00:43:09,940
+Move along by one. And in a bit more detail.
+
+392
+00:43:11,420 --> 00:43:14,900
+This part in the middle is the is the swapping part.
+
+393
+00:43:18,340 --> 00:43:30,700
+So we're looking at these little pairs. Of current index and current index minus one comparing them and then potentially swapping them.
+
+394
+00:43:32,660 --> 00:43:36,420
+Okay let's look at an example. And then we'll maybe look back at the algorithm's pseudocode.
+
+395
+00:43:38,180 --> 00:43:41,980
+How am I doing time wise. I've only got five minutes left. Gah.
+
+396
+00:43:42,580 --> 00:43:48,500
+Time flies when you're sorting elements. Uh, but I think I think I'm doing okay.
+
+397
+00:43:49,580 --> 00:43:55,140
+Yeah. After bubble sort, we will have our break. Okay, so here's our list of integers that we want to sort.
+
+398
+00:43:56,100 --> 00:44:00,620
+Um, and uh, we're going to compare a pair of numbers.
+
+399
+00:44:03,340 --> 00:44:11,810
+Are they in the correct order. Oh, wait. Let me go back. Okay, so are those in the correct order?
+
+400
+00:44:12,170 --> 00:44:16,290
+Yes. Are those in the correct order? No. So we will swap them.
+
+401
+00:44:19,850 --> 00:44:23,050
+Compare again this pair. Are they in the correct order? No.
+
+402
+00:44:23,690 --> 00:44:33,850
+Swap them. We keep doing this. And then ultimately we end up with this item in its correct place,
+
+403
+00:44:34,170 --> 00:44:37,770
+because we've bubbled it all the way through the array until we found the correct place for it.
+
+404
+00:44:39,330 --> 00:44:43,770
+Now we can put this on the side that is sorted. Let's do the same thing again.
+
+405
+00:44:44,330 --> 00:44:47,610
+Correct order. Yes. Correct order. No. Swap it.
+
+406
+00:44:49,370 --> 00:44:54,570
+And we keep doing this until the correct till we reach the end.
+
+407
+00:44:55,170 --> 00:45:02,290
+So we're not taking the same item all the way through in the way that we do with, um, uh, insertion sort.
+
+408
+00:45:02,930 --> 00:45:07,720
+What we're doing is we're doing little micro adjustments until we get to a point where we
+
+409
+00:45:07,840 --> 00:45:12,000
+know that this 23 is definitely going to be in the right place because it's the least,
+
+410
+00:45:12,280 --> 00:45:17,360
+most of all the ones we've looked at. The least.
+
+411
+00:45:17,680 --> 00:45:24,880
+Most. Just the least I think is fine. Okay, so we swap these swap again.
+
+412
+00:45:25,760 --> 00:45:29,200
+Notice that we keep swapping until we reach a place where we don't swap.
+
+413
+00:45:29,640 --> 00:45:34,120
+And then at that point we're going to swap a different pair. So that's when we switch from moving.
+
+414
+00:45:35,000 --> 00:45:39,120
+Um, uh, whatever the number was we were before to moving the 25 down.
+
+415
+00:45:42,400 --> 00:45:51,280
+Okay. So this keeps going. And you can see that the remainder of the list is sort of getting more relatively sorted.
+
+416
+00:45:54,720 --> 00:46:00,240
+And then ultimately we've finished. Great. How are we going to work out the complexity of this algorithm.
+
+417
+00:46:01,360 --> 00:46:06,790
+We'll need to look back at the, um, at the pseudocode.
+
+418
+00:46:09,230 --> 00:46:12,790
+Oh, it's hard to find amidst all of these slides that are animation slides.
+
+419
+00:46:14,230 --> 00:46:21,310
+Uh, okay. So here is our algorithm. Okay.
+
+420
+00:46:21,870 --> 00:46:27,510
+So first I'll go through this again. Now that we've seen the animation and you hopefully understand a bit more intuitively how it works.
+
+421
+00:46:28,470 --> 00:46:33,750
+Um first unsorted that is our position. That was the the behind the green bar.
+
+422
+00:46:34,070 --> 00:46:40,750
+If you like the bit where we're going to place a sorted value. Um, then we need to keep track of whether we've done a swap or not.
+
+423
+00:46:41,030 --> 00:46:45,590
+Because if we have done a swap, then we, um, keep moving that same value along.
+
+424
+00:46:45,950 --> 00:46:50,870
+And if we haven't, then we move along to consider the next pair and don't move any of the values.
+
+425
+00:46:51,710 --> 00:46:57,070
+So that's why we have this while loop about swapped. Okay.
+
+426
+00:46:57,630 --> 00:47:02,620
+So we start off by assuming we haven't swapped. And we're going to start at the very end of the array now.
+
+427
+00:47:03,940 --> 00:47:07,940
+Um, again, we're going to look at whatever is in this index. We've got a new loop.
+
+428
+00:47:08,180 --> 00:47:15,860
+We're going to compare it to whatever is in our first unsorted position, which will be the first element of the array when we begin,
+
+429
+00:47:18,420 --> 00:47:25,300
+and will be the first item to the right of the green bar when we're halfway through the the part of the way through the algorithm,
+
+430
+00:47:26,460 --> 00:47:31,140
+we compare the pair of numbers, um, and swap them if they are in the wrong order.
+
+431
+00:47:32,060 --> 00:47:40,460
+Otherwise, we don't do anything. We don't swap them, but we do, um, move our consideration along.
+
+432
+00:47:43,300 --> 00:47:45,820
+Then once we have finally got those in the right place,
+
+433
+00:47:46,140 --> 00:47:50,900
+then we're going to set that first and sorted, move that along and moving that green bar along.
+
+434
+00:47:51,700 --> 00:47:54,860
+So how many times are we going to be executing? This is the question.
+
+435
+00:47:55,300 --> 00:48:00,530
+How many times do we execute this outer loop? And how many times do we execute this inner loop When we're considering complexity,
+
+436
+00:48:01,130 --> 00:48:06,410
+we're looking at how many times there's a loop going to run in terms of the number of items in the array.
+
+437
+00:48:10,570 --> 00:48:13,570
+So the outer loop is going to execute n minus one times.
+
+438
+00:48:19,250 --> 00:48:23,770
+And the inner loop is going to execute a similar number of times.
+
+439
+00:48:27,290 --> 00:48:31,330
+So we end up back at the order of n squared. It's a very similar complexity.
+
+440
+00:48:32,090 --> 00:48:42,090
+In fact it's the same complexity category. The big difference between bubble sort and insertion sort is that we're going to have fewer data movements.
+
+441
+00:48:42,610 --> 00:48:46,890
+So we're going to be doing less moving about of data than we did with insertion sort.
+
+442
+00:48:49,930 --> 00:48:54,730
+And you can work out exactly what the maximum number of exchanges is.
+
+443
+00:48:55,530 --> 00:49:01,360
+Um, it depends on the size of the array. Um. in the way that that particular equation chose.
+
+444
+00:49:02,600 --> 00:49:05,680
+Okay. So bubble sort can be very slow.
+
+445
+00:49:06,080 --> 00:49:09,840
+And there are a lot of local exchanges being done when we have to do those lots of little swaps.
+
+446
+00:49:11,480 --> 00:49:16,000
+But the number of comparisons is the same on average compared to selection sort.
+
+447
+00:49:20,040 --> 00:49:26,280
+Are there any ways to make it faster? In what situation would bubble sort be faster?
+
+448
+00:49:26,840 --> 00:49:32,560
+Ah yes. Do cocktail sort? Can make a better cocktail sort?
+
+449
+00:49:33,120 --> 00:49:38,320
+Yeah. Okay. Do you want to explain briefly what that is? You do what you do with bubble sort.
+
+450
+00:49:38,720 --> 00:49:43,520
+One well, on the list. Instead of just restarting, you do the bubble sort back down the wiggles.
+
+451
+00:49:44,160 --> 00:49:58,040
+Mhm. Okay. Yes. So, um, that means that you are, um, not doing as many local swaps and therefore we get fewer of those,
+
+452
+00:49:58,760 --> 00:50:04,680
+um, uh, data movements, but we're probably going to be doing a similar number of comparisons, right?
+
+453
+00:50:06,640 --> 00:50:15,120
+Um, we will now have a ten minute pause, and then we will move on to, uh, doing some more about searching and sorting.
+
+454
+00:50:23,674 --> 00:50:26,914
+Uh, lecture 26. It is the second part of searching and sorting.
+
+455
+00:50:28,194 --> 00:50:31,594
+Um, and we are going to continue talking about sorting now. Okay.
+
+456
+00:50:32,674 --> 00:50:37,354
+So maybe we should think about this in a different way. We should consider sorting in a different way.
+
+457
+00:50:37,994 --> 00:50:42,714
+And we're going to start with the, um, the observation that an empty list is sorted.
+
+458
+00:50:44,594 --> 00:50:49,954
+This may seem a slightly slightly odd idea, because if a list has no items in it, how can it be sorted?
+
+459
+00:50:51,154 --> 00:50:59,064
+Um, and this is something that I personally found a bit confusing, but it's a sort of a general idea in computer science and mathematics that,
+
+460
+00:50:59,864 --> 00:51:04,224
+um, the criterion for something being sorted is that it's not unsorted.
+
+461
+00:51:05,944 --> 00:51:13,784
+So an empty list is sorted because it isn't unsorted. You cannot prove that the list is not sorted because there's no items in it.
+
+462
+00:51:13,944 --> 00:51:18,584
+So therefore it is sorted. Likewise, a list of length one is sorted.
+
+463
+00:51:19,464 --> 00:51:26,424
+If you just have a singleton then it's in the right place. There's no other place that it could be in and a list of length two.
+
+464
+00:51:27,024 --> 00:51:32,104
+You can sort that by comparing and exchanging, if needed, those two elements that it contains.
+
+465
+00:51:36,344 --> 00:51:45,744
+Finally, a sorted list of length n can be created by adding an item into the correct place of a sorted list of line of length n minus one.
+
+466
+00:51:47,384 --> 00:51:52,264
+Okay, so this is like the problem of I've already got a sorted list and I need to add an extra element to it.
+
+467
+00:51:52,424 --> 00:51:58,024
+Where am I going to put it? I need to figure out the right place to put it so that it maintains its sorted ness.
+
+468
+00:51:58,584 --> 00:52:02,544
+So we're kind of building sorted ness into the list.
+
+469
+00:52:05,584 --> 00:52:11,784
+And this approach is going to allow us to make our problem divisible into smaller problems, which we hope are going to be easier to solve.
+
+470
+00:52:12,384 --> 00:52:18,624
+A common problem solving strategy in computer science related things. And we're going to cover this in a lot more detail in the Friday lecture.
+
+471
+00:52:19,224 --> 00:52:27,864
+But now we're going to look at one idea. And this is insertion sort in a similar manner to selection sort.
+
+472
+00:52:28,144 --> 00:52:33,984
+We're going to build a sorted array from unsorted elements. Um in selection sort.
+
+473
+00:52:34,624 --> 00:52:41,064
+What we were doing is selecting the smallest item in the remaining items to put onto our sorted array.
+
+474
+00:52:41,304 --> 00:52:46,464
+By going over our unsorted array in insertion sort.
+
+475
+00:52:46,704 --> 00:52:50,494
+What we're going to do is we're going to insert. We're going to instead iterate over the sorted portion.
+
+476
+00:52:51,374 --> 00:53:02,214
+To insert a current item into the correct place. We're going to start by constructing from the start of an unsorted array index zero.
+
+477
+00:53:03,454 --> 00:53:10,814
+Or we assume, in other words, that index zero is a vaulted array already, or a subarray, and it's a single element.
+
+478
+00:53:11,254 --> 00:53:18,734
+Sorted subarray lots of S's. And then we're going to insert our new values into the correct positions within this sub array.
+
+479
+00:53:19,294 --> 00:53:25,134
+That starts at index zero. Each iteration is going to add one more element as we go through.
+
+480
+00:53:29,574 --> 00:53:37,854
+Okay. So let's look at that algorithm. We're going to start with the current index not at zero but at one this time
+
+481
+00:53:38,574 --> 00:53:45,214
+because the zeroth element is the sorted subarray single element sorted subarray.
+
+482
+00:53:46,494 --> 00:53:48,724
+And then what we're going to do is we're going to look at the remainder.
+
+483
+00:53:50,444 --> 00:53:58,164
+Uh, and uh, whilst that current index that we're looking at is less than the remaining length, we're going to take items from it,
+
+484
+00:54:00,724 --> 00:54:11,404
+saving that value, create a gap at the current position, and then move all elements greater than the, um, the value up by one.
+
+485
+00:54:13,204 --> 00:54:17,604
+So that's creating the space and insert the value into the gap position.
+
+486
+00:54:19,044 --> 00:54:23,364
+Then increase our index and continue with the remainder of it.
+
+487
+00:54:23,724 --> 00:54:28,004
+So these portions in red I hope you've spotted these are like a sort of higher level description.
+
+488
+00:54:28,484 --> 00:54:39,564
+And now we'll work out a bit more programmatically how to do them. We are going to be um, looking at our current index.
+
+489
+00:54:39,884 --> 00:54:47,154
+And we're going to create a gap index, a space, um, and work out where that has to be based on the value that we're trying to insert.
+
+490
+00:54:50,794 --> 00:54:57,834
+And then once we found the right gap, found the right place in the sorted part, that's when we insert that value.
+
+491
+00:54:59,314 --> 00:55:04,194
+That's how insertion sort works. Okay. So here's our list of integers that we want to sort.
+
+492
+00:55:06,114 --> 00:55:08,874
+I really don't know what's been going on with the page numbers on these slides.
+
+493
+00:55:09,194 --> 00:55:14,194
+I don't know if any of you have noticed, but at one point they were stacked on top of each other and now they are in very wide ovals.
+
+494
+00:55:14,634 --> 00:55:20,434
+And whilst I was preparing this lecture, I started fixing it and it was taking so long that I thought,
+
+495
+00:55:21,194 --> 00:55:24,634
+do you know what the students can enjoy seeing some strange page numbers. It's fine.
+
+496
+00:55:26,074 --> 00:55:29,514
+Okay, so we have our list of integers and we're going to use these colours.
+
+497
+00:55:30,034 --> 00:55:34,394
+Green is current value and red is going to be that gap that place that we want to put the current value.
+
+498
+00:55:35,874 --> 00:55:42,594
+Okay. 48 is our already sorted part. Um and so 35 is going to be what we want to insert.
+
+499
+00:55:44,834 --> 00:55:48,024
+35 is less than 48. So we're going to put it before the 48.
+
+500
+00:55:52,104 --> 00:55:56,224
+And we move the other one a lot. Okay great.
+
+501
+00:55:57,904 --> 00:56:03,344
+Now we're going to look at the next index along. So we are considering this part to be sorted already.
+
+502
+00:56:04,264 --> 00:56:12,304
+So even though this first element is not the smallest in the array, we're considering a sorted because it is sorted in relation to itself.
+
+503
+00:56:13,264 --> 00:56:20,584
+Likewise, although these are not necessarily the two least elements in the array, they are relatively sorted next to each other.
+
+504
+00:56:21,904 --> 00:56:23,984
+So we've got our 67 as the next value.
+
+505
+00:56:24,264 --> 00:56:31,464
+We need to work out where it's going to go, and the space that it's got to go is to the right of our sorted subarray.
+
+506
+00:56:32,744 --> 00:56:37,784
+So we keep that where it is and consider the next one. Where is the gap going to be for this.
+
+507
+00:56:38,304 --> 00:56:42,344
+We're going to put this to the left of the 35.
+
+508
+00:56:43,024 --> 00:56:49,134
+That's where the gap needs to be. Then we move all of the other elements along and we can put that value in there.
+
+509
+00:56:51,734 --> 00:56:54,694
+Considering the 51, now, we're going to need to find a space in the middle.
+
+510
+00:56:57,134 --> 00:57:03,094
+So we look backwards till we find that space, move the other elements along and slot it in.
+
+511
+00:57:06,614 --> 00:57:10,174
+The 56. It's a similar story with the 25.
+
+512
+00:57:11,094 --> 00:57:15,854
+We're going to have to look back all the way to the first element or nearly the first element.
+
+513
+00:57:16,494 --> 00:57:22,654
+Slide everything along to the right by one. And insert in there.
+
+514
+00:57:26,054 --> 00:57:31,814
+Looking at the 18, it's going to go all the way into the first position. So everything's going to have to slide along by one single place.
+
+515
+00:57:35,894 --> 00:57:44,924
+And finally that 42 will be somewhere in the middle. So we go backwards to find the correct space, move everything else along by one.
+
+516
+00:57:45,844 --> 00:57:51,004
+Put in the value that we've saved and we have successfully finished sorting.
+
+517
+00:57:52,204 --> 00:57:58,044
+So the sorted subarray is growing as we move through insertion sort.
+
+518
+00:57:59,124 --> 00:58:04,004
+Um, and uh, ultimately we end up with all of the items being sorted.
+
+519
+00:58:07,044 --> 00:58:12,524
+So let's look back at that algorithm again and hopefully now you can see what it's doing.
+
+520
+00:58:24,844 --> 00:58:26,284
+The key part is this bit in the middle.
+
+521
+00:58:27,924 --> 00:58:35,524
+Well there's the saving of the value that we're looking at and considering figuring out where the gap is going to go.
+
+522
+00:58:39,764 --> 00:58:43,954
+And here you can see this is the gap index is moving left through the array.
+
+523
+00:58:44,234 --> 00:58:48,994
+So you see it's going set gap index to negative one.
+
+524
+00:58:49,194 --> 00:58:55,954
+So it's going to be going left through the array. Okay.
+
+525
+00:58:59,634 --> 00:59:03,514
+What about the complexity of insertion sort then. Have we improved.
+
+526
+00:59:08,834 --> 00:59:13,274
+We have n minus one unsorted elements because we're taking one of them to be already sorted.
+
+527
+00:59:14,154 --> 00:59:18,434
+And we need to iterate through that sorted list to try to identify where to place it.
+
+528
+00:59:18,714 --> 00:59:26,314
+And that list is going to grow with size. On each insert.
+
+529
+00:59:26,754 --> 00:59:33,594
+We're going to need to create a gap, which could be up to nearly the size of the array shifts of the currently sorted elements,
+
+530
+00:59:35,314 --> 00:59:41,434
+which leaves us still in the same complexity case of order of n squared.
+
+531
+00:59:42,114 --> 00:59:49,234
+It's still the same maximum complexity. We still have a maximum number of order of n squared exchanges.
+
+532
+00:59:51,154 --> 00:59:54,274
+No real improvement. Oh.
+
+533
+00:59:54,434 --> 00:59:57,834
+I'm sorry. Some of this text has gone off the. Gone out of the box there.
+
+534
+00:59:58,874 --> 01:00:06,074
+To quickly make that smaller, I may just make the box slightly bigger and go.
+
+535
+01:00:08,754 --> 01:00:12,354
+Through all the animations. So no real improvement there.
+
+536
+01:00:12,754 --> 01:00:17,154
+But there might still be advantages to this.
+
+537
+01:00:17,554 --> 01:00:21,954
+And in particular, um, one way that this, uh,
+
+538
+01:00:23,034 --> 01:00:29,034
+one piece of functionality that this in this captures is the idea of adding new things to an already sorted array.
+
+539
+01:00:29,714 --> 01:00:35,954
+And particularly because we saw that a lot of the searching algorithms are improved by having access to a sorted array,
+
+540
+01:00:36,474 --> 01:00:42,064
+then we want to be able to maintain the sorted ness. And so this particular algorithm is very good for that.
+
+541
+01:00:42,424 --> 01:00:46,144
+In fact, this algorithm performs very well when you've got an almost sorted array.
+
+542
+01:00:47,384 --> 01:00:52,304
+Um, compared to some others where you might end up having to do quite a lot of checking to make sure.
+
+543
+01:00:57,864 --> 01:01:05,504
+Okay. And that actually brings us to the end.
+
+544
+01:01:08,664 --> 01:01:12,344
+Um, so we nearly make it.
+
+545
+01:01:12,464 --> 01:01:13,664
+And I preparing the material here.
+
+546
+01:01:13,824 --> 01:01:19,184
+We thought about putting Friday's lecture in together with this one as well, but it was going to be just a bit too long.
+
+547
+01:01:19,864 --> 01:01:23,704
+So we decided to make it, um, uh, to split it up a bit.
+
+548
+01:01:24,064 --> 01:01:28,984
+So we will do some, um, uh, recursive sorting, uh, and searching.
+
+549
+01:01:30,384 --> 01:01:34,984
+Um, uh, on Friday we'll be looking at quicksort in particular.
+
+550
+01:01:36,304 --> 01:01:42,774
+Um, but today we were talking about some sorting algorithms and comparisons of them.
+
+551
+01:01:43,374 --> 01:01:54,214
+We looked at sequential and binary search. Um, for um, for the particular looking for an item and explained why binary search needed a sorted array.
+
+552
+01:01:54,574 --> 01:01:59,134
+And then we talked about how you might sort with selection sort and bubble sort as well as insertion sort.
+
+553
+01:01:59,694 --> 01:02:05,814
+And we compared how they were effective and efficient in terms of both comparisons and number of exchanges.
+
+554
+01:02:07,654 --> 01:02:13,494
+And that brings us to the end. So I should have had the break sooner, but never mind.
+
+555
+01:02:14,414 --> 01:02:18,174
+Uh, we've completed earlier, which means you get a bit more time to do lab work,
+
+556
+01:02:18,654 --> 01:02:23,214
+work on coursework or whatever else it is that you want to do, and I will see you on Friday.
+

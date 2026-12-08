@@ -12,7 +12,7 @@ tags: [CS107, CS107/week6, scheduling, memory-management, file-systems, revision
 > [!summary] In one minute
 > **CPU scheduling** decides which Ready process gets the CPU next. Schedulers are **non‑pre‑emptive** (a process keeps the CPU until it finishes or blocks) or **pre‑emptive** (the OS can take the CPU away). The three algorithms are **FCFS**, **SJN** and **Round Robin**, compared by **turnaround time** (finish − arrival) and **% delay**. **Memory management** maps **logical addresses** to **physical addresses** (physical = **base + logical**, checked against a **bounds** register), using single contiguous memory, **fixed** or **dynamic partitions** (chosen by **first / next / best / worst fit**), or **paging** (pages → frames, demand paging, virtual memory, thrashing). A **file system** organises files into a **directory tree** reached by **absolute** or **relative paths**, and stores files on disk using **contiguous**, **chained (linked)** or **indexed** allocation.
 
-**Module:** [[CS107 Overview]] · **Prev:** [[L15 Operating Systems]] · **Next:** [[L19-20 The Command Line]] · **Practice:** [[CS107 W06 Practice - Operating Systems]]
+**Module:** [[CS107 Overview]] · **Prev:** [[L15 Operating Systems]] · **Next:** [[L19-20 Introduction to Shell; Working with Files]] · **Practice:** [[CS107 W06 Practice - Operating Systems]]
 
 ---
 
@@ -165,7 +165,7 @@ Turnaround: P1 10, P2 20, P4 50, P3 90 → **average 42.5**.
 ## 🔗 Related
 - [[L15 Operating Systems]] for process states and context switches.
 - [[L10-11 Von Neumann Architecture; Memory & Processing]] for memory, disks, blocks and sectors.
-- [[L19-20 The Command Line]] for navigating directory trees with `cd`, `ls` and paths.
+- [[L19-20 Introduction to Shell; Working with Files]] for navigating directory trees with `cd`, `ls` and paths.
 - [[CS107 W06 Practice - Operating Systems]]
 
 ---

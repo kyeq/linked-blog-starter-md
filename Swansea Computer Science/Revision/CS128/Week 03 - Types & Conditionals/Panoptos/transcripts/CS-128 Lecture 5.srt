@@ -1,0 +1,1793 @@
+1
+00:00:01,640 --> 00:00:04,960
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So before we get going, someone asked me a question about labs and canvas.
+
+2
+00:00:05,720 --> 00:00:09,120
+To be clear, the lab tasks will never get signed off on canvas.
+
+3
+00:00:09,560 --> 00:00:12,840
+Okay? That the canvas is just not equipped to deal with the lab tasks.
+
+4
+00:00:13,640 --> 00:00:18,120
+If you want to check your progress in the lab tasks, you need to log in to CS Lab Tracker.
+
+5
+00:00:20,400 --> 00:00:26,280
+You should just be able to use your normal credentials there, and you can see which tasks you've been signed off for and which you haven't.
+
+6
+00:00:27,440 --> 00:00:34,760
+Uh, similarly, we're going to be using something called Auto Grader for one of the lab tasks and also for the coursework and for the exam.
+
+7
+00:00:35,760 --> 00:00:41,400
+I'll start signing people up for that now. Pretty much everyone would have arrived later this week.
+
+8
+00:00:41,640 --> 00:00:49,960
+And you can kind of start to see things there. You can also already see, if you look at the sample exam questions for January on Canvas.
+
+9
+00:00:51,840 --> 00:00:58,680
+Okay. So today we're going to move on to doing conditionals. And to do that I'm going to carry on working with the example program from last week.
+
+10
+00:00:58,920 --> 00:01:05,100
+Now stripped out a bunch of it. Some of the comments and stuff. Mostly because otherwise they'd end up being wrong and I kind of don't like that.
+
+11
+00:01:05,460 --> 00:01:09,460
+So I've simplified this, and I've changed one of the names of one of the constants up here,
+
+12
+00:01:09,940 --> 00:01:14,580
+from wood density in kilograms per cubic metre to Sitka density.
+
+13
+00:01:15,100 --> 00:01:20,340
+That's because this is this particular kind of wood. And as you can imagine, different kinds of wood have different density.
+
+14
+00:01:20,980 --> 00:01:26,580
+So depending on what the kind of trees are in the forest, that will affect the amount of carbon that's bound to it.
+
+15
+00:01:26,980 --> 00:01:33,340
+Now I'm not going to develop this example all the way to finish this up with something like multiple different kinds of trees,
+
+16
+00:01:33,860 --> 00:01:41,300
+but I am going to use that to kind of illustrate the idea that we have to make decisions if this, do that, otherwise do something else.
+
+17
+00:01:41,780 --> 00:01:50,540
+Okay. So going further down here, then let's just start with putting in a new variable which I'm going to call string.
+
+18
+00:01:50,940 --> 00:01:55,140
+I'm going to call this tree type. And for now I'm going to call it Sitka.
+
+19
+00:01:55,820 --> 00:01:59,760
+Okay. Is that remember if you remember back actually that's the kind of tree we're talking about.
+
+20
+00:02:01,760 --> 00:02:07,040
+So it turns out the density of that is about that.
+
+21
+00:02:07,320 --> 00:02:13,360
+It's about, you know, half a ton per cubic metre, but some wood is like much less than that and some is much more.
+
+22
+00:02:13,760 --> 00:02:19,120
+So how are we going to deal with that? Well, we're going to use the conditional statement if okay.
+
+23
+00:02:19,440 --> 00:02:23,720
+So if something then do something. Otherwise do something else.
+
+24
+00:02:24,000 --> 00:02:26,600
+And the key part of the syntax here is the keyword.
+
+25
+00:02:27,200 --> 00:02:34,360
+If followed by brackets and in the brackets, we need to put a condition that is something that is either true or false.
+
+26
+00:02:34,840 --> 00:02:43,160
+Okay. So in this case we're going to say if tree type dot equals and I'm going to put in here Sitka again okay.
+
+27
+00:02:44,000 --> 00:02:47,440
+Now this seems kind of weird right. This what is going on here.
+
+28
+00:02:47,760 --> 00:02:50,520
+Why can't you just use the equal sign or some variation.
+
+29
+00:02:51,000 --> 00:02:55,080
+Well, we can't really use the equal sign because we were already using the equal sign for assignment.
+
+30
+00:02:55,960 --> 00:03:00,380
+But surely we can do something better than this. There is an explanation to that.
+
+31
+00:03:00,660 --> 00:03:05,500
+I may get to explain it later today, but it is in any case, explained in detail in the notes.
+
+32
+00:03:06,260 --> 00:03:09,940
+It's to do with the fact that these strings are not simple.
+
+33
+00:03:10,500 --> 00:03:17,700
+They are objects. This will become much clearer later on in the module, but for now, this is something which you're going to have to take on trust.
+
+34
+00:03:18,260 --> 00:03:22,580
+When you check whether a string is equal to something, you need to write it like this.
+
+35
+00:03:23,140 --> 00:03:29,700
+Okay, then after that, we can then say, okay, well I can set then some variable.
+
+36
+00:03:30,460 --> 00:03:33,780
+And down here we're using a constant directly Sitka density.
+
+37
+00:03:34,780 --> 00:03:38,500
+Well maybe I can change that to something like wood density okay.
+
+38
+00:03:39,060 --> 00:03:44,460
+And I could up here declare myself aware another variable double wood density.
+
+39
+00:03:45,460 --> 00:03:50,420
+Now in this particular case, I'm not giving it a value straight away because I don't know what the value is straight away okay.
+
+40
+00:03:50,660 --> 00:03:54,100
+So remember I said you could split the two parts up? This is the declaration.
+
+41
+00:03:54,860 --> 00:03:59,680
+I'm saying there is a variable called wood density. And down here it's basically complaining.
+
+42
+00:04:00,280 --> 00:04:06,440
+And the reason it's complaining is it says it might not have a value, which it doesn't yet because I haven't set it.
+
+43
+00:04:07,280 --> 00:04:16,240
+Okay. Well in this case here, if the tree type equals Sitka then wood density equals, uh, and we're going to use the constant we declared earlier.
+
+44
+00:04:18,040 --> 00:04:22,240
+Otherwise I'm going to give it another value.
+
+45
+00:04:23,800 --> 00:04:28,360
+And I'm going to. 110 okay.
+
+46
+00:04:28,840 --> 00:04:32,840
+That's because that's the density of probably the the least dense wood which is balsa.
+
+47
+00:04:33,280 --> 00:04:38,040
+Now really I could obviously declare a constant for that too. And I really should do that okay.
+
+48
+00:04:38,240 --> 00:04:41,800
+In a real program. But for now, I'm not going to I'm just going to leave it like this.
+
+49
+00:04:42,040 --> 00:04:50,720
+So now this complaint about the value of, uh, wood density is gone, because now I have definitely set it to something.
+
+50
+00:04:51,400 --> 00:04:56,780
+What I've done is I've said that. Well, if this is true, if this condition is true, if tree type equals this.
+
+51
+00:04:56,980 --> 00:05:01,940
+And clearly it is here because I've directly set it to that. Then set wood density to that.
+
+52
+00:05:02,740 --> 00:05:07,860
+Otherwise set wood density to that. Okay. And this is when you can start to.
+
+53
+00:05:08,660 --> 00:05:10,620
+It's at this point that people haven't programmed before.
+
+54
+00:05:10,980 --> 00:05:15,300
+Find its start to find it gets a bit more tricky because not all of the code is being executed.
+
+55
+00:05:15,780 --> 00:05:20,180
+It's not just starting at the beginning. Do everything. It might do some things, it might not do some other things.
+
+56
+00:05:20,780 --> 00:05:24,740
+It might do some things over and over again. So at this point, when you're trying to work out what's going on,
+
+57
+00:05:25,020 --> 00:05:29,820
+as well as finding bugs of your program, just seeing what's going on using the debugger is helpful.
+
+58
+00:05:30,460 --> 00:05:34,420
+So I can just do that here and it will get to this point.
+
+59
+00:05:34,860 --> 00:05:38,620
+And it's complaining because I've left a semicolon off. Ah, how could I do that?
+
+60
+00:05:39,860 --> 00:05:43,460
+All right okay I'll mention something about semicolons in a minute.
+
+61
+00:05:43,700 --> 00:05:47,300
+So okay so we've got to here I can step over this line okay.
+
+62
+00:05:47,620 --> 00:05:57,920
+Now we've set tree type to Sitka. And uh, when we step through some more lines Then it's going to show us.
+
+63
+00:05:58,080 --> 00:06:03,520
+In this case, we're going to execute this line of code here. We'll do this one, but then we'll skip past this one.
+
+64
+00:06:03,800 --> 00:06:08,560
+But actually you can see it's already worked out. Well, I know already that this is condition is true.
+
+65
+00:06:09,160 --> 00:06:13,040
+Therefore I'm going to do the first part, which is the part I'll do if the condition is true.
+
+66
+00:06:13,520 --> 00:06:19,760
+I'm not going to do the else part, which is the part I would do if it's false and it's put that in like greyed out light grey.
+
+67
+00:06:20,040 --> 00:06:22,160
+So you can already start to see even before you get there.
+
+68
+00:06:23,000 --> 00:06:28,840
+Uh, as soon as it can work out whether something's true or false, it'll start greying things out that it's not going to execute.
+
+69
+00:06:29,320 --> 00:06:32,360
+So this makes it a little easier to step through and see what it's going to do.
+
+70
+00:06:32,640 --> 00:06:35,800
+Okay, so this is the fundamental syntax of this.
+
+71
+00:06:36,440 --> 00:06:43,240
+Um, uh, the most basic and widely used conditional statement, which we would call the if statement or the if else statement.
+
+72
+00:06:44,040 --> 00:06:47,200
+Now I can actually leave that part off. Okay.
+
+73
+00:06:47,880 --> 00:06:53,080
+I can just say, well, I only want to set this I only want to do something if the condition is true.
+
+74
+00:06:53,640 --> 00:06:57,140
+Okay? I don't want to do it. I don't want to do anything. If the condition is false.
+
+75
+00:06:57,620 --> 00:07:01,620
+So you don't have to have the else part. You can just write if this do that.
+
+76
+00:07:01,900 --> 00:07:07,420
+Okay. Now in this particular case we're going to have our complaint back here again because it's going to say whoa whoa whoa.
+
+77
+00:07:07,660 --> 00:07:12,140
+I don't know for sure you're going to do this. I mean, in reality, you could say, well, it does.
+
+78
+00:07:12,340 --> 00:07:15,980
+No, because we've set this immediately to this fixed value beforehand.
+
+79
+00:07:16,900 --> 00:07:20,020
+Clearly this is the same as the value here, but it's a compiler.
+
+80
+00:07:20,620 --> 00:07:26,500
+It's not like some super intelligent thing. So it's complaining and saying, I don't know for sure that that is going to have a value, okay.
+
+81
+00:07:27,020 --> 00:07:32,700
+But in practice we sometimes will do this and quite often we'll do this.
+
+82
+00:07:32,980 --> 00:07:38,940
+We'll put the else part on to say, if we don't do this, we're going to do this, okay.
+
+83
+00:07:39,740 --> 00:07:45,060
+And we do these in order when we've got this if else statement, we check the first condition here.
+
+84
+00:07:45,660 --> 00:07:50,340
+If it's true we do this and we can have other conditions here as well.
+
+85
+00:07:50,620 --> 00:07:54,160
+And I'll expand this to, to to show that in a in a minute.
+
+86
+00:07:54,960 --> 00:07:57,360
+Um, but before that, I want to go back to something about semicolon.
+
+87
+00:07:58,080 --> 00:08:02,320
+So those of you who are used to programming in Python probably are not used to semicolons.
+
+88
+00:08:03,160 --> 00:08:06,400
+And how many people have been leaving the semicolons off? Yeah.
+
+89
+00:08:06,640 --> 00:08:07,480
+Okay. You'll get used to it.
+
+90
+00:08:09,160 --> 00:08:15,320
+Unfortunately, the problem is when you do get used to it, you start putting semicolons everywhere, including spaces they're not supposed to go.
+
+91
+00:08:15,520 --> 00:08:19,680
+And a common mistake is to put a semicolon. I'm going to stop this.
+
+92
+00:08:19,880 --> 00:08:25,800
+So it's yeah it's putting a semicolon there, there.
+
+93
+00:08:28,040 --> 00:08:36,280
+Okay. And in this case it's complaining because it's saying whoa, whoa there's this funny else thing.
+
+94
+00:08:36,680 --> 00:08:42,600
+But actually if I took that away apart from still being upset about would density.
+
+95
+00:08:43,040 --> 00:08:46,320
+Actually it's not upset about wood density anymore. Unfortunately this is legal.
+
+96
+00:08:47,160 --> 00:08:48,240
+Okay. This is a bit unhelpful.
+
+97
+00:08:49,120 --> 00:08:57,380
+And what this basically says is if this is true, do everything between this bracket and the semicolon, which means do nothing.
+
+98
+00:08:57,940 --> 00:09:05,300
+Okay, this is really unhelpful. It's something that's a hangover from previous ancestor languages to this,
+
+99
+00:09:05,860 --> 00:09:12,060
+where arguably this behaviour was kind of handy sometimes, but not really worth it even back then.
+
+100
+00:09:12,340 --> 00:09:20,420
+But unfortunately it is something to watch out for. Okay, so what this basically now says is if this is true, do nothing and then always do this.
+
+101
+00:09:20,700 --> 00:09:26,140
+So be careful about that. Okay I'm going to take that out and I'll put the else back in.
+
+102
+00:09:28,140 --> 00:09:32,700
+Uh, but actually now I'm going to extend the else to say, well, maybe we can have more than one thing here.
+
+103
+00:09:32,980 --> 00:09:36,060
+Maybe we could basically say, well, if this is true, do this.
+
+104
+00:09:36,460 --> 00:09:45,860
+Else if something else is true, do something else and we can we can say if tree type dot equals um bolsa.
+
+105
+00:09:51,240 --> 00:09:54,840
+And at that point I can say wood density equals 110.
+
+106
+00:09:55,760 --> 00:10:04,240
+Okay. And in fact, I can carry on doing this. Okay. I can say else if tree type dot equals.
+
+107
+00:10:17,280 --> 00:10:20,760
+Okay. So we can carry on putting as many of these elses on as we want.
+
+108
+00:10:21,360 --> 00:10:26,840
+And the way this works is we check the first condition here.
+
+109
+00:10:27,440 --> 00:10:33,640
+If it's true we do this all of these other things linked by the else we just skip them.
+
+110
+00:10:33,920 --> 00:10:38,680
+Okay. We've done one. That's it. We don't check the others if the first one is true.
+
+111
+00:10:39,560 --> 00:10:42,560
+Sorry. False. We go on and check the second one.
+
+112
+00:10:42,920 --> 00:10:47,000
+And if that's true. Again we've done this. Now we skip the others.
+
+113
+00:10:47,440 --> 00:10:51,260
+Okay. We don't do anything once we've got to something, that's true.
+
+114
+00:10:52,140 --> 00:11:00,140
+If at the end, the final thing ends in else if and the very last one isn't true, then we don't do anything, okay?
+
+115
+00:11:00,620 --> 00:11:04,180
+But if it just ends with an else without an if.
+
+116
+00:11:07,060 --> 00:11:11,020
+I'm just making some number up there. Then we'll set it to whatever that is.
+
+117
+00:11:11,180 --> 00:11:18,580
+So if all these things are false, we'll do that. Okay. So this is the standard basic conditional statement in Java.
+
+118
+00:11:19,060 --> 00:11:23,820
+And it's the one you'll use quite a lot. You can actually just skip the elses.
+
+119
+00:11:24,220 --> 00:11:29,100
+We could actually basically say okay, I could just write these things like this.
+
+120
+00:11:29,220 --> 00:11:36,780
+And I'm going to put spaces in because. This is a common mistake when people don't want to do that.
+
+121
+00:11:36,900 --> 00:11:38,180
+Okay. I've left the final house on.
+
+122
+00:11:38,540 --> 00:11:44,940
+If you don't do this, if you just say if this, do that, if this, do that, if this, do that, then you can write it like that.
+
+123
+00:11:45,140 --> 00:11:47,500
+But the way this will work is that it will check this.
+
+124
+00:11:48,260 --> 00:11:55,670
+And then if that's true, it will do that, but it won't skip the rest of them because we haven't joined them together with these else statements.
+
+125
+00:11:56,150 --> 00:11:59,230
+They're now separate things and it will go on to do them separately.
+
+126
+00:12:00,270 --> 00:12:06,950
+Okay. So usually when you're writing something like this, you're doing if else if else.
+
+127
+00:12:07,150 --> 00:12:12,310
+And one of the reasons you do that is and I'll get back to mention something about this later, is that because, you know,
+
+128
+00:12:12,590 --> 00:12:17,510
+it's going to do them in order and, you know, because once it's found one that's true, it'll skip the other ones.
+
+129
+00:12:18,110 --> 00:12:22,750
+That quite often makes it easier and simpler to write what you write in here.
+
+130
+00:12:23,350 --> 00:12:28,310
+Because, for example, suppose it supposedly I wanted to say, okay, well, if it's Sitka,
+
+131
+00:12:28,950 --> 00:12:32,270
+I want it to be this, but I don't want it to be this if it's not Sitka.
+
+132
+00:12:32,830 --> 00:12:38,470
+But in this case it's going to, you know, if it's um, you can imagine some combination of conditions,
+
+133
+00:12:38,950 --> 00:12:43,550
+not specifically here, but I'll show some examples in a minute where you actually have to check.
+
+134
+00:12:43,830 --> 00:12:49,850
+Well, okay, if this is true, but something else is not true. Okay, then it makes writing it more complicated.
+
+135
+00:12:50,490 --> 00:12:53,650
+And I'll get on to how we can actually write more complicated things in a bit.
+
+136
+00:12:54,970 --> 00:12:59,130
+All right. So I'm going to put these back together again because I want to talk a bit about brackets.
+
+137
+00:13:02,530 --> 00:13:05,210
+Right. So this is my preferred bracketing style.
+
+138
+00:13:05,490 --> 00:13:10,490
+And I know some of you like to do the bracketing style where every brackets on a line on its own, and that's fine.
+
+139
+00:13:10,730 --> 00:13:13,490
+And if you do that that's fine. And you can ignore what I'm about to say.
+
+140
+00:13:13,810 --> 00:13:18,930
+But if you don't do that, if you do the type where you put it on the end of a line like this,
+
+141
+00:13:19,570 --> 00:13:22,890
+then things are slightly different when you get to these L statements.
+
+142
+00:13:23,570 --> 00:13:27,850
+And a very common mistake for people to make is to write it like that.
+
+143
+00:13:28,930 --> 00:13:34,610
+It's wrong. Okay, you do it like this. You basically put the else after the closing bracket.
+
+144
+00:13:35,130 --> 00:13:38,570
+One of the reasons I like this style is it makes it doesn't take up as many lines.
+
+145
+00:13:38,810 --> 00:13:41,490
+It makes the code a little bit more compact. Again, I don't think it affects the readability.
+
+146
+00:13:42,250 --> 00:13:47,070
+If you don't think that if you like the other way of doing it, which is described in the notes, Find no problem.
+
+147
+00:13:47,470 --> 00:13:52,030
+But if you are going to use this style, you do need to remember to put the the brackets like this.
+
+148
+00:13:52,390 --> 00:13:56,190
+Otherwise, when you get to the coursework and you start using the style checker, it will complain about that.
+
+149
+00:13:57,630 --> 00:14:00,870
+Okay, so the other thing is hopefully now.
+
+150
+00:14:01,390 --> 00:14:07,430
+Well not hopefully not. Now I can explain a bit more about what these brackets are for what they mean.
+
+151
+00:14:08,030 --> 00:14:13,070
+Okay. Because at the moment it looks as if we're just sticking these funny brackets in all over the place for now, apparently.
+
+152
+00:14:13,710 --> 00:14:16,990
+Good reason. They are for grouping things together.
+
+153
+00:14:17,670 --> 00:14:19,390
+Okay, fairly obviously, I suppose.
+
+154
+00:14:19,950 --> 00:14:31,150
+And the the way you understand what this if statement is, is it says if the condition is true, do the single statement that comes after it.
+
+155
+00:14:31,470 --> 00:14:36,430
+Okay. Where the single statement either can be a simple statement, something on its own,
+
+156
+00:14:37,030 --> 00:14:42,390
+or it can be what we call a compound statement, which is a group of statements surrounded by these brackets.
+
+157
+00:14:42,950 --> 00:14:47,770
+The brackets group things together. Make it into this thing we call a compound statement.
+
+158
+00:14:48,290 --> 00:14:54,090
+And it basically says do all of them. So you might be looking at this and you're thinking, well, yeah, okay.
+
+159
+00:14:54,490 --> 00:14:58,130
+But you've only got one line in here. You've only got one statement in here.
+
+160
+00:14:58,530 --> 00:15:03,850
+So can we take the brackets out. And yes, we can.
+
+161
+00:15:04,250 --> 00:15:10,850
+And it's completely happy about this. Never ever ever ever ever in this module ever do that right.
+
+162
+00:15:11,610 --> 00:15:14,930
+Always put the brackets in and I'll explain why in a bit.
+
+163
+00:15:15,930 --> 00:15:21,050
+This is a very contentious subject. You will find some programmers who are saying, no, no it's fine.
+
+164
+00:15:21,610 --> 00:15:25,050
+Other programmers who will say what I say is that no, you absolutely always put them in.
+
+165
+00:15:25,530 --> 00:15:29,330
+Other programmers will say it's absolutely fine to write things in one line like that.
+
+166
+00:15:29,850 --> 00:15:37,010
+Other programmers like me will say no. The reason I'm saying no is because this is an introductory programming course, and people need to be careful.
+
+167
+00:15:37,650 --> 00:15:39,810
+And doing stuff like this is a source of mistakes.
+
+168
+00:15:40,810 --> 00:15:44,870
+If later on you feel, you know I'm good enough at this, that I don't need to not make these mistakes.
+
+169
+00:15:45,590 --> 00:15:49,390
+That's fine. Providing your boss, whoever they are, agrees with you, which they may or may not.
+
+170
+00:15:49,750 --> 00:15:53,190
+But for this module, put them in. Always put them in.
+
+171
+00:15:53,470 --> 00:15:57,710
+Okay. And again the style checker will complain if you don't.
+
+172
+00:15:59,710 --> 00:16:03,190
+And to be clear the style checkers are linked to marks in the coursework.
+
+173
+00:16:03,710 --> 00:16:11,470
+So you've kind of got to keep her happy. Okay. So that's fairly straightforward.
+
+174
+00:16:12,670 --> 00:16:19,230
+Okay. There are other things we can write in here as conditions to okay.
+
+175
+00:16:19,590 --> 00:16:22,630
+And so far all I've done is this funny equals thing for strings.
+
+176
+00:16:23,270 --> 00:16:26,590
+But you can write in here anything that could be true or false.
+
+177
+00:16:28,070 --> 00:16:51,450
+So here's another example. One of the nice things about metric is everything's defined in terms of each other.
+
+178
+00:16:51,730 --> 00:16:59,530
+So it turns out that the definition of a centimetre, a kilogram and a litre are all defined in terms of each other.
+
+179
+00:16:59,890 --> 00:17:05,970
+So a ten centimetre cube of water weighs one kilogram and it takes out one litre.
+
+180
+00:17:06,250 --> 00:17:10,010
+So this is knowing this can be kind of handy sometimes when you're trying to guesstimate things.
+
+181
+00:17:10,290 --> 00:17:13,330
+Okay. So anything with a density of less than a thousand is going to float.
+
+182
+00:17:19,410 --> 00:17:30,970
+Well again we can say else. Oops.
+
+183
+00:17:31,490 --> 00:17:57,070
+Nearly did the thing you're not supposed to do there. I'm just making this up as I go along.
+
+184
+00:17:57,310 --> 00:18:02,590
+Okay, so now we can see other kinds of conditions that basically relate to numbers, how you would compare numbers.
+
+185
+00:18:03,150 --> 00:18:07,030
+So you can use less than okay. You can use less than or equal two.
+
+186
+00:18:08,790 --> 00:18:14,070
+You can use greater than or equal two. If you want to check if something is equal.
+
+187
+00:18:15,950 --> 00:18:23,790
+You use equals equals. Okay. Unfortunately sometimes in some cases it will let you do that.
+
+188
+00:18:23,990 --> 00:18:31,950
+In this case it's complaining about it. But this is another thing to look out for accidentally just using one equal sign when you naturally would,
+
+189
+00:18:32,270 --> 00:18:39,870
+because the entire previous educational experience you've had up to this point has been the equal sign means it's either equal or isn't.
+
+190
+00:18:40,390 --> 00:18:43,570
+It's true or it's false. But for this we've got to use equals. Equals.
+
+191
+00:18:44,490 --> 00:18:47,730
+And there's also not equals as well.
+
+192
+00:18:48,170 --> 00:18:53,050
+Exclamation mark equals. So those are the standard comparison operators you can use.
+
+193
+00:18:56,410 --> 00:19:04,770
+Okay. So oops. So if I run this then clearly it's going to basically say well okay actually we want to say greater than.
+
+194
+00:19:06,290 --> 00:19:15,250
+So let's put the thing there. And if I run the debugger then we're going to get to this point here.
+
+195
+00:19:16,410 --> 00:19:20,170
+Uh we've already got we've already got a stop point. Now I'm going to resume and skip past it.
+
+196
+00:19:20,250 --> 00:19:27,770
+And now we get to this point here. And it's basically saying, if the word density is greater than a thousand, then it'll float if it's less than 1000.
+
+197
+00:19:28,370 --> 00:19:33,130
+Okay. So this is called the debugger for a reason. It will sink.
+
+198
+00:19:33,650 --> 00:19:42,990
+So let's do it again. So in this case it's saying if it's greater than a thousand, it'll float.
+
+199
+00:19:43,310 --> 00:19:47,430
+But actually it's printed here, it's 550. So obviously it's not greater than a thousand.
+
+200
+00:19:47,870 --> 00:19:51,310
+Therefore it's going to be less than 1000. Therefore it will sink.
+
+201
+00:19:51,870 --> 00:19:59,350
+Okay. And actually I've got that the wrong way round. Sorry. It should be that way round.
+
+202
+00:19:59,590 --> 00:20:02,910
+My apologies. I think I might have had it that way round. Start with possibly and then edited it.
+
+203
+00:20:03,070 --> 00:20:06,070
+Changed it. That's my excuse anyway. Okay. All right.
+
+204
+00:20:06,550 --> 00:20:11,350
+So you can compare things and you can basically create conditions that are true.
+
+205
+00:20:11,510 --> 00:20:15,310
+And in fact you can if you want to create variables that are true or false.
+
+206
+00:20:15,910 --> 00:20:27,550
+Okay. So boolean. Uh will float equals would density less than 1000.
+
+207
+00:20:28,910 --> 00:20:34,230
+Okay. And that's a condition that's true or false. And then I can just use will float in here okay.
+
+208
+00:20:37,070 --> 00:20:40,970
+Because when we get to this point it'll set this to either be true or be false.
+
+209
+00:20:44,570 --> 00:20:47,290
+And you can show this by again running it with the debugger.
+
+210
+00:20:48,250 --> 00:20:58,810
+When it gets to this line here, it's going to say if I do step over then it'll say at this point here will float true.
+
+211
+00:20:59,330 --> 00:21:04,490
+If I change this so that it was over a thousand and I ran it again, it would say false, okay.
+
+212
+00:21:05,210 --> 00:21:10,970
+It isn't something you normally do very much of, but sometimes when you've got some complicated thing, you might think, oh, you know what?
+
+213
+00:21:11,170 --> 00:21:13,890
+Actually make life easier and easier to understand and read.
+
+214
+00:21:14,370 --> 00:21:20,930
+If I separate this bit out and I create a true or false thing with a sensible name, that will mean that when you get to this complicated bit,
+
+215
+00:21:21,410 --> 00:21:27,090
+actually, rather than trying to read some complicated, weird expression that's quite long and I'll get to how they could be quite long in a minute.
+
+216
+00:21:27,650 --> 00:21:31,490
+We can simplify it like this. Okay, right.
+
+217
+00:21:33,530 --> 00:21:38,870
+So let's control Z all that back again and get rid of that because we wouldn't normally do that.
+
+218
+00:21:39,950 --> 00:21:44,270
+Stop and I'll show you why you should put the brackets in.
+
+219
+00:21:44,710 --> 00:21:53,070
+Okay, so at this point you might be thinking, let's take these brackets out here and let's just be a bit more.
+
+220
+00:21:54,150 --> 00:21:57,630
+Let's simplify it a bit and just say, well, we won't do worry about that.
+
+221
+00:21:57,830 --> 00:22:03,590
+We'll sort of floats. We'll just say else will sink.
+
+222
+00:22:03,870 --> 00:22:08,270
+So what we're saying is if it's if the density is less than 1000, it's going to float.
+
+223
+00:22:10,390 --> 00:22:13,750
+If it's greater than a thousand, if greater than or equal to 1000, it will sink.
+
+224
+00:22:14,470 --> 00:22:19,550
+So at this point you might say, well, I can take these brackets out and you can okay.
+
+225
+00:22:19,830 --> 00:22:24,190
+And that's fine. It's happy with that. It doesn't complain. And then you go and start putting stuff in.
+
+226
+00:22:24,390 --> 00:22:27,710
+It's because you think, oh okay. Well actually I want to put some other thing in there. I wonder what.
+
+227
+00:22:27,910 --> 00:22:39,690
+System.out.println. Now it's going to complain there.
+
+228
+00:22:53,570 --> 00:22:58,090
+So we've gone and done what people do and this is what you shouldn't. This is why I want you to put the brackets in.
+
+229
+00:22:58,210 --> 00:23:01,930
+They think, okay, there was one. There was one line and now there's two.
+
+230
+00:23:02,450 --> 00:23:07,810
+Okay. Now I've put another one in. But it's fine, of course, because I've indented the code and it's clear what I mean.
+
+231
+00:23:08,090 --> 00:23:11,690
+But the thing is, Java does not understand it. Java does not understand the indenting.
+
+232
+00:23:12,530 --> 00:23:15,610
+The indenting is for you. Java needs the brackets in this case.
+
+233
+00:23:15,810 --> 00:23:18,850
+And at this point it's basically read this and said right, okay.
+
+234
+00:23:19,210 --> 00:23:23,410
+If that's true then I do the one thing that's after this I would do that okay.
+
+235
+00:23:23,890 --> 00:23:28,330
+And then again after that I will always do this okay. Because this is now not part of the statement.
+
+236
+00:23:28,770 --> 00:23:31,530
+This is a separate thing. The if statement is just that part.
+
+237
+00:23:32,210 --> 00:23:37,830
+And in this case, because we've got an else, it suddenly said hang on, hang on, I've got an else that's not connected to any.
+
+238
+00:23:38,070 --> 00:23:41,430
+If. Because this if finished up here, that's it. That's the whole thing.
+
+239
+00:23:41,990 --> 00:23:44,710
+This is an else that's kind of not linked to an if at this point.
+
+240
+00:23:45,110 --> 00:23:50,670
+So in this case when you put it before the else it tells you there's an error and you think, oh silly me, I didn't put the brackets in.
+
+241
+00:23:50,990 --> 00:23:56,870
+Okay, great. I'll fix that. No problem then everything's fine isn't it.
+
+242
+00:23:57,830 --> 00:24:05,750
+But it isn't because we put this one line here after the end of it, and Java's completely happy with that.
+
+243
+00:24:06,150 --> 00:24:12,190
+And you're going to think, well, it's going to say, uh, if the density is greater than or equal to 1000 is going to say,
+
+244
+00:24:12,390 --> 00:24:16,390
+we'll sink and we'll make a bad raft, but it's going to say would make a bad raft always.
+
+245
+00:24:17,470 --> 00:24:28,550
+Because what you've actually written is that, okay, so always put the brackets in no exceptions okay.
+
+246
+00:24:28,950 --> 00:24:42,570
+Again let's undo a bunch of this. Okay.
+
+247
+00:24:43,490 --> 00:24:49,370
+All right. So I've got two more things really to talk about.
+
+248
+00:24:49,690 --> 00:24:52,290
+One is, uh, different kinds of conditional statements,
+
+249
+00:24:52,850 --> 00:24:58,810
+and the other is the fact that we can actually make these conditions more complicated because this is a bit simple.
+
+250
+00:24:59,130 --> 00:25:04,450
+You know, I think, okay, do anything I like, like this, I can check if things are equal and so on, and you can, but actually,
+
+251
+00:25:05,010 --> 00:25:12,570
+it turns out that making things short enough to be readable and not be clunky and hard to do requires us to be able to do more stuff than this.
+
+252
+00:25:12,730 --> 00:25:17,290
+But I'll get to that in a minute. The first thing I'm going to talk about, though, is that there is an alternative way.
+
+253
+00:25:18,010 --> 00:25:25,450
+If you want to just do something which consists, as in this case, of a list of things that basically are, if this is equal to that, do that.
+
+254
+00:25:25,770 --> 00:25:30,810
+If it's equal to that, do that. If it's equal to that, do that. There's nothing which we would call a switch statement.
+
+255
+00:25:32,730 --> 00:25:41,230
+So I'm going to comment this out. And I'm going to write something different here.
+
+256
+00:25:42,110 --> 00:25:46,750
+Okay I'm going to write switch tree type.
+
+257
+00:25:51,830 --> 00:25:56,870
+And at this point I'm going to do something slightly different. I'm going to write Case Sitka.
+
+258
+00:25:59,550 --> 00:26:02,670
+And now I can do um.
+
+259
+00:26:14,670 --> 00:26:23,150
+Let's just tidy that up a bit. Better.
+
+260
+00:26:38,290 --> 00:26:43,010
+Okay. So this this is different in that now it does the same kind of thing.
+
+261
+00:26:43,290 --> 00:26:48,770
+And they are interchangeable. This is exactly the same as what I wrote up here. Except I also had in this case Ironwood, which I'll also put in.
+
+262
+00:27:03,090 --> 00:27:10,330
+And I'm going to put the default. Okay.
+
+263
+00:27:11,530 --> 00:27:16,250
+This is just an alternative way of doing the same thing. If what you're doing is you're checking that things are equal.
+
+264
+00:27:16,890 --> 00:27:22,410
+What we're saying if tree type is equal to this, do this if tree if tree type is equal to this, do this, and so on.
+
+265
+00:27:22,850 --> 00:27:26,410
+You can't do like greater than or less than or anything else you can only do equals.
+
+266
+00:27:27,970 --> 00:27:30,970
+A lot of people would prefer this style in that case okay.
+
+267
+00:27:31,370 --> 00:27:35,070
+And normally that's what people would write. You don't have to.
+
+268
+00:27:35,270 --> 00:27:36,910
+It's not a big deal, but this is the alternative.
+
+269
+00:27:37,830 --> 00:27:46,950
+The way this works, though, is it is slightly old fashioned in what we're saying is, okay, depending upon what tree type is, do one of these things.
+
+270
+00:27:47,270 --> 00:27:52,030
+That's what you really want to be saying. So if it's Sitka, we'll do this part.
+
+271
+00:27:52,750 --> 00:27:55,110
+But then we've got this funny break keyword here.
+
+272
+00:27:55,310 --> 00:28:03,630
+And I really dislike this syntax because quite soon next week I'm going to tell you under no circumstances except in these
+
+273
+00:28:03,870 --> 00:28:09,150
+uses keyword break I'll come chasing you with a big stick shouting at you if you do because it's really bad practice.
+
+274
+00:28:09,870 --> 00:28:13,070
+And again, it's in the marking scheme for the coursework because it is.
+
+275
+00:28:13,870 --> 00:28:18,110
+I mean, it's one of those things that, you know, again, once you've got experience, you might think, well, actually it's a good idea here,
+
+276
+00:28:18,390 --> 00:28:25,070
+but this keyword break and another one I mentioned called continue and not to be used to really much in this module at all,
+
+277
+00:28:25,350 --> 00:28:28,310
+with a couple of exceptions, but unfortunately you have to use it here because.
+
+278
+00:28:28,510 --> 00:28:34,170
+So what this basically this keyword break means it says when you get to this point, skip to the code.
+
+279
+00:28:34,650 --> 00:28:39,330
+Pass the next closing bracket. That's what it means. It means go from here to here.
+
+280
+00:28:40,930 --> 00:28:45,530
+And if you don't put that in, it doesn't do that.
+
+281
+00:28:45,930 --> 00:28:49,570
+It'll say, right, I'll do this code here with density. Da da da da.
+
+282
+00:28:49,970 --> 00:28:55,410
+And then I'll just carry on and do the next one here. And then if there isn't a break there, I'll carry on and do the next one.
+
+283
+00:28:56,090 --> 00:29:01,610
+So in practice it's syntactically a little bit of an awkward thing.
+
+284
+00:29:02,050 --> 00:29:07,010
+And it's one of the things that's easy to leave out okay and easy to forget about.
+
+285
+00:29:07,490 --> 00:29:11,450
+And some newer languages don't require you to put it in.
+
+286
+00:29:12,170 --> 00:29:15,250
+Yeah. If you leave out the break. Yeah.
+
+287
+00:29:15,490 --> 00:29:19,570
+Does it always guarantee that it will be in the order that you've written it?
+
+288
+00:29:20,810 --> 00:29:21,490
+That's a good point.
+
+289
+00:29:21,850 --> 00:29:29,210
+And I don't know, I'd have to check, but I'm pretty sure that semantically it is because there are people who think, oh, look at me, how clever I am.
+
+290
+00:29:29,370 --> 00:29:32,350
+I've made a case, a switch statement which doesn't which.
+
+291
+00:29:32,710 --> 00:29:37,910
+Which explicitly exploits the fact that I've deliberately left out breaks in a few places to get it to do something,
+
+292
+00:29:38,590 --> 00:29:44,910
+you know, that otherwise would take three more lines of code. But actually, the only real point of it is to show that I'm so clever.
+
+293
+00:29:45,270 --> 00:29:50,310
+I'm cleverer than you, so I think I imagine the chances are that it would would preserve the order.
+
+294
+00:29:50,630 --> 00:29:53,950
+And that's probably in the language spec, but I haven't checked. Okay, okay.
+
+295
+00:29:56,070 --> 00:30:00,070
+This last thing here default. We traditionally put this at the end.
+
+296
+00:30:00,550 --> 00:30:06,710
+You don't have to. But again we've put the break after it and you might think well hang on if the
+
+297
+00:30:06,950 --> 00:30:10,590
+if the break just basically says skip to after the next following bracket.
+
+298
+00:30:11,550 --> 00:30:16,030
+Why do I need it there. Because we're right there anyway. And the answer is you don't.
+
+299
+00:30:16,430 --> 00:30:23,270
+But again it's like always putting the brackets in. If you leave something out if and you then say, oh hang on, I've got another one now okay.
+
+300
+00:30:23,790 --> 00:30:28,230
+Da da da da da da da then. And you haven't put the break in. You forget to put it in and it's wrong okay.
+
+301
+00:30:28,510 --> 00:30:36,770
+So again always put it in. Okay I'm going to delete that.
+
+302
+00:30:38,570 --> 00:30:46,170
+Actually I'm not I'm going to delete some of it from there to there because I'm going to show you something else which is a newer type,
+
+303
+00:30:46,490 --> 00:30:51,850
+which would in this case probably be better. I can actually do in this.
+
+304
+00:30:52,010 --> 00:30:58,370
+In this particular case, I can actually, uh, write it using something called a switch expression, which is similar,
+
+305
+00:30:59,170 --> 00:31:05,250
+except that rather than just running some code, it basically says set this thing to whatever this is.
+
+306
+00:31:05,530 --> 00:31:11,770
+Okay. And so in this case I would say double, uh, what's it, uh, would density equals.
+
+307
+00:31:32,670 --> 00:31:35,830
+I'm not going to put them all in, but I'm going to put default. 500.
+
+308
+00:31:36,510 --> 00:31:45,510
+Okay. This is a variation. So rather than doing what the other one did which said okay, if it's Sitka, assign to the value of wood density,
+
+309
+00:31:46,270 --> 00:31:50,950
+whatever you want to, whatever you want to do it here, you kind of like take the assignment outside.
+
+310
+00:31:51,550 --> 00:31:55,350
+You say, okay, I'm going to assign to wood density some value.
+
+311
+00:31:56,230 --> 00:32:01,230
+And the value depends upon what tree type is. If it's Sitka I'm going to assign it that.
+
+312
+00:32:01,750 --> 00:32:05,350
+If it's balsa I'm going to assign it that I could have a whole load list more of them.
+
+313
+00:32:05,710 --> 00:32:10,150
+And at the end I'm going to assign it that. And I've replaced the colon which I had before with this arrow.
+
+314
+00:32:10,790 --> 00:32:13,110
+And for this one you don't need to put the break in.
+
+315
+00:32:13,270 --> 00:32:19,030
+I would say this is clearly shorter, simpler and easier than all of the other ones for this particular thing.
+
+316
+00:32:19,310 --> 00:32:23,670
+So this is the best choice. Okay. Again, this is something I wouldn't insist on though.
+
+317
+00:32:23,910 --> 00:32:28,610
+And lots of people go through their Programming. First programming module.
+
+318
+00:32:28,850 --> 00:32:32,650
+Career. By only doing if statements and simple switch statements, it's fine.
+
+319
+00:32:33,010 --> 00:32:41,090
+It's not a problem, but that's the alternative. So those are the three main ways of doing this right?
+
+320
+00:32:41,490 --> 00:32:45,290
+Well how are we doing for time okay. Actually. Right.
+
+321
+00:32:46,130 --> 00:32:50,210
+The next thing I'm going to do though is go back and start looking at this stuff a bit more.
+
+322
+00:32:51,930 --> 00:32:59,090
+And because. I want to look at some more complex situations here.
+
+323
+00:32:59,530 --> 00:33:06,010
+Okay. All right. Let's introduce a new string called um.
+
+324
+00:33:19,610 --> 00:33:22,930
+I'm going to put it to a blank string for now because I'll give you an example coming up.
+
+325
+00:33:23,050 --> 00:33:26,630
+All right. So it turns out obviously some strip some trees have different types.
+
+326
+00:33:26,990 --> 00:33:29,950
+You know, it's like this, but it could be that kind or that kind. Right.
+
+327
+00:33:30,670 --> 00:33:35,230
+So let's go and take some of this stuff out, because I want it not to be too long.
+
+328
+00:33:36,030 --> 00:33:44,630
+And let's just take all this stuff out and just say else if tree type dot equals.
+
+329
+00:33:50,070 --> 00:33:57,270
+Um, oak. Well, red or white oak.
+
+330
+00:34:27,970 --> 00:34:31,050
+They are quite close, as it turns out, because it's kind of a made up example.
+
+331
+00:34:31,490 --> 00:34:35,610
+So this is what we would call a nested if statement. Okay. So basically we've done one if statement here.
+
+332
+00:34:35,810 --> 00:34:39,770
+If it's this tied. Oh okay. Well actually if it's okay it depends on what kind of oke it is.
+
+333
+00:34:39,930 --> 00:34:44,890
+Okay. So in this case we have within it a separate nested if statement okay.
+
+334
+00:34:45,330 --> 00:34:50,490
+So in practice if this is true we'll go ahead and we'll do this okay.
+
+335
+00:34:50,770 --> 00:34:54,530
+We'll check to see if this subtype is equal to red or white.
+
+336
+00:34:55,050 --> 00:35:07,970
+And I haven't actually specified this. But if I put in there oke and I put in there um white and then I put um right stop there.
+
+337
+00:35:08,570 --> 00:35:09,450
+I've got any other. Nope.
+
+338
+00:35:12,930 --> 00:35:20,130
+At this point I can get to this line here and it says if it's Sitka, well, it isn't because we know it's oke and the subtype is white.
+
+339
+00:35:20,530 --> 00:35:26,900
+If I skip over to the next line it's going to go to here. And at this point it's then going to check is the tree subtype equal to red.
+
+340
+00:35:27,140 --> 00:35:31,140
+No it's equal to white. So then we're going to skip to this particular part here.
+
+341
+00:35:31,540 --> 00:35:34,780
+Okay. And we do this one. Now you might be thinking well that's okay.
+
+342
+00:35:35,140 --> 00:35:41,500
+But suppose these things have been read in from a user. I suppose rather than writing white or red, someone's just written lemon,
+
+343
+00:35:42,300 --> 00:35:46,340
+in which case we're just going to assume in this case that it's going to be a white.
+
+344
+00:35:46,780 --> 00:35:51,220
+Okay. That's not very good practice, really. We should be checking that the data is legal first.
+
+345
+00:35:51,900 --> 00:35:59,140
+We'll get to that in a later lecture. But for now this is the basic the idea is that we can have nested conditions where
+
+346
+00:35:59,340 --> 00:36:02,340
+you check if something's true and then you check if something else is true. Okay.
+
+347
+00:36:04,980 --> 00:36:09,100
+Other ways of doing this okay. Suppose I didn't want to do it in this nested way.
+
+348
+00:36:09,660 --> 00:36:15,620
+I could do it like this. I could say, well, if the tree type is equal to oak.
+
+349
+00:36:21,780 --> 00:36:30,960
+And this tree subtype dot equals which one is it white or red?
+
+350
+00:36:31,400 --> 00:36:34,640
+As to uh, let's do white.
+
+351
+00:36:35,520 --> 00:36:39,760
+Okay. Actually, I was wrong about it. It's not 740. It's 750. I've got a list.
+
+352
+00:36:40,200 --> 00:36:49,880
+I looked it up. So now we're basically checking two things.
+
+353
+00:36:50,160 --> 00:36:53,440
+And we're basically using the and the ampersand meaning.
+
+354
+00:36:53,960 --> 00:36:57,760
+And that's how you write a binary a boolean and in Java okay.
+
+355
+00:36:58,960 --> 00:37:05,880
+Uh, and in this particular case we'd also then have to do else if and I will copy all this.
+
+356
+00:37:14,600 --> 00:37:21,220
+I can check that it's red. And in this case I'm going to say wood density equals 750.
+
+357
+00:37:22,820 --> 00:37:31,260
+All right. Okay. So in this particular case, both these things have to be true because that's the definition of and okay,
+
+358
+00:37:32,060 --> 00:37:38,820
+that stop that if this is true and this is true now unlike the and you'll have
+
+359
+00:37:38,940 --> 00:37:44,580
+been taught in uh presumably you've got to Boolean algebra in the maths class.
+
+360
+00:37:44,980 --> 00:37:49,260
+Yeah. Hello. You have.
+
+361
+00:37:49,500 --> 00:37:53,580
+Okay. Good. It's okay. You can nod or you can shake.
+
+362
+00:37:53,820 --> 00:37:59,980
+It is. It's allowed. Okay. There is a slight difference here in that in that in logic,
+
+363
+00:38:01,060 --> 00:38:08,540
+what you basically do is you would check if that was true and that was true, and then you would combine them together in Java.
+
+364
+00:38:08,900 --> 00:38:11,620
+And most programming is slightly different in that the order is significant.
+
+365
+00:38:12,540 --> 00:38:18,660
+And you check if that is true, and if it isn't, you know that the whole thing cannot be true.
+
+366
+00:38:19,100 --> 00:38:25,920
+Therefore, you don't bother checking that. Okay. This does come in handy sometimes when, for example,
+
+367
+00:38:27,120 --> 00:38:33,320
+the second part contains something where you're dividing by something that might be zero, for example, which you're not allowed to do.
+
+368
+00:38:33,720 --> 00:38:38,560
+And the first part can be checking whether the thing you're dividing by zero, okay, you don't have to do anything more complicated.
+
+369
+00:38:39,000 --> 00:38:42,840
+You can just say, well, if it's not zero, then then fine, you don't have to.
+
+370
+00:38:43,160 --> 00:38:49,880
+Because if it is zero, if the first part is zero and there will be a problem, then it doesn't bother trying to do the second part.
+
+371
+00:38:50,120 --> 00:38:54,120
+So that's some that's an important difference okay. It only checks.
+
+372
+00:38:54,560 --> 00:38:59,040
+It only does the it only does it as long as it could possibly end up being true.
+
+373
+00:38:59,680 --> 00:39:02,760
+As soon as it finds something that means that the whole thing cannot be true, it stops.
+
+374
+00:39:03,200 --> 00:39:11,320
+And if we wanted to, we could put more and ans there as well. Okay, we can actually put some more complicated things to as well as.
+
+375
+00:39:11,560 --> 00:39:16,840
+And there's two vertical bars and I never know where they are on a windows keyboard.
+
+376
+00:39:17,320 --> 00:39:30,140
+Are there. There Uh. Beech trees are also 750, so we can combine those together.
+
+377
+00:39:30,380 --> 00:39:33,660
+Whether that would be a sensible thing to do or not is not clear. Okay.
+
+378
+00:39:33,860 --> 00:39:38,460
+So I'm reformatting it. So two vertical bars is the Or operator.
+
+379
+00:39:41,020 --> 00:39:44,940
+The Not operator is an exclamation mark.
+
+380
+00:39:45,220 --> 00:39:51,500
+So if I wanted to check that if the tree type was not equal to Sitka, I can just put um, nope.
+
+381
+00:39:52,340 --> 00:40:00,460
+Exclamation mark. That's the not operator. Now you might think, well, why is it that you've got to put two in?
+
+382
+00:40:02,340 --> 00:40:09,820
+Can I not put one? And actually it looks on the basis of it that yes, you can put one and chances are it will work.
+
+383
+00:40:10,900 --> 00:40:21,720
+But this is not correct. Okay. So the one uh symbol is when you are comparing things bitwise That is, it will treat the data as a sequence of bits,
+
+384
+00:40:22,120 --> 00:40:26,600
+and it will compare each bit with each other, and it will produce a new string of digits.
+
+385
+00:40:27,360 --> 00:40:30,680
+That is basically the anding and oring of the bits together.
+
+386
+00:40:31,240 --> 00:40:34,960
+Okay, so it's generally considered to be bad practice to do that.
+
+387
+00:40:38,080 --> 00:40:40,480
+And put in the two of them. Okay.
+
+388
+00:40:43,760 --> 00:40:55,000
+There is an exclusive or if you don't exclusive all so or is either of them or both of them are true exclusive or is that one of them is true?
+
+389
+00:40:55,160 --> 00:41:01,040
+But if they're both true, that's false. There is an exclusive orb, which is just the up arrow that.
+
+390
+00:41:01,920 --> 00:41:06,440
+But that again is one of these bitwise operators, so you shouldn't really use it.
+
+391
+00:41:06,640 --> 00:41:14,520
+People do though. Okay. I've seen people use this in the coursework for some cunning, cunning way of saying, okay, I'll turn that from true to false.
+
+392
+00:41:15,480 --> 00:41:19,060
+Don't write because strictly speaking, it's wrong. Okay.
+
+393
+00:41:19,700 --> 00:41:23,580
+It's a bit annoying because that means you've got to write things out in a long way, but it is what it is.
+
+394
+00:41:24,020 --> 00:41:27,620
+Okay. So you can combine things together using these boolean operators.
+
+395
+00:41:28,900 --> 00:41:33,260
+You can nest ifs within them to create more complex conditions,
+
+396
+00:41:33,780 --> 00:41:37,980
+because quite often you have got some kind of like, you know, things that are quite difficult to follow.
+
+397
+00:41:38,460 --> 00:41:42,300
+If you look in chapter four. There's an example based upon leap years.
+
+398
+00:41:42,780 --> 00:41:50,900
+So for something to be a leap year, then the years got to be divisible by four, but not by 400.
+
+399
+00:41:52,860 --> 00:41:57,540
+Sorry, not by 100 unless it's actually also divisible by 400.
+
+400
+00:41:58,140 --> 00:42:00,220
+You can see it gets quite complicated. A lot of people aren't aware of that,
+
+401
+00:42:00,340 --> 00:42:06,030
+because most of you have gone through the most recent one that any of you will be aware of is the kind of like, you know, the 1999 to 2000.
+
+402
+00:42:06,540 --> 00:42:10,780
+I know you're all younger than that, but in that case, that was a leap year that is divisible by 400.
+
+403
+00:42:11,540 --> 00:42:17,600
+But 1900 wasn't even though it's divisible by four, and 2100 will not be even though it's divisible by four.
+
+404
+00:42:17,880 --> 00:42:22,240
+So you get these quite complex expressions and you think, well, how am I going to do it?
+
+405
+00:42:22,320 --> 00:42:25,240
+Do I do it using the nested kind one inside the other? Do I use it?
+
+406
+00:42:25,320 --> 00:42:29,680
+Use these ands and or and the answer is you just got to try and look at it and see and try it and
+
+407
+00:42:29,880 --> 00:42:35,800
+work out what looks simplest and easiest for for for the particular case you're dealing with.
+
+408
+00:42:36,160 --> 00:42:38,320
+Right. That's in practice.
+
+409
+00:42:38,760 --> 00:42:43,960
+It takes a certain amount of experimenting, and it's quite likely you look at it and think, oh, hang on, I've got to reorganise this.
+
+410
+00:42:44,120 --> 00:42:49,000
+This is just messy, okay. You've got to do this refactoring. And ultimately it comes down to your judgement.
+
+411
+00:42:49,520 --> 00:42:54,080
+And the more practice you get, the better your judgement will be as to what looks good and is reasonable.
+
+412
+00:42:54,480 --> 00:42:55,320
+There's no rules here.
+
+413
+00:42:57,000 --> 00:43:07,280
+A couple of things I will mention though, just before we finish, um, one is sometimes the order in which you do things can be helpful.
+
+414
+00:43:07,720 --> 00:43:15,320
+So for instance, suppose you do wanted to check this example here that when we go back to the Sitka spruce one,
+
+415
+00:43:15,480 --> 00:43:21,740
+I said that there between 25 and 50m high. So if you enter a value that's less than 25, that's likely to be too short.
+
+416
+00:43:22,300 --> 00:43:30,580
+If you enter a value that's greater than 25, that's too long. So you might think, well, okay, I'll check the one that's that the correct value first.
+
+417
+00:43:30,900 --> 00:43:34,980
+So if tree height have I got a tree height.
+
+418
+00:43:36,780 --> 00:43:45,340
+Have I commented it out. It's down here. Yeah.
+
+419
+00:43:45,780 --> 00:43:54,460
+No. Down here. Sorry. Let's put it down here. If tree height less than, greater than or equal to 25.
+
+420
+00:43:55,860 --> 00:44:00,220
+And. And tree height less than or equal to 50.
+
+421
+00:44:29,960 --> 00:44:52,360
+These are a bit terse as error messages go, but you get the idea. So if we reorganise this, we can simplify it.
+
+422
+00:44:52,600 --> 00:44:55,920
+Okay. Because this first one we're checking these two things here. Okay.
+
+423
+00:44:56,880 --> 00:45:02,000
+Generally I'd say if you can check the simpler ones first.
+
+424
+00:45:02,560 --> 00:45:06,560
+Okay. That when I write if statements I try and check the simpler conditions first.
+
+425
+00:45:06,840 --> 00:45:12,040
+Because remember, once it's found something that's true, then it stops evaluating it.
+
+426
+00:45:12,240 --> 00:45:18,060
+Okay. So if you can leave the most complicated one to last, it'll just basically say, well, it's none of the other ones.
+
+427
+00:45:18,260 --> 00:45:19,060
+Therefore, it must be this.
+
+428
+00:45:19,260 --> 00:45:24,660
+You don't even need to bother checking it, so you don't need to write some hideously complicated thing because you've done all the simple things,
+
+429
+00:45:24,900 --> 00:45:28,300
+you've eliminated all the other possibilities. It must be the complicated thing.
+
+430
+00:45:28,820 --> 00:45:31,340
+You don't need to write it. The other thing I tend to do.
+
+431
+00:45:31,580 --> 00:45:36,580
+Although there aren't any clear examples here, is I tend to write it so that the shortest part comes first,
+
+432
+00:45:37,180 --> 00:45:40,780
+because otherwise you can write something like if lots and lots and lots of code,
+
+433
+00:45:40,940 --> 00:45:43,340
+and there's some tiny little else at the end, which is quite hard to spot.
+
+434
+00:45:43,900 --> 00:45:48,260
+It's easier to read if you see the if at the top, then the tiny bit of code, then the big long else.
+
+435
+00:45:49,060 --> 00:45:55,220
+Unfortunately, those two bits of advice are sometimes conflicting, and you've got to decide which one to do.
+
+436
+00:45:55,700 --> 00:45:59,900
+Now, if I change this to say if tree height is less than.
+
+437
+00:46:03,460 --> 00:46:12,660
+25 and I put in there, uh. Short and get rid of that bit.
+
+438
+00:46:15,120 --> 00:46:20,320
+And then I say, if tree height is less than or equal to 50.
+
+439
+00:46:24,120 --> 00:46:26,480
+Then I can just put okay in there.
+
+440
+00:46:26,800 --> 00:46:31,240
+And then if actually in this case I can just simply get rid of that, I could have got rid of that for the last one too.
+
+441
+00:46:31,520 --> 00:46:34,520
+But this is simpler because I now haven't got the hand in it. Right. Okay.
+
+442
+00:46:34,760 --> 00:46:38,400
+So so reorganising it sometimes allows you to simplify things.
+
+443
+00:46:40,040 --> 00:46:46,240
+Right? At this point I'm going to stop. So the next lecture I'm mainly going to go through building something with some advice on how to like,
+
+444
+00:46:46,480 --> 00:46:51,600
+you know, build programs where you've got conditions in. I have got a couple of little points to finish off about.
+
+445
+00:46:52,200 --> 00:46:56,640
+First of all, I'm going to explain why we've got this funny dot equals nonsense for strings.
+
+446
+00:46:57,320 --> 00:47:00,800
+And I also tell you briefly about something called the ternary operator.
+
+447
+00:47:01,280 --> 00:47:09,080
+But mainly we're going to do an example of like how to approach breaking down a problem and dealing it with it when it's got if statements in okay,
+
+448
+00:47:09,360 --> 00:47:09,800
+so I'll see you tomorrow.
+
