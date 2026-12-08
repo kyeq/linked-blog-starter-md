@@ -1,0 +1,3200 @@
+1
+00:00:00,000 --> 00:00:09,040
+ This week and next week, we're going to start a new topic, which is inductive data, inductive functions, and proofs by induction.
+
+2
+00:00:09,460 --> 00:00:21,260
+ Before that, I would like to make a few final remarks about predicate logic, or rather conclude my discussion of predicate logic.
+
+3
+00:00:21,780 --> 00:00:30,820
+ And to conclude, the last thing I wanted to discuss about predicate logic, which was this idea of turning a formula into pre-next-normal form.
+
+4
+00:00:34,140 --> 00:00:39,440
+ I just remember that I forgot something.
+
+5
+00:00:39,440 --> 00:00:54,140
+ Okay, so I mentioned last time we have all sorts of rules for how quantifiers interact with the propositional connectives, such as negation and the binary connectives.
+
+6
+00:00:55,880 --> 00:01:00,360
+ And I kind of gave brief explanations for why this should be true.
+
+7
+00:01:02,520 --> 00:01:04,580
+ So we've seen the rules for negation.
+
+8
+00:01:05,080 --> 00:01:09,860
+ Not for all, P of x is equivalent to the existing x, such that not P of x.
+
+9
+00:01:10,520 --> 00:01:16,380
+ And vice versa, not the existing x, such that P of x is equivalent to for all x, not P of x.
+
+10
+00:01:16,780 --> 00:01:20,580
+ And then we have similar rules for and and or and so on.
+
+11
+00:01:21,420 --> 00:01:33,800
+ So for example, to highlight the rule for implies, when you have the conclusion, when you have a free variable in the or when you have a, let's say, a quantifier in the conclusion.
+
+12
+00:01:35,960 --> 00:01:40,780
+ Maybe I should put brackets here to make this a bit clearer what's going on.
+
+13
+00:01:42,160 --> 00:01:53,620
+ So if you have a quantifier in the conclusion, you can just pull it out over the whole formula.
+
+14
+00:01:59,500 --> 00:02:11,420
+ Be it universal or existential, but when you have a quantifier in the premise, you can also pull it out, but it changes from an existential to a universal or from universal to an existential.
+
+15
+00:02:11,920 --> 00:02:21,340
+ What's behind this, of course, is, well, you remember that P implies Q is equivalent to not P or Q.
+
+16
+00:02:22,060 --> 00:02:31,100
+ So this is really just a combination of the rules for negation that swaps the quantifier and the rules for or, where you can distribute the quantifier over the or.
+
+17
+00:02:34,960 --> 00:02:42,160
+ Now the first remark I have about this is, let me change the font size.
+
+18
+00:02:46,320 --> 00:02:47,480
+ Let's say two things.
+
+19
+00:02:47,480 --> 00:03:01,300
+ First thing is that the rules on the previous slide allow us to convert any formula of predicate logic
+
+20
+00:03:01,300 --> 00:03:22,940
+ into a formula that all quantifiers appear at the front, so it's a block of quantifiers followed by a formula that's just in the language of propositional logic.
+
+21
+00:03:24,540 --> 00:03:38,020
+ And so such a formula is said to be in pre-next normal form, and I'll just give one example of how you could convert a formula into one in pre-next normal form.
+
+22
+00:03:44,380 --> 00:03:52,560
+ And I thought we'll use this one, so all horse heads are animal heads for all X.
+
+23
+00:03:52,720 --> 00:04:00,260
+ If there exists a Y, such as Y is a horse, and X is the head of Y, then there exists a Y, such as Y is an animal, and X is the head of Y.
+
+24
+00:04:01,260 --> 00:04:06,220
+ So let me just copy this, and let's try to convert this into pre-next normal form.
+
+25
+00:04:06,420 --> 00:04:07,280
+ Let me copy it here.
+
+26
+00:04:08,600 --> 00:04:11,320
+ Okay, this is just me fumbling with this.
+
+27
+00:04:12,740 --> 00:04:19,940
+ So for all X, if there exists a Y, such as Y is a horse,
+
+28
+00:04:26,600 --> 00:04:42,740
+ and X is the head of Y, then the same statement holds true, well, there exists a Y, but this Y is now an animal, and X is the head of Y.
+
+29
+00:04:46,740 --> 00:04:57,420
+ So let's take this formula, and let's convert it into pre-next normal form by pulling out the quantifiers.
+
+30
+00:04:57,620 --> 00:05:01,380
+ And it's just mechanically applying these rules on these slides.
+
+31
+00:05:03,580 --> 00:05:08,000
+ I should say here, so we only need to use the rules about implication.
+
+32
+00:05:12,880 --> 00:05:15,160
+ And we could start with either rule.
+
+33
+00:05:15,300 --> 00:05:22,200
+ We could either pull this quantifier out and reverse it, or we could pull this quantifier out and reverse it.
+
+34
+00:05:22,680 --> 00:05:29,480
+ Maybe I'll show both options, and not reverse this one.
+
+35
+00:05:29,560 --> 00:05:33,620
+ So let's say we could start by pulling out this quantifier.
+
+36
+00:05:33,620 --> 00:05:43,140
+ Okay, actually, so since we're having the same variable Y in here twice, the first thing we should probably do is we cannot pull out the quantifiers immediately,
+
+37
+00:05:43,740 --> 00:05:49,460
+ because we have this name Y showing up twice, referring to potentially different objects.
+
+38
+00:05:49,660 --> 00:05:52,800
+ So the first thing we should actually do is we should rename one of the Ys.
+
+39
+00:05:52,860 --> 00:05:58,900
+ Let's rename it to Z, so that these Ys are referring to potentially different objects,
+
+40
+00:05:58,900 --> 00:06:03,300
+ because we want to pull the quantifiers out, and this would give us problems for me when we do.
+
+41
+00:06:03,540 --> 00:06:04,900
+ So this would be the first step.
+
+42
+00:06:04,900 --> 00:06:11,100
+ We will name one of the Ys to some other name, for example, Z, and then we can pull out the quantifiers in any order.
+
+43
+00:06:11,580 --> 00:06:15,620
+ So we could pull out the existential quantifier first and pull it over the entire expression.
+
+44
+00:06:19,040 --> 00:06:25,640
+ And then we could pull out the second existential quantifier, but now, since it appears in the premise of an implication,
+
+45
+00:06:27,800 --> 00:06:31,120
+ when we pull it out, we have to turn it into a universal quantifier.
+
+46
+00:06:38,400 --> 00:06:43,040
+ And this would be a pre-next-normal form of this formula, simply by mechanically applying the rules.
+
+47
+00:06:44,480 --> 00:06:53,560
+ I just want to mention, alternatively, we could have done a similar calculation,
+
+48
+00:06:55,360 --> 00:07:05,000
+ but in the second line, starting from the second line, instead of pulling out the existential quantifier in the conclusion first,
+
+49
+00:07:05,000 --> 00:07:08,400
+ we could have done the same with the existential quantifier in the premise.
+
+50
+00:07:15,680 --> 00:07:18,440
+ And then we could have pulled out the existential quantifier in the conclusion,
+
+51
+00:07:24,280 --> 00:07:29,360
+ So that we end up with a different formula that is nonetheless equivalent.
+
+52
+00:07:29,360 --> 00:07:34,160
+ So, let me call this formula 1.
+
+53
+00:07:36,160 --> 00:07:37,880
+ Let me call this formula 2.
+
+54
+00:07:39,880 --> 00:07:41,480
+ And let me call this formula 3.
+
+55
+00:07:42,840 --> 00:07:46,440
+ So we see that 2 is of the form "for all exists for all",
+
+56
+00:07:47,800 --> 00:08:04,480
+ So, somehow formally 2 looks stronger than 3, because here we are allowed to choose the z independent of the y and here the z is allowed to depend on the y.
+
+57
+00:08:04,480 --> 00:08:10,640
+ But because of the logical form of the rest of the formula, these are actually equivalent, because they're both equivalent to 1.
+
+58
+00:08:11,440 --> 00:08:18,520
+ So, in this case, 2 and 3 are both, say, pre-next-normal forms of 1.
+
+59
+00:08:18,520 --> 00:08:35,920
+ So, you can also see, in general, a formula may have more than 1 pre-next-normal form, and the formula, as I said, is said to be in pre-next-normal form if all the quantifiers are in the front.
+
+60
+00:08:35,920 --> 00:08:51,280
+ Okay, so that's a useful way of converting formulas into a standard format that make it, in some sense, easier to reason about them, for instance, and it's very easy to negate them and so on.
+
+61
+00:08:51,280 --> 00:08:58,000
+ Okay, any questions about this little construction of the pre-next-normal form?
+
+62
+00:08:58,000 --> 00:09:12,760
+ Okay, so I trust that if I were to give you a formula, you'd have no trouble converting it into pre-next-normal form, just applying the rules that you see here.
+
+63
+00:09:12,760 --> 00:09:39,220
+ Okay, now, second sort of semi-cultural remark about this that I wanted to make is that the rules that I've just given you, and we call it the rules for pre-next-seation, if that's a word, those rules rely, and I won't go into too much detail now, in the interest of time,
+
+64
+00:09:39,220 --> 00:10:04,880
+ let me say heavily, on the law of excluded middle, this special logical rule, and you could say, I don't care, law of excluded middle is fine, the law of excluded middle says it is always true for any proposition P or any predicate P that P or not P holds true.
+
+65
+00:10:04,880 --> 00:10:14,880
+ Now, the thing about the law of excluded middle is there are even magicians who reject it, when you prove something using the law of excluded middle,
+
+66
+00:10:14,880 --> 00:10:20,880
+ then you can prove the existence of an object without being able to provide a construction for this object.
+
+67
+00:10:20,880 --> 00:10:32,880
+ So, let me just write this in one sentence, the law of excluded middle allows non-constructive proofs,
+
+68
+00:10:32,880 --> 00:10:55,880
+ for example, proving an existential statement without constructing explicitly a witness for the existential quantifier, so an object that makes the existential quantifier, or that makes the existential statement true.
+
+69
+00:10:55,880 --> 00:11:03,880
+ And this has somewhat counterintuitive consequences sometimes.
+
+70
+00:11:03,880 --> 00:11:13,880
+ So, first of all, it doesn't always give you all the information you might want to have about the thing that you're reasoning about.
+
+71
+00:11:13,880 --> 00:11:26,880
+ And so, maybe related to this here is a slightly famous counterintuitive consequence of us freely applying these types of rules.
+
+72
+00:11:26,880 --> 00:11:39,880
+ This is the so-called drinker paradox, which was popularized by Somalian, I think, in 1972.
+
+73
+00:11:39,880 --> 00:11:46,880
+ I should have looked at the date before the lecture, but it was 1970s, I think it was 1972.
+
+74
+00:11:46,880 --> 00:11:49,880
+ It's called the drinker paradox of the drinker principle.
+
+75
+00:11:49,880 --> 00:11:58,880
+ We've seen the Russell paradox, which was a bona fide paradox in naive set theory that shows that naive set theory is inconsistent.
+
+76
+00:11:58,880 --> 00:12:00,880
+ It can derive a contradiction.
+
+77
+00:12:00,880 --> 00:12:02,880
+ So, it's really bad.
+
+78
+00:12:02,880 --> 00:12:05,880
+ This is called a paradox, but it's not a paradox.
+
+79
+00:12:05,880 --> 00:12:11,880
+ It's a true statement that is just counterintuitive.
+
+80
+00:12:11,880 --> 00:12:14,880
+ So, there's many versions of this.
+
+81
+00:12:14,880 --> 00:12:25,880
+ So, let me maybe give you the following version.
+
+82
+00:12:25,880 --> 00:12:47,880
+ There exists a person in Swansea such that if you have had a beer with this person, then you have had a beer with everyone in Swansea.
+
+83
+00:12:47,880 --> 00:12:53,880
+ Now, maybe I kind of gave it away.
+
+84
+00:12:53,880 --> 00:12:56,880
+ I could ask you, do you think the statement is true?
+
+85
+00:12:56,880 --> 00:12:57,880
+ Do you think the statement is false?
+
+86
+00:12:57,880 --> 00:13:02,880
+ That you can find someone in Swansea if you've had a beer with them, you've had a beer with everyone.
+
+87
+00:13:02,880 --> 00:13:07,880
+ But, of course, I maybe have given it away already.
+
+88
+00:13:07,880 --> 00:13:08,880
+ It seems a bit counterintuitive.
+
+89
+00:13:08,880 --> 00:13:13,880
+ If you ask people is this true or false, many people might say this is probably false.
+
+90
+00:13:13,880 --> 00:13:22,880
+ It doesn't sound right, but this is a true statement.
+
+91
+00:13:22,880 --> 00:13:27,880
+ And how can we see that it's a true statement from the rules I've just introduced?
+
+92
+00:13:27,880 --> 00:13:30,880
+ You can also think about it more from first principles.
+
+93
+00:13:30,880 --> 00:13:44,880
+ So, for example, it can be written formally as follows.
+
+94
+00:13:44,880 --> 00:14:03,880
+ Well, there exists an X and let me say, okay, so our universe of discourse is, of course, people in Swansea.
+
+95
+00:14:03,880 --> 00:14:14,880
+ So, there exists an X in our universe of discourse, so some person in Swansea, such that, let's say, we have a predicate beer that says X has had a beer with Y.
+
+96
+00:14:14,880 --> 00:14:31,880
+ If you have had a beer with X, then for everyone in Swansea, so for all people in Swansea, you have had a beer with this person Y.
+
+97
+00:14:31,880 --> 00:14:40,880
+ This is just, hopefully, a very straightforward translation of that statement into predicate logic.
+
+98
+00:14:40,880 --> 00:14:51,880
+ And now, as we have seen, this is equivalent to the following.
+
+99
+00:14:51,880 --> 00:15:02,880
+ By our rules, we can take the statement and move this existential quantifier into the premise and turn it into a universal quantifier.
+
+100
+00:15:02,880 --> 00:15:11,880
+ So that, okay, let me bracket it like this maybe.
+
+101
+00:15:11,880 --> 00:15:18,880
+ The statement reads, equivalently, if you've had a beer with everyone in Swansea, then you've had a beer with everyone in Swansea.
+
+102
+00:15:18,880 --> 00:15:21,880
+ Which is, hopefully, rather uncontroversial.
+
+103
+00:15:21,880 --> 00:15:25,880
+ So, this is obviously true.
+
+104
+00:15:25,880 --> 00:15:35,880
+ So, the statement that is equivalent to the obviously true statement must be obviously true as well.
+
+105
+00:15:35,880 --> 00:15:42,880
+ Or maybe less obviously, because we're using this funny rule about being able to push quantifiers around.
+
+106
+00:15:42,880 --> 00:15:48,880
+ And maybe if you're not convinced yet that this should be true and these should be equivalent,
+
+107
+00:15:48,880 --> 00:15:59,880
+ then you can also reason about this and, okay, the kind of argument you have, so why, okay, why should this be true?
+
+108
+00:15:59,880 --> 00:16:14,880
+ And the kind of argument you have to provide is the kind of argument you have to generally provide to show that this equivalence holds true.
+
+109
+00:16:14,880 --> 00:16:21,880
+ More specifically that, well, if this implication holds true, then this holds true.
+
+110
+00:16:21,880 --> 00:16:30,880
+ But, okay, I'll leave this to you and if you, okay, if you want to discuss this with me or complain to me, I'm happy to discuss.
+
+111
+00:16:30,880 --> 00:16:35,880
+ Okay, so that's all I wanted to say about predicate logic, I think.
+
+112
+00:16:35,880 --> 00:16:48,880
+ Okay, so we have this prenax normal form, but the prenaxiation uses law of excluded middle quite a bit, which can be a little bit counterintuitive, as seen in this example.
+
+113
+00:16:48,880 --> 00:16:50,880
+ Okay.
+
+114
+00:16:50,880 --> 00:16:55,880
+ Any last questions about predicate logic before we move on?
+
+115
+00:16:55,880 --> 00:17:05,880
+ Or any questions about this specifically?
+
+116
+00:17:05,880 --> 00:17:10,880
+ Okay, so then let us move on.
+
+117
+00:17:10,880 --> 00:17:26,880
+ Let me try to make this small enough so it fits this low resolution window.
+
+118
+00:17:26,880 --> 00:17:38,880
+ So, what we're now going to do for the next two weeks is we're going to discuss inductive data and reasoning about inductive data.
+
+119
+00:17:38,880 --> 00:17:44,880
+ We're going to start by discussing inductive sets and inductive data types and inductive functions this week.
+
+120
+00:17:44,880 --> 00:17:54,880
+ And then, next week, mainly focusing on how to reason about these objects through the principle of mathematical induction.
+
+121
+00:17:54,880 --> 00:18:07,880
+ Now, inductive objects really abound in computer science and being able to reason about them is, therefore, a key skill in analyzing computing systems.
+
+122
+00:18:07,880 --> 00:18:15,880
+ So, we'll start with something that's maybe semi-familiar, inductively defining sets, particular sets of natural numbers.
+
+123
+00:18:15,880 --> 00:18:30,880
+ But, as we're shortly going to see in computing, there's lots and lots of structures that can be and are typically defined inductively, not just structures that can somehow be obviously identified with numbers.
+
+124
+00:18:30,880 --> 00:18:39,880
+ So, in general, an inductive definition of a set consists of three things.
+
+125
+00:18:39,880 --> 00:18:42,880
+ It has three clauses.
+
+126
+00:18:42,880 --> 00:18:47,880
+ We have a basis clause that establishes that certain objects are in the set.
+
+127
+00:18:47,880 --> 00:18:51,880
+ We just declare certain objects to be in that set.
+
+128
+00:18:51,880 --> 00:18:59,880
+ Typically, but not always, we assert that finitely many objects are in the set.
+
+129
+00:18:59,880 --> 00:19:11,880
+ Now, once we have established the presence of finitely many objects in the set, the next thing we usually declare is an inductive clause.
+
+130
+00:19:11,880 --> 00:19:22,880
+ Where in the inductive clause, we give rules that allow us to produce new elements in the set from elements that we already know to be in the set.
+
+131
+00:19:22,880 --> 00:19:34,880
+ Typically, but not always, typically, but not always, we give finitely many such rules that tell us if we have stuff already in the set, we can use these rules to build new elements in the set.
+
+132
+00:19:34,880 --> 00:19:44,880
+ These two clauses combined tell us the basic elements are in the set and everything we can build from the basic elements is also going to be in the set.
+
+133
+00:19:44,880 --> 00:20:03,880
+ And finally, in order for the definition to be inductive, we assert in the third extremal clause, which is often implicit, that no object is an element of the set unless it can be derived, its presence in the set can be derived from the first two clauses.
+
+134
+00:20:03,880 --> 00:20:16,880
+ So, the basic elements are in the set, the elements you can construct from the basic elements using the inductive rules are in the set, and nothing else is in the set.
+
+135
+00:20:16,880 --> 00:20:28,880
+ So, the prototype of an inductively defined set is the set of natural numbers, so the integers greater than or equal to zero.
+
+136
+00:20:28,880 --> 00:20:41,880
+ Here, the one basis clause is that we say zero is a natural number, and the one inductive clause is if n is a natural number, then so is n plus 1.
+
+137
+00:20:41,880 --> 00:20:46,880
+ Every natural number has a success that is also a natural number, and that defines the set of natural numbers.
+
+138
+00:20:46,880 --> 00:20:51,880
+ A natural number is a thing that you can obtain from zero.
+
+139
+00:20:51,880 --> 00:20:53,880
+ This is essentially what the extremal clause is saying.
+
+140
+00:20:53,880 --> 00:21:04,880
+ Every natural number is obtained from zero by adding one to it finitely many times, by counting up from zero a finite number of times.
+
+141
+00:21:04,880 --> 00:21:05,880
+ Okay.
+
+142
+00:21:05,880 --> 00:21:11,880
+ Now, somehow the scrolling is broken.
+
+143
+00:21:11,880 --> 00:21:12,880
+ Fantastic.
+
+144
+00:21:12,880 --> 00:21:13,880
+ Okay.
+
+145
+00:21:13,880 --> 00:21:20,880
+ I should say, maybe I should say it here.
+
+146
+00:21:20,880 --> 00:21:30,880
+ Of course, when you give an inductive definition, let's say of the natural numbers, all three clauses are necessary, none of these clauses are redundant.
+
+147
+00:21:30,880 --> 00:21:42,880
+ If you were to omit the basis clause that says zero is a basic natural number, then you would be defining the empty set, because the empty set, of course, is closed under addition by one.
+
+148
+00:21:42,880 --> 00:21:51,880
+ If you have an element of the empty set and you add one to it, that will still be an element of the empty set, because you would be having trouble to get any element of the empty set to begin with.
+
+149
+00:21:51,880 --> 00:21:58,880
+ So, if you assume that you have an element of the empty set, then you can prove anything.
+
+150
+00:21:58,880 --> 00:22:03,880
+ And the extremal clause would say it's the smallest set that contains nothing, so that's the empty set.
+
+151
+00:22:03,880 --> 00:22:10,880
+ If you were to omit the inductive clause, of course, you would be defining the set that only contains zero, because you're not building any new elements.
+
+152
+00:22:10,880 --> 00:22:33,880
+ And if you were to omit the extremal clause, then you would not be defining a single well-defined set at all, because you would be saying, well, we have a set that contains zero and is closed under addition by one, but there are many such sets, such as the natural numbers, but also the integers that include the negative numbers, the rational numbers, the real numbers, and so on.
+
+153
+00:22:33,880 --> 00:22:40,880
+ So, that would not even be a well-defined definition of a set.
+
+154
+00:22:40,880 --> 00:22:43,880
+ So, of course, all three clauses are necessary.
+
+155
+00:22:43,880 --> 00:22:48,880
+ Now, besides the natural numbers, which are an important example, you can define many other sets by induction.
+
+156
+00:22:48,880 --> 00:22:51,880
+ So, here's just another example.
+
+157
+00:22:51,880 --> 00:23:13,880
+ You could define the set of odd numbers, and here's how you might phrase this in general as the smallest set, satisfying that one is an odd number, and whenever you have an odd number, you can add two to it to get another odd number, and this way you get all the odd numbers.
+
+158
+00:23:13,880 --> 00:23:20,880
+ So, that would be a complete inductive definition of the set of odd numbers.
+
+159
+00:23:20,880 --> 00:23:40,880
+ Just to highlight, so here we have the base clause as the first clause here, the inductive clause as the second clause, and typically the way you express the extremal clause when you make a definition is, you say, this set is the smallest set satisfying the base clause and the inductive clause.
+
+160
+00:23:40,880 --> 00:23:49,880
+ Yeah, so for example, here the extremal clause is also necessary.
+
+161
+00:23:49,880 --> 00:23:55,880
+ It's easy to see that the natural numbers satisfy the base clause and the inductive clause.
+
+162
+00:23:55,880 --> 00:24:02,880
+ One is a natural number, and when n is a natural number, then n plus two is a natural number, but the natural numbers are not the smallest set that satisfy this.
+
+163
+00:24:02,880 --> 00:24:09,880
+ The odd numbers are the smallest set that satisfy this.
+
+164
+00:24:09,880 --> 00:24:17,880
+ Okay, so any questions about the principle of inductive definitions for any of these two examples?
+
+165
+00:24:17,880 --> 00:24:32,880
+ Okay, so hopefully the principle is fairly straightforward, so what we're going to do next is a few exercises.
+
+166
+00:24:32,880 --> 00:24:47,880
+ So, first exercise is, I give you two sets, describe somewhat informally, please give inductive definitions, and then we're going to do the reverse of, I give you an inductive definition, let's figure out what the sets are.
+
+167
+00:24:47,880 --> 00:24:51,880
+ So, this one is hopefully a bit easier.
+
+168
+00:24:51,880 --> 00:24:59,880
+ So, here are two sets, namely the powers of two, and a set that you might have to look at a little bit.
+
+169
+00:24:59,880 --> 00:25:13,880
+ And I'd like to give you now a few minutes to think about how you would inductively define these sets.
+
+170
+00:25:13,880 --> 00:25:20,880
+ Okay, maybe let me start discussing this.
+
+171
+00:25:20,880 --> 00:25:33,880
+ So, I want to discuss a few things that I've seen from you, some answers, but maybe I'll also first say how I would give an inductive definition of these sets.
+
+172
+00:25:33,880 --> 00:25:35,880
+ Let me do that first.
+
+173
+00:25:35,880 --> 00:25:41,880
+ So, yeah, let's maybe go back to the slide.
+
+174
+00:25:41,880 --> 00:25:47,880
+ So, to provide an inductive definition of a set, we need to, again, provide three clauses.
+
+175
+00:25:47,880 --> 00:25:49,880
+ One of these clauses is always the same.
+
+176
+00:25:49,880 --> 00:25:54,880
+ It says that, well, the first two clauses are exhaustive.
+
+177
+00:25:54,880 --> 00:25:58,880
+ So, you can kind of sort of leave this implicit or leave this away.
+
+178
+00:25:58,880 --> 00:26:02,880
+ I wouldn't blame you, but you really need the first two clauses.
+
+179
+00:26:02,880 --> 00:26:07,880
+ So, you need to establish that some elements are, you need to say that some elements are in the set.
+
+180
+00:26:07,880 --> 00:26:16,880
+ And you need to say, if you start from some element in the set, then you can construct new elements in the set.
+
+181
+00:26:16,880 --> 00:26:23,880
+ So, to make this, to give a proper definition, we increase the font size.
+
+182
+00:26:23,880 --> 00:26:42,880
+ So, you could say something like powers of two is the smallest set satisfying two clauses.
+
+183
+00:26:42,880 --> 00:26:44,880
+ Maybe two, maybe more.
+
+184
+00:26:44,880 --> 00:26:52,880
+ So, the first clause would be that, so the first clause has to be of the form, yeah, that some elements are in the set.
+
+185
+00:26:52,880 --> 00:26:58,880
+ So, something is in the set, powers of two.
+
+186
+00:26:58,880 --> 00:27:21,880
+ And the second clause should be something of the form, if something, let's say, if n is in powers of two, then some function of n, let's say, is in powers of two for some suitable function.
+
+187
+00:27:21,880 --> 00:27:22,880
+ Right.
+
+188
+00:27:22,880 --> 00:27:27,880
+ Or you could also say, well, f of n is in powers of two, and g of n or something is in powers of two.
+
+189
+00:27:27,880 --> 00:27:29,880
+ Of course, you have some liberties.
+
+190
+00:27:29,880 --> 00:27:41,880
+ Now, okay, for powers of two, maybe it is still somewhat straightforward in some sense to provide an f and a question mark here that fit.
+
+191
+00:27:41,880 --> 00:27:47,880
+ So, we could say, for powers of two, we could say, for powers of two, that's certainly something in our set.
+
+192
+00:27:47,880 --> 00:27:52,880
+ If we wanted to, we could, of course, add more numbers if we need them.
+
+193
+00:27:52,880 --> 00:28:02,880
+ We certainly have to add one, so let's start by adding one and say one is in powers of two, and then see if we need other numbers to make the definition work.
+
+194
+00:28:02,880 --> 00:28:15,880
+ But can we obtain, so now, okay, going away from the formal definition, but can we obtain all the powers of two by successively applying some operation to the number one?
+
+195
+00:28:15,880 --> 00:28:16,880
+ Well, probably we can.
+
+196
+00:28:16,880 --> 00:28:17,880
+ Well, probably we can.
+
+197
+00:28:17,880 --> 00:28:23,880
+ When we start from the number one, we can double it to get two, we can double it to get four, we can double it to get eight.
+
+198
+00:28:23,880 --> 00:28:34,880
+ So, that's kind of the definition of a power of two is it's a number you can obtain from one by successively doubling it.
+
+199
+00:28:34,880 --> 00:28:44,880
+ So, the one thing you need in the inductive definition is that if n is a power of two, then so is two n.
+
+200
+00:28:44,880 --> 00:28:49,880
+ Powers of two are all the numbers you can get from one by doubling.
+
+201
+00:28:49,880 --> 00:28:54,880
+ That's essentially, yeah, exactly the definition of what is the power of two.
+
+202
+00:28:54,880 --> 00:28:58,880
+ And again, it's important that you have both clauses.
+
+203
+00:28:58,880 --> 00:29:03,880
+ So, if you leave away this clause, then you are defining the empty set.
+
+204
+00:29:03,880 --> 00:29:08,880
+ Some of you have left away the first clause that one is the power of two.
+
+205
+00:29:08,880 --> 00:29:18,880
+ Now, okay, many of you have actually written, let me put this somewhere else.
+
+206
+00:29:18,880 --> 00:29:22,880
+ I probably won't keep it, but so many of you have given this definition.
+
+207
+00:29:22,880 --> 00:29:25,880
+ If n is a power of two, then so is n squared.
+
+208
+00:29:25,880 --> 00:29:31,880
+ Okay, I mean, this is just, I think, an arithmetic mistake, not a logic mistake.
+
+209
+00:29:31,880 --> 00:29:39,880
+ But, of course, if you give this definition, that one is the power of two, and if n is the power of two, then n squared is the power of two.
+
+210
+00:29:39,880 --> 00:29:40,880
+ You're not defining the power of two.
+
+211
+00:29:40,880 --> 00:29:41,880
+ You're not defining the power of two.
+
+212
+00:29:41,880 --> 00:29:44,880
+ You're defining the set containing the number one.
+
+213
+00:29:44,880 --> 00:29:50,880
+ Because you start from the number one, when you square it, one times one is one.
+
+214
+00:29:50,880 --> 00:29:53,880
+ So, let me just write it.
+
+215
+00:29:53,880 --> 00:29:55,880
+ I'll erase it in a second.
+
+216
+00:29:55,880 --> 00:30:00,880
+ So, this defines the set containing only the number one.
+
+217
+00:30:00,880 --> 00:30:01,880
+ So, okay.
+
+218
+00:30:01,880 --> 00:30:02,880
+ You need to double.
+
+219
+00:30:02,880 --> 00:30:03,880
+ You can't square it.
+
+220
+00:30:03,880 --> 00:30:11,880
+ If you were to start with something like the number two or something, and you were to start squaring, this would also not define the powers of two.
+
+221
+00:30:11,880 --> 00:30:18,880
+ This would somehow define some set of very rapidly growing numbers.
+
+222
+00:30:18,880 --> 00:30:30,880
+ Okay, then, another thing I have seen, something like this.
+
+223
+00:30:30,880 --> 00:30:33,880
+ The powers of two is the smallest set satisfying.
+
+224
+00:30:33,880 --> 00:30:47,880
+ One is the power of two, and if n is a natural number, then, say, two to the n is the power of two.
+
+225
+00:30:47,880 --> 00:30:56,880
+ I mean, so, this certainly defines, in some sense, the powers of two.
+
+226
+00:30:56,880 --> 00:30:59,880
+ It's a bit debatable whether that's an inductive definition.
+
+227
+00:30:59,880 --> 00:31:05,880
+ If you intend for this to be the inductive clause, then it's not an inductive definition.
+
+228
+00:31:05,880 --> 00:31:18,880
+ Because in order for the definition to be inductive, you have to say, if I start from something in the set, like here, if I start from something in the set, I can build new stuff in the set by applying some operation.
+
+229
+00:31:18,880 --> 00:31:30,880
+ Whereas here we're saying, if I start from some natural number, which a priori has nothing to do with our set, then I can build stuff in the set.
+
+230
+00:31:30,880 --> 00:31:34,880
+ So, maybe if you did this, you were thinking of this.
+
+231
+00:31:34,880 --> 00:31:37,880
+ If n is a natural number, then so is n plus one.
+
+232
+00:31:37,880 --> 00:31:40,880
+ But here we were literally defining the set of natural numbers.
+
+233
+00:31:40,880 --> 00:31:50,880
+ So, the word natural number is appearing here in the premise because it is the set that we are defining.
+
+234
+00:31:50,880 --> 00:32:02,880
+ I would argue that this could be made into an inductive definition of the set of powers of two if this is not the inductive clause, but this is just the base clause.
+
+235
+00:32:02,880 --> 00:32:07,880
+ So, our base clause establishes everything that's in the set, and then we don't need an inductive clause.
+
+236
+00:32:07,880 --> 00:32:12,880
+ We say we don't need any closure of the set under the rules.
+
+237
+00:32:12,880 --> 00:32:19,880
+ This would technically be an inductive definition, but not a very useful one because we're never making use of the induction.
+
+238
+00:32:19,880 --> 00:32:24,880
+ We're just saying every element of the set is a basic element.
+
+239
+00:32:24,880 --> 00:32:26,880
+ Strictly logically speaking, that's fine.
+
+240
+00:32:26,880 --> 00:32:43,880
+ So, the point of induction is usually to be able to reason about the set inductively, and it wouldn't help us to reason about the set inductively if we establish existence of an element in the set only through the base case.
+
+241
+00:32:43,880 --> 00:32:52,880
+ That's why you typically want to have a base case where you have maybe a small finite number of things, and then from these you construct all the others.
+
+242
+00:32:52,880 --> 00:32:56,880
+ And you can reason about the set inductively.
+
+243
+00:32:56,880 --> 00:32:57,880
+ Okay.
+
+244
+00:32:57,880 --> 00:33:02,880
+ Was there something else I wanted to comment on?
+
+245
+00:33:02,880 --> 00:33:05,880
+ I think those were the main things.
+
+246
+00:33:05,880 --> 00:33:08,880
+ Those were the two main things that I saw.
+
+247
+00:33:08,880 --> 00:33:16,880
+ And many of you did not mention the base clause, but you have to mention it in the inductive definition, otherwise you're defining the empty set.
+
+248
+00:33:16,880 --> 00:33:21,880
+ And I'm happy for you not to mention the, you know, the extremal clause.
+
+249
+00:33:21,880 --> 00:33:23,880
+ This is the smallest set satisfying.
+
+250
+00:33:23,880 --> 00:33:28,880
+ You say redefine the set inductively, that implies that you have this extremal clause in mind.
+
+251
+00:33:28,880 --> 00:33:29,880
+ Okay.
+
+252
+00:33:29,880 --> 00:33:33,880
+ Now, okay, questions about powers of two.
+
+253
+00:33:33,880 --> 00:33:37,880
+ Anything that I haven't covered that you weren't sure about.
+
+254
+00:33:37,880 --> 00:33:38,880
+ Okay.
+
+255
+00:33:38,880 --> 00:33:40,880
+ Then let's maybe move on to this set.
+
+256
+00:33:40,880 --> 00:33:42,880
+ Now, it's okay.
+
+257
+00:33:42,880 --> 00:33:52,880
+ I think when you understand, let's say, the example of powers of two, coming up with the inductive definition shouldn't be much more difficult than maybe just one small curveball here.
+
+258
+00:33:52,880 --> 00:33:59,880
+ So, okay, when you stare at first, you have to understand what is the rule that probably generates all these numbers.
+
+259
+00:33:59,880 --> 00:34:07,880
+ But when you stare at this, I think most of you had no problem detecting that what's probably going on is we start from one and this gets doubled.
+
+260
+00:34:07,880 --> 00:34:08,880
+ Then we get the number two.
+
+261
+00:34:08,880 --> 00:34:10,880
+ It gets doubled, but we add one.
+
+262
+00:34:10,880 --> 00:34:11,880
+ Five gets doubled.
+
+263
+00:34:11,880 --> 00:34:13,880
+ Ten gets doubled, but we add one.
+
+264
+00:34:13,880 --> 00:34:14,880
+ And it continues like this.
+
+265
+00:34:14,880 --> 00:34:19,880
+ I mean, this is only a finite set of samples.
+
+266
+00:34:19,880 --> 00:34:21,880
+ So, you know, it could be almost anything.
+
+267
+00:34:21,880 --> 00:34:28,880
+ But probably the rule that the person who wrote this down had in mind is that we have one in the set.
+
+268
+00:34:28,880 --> 00:34:31,880
+ And whenever we have an odd number in the set, it gets doubled.
+
+269
+00:34:31,880 --> 00:34:35,880
+ And whenever we have an even number in the set, it gets doubled and we add one.
+
+270
+00:34:35,880 --> 00:34:38,880
+ So that's probably what this set is supposed to be.
+
+271
+00:34:38,880 --> 00:35:00,880
+ So we could write it down with an inductive definition by saying something like x is the smallest set satisfying the base clause that one is an element of x.
+
+272
+00:35:00,880 --> 00:35:12,880
+ And maybe two inductive clauses that if n is an x and n is even, then 2n plus 1 is an x.
+
+273
+00:35:12,880 --> 00:35:21,880
+ And if n is an x and n is odd, then 2n is an x.
+
+274
+00:35:21,880 --> 00:35:34,880
+ So here we have one base clause with two inductive clauses that we could, for instance, write like this.
+
+275
+00:35:34,880 --> 00:35:50,880
+ Now there was potentially something I want to say about this.
+
+276
+00:35:50,880 --> 00:35:51,880
+ No.
+
+277
+00:35:51,880 --> 00:35:57,880
+ Okay, I think it's very similar to the powers of 2.
+
+278
+00:35:57,880 --> 00:36:00,880
+ Just that here you have two rules.
+
+279
+00:36:00,880 --> 00:36:02,880
+ Well, you can also say there's one rule, right?
+
+280
+00:36:02,880 --> 00:36:11,880
+ You have a function f that sends even numbers to 2n plus 1 and sends odd numbers to 2n.
+
+281
+00:36:11,880 --> 00:36:18,880
+ And then you're applying this function to get all the elements.
+
+282
+00:36:18,880 --> 00:36:19,880
+ Okay.
+
+283
+00:36:19,880 --> 00:36:24,880
+ Questions about this set, the definition.
+
+284
+00:36:24,880 --> 00:36:26,880
+ Hopefully that's crystal clear now.
+
+285
+00:36:26,880 --> 00:36:27,880
+ Okay.
+
+286
+00:36:27,880 --> 00:36:36,880
+ I think this might then be a good time for the break.
+
+287
+00:36:36,880 --> 00:36:39,880
+ I'll just leave you on this slide.
+
+288
+00:36:39,880 --> 00:36:42,880
+ If you're bored during the break, you can already start thinking about this.
+
+289
+00:36:42,880 --> 00:36:53,880
+ So next we're going to do these two exercises to determine what are these inductive definitions defining.
+
+290
+00:36:53,880 --> 00:36:54,880
+ And we'll do it slowly.
+
+291
+00:36:54,880 --> 00:37:00,880
+ We'll first look at the first 20 numbers in the sets, then try to find the pattern.
+
+292
+00:37:00,880 --> 00:37:06,880
+ So if you want to start on this, if you're bored during the break, you're welcome to otherwise.
+
+293
+00:37:06,880 --> 00:37:07,880
+ Yeah.
+
+294
+00:37:07,880 --> 00:37:12,880
+ So let's say we'll be here at 12.
+
+295
+00:37:12,880 --> 00:37:13,880
+ Okay.
+
+296
+00:37:13,880 --> 00:37:17,880
+ Time to continue.
+
+297
+00:37:17,880 --> 00:37:24,880
+ So as I sort of alluded to before the break, we'll essentially continue with another exercise,
+
+298
+00:37:24,880 --> 00:37:29,880
+ just to recap what I essentially already told you.
+
+299
+00:37:29,880 --> 00:37:40,880
+ We're going to look at two sets that are defined by induction.
+
+300
+00:37:40,880 --> 00:37:44,880
+ And now we want to understand what these sets are.
+
+301
+00:37:44,880 --> 00:37:45,880
+ Okay.
+
+302
+00:37:45,880 --> 00:37:47,880
+ The question, what is this set?
+
+303
+00:37:47,880 --> 00:37:54,880
+ You might say is a somewhat ill-defined question because, well, as you know, what is the set?
+
+304
+00:37:54,880 --> 00:37:55,880
+ The smallest set satisfying these things.
+
+305
+00:37:55,880 --> 00:37:58,880
+ Well, it's the set that is defined this way.
+
+306
+00:37:58,880 --> 00:37:59,880
+ Yeah.
+
+307
+00:37:59,880 --> 00:38:01,880
+ So here's a definition of the set.
+
+308
+00:38:01,880 --> 00:38:06,880
+ But what I mean by the question, what is the smallest set satisfying this inductive definition
+
+309
+00:38:06,880 --> 00:38:11,880
+ is something like, can you give a complete description of the set that would allow you to do something
+
+310
+00:38:11,880 --> 00:38:17,880
+ like, if I gave you a really large number, could you tell easily whether that large number is in the set?
+
+311
+00:38:17,880 --> 00:38:23,880
+ So eventually we want to give a complete description of both of these sets using set building notation.
+
+312
+00:38:23,880 --> 00:38:44,880
+ And the way you would go about this is usually you look at a finite set of examples, infer some kind of pattern from this finite set of examples, and then try to prove or at least somehow intuitively convince yourself that this indeed defines your set.
+
+313
+00:38:44,880 --> 00:38:45,880
+ So we'll do this for this first set.
+
+314
+00:38:45,880 --> 00:38:47,880
+ So we'll do this for this first set and the second set.
+
+315
+00:38:47,880 --> 00:38:48,880
+ And we'll start with the first set.
+
+316
+00:38:48,880 --> 00:38:53,880
+ And the first thing I'd like you to do is just to compute the intersection of the first set.
+
+317
+00:38:53,880 --> 00:38:54,880
+ So that is 2 is in this set.
+
+318
+00:38:54,880 --> 00:39:00,880
+ And whenever something is in the set, then that thing plus 3 and that thing plus 5 is in the set.
+
+319
+00:39:00,880 --> 00:39:05,880
+ I'd like you to compute the intersection of this set with the numbers from 0 to 20.
+
+320
+00:39:05,880 --> 00:39:16,880
+ And okay, once you're done with that, you can start thinking about the next question of describing x, which, so find some description of x in set building notation.
+
+321
+00:39:16,880 --> 00:39:17,880
+ But let's start with this one.
+
+322
+00:39:17,880 --> 00:39:18,880
+ But let's start with this one.
+
+323
+00:39:18,880 --> 00:39:20,880
+ I'll give you a few minutes.
+
+324
+00:39:20,880 --> 00:39:21,880
+ So this is just a calculation.
+
+325
+00:39:21,880 --> 00:39:28,880
+ I'll just apply the rules to produce all the elements between 0 and 20 that are in the set.
+
+326
+00:39:28,880 --> 00:39:30,880
+ And then we'll compare.
+
+327
+00:39:30,880 --> 00:39:38,880
+ Okay, so I think a decent number of you have answered this question now.
+
+328
+00:39:38,880 --> 00:39:46,880
+ So if you didn't quite manage to complete the entire calculation, I hope you at least got the idea.
+
+329
+00:39:46,880 --> 00:39:52,880
+ So let me now do this maybe a little bit slowly.
+
+330
+00:39:52,880 --> 00:40:07,880
+ So first task is just to compute a small number of examples from the set, in this case the intersection of x with the set of numbers from 0 to 20.
+
+331
+00:40:07,880 --> 00:40:12,880
+ So how do you go about sampling numbers from an inductively defined set like this?
+
+332
+00:40:12,880 --> 00:40:15,880
+ Well, you would probably start with the base case.
+
+333
+00:40:15,880 --> 00:40:16,880
+ You know that this is in.
+
+334
+00:40:16,880 --> 00:40:20,880
+ Okay, so definitely the number 2 is in x.
+
+335
+00:40:20,880 --> 00:40:28,880
+ So some of you have written that the number 1 is in x, but the number 1 is not in x, or at least we don't know yet.
+
+336
+00:40:28,880 --> 00:40:33,880
+ You know that the number 2 is in x, that's the first thing we know about x.
+
+337
+00:40:33,880 --> 00:40:41,880
+ And then what we would do is we keep applying the inductive rules to generate all of the other elements in x.
+
+338
+00:40:41,880 --> 00:40:49,880
+ And at this point we can stop once we've convinced ourselves that, well, we've listed all of the elements up to 20.
+
+339
+00:40:49,880 --> 00:40:52,880
+ So, okay, let me maybe do this.
+
+340
+00:40:52,880 --> 00:40:55,880
+ So we apply the inductive rule first to the number 2.
+
+341
+00:40:55,880 --> 00:40:56,880
+ So there's two rules.
+
+342
+00:40:56,880 --> 00:40:58,880
+ We can add 3 to it.
+
+343
+00:40:58,880 --> 00:40:59,880
+ So that gives us 5.
+
+344
+00:40:59,880 --> 00:41:00,880
+ Or we can add 5 to it.
+
+345
+00:41:00,880 --> 00:41:01,880
+ That gives us 7.
+
+346
+00:41:01,880 --> 00:41:05,880
+ And now already we can see that the number 1 won't be in our set.
+
+347
+00:41:05,880 --> 00:41:08,880
+ Because, of course, all the inductive rules are always giving us larger numbers.
+
+348
+00:41:08,880 --> 00:41:12,880
+ So we can never get numbers that are smaller than numbers that we've already seen.
+
+349
+00:41:12,880 --> 00:41:15,880
+ And then we just continue this calculation.
+
+350
+00:41:15,880 --> 00:41:19,880
+ We look at the number 5 and we apply the inductive rules to it.
+
+351
+00:41:19,880 --> 00:41:21,880
+ We could add 3 to it.
+
+352
+00:41:21,880 --> 00:41:22,880
+ That would give us 8.
+
+353
+00:41:22,880 --> 00:41:24,880
+ We could add 5 to it.
+
+354
+00:41:24,880 --> 00:41:26,880
+ That would give us 10.
+
+355
+00:41:26,880 --> 00:41:29,880
+ We do the same for 7.
+
+356
+00:41:29,880 --> 00:41:31,880
+ We could add 3 to it.
+
+357
+00:41:31,880 --> 00:41:32,880
+ That would give us 10.
+
+358
+00:41:32,880 --> 00:41:33,880
+ We already know about this one.
+
+359
+00:41:33,880 --> 00:41:34,880
+ We could add 5 to it.
+
+360
+00:41:34,880 --> 00:41:36,880
+ That would give us 12.
+
+361
+00:41:36,880 --> 00:41:41,880
+ We do the same to the number 8.
+
+362
+00:41:41,880 --> 00:41:45,880
+ We could add 3 to it.
+
+363
+00:41:45,880 --> 00:41:46,880
+ That would give us 11.
+
+364
+00:41:46,880 --> 00:41:48,880
+ Note that the 11 comes before 12.
+
+365
+00:41:48,880 --> 00:41:51,880
+ I said the inductive rules can only give us larger numbers.
+
+366
+00:41:51,880 --> 00:41:56,880
+ But, of course, you know, when you apply the inductive rule to a smaller number like 7,
+
+367
+00:41:56,880 --> 00:41:58,880
+ then you get a number like 12.
+
+368
+00:41:58,880 --> 00:42:01,880
+ There could still be numbers smaller than 12 in there.
+
+369
+00:42:01,880 --> 00:42:06,880
+ But all of the blue numbers, we are not going to see numbers that are smaller than the blue numbers.
+
+370
+00:42:06,880 --> 00:42:07,880
+ So we've added 3 to 8.
+
+371
+00:42:07,880 --> 00:42:08,880
+ We get 11.
+
+372
+00:42:08,880 --> 00:42:09,880
+ We can add 5 to 8.
+
+373
+00:42:09,880 --> 00:42:10,880
+ We can add 5 to 8.
+
+374
+00:42:10,880 --> 00:42:11,880
+ We see 12.
+
+375
+00:42:11,880 --> 00:42:12,880
+ Okay.
+
+376
+00:42:12,880 --> 00:42:13,880
+ We've already seen 12.
+
+377
+00:42:13,880 --> 00:42:17,880
+ Let me maybe put this down here because I made the font extremely big.
+
+378
+00:42:17,880 --> 00:42:18,880
+ Okay.
+
+379
+00:42:18,880 --> 00:42:21,880
+ Now, maybe let me stop marking these.
+
+380
+00:42:21,880 --> 00:42:22,880
+ Yeah.
+
+381
+00:42:22,880 --> 00:42:24,880
+ So now we look at...
+
+382
+00:42:24,880 --> 00:42:25,880
+ Okay.
+
+383
+00:42:25,880 --> 00:42:26,880
+ Let me do it one more time.
+
+384
+00:42:26,880 --> 00:42:27,880
+ We look at 10.
+
+385
+00:42:27,880 --> 00:42:29,880
+ We could add 3 to it.
+
+386
+00:42:29,880 --> 00:42:30,880
+ We get 13.
+
+387
+00:42:30,880 --> 00:42:32,880
+ We could add 5 to it.
+
+388
+00:42:32,880 --> 00:42:33,880
+ We get 15.
+
+389
+00:42:33,880 --> 00:42:34,880
+ Okay.
+
+390
+00:42:34,880 --> 00:42:35,880
+ Maybe at this point...
+
+391
+00:42:35,880 --> 00:42:36,880
+ Okay.
+
+392
+00:42:36,880 --> 00:42:38,880
+ Let me just stupidly do it.
+
+393
+00:42:38,880 --> 00:42:39,880
+ For 11.
+
+394
+00:42:39,880 --> 00:42:41,880
+ Adding 3 gives us 14.
+
+395
+00:42:41,880 --> 00:42:43,880
+ Adding 5 gives us 16.
+
+396
+00:42:43,880 --> 00:42:44,880
+ For 12.
+
+397
+00:42:44,880 --> 00:42:45,880
+ Adding 3 gives us 15.
+
+398
+00:42:45,880 --> 00:42:46,880
+ Adding 5 gives us 17.
+
+399
+00:42:46,880 --> 00:42:47,880
+ For 13.
+
+400
+00:42:47,880 --> 00:42:48,880
+ Adding 3 gives us 16.
+
+401
+00:42:48,880 --> 00:42:49,880
+ Adding 5 gives us 18.
+
+402
+00:42:49,880 --> 00:42:50,880
+ For 14.
+
+403
+00:42:50,880 --> 00:42:51,880
+ Adding 3 gives us 17.
+
+404
+00:42:51,880 --> 00:42:52,880
+ Adding 5 gives us 19.
+
+405
+00:42:52,880 --> 00:42:53,880
+ For 15.
+
+406
+00:42:53,880 --> 00:42:53,880
+ For 15.
+
+407
+00:42:53,880 --> 00:42:54,880
+ Adding 3 gives us 18.
+
+408
+00:42:54,880 --> 00:42:55,880
+ Adding 5 gives us 19.
+
+409
+00:42:55,880 --> 00:42:55,880
+ For 15.
+
+410
+00:42:55,880 --> 00:42:56,880
+ Adding 3 gives us 18.
+
+411
+00:42:56,880 --> 00:42:57,880
+ Adding 5 gives us 20.
+
+412
+00:42:57,880 --> 00:42:59,880
+ And that would be the intersection because we stopped at 20.
+
+413
+00:42:59,880 --> 00:43:00,880
+ Okay.
+
+414
+00:43:00,880 --> 00:43:01,880
+ So now we've employed the rules.
+
+415
+00:43:01,880 --> 00:43:02,880
+ We've seen what's in the set and what isn't in the set.
+
+416
+00:43:02,880 --> 00:43:02,880
+ Right.
+
+417
+00:43:02,880 --> 00:43:03,880
+ So what's in the set is clear.
+
+418
+00:43:03,880 --> 00:43:04,880
+ Everything that we've produced from the rules so far.
+
+419
+00:43:04,880 --> 00:43:05,880
+ And what isn't in the set.
+
+420
+00:43:05,880 --> 00:43:06,880
+ And what isn't in the set.
+
+421
+00:43:06,880 --> 00:43:07,880
+ Well, if we haven't seen a number less than 20 from the set.
+
+422
+00:43:07,880 --> 00:43:07,880
+ We haven't seen a number less than 20.
+
+423
+00:43:07,880 --> 00:43:08,880
+ For 15.
+
+424
+00:43:08,880 --> 00:43:09,880
+ Adding 3 gives us 18.
+
+425
+00:43:09,880 --> 00:43:10,880
+ Adding 5 gives us 20.
+
+426
+00:43:10,880 --> 00:43:15,880
+ And that would be the intersection because we stopped at 20.
+
+427
+00:43:15,880 --> 00:43:16,880
+ Okay.
+
+428
+00:43:16,880 --> 00:43:20,880
+ So now we've employed the rules.
+
+429
+00:43:20,880 --> 00:43:22,880
+ We've seen what's in the set and what isn't in the set.
+
+430
+00:43:22,880 --> 00:43:23,880
+ Right.
+
+431
+00:43:23,880 --> 00:43:24,880
+ So what's in the set is clear.
+
+432
+00:43:24,880 --> 00:43:26,880
+ Everything that we've produced from the rules so far.
+
+433
+00:43:26,880 --> 00:43:28,880
+ And what isn't in the set.
+
+434
+00:43:28,880 --> 00:43:36,880
+ Well, if we haven't seen a number less than 20 from these rules.
+
+435
+00:43:36,880 --> 00:43:40,880
+ Then we know that it can't be in our set.
+
+436
+00:43:40,880 --> 00:43:43,880
+ Because our rules are not going to give us smaller numbers.
+
+437
+00:43:43,880 --> 00:43:45,880
+ They're only going to give us larger numbers.
+
+438
+00:43:45,880 --> 00:43:52,880
+ So in particular the numbers 1, 3, 4, 6, 9 are not in the set.
+
+439
+00:43:52,880 --> 00:43:55,880
+ And so far everything else is in the set.
+
+440
+00:43:55,880 --> 00:43:58,880
+ Oh, and zero is also a natural number.
+
+441
+00:43:58,880 --> 00:44:00,880
+ So zero is not in the set.
+
+442
+00:44:00,880 --> 00:44:01,880
+ Yeah.
+
+443
+00:44:01,880 --> 00:44:02,880
+ Okay.
+
+444
+00:44:02,880 --> 00:44:04,880
+ So based on this little calculation.
+
+445
+00:44:04,880 --> 00:44:08,880
+ Maybe you have an idea already what x looks like.
+
+446
+00:44:08,880 --> 00:44:10,880
+ So that would be the next task.
+
+447
+00:44:10,880 --> 00:44:12,880
+ Give a description of x.
+
+448
+00:44:12,880 --> 00:44:14,880
+ Let's say using set building notation.
+
+449
+00:44:14,880 --> 00:44:15,880
+ Maybe I'll.
+
+450
+00:44:15,880 --> 00:44:16,880
+ Okay.
+
+451
+00:44:16,880 --> 00:44:18,880
+ People might be scanning the codes now.
+
+452
+00:44:18,880 --> 00:44:20,880
+ Maybe I'll copy this over.
+
+453
+00:44:20,880 --> 00:44:23,880
+ So this is a finite prefix of x.
+
+454
+00:44:23,880 --> 00:44:36,880
+ And I'll give you another few minutes to come up with a description of x.
+
+455
+00:44:36,880 --> 00:44:41,880
+ And maybe.
+
+456
+00:44:41,880 --> 00:44:45,880
+ Convince yourself that this description actually defines the entire set x.
+
+457
+00:44:45,880 --> 00:44:51,880
+ So just to be clear about what kind of thing I would be after.
+
+458
+00:44:51,880 --> 00:44:53,880
+ Write those up.
+
+459
+00:44:53,880 --> 00:44:54,880
+ So.
+
+460
+00:44:54,880 --> 00:44:57,880
+ It should be something like.
+
+461
+00:44:57,880 --> 00:44:59,880
+ It doesn't have to exactly follow this format.
+
+462
+00:44:59,880 --> 00:45:02,880
+ If you have a better way of writing it.
+
+463
+00:45:02,880 --> 00:45:03,880
+ But.
+
+464
+00:45:03,880 --> 00:45:08,880
+ It should be something like x is the set of all n.
+
+465
+00:45:08,880 --> 00:45:13,880
+ In the natural numbers.
+
+466
+00:45:13,880 --> 00:45:16,880
+ Such that n satisfies some predicate p.
+
+467
+00:45:16,880 --> 00:45:19,880
+ Where you have to tell me what that predicate p is.
+
+468
+00:45:19,880 --> 00:45:20,880
+ Or you know.
+
+469
+00:45:20,880 --> 00:45:32,880
+ Such that something is true of it.
+
+470
+00:45:32,880 --> 00:45:33,880
+ In.
+
+471
+00:45:33,880 --> 00:45:34,880
+ Plain of words.
+
+472
+00:45:34,880 --> 00:45:35,880
+ Yeah.
+
+473
+00:45:35,880 --> 00:45:36,880
+ Or you know.
+
+474
+00:45:36,880 --> 00:45:42,880
+ Such that something is true of it.
+
+475
+00:45:42,880 --> 00:45:43,880
+ In.
+
+476
+00:45:43,880 --> 00:45:44,880
+ Plain of words.
+
+477
+00:45:44,880 --> 00:45:45,880
+ Yeah.
+
+478
+00:45:45,880 --> 00:45:46,880
+ Okay.
+
+479
+00:45:46,880 --> 00:45:46,880
+ Maybe.
+
+480
+00:45:46,880 --> 00:46:00,880
+ Let's look at this together now.
+
+481
+00:46:00,880 --> 00:46:16,880
+ So far I haven't received too many responses.
+
+482
+00:46:16,880 --> 00:46:17,880
+ So.
+
+483
+00:46:17,880 --> 00:46:20,880
+ I'm not sure if the thing about the set building notation.
+
+484
+00:46:20,880 --> 00:46:22,880
+ Has thrown people off or something.
+
+485
+00:46:22,880 --> 00:46:23,880
+ So.
+
+486
+00:46:23,880 --> 00:46:24,880
+ Let's see.
+
+487
+00:46:24,880 --> 00:46:25,880
+ So.
+
+488
+00:46:25,880 --> 00:46:26,880
+ It's not a trick question or anything.
+
+489
+00:46:26,880 --> 00:46:27,880
+ You know.
+
+490
+00:46:27,880 --> 00:46:29,880
+ Give a description using set building notation.
+
+491
+00:46:29,880 --> 00:46:30,880
+ It's just.
+
+492
+00:46:30,880 --> 00:46:31,880
+ You know.
+
+493
+00:46:31,880 --> 00:46:32,880
+ Give a description of the set.
+
+494
+00:46:32,880 --> 00:46:34,880
+ That allows you to tell what's in the set.
+
+495
+00:46:34,880 --> 00:46:36,880
+ And what isn't in the set.
+
+496
+00:46:36,880 --> 00:46:37,880
+ So.
+
+497
+00:46:37,880 --> 00:46:38,880
+ Let me maybe.
+
+498
+00:46:38,880 --> 00:46:40,880
+ Ask you a question.
+
+499
+00:46:40,880 --> 00:46:41,880
+ Preferably.
+
+500
+00:46:41,880 --> 00:46:44,880
+ If you haven't responded to the quiz.
+
+501
+00:46:44,880 --> 00:46:47,880
+ Can you name a number.
+
+502
+00:46:47,880 --> 00:46:49,880
+ Greater than 20.
+
+503
+00:46:49,880 --> 00:46:50,880
+ That is in the set.
+
+504
+00:46:50,880 --> 00:46:51,880
+ Just.
+
+505
+00:46:51,880 --> 00:46:52,880
+ Shout it.
+
+506
+00:46:52,880 --> 00:46:53,880
+ You dare.
+
+507
+00:46:53,880 --> 00:46:54,880
+ Any number greater than 20.
+
+508
+00:46:54,880 --> 00:46:55,880
+ That is in the set.
+
+509
+00:46:55,880 --> 00:46:56,880
+ Okay.
+
+510
+00:46:56,880 --> 00:46:56,880
+ So.
+
+511
+00:46:56,880 --> 00:46:57,880
+ You can name a number greater than 20.
+
+512
+00:46:57,880 --> 00:46:58,880
+ That is not in the set.
+
+513
+00:46:58,880 --> 00:46:59,880
+ Okay.
+
+514
+00:46:59,880 --> 00:47:00,880
+ 21.
+
+515
+00:47:00,880 --> 00:47:01,880
+ For example.
+
+516
+00:47:01,880 --> 00:47:02,880
+ Is in the set.
+
+517
+00:47:02,880 --> 00:47:03,880
+ Right.
+
+518
+00:47:03,880 --> 00:47:04,880
+ So that would have.
+
+519
+00:47:04,880 --> 00:47:05,880
+ Somehow have to go.
+
+520
+00:47:05,880 --> 00:47:06,880
+ In the definition.
+
+521
+00:47:06,880 --> 00:47:07,880
+ Can you name a number.
+
+522
+00:47:07,880 --> 00:47:08,880
+ Greater than 20.
+
+523
+00:47:08,880 --> 00:47:09,880
+ That is not in the set.
+
+524
+00:47:09,880 --> 00:47:10,880
+ Okay.
+
+525
+00:47:10,880 --> 00:47:11,880
+ 21.
+
+526
+00:47:11,880 --> 00:47:12,880
+ 21.
+
+527
+00:47:12,880 --> 00:47:13,880
+ For example.
+
+528
+00:47:13,880 --> 00:47:14,880
+ Is in the set.
+
+529
+00:47:14,880 --> 00:47:15,880
+ Right.
+
+530
+00:47:15,880 --> 00:47:16,880
+ So that would have.
+
+531
+00:47:16,880 --> 00:47:17,880
+ Somehow have to go.
+
+532
+00:47:17,880 --> 00:47:18,880
+ In the definition.
+
+533
+00:47:18,880 --> 00:47:19,880
+ Can you name a number.
+
+534
+00:47:19,880 --> 00:47:20,880
+ Greater than 20.
+
+535
+00:47:20,880 --> 00:47:23,880
+ That is not in the set.
+
+536
+00:47:23,880 --> 00:47:28,880
+ People are shaking their heads.
+
+537
+00:47:28,880 --> 00:47:29,880
+ No.
+
+538
+00:47:29,880 --> 00:47:30,880
+ Right.
+
+539
+00:47:30,880 --> 00:47:31,880
+ So.
+
+540
+00:47:31,880 --> 00:47:32,880
+ Any number.
+
+541
+00:47:32,880 --> 00:47:33,880
+ So.
+
+542
+00:47:33,880 --> 00:47:34,880
+ If I give you the number.
+
+543
+00:47:34,880 --> 00:47:35,880
+ 3596.
+
+544
+00:47:35,880 --> 00:47:38,880
+ Would this be in the set.
+
+545
+00:47:38,880 --> 00:47:39,880
+ Yes.
+
+546
+00:47:39,880 --> 00:47:40,880
+ Right.
+
+547
+00:47:40,880 --> 00:47:41,880
+ Because.
+
+548
+00:47:41,880 --> 00:47:42,880
+ Of course.
+
+549
+00:47:42,880 --> 00:47:43,880
+ When you've done the calculation.
+
+550
+00:47:43,880 --> 00:47:45,880
+ You will have realized that.
+
+551
+00:47:45,880 --> 00:47:46,880
+ Okay.
+
+552
+00:47:46,880 --> 00:47:47,880
+ You have three consecutive numbers.
+
+553
+00:47:47,880 --> 00:47:48,880
+ Here.
+
+554
+00:47:48,880 --> 00:47:49,880
+ 10.
+
+555
+00:47:49,880 --> 00:47:50,880
+ 11.
+
+556
+00:47:50,880 --> 00:47:51,880
+ 12.
+
+557
+00:47:51,880 --> 00:47:52,880
+ And.
+
+558
+00:47:52,880 --> 00:47:53,880
+ Whenever you have a number in the set.
+
+559
+00:47:53,880 --> 00:47:55,880
+ You are allowed to add three to that number.
+
+560
+00:47:55,880 --> 00:47:56,880
+ So.
+
+561
+00:47:56,880 --> 00:47:57,880
+ When we add three to 10.
+
+562
+00:47:57,880 --> 00:47:58,880
+ 11.
+
+563
+00:47:58,880 --> 00:47:59,880
+ 12.
+
+564
+00:47:59,880 --> 00:48:00,880
+ We get.
+
+565
+00:48:00,880 --> 00:48:01,880
+ 13.
+
+566
+00:48:01,880 --> 00:48:02,880
+ 14.
+
+567
+00:48:02,880 --> 00:48:03,880
+ 15.
+
+568
+00:48:03,880 --> 00:48:04,880
+ We get.
+
+569
+00:48:04,880 --> 00:48:06,880
+ Three consecutive numbers.
+
+570
+00:48:06,880 --> 00:48:07,880
+ Right.
+
+571
+00:48:07,880 --> 00:48:08,880
+ So.
+
+572
+00:48:08,880 --> 00:48:10,880
+ This will continue.
+
+573
+00:48:10,880 --> 00:48:11,880
+ Forever.
+
+574
+00:48:11,880 --> 00:48:13,880
+ When we add three to 13.
+
+575
+00:48:13,880 --> 00:48:14,880
+ 14.
+
+576
+00:48:14,880 --> 00:48:15,880
+ 15.
+
+577
+00:48:15,880 --> 00:48:16,880
+ It's now kind of broken off.
+
+578
+00:48:16,880 --> 00:48:17,880
+ We get.
+
+579
+00:48:17,880 --> 00:48:18,880
+ 16.
+
+580
+00:48:18,880 --> 00:48:19,880
+ 17.
+
+581
+00:48:19,880 --> 00:48:20,880
+ 18.
+
+582
+00:48:20,880 --> 00:48:21,880
+ And so on.
+
+583
+00:48:21,880 --> 00:48:22,880
+ Right.
+
+584
+00:48:22,880 --> 00:48:23,880
+ So.
+
+585
+00:48:23,880 --> 00:48:24,880
+ It's clear.
+
+586
+00:48:24,880 --> 00:48:25,880
+ If.
+
+587
+00:48:25,880 --> 00:48:26,880
+ You are closed under.
+
+588
+00:48:26,880 --> 00:48:27,880
+ Addition by three.
+
+589
+00:48:27,880 --> 00:48:28,880
+ Then.
+
+590
+00:48:28,880 --> 00:48:31,880
+ You will contain all numbers.
+
+591
+00:48:31,880 --> 00:48:32,880
+ From that point onwards.
+
+592
+00:48:32,880 --> 00:48:35,880
+ Where you contain the three consecutive numbers.
+
+593
+00:48:35,880 --> 00:48:36,880
+ But.
+
+594
+00:48:36,880 --> 00:48:37,880
+ We've also established.
+
+595
+00:48:37,880 --> 00:48:39,880
+ That some things are outside of the set.
+
+596
+00:48:39,880 --> 00:48:40,880
+ But.
+
+597
+00:48:40,880 --> 00:48:42,880
+ The things that are outside of the set.
+
+598
+00:48:42,880 --> 00:48:44,880
+ That's just a small finite number of things.
+
+599
+00:48:44,880 --> 00:48:45,880
+ So.
+
+600
+00:48:45,880 --> 00:48:46,880
+ If you want to express.
+
+601
+00:48:46,880 --> 00:48:47,880
+ In set building notation.
+
+602
+00:48:47,880 --> 00:48:48,880
+ That this set.
+
+603
+00:48:48,880 --> 00:48:49,880
+ Is.
+
+604
+00:48:49,880 --> 00:48:50,880
+ Everything.
+
+605
+00:48:50,880 --> 00:48:52,880
+ But a finite list of numbers.
+
+606
+00:48:52,880 --> 00:48:53,880
+ You can just say.
+
+607
+00:48:53,880 --> 00:48:54,880
+ Well.
+
+608
+00:48:54,880 --> 00:48:55,880
+ It's a set of all natural numbers.
+
+609
+00:48:55,880 --> 00:48:56,880
+ Such that.
+
+610
+00:48:56,880 --> 00:48:57,880
+ N.
+
+611
+00:48:57,880 --> 00:48:58,880
+ Let's say.
+
+612
+00:48:58,880 --> 00:48:59,880
+ Is not in.
+
+613
+00:48:59,880 --> 00:49:00,880
+ Some set.
+
+614
+00:49:00,880 --> 00:49:01,880
+ Which is the things that.
+
+615
+00:49:01,880 --> 00:49:02,880
+ Well.
+
+616
+00:49:02,880 --> 00:49:03,880
+ We have identified as not being elements of the set.
+
+617
+00:49:03,880 --> 00:49:04,880
+ Maybe.
+
+618
+00:49:04,880 --> 00:49:05,880
+ Zero.
+
+619
+00:49:05,880 --> 00:49:06,880
+ One.
+
+620
+00:49:06,880 --> 00:49:07,880
+ Four.
+
+621
+00:49:07,880 --> 00:49:08,880
+ Six.
+
+622
+00:49:08,880 --> 00:49:09,880
+ And nine.
+
+623
+00:49:09,880 --> 00:49:10,880
+ I think.
+
+624
+00:49:10,880 --> 00:49:11,880
+ Those are all.
+
+625
+00:49:11,880 --> 00:49:12,880
+ Yeah.
+
+626
+00:49:12,880 --> 00:49:12,880
+ So that would be one way.
+
+627
+00:49:12,880 --> 00:49:13,880
+ Of expressing this.
+
+628
+00:49:13,880 --> 00:49:14,880
+ You could also say.
+
+629
+00:49:14,880 --> 00:49:15,880
+ I mean.
+
+630
+00:49:15,880 --> 00:49:16,880
+ I said set build.
+
+631
+00:49:16,880 --> 00:49:17,880
+ So this would be.
+
+632
+00:49:17,880 --> 00:49:18,880
+ One way.
+
+633
+00:49:18,880 --> 00:49:19,880
+ You could also say.
+
+634
+00:49:19,880 --> 00:49:20,880
+ N is not equal to zero.
+
+635
+00:49:20,880 --> 00:49:21,880
+ Or.
+
+636
+00:49:21,880 --> 00:49:22,880
+ N is not equal to one.
+
+637
+00:49:22,880 --> 00:49:23,880
+ And so on.
+
+638
+00:49:23,880 --> 00:49:24,880
+ There's many ways of expressing.
+
+639
+00:49:24,880 --> 00:49:25,880
+ If you like.
+
+640
+00:49:25,880 --> 00:49:26,880
+ This wouldn't quite be set building notation.
+
+641
+00:49:26,880 --> 00:49:27,880
+ You could also say.
+
+642
+00:49:27,880 --> 00:49:28,880
+ I mean.
+
+643
+00:49:28,880 --> 00:49:29,880
+ This is just defining the complement of this set.
+
+644
+00:49:29,880 --> 00:49:33,680
+ zero or n is not equal to one and so on.
+
+645
+00:49:35,880 --> 00:49:37,780
+ There's many ways of expressing, if you like,
+
+646
+00:49:37,780 --> 00:49:39,580
+ this wouldn't quite be set building notation.
+
+647
+00:49:39,580 --> 00:49:41,480
+ You could also say, I mean, this is just defining
+
+648
+00:49:41,480 --> 00:49:42,980
+ the complement of this set.
+
+649
+00:49:45,980 --> 00:49:48,680
+ So this, I would also be happy with an answer like this.
+
+650
+00:49:48,680 --> 00:49:51,380
+ It's a set of natural numbers minus this finite set.
+
+651
+00:49:54,580 --> 00:49:55,980
+ Have I forgotten three?
+
+652
+00:49:55,980 --> 00:49:57,480
+ Three is also not in there.
+
+653
+00:49:59,880 --> 00:50:09,880
+ Let me fix this formatting a bit.
+
+654
+00:50:09,880 --> 00:50:12,880
+ Any other numbers I've forgotten?
+
+655
+00:50:12,880 --> 00:50:14,880
+ I think now I got them all.
+
+656
+00:50:14,880 --> 00:50:19,880
+ Everyone happy with this definition?
+
+657
+00:50:19,880 --> 00:50:23,880
+ So that's kind of the sort of object I was after.
+
+658
+00:50:23,880 --> 00:50:24,880
+ Just a description of the set.
+
+659
+00:50:24,880 --> 00:50:27,880
+ In this case, it's very easy because you just have to exclude
+
+660
+00:50:27,880 --> 00:50:29,880
+ a finite number of numbers.
+
+661
+00:50:33,880 --> 00:50:35,880
+ And let me get rid of this.
+
+662
+00:50:37,880 --> 00:50:39,880
+ Okay, so this was this first set.
+
+663
+00:50:39,880 --> 00:50:41,880
+ Maybe let's clarify.
+
+664
+00:50:41,880 --> 00:50:42,880
+ It's this x.
+
+665
+00:50:45,880 --> 00:50:51,880
+ Now I think we have enough time to at least start on the second inductive definition of a set.
+
+666
+00:50:51,880 --> 00:50:55,880
+ And I think it's important to do these exercises.
+
+667
+00:50:55,880 --> 00:51:01,880
+ So I'll insist that we now move on straight to the second exercise.
+
+668
+00:51:01,880 --> 00:51:03,880
+ So here's another set.
+
+669
+00:51:03,880 --> 00:51:05,880
+ One is in the set and three is in the set.
+
+670
+00:51:05,880 --> 00:51:06,880
+ And whenever n is in the set.
+
+671
+00:51:06,880 --> 00:51:11,880
+ And whenever n is in the set, then this time two n is in the set and n plus five is in the set.
+
+672
+00:51:11,880 --> 00:51:13,880
+ So previously we only had addition.
+
+673
+00:51:13,880 --> 00:51:19,880
+ Now we have addition and multiplication somehow together.
+
+674
+00:51:19,880 --> 00:51:27,880
+ First exercises again just tell me among the numbers from 0 to 20 which ones are in which ones are out.
+
+675
+00:51:27,880 --> 00:51:33,880
+ And hopefully after doing this calculation we have a good guess of what this set might look like.
+
+676
+00:51:37,880 --> 00:51:39,880
+ Okay, maybe let's now compare.
+
+677
+00:51:42,880 --> 00:51:44,880
+ Yeah, so let me write this a bit more properly.
+
+678
+00:51:44,880 --> 00:51:46,880
+ I guess I haven't done this for the previous set.
+
+679
+00:51:46,880 --> 00:51:49,880
+ Let me write, okay, we want to look at this set specifically.
+
+680
+00:51:49,880 --> 00:51:52,880
+ x intersects 0 to 20.
+
+681
+00:51:53,880 --> 00:52:01,880
+ And I think from your answers this was fairly easy or most of you did well on this one.
+
+682
+00:52:03,880 --> 00:52:05,880
+ Maybe forgetting one or two elements.
+
+683
+00:52:05,880 --> 00:52:14,880
+ So again, the way we would go about this is that we would start by adding all of the elements in the base clause.
+
+684
+00:52:14,880 --> 00:52:16,880
+ So in this case it's one and three.
+
+685
+00:52:16,880 --> 00:52:18,880
+ So we should add both.
+
+686
+00:52:19,880 --> 00:52:20,880
+ It's one thing.
+
+687
+00:52:20,880 --> 00:52:23,880
+ And then we can systematically apply the rules.
+
+688
+00:52:23,880 --> 00:52:28,880
+ So doubling and adding five to the elements one by one, starting maybe with one.
+
+689
+00:52:29,880 --> 00:52:31,880
+ When we double it we get two.
+
+690
+00:52:32,880 --> 00:52:36,880
+ When we add five to one we get six.
+
+691
+00:52:37,880 --> 00:52:40,880
+ Then we can apply it to the next smallest element, two.
+
+692
+00:52:41,880 --> 00:52:43,880
+ When we double it we get four.
+
+693
+00:52:46,880 --> 00:52:47,880
+ When we add five we get seven.
+
+694
+00:52:50,880 --> 00:52:51,880
+ We could apply it to three.
+
+695
+00:52:52,880 --> 00:52:55,880
+ When we double it we get six, which we've already seen.
+
+696
+00:52:55,880 --> 00:52:56,880
+ When we add five we get eight.
+
+697
+00:52:56,880 --> 00:53:14,880
+ At this point I just want to point out we haven't seen the number five and we know from having looked at one, two and three that we will never see the number five because any of the rules that we could apply from now on will give us a number strictly larger than five.
+
+698
+00:53:14,880 --> 00:53:15,880
+ So we will never be able to produce five.
+
+699
+00:53:15,880 --> 00:53:17,880
+ So we will never be able to produce five.
+
+700
+00:53:17,880 --> 00:53:18,880
+ Okay.
+
+701
+00:53:18,880 --> 00:53:21,880
+ And then, okay, let me maybe stop marking these so diligently.
+
+702
+00:53:22,880 --> 00:53:24,880
+ We keep applying the rules.
+
+703
+00:53:25,880 --> 00:53:28,880
+ So when we add five to four we get nine.
+
+704
+00:53:28,880 --> 00:53:33,880
+ When we double four we get eight that we've already seen.
+
+705
+00:53:34,880 --> 00:53:37,880
+ When we add five to six we get eleven.
+
+706
+00:53:37,880 --> 00:53:39,880
+ When we double it we get twelve.
+
+707
+00:53:40,880 --> 00:53:44,880
+ When we add five to seven we get twelve, which we've already seen.
+
+708
+00:53:45,880 --> 00:53:48,880
+ When we double it we get fourteen.
+
+709
+00:53:50,880 --> 00:53:53,880
+ When we add five to eight we get thirteen.
+
+710
+00:53:54,880 --> 00:53:56,880
+ When we double it we get sixteen.
+
+711
+00:53:57,880 --> 00:53:59,880
+ When we add five to nine we get fourteen.
+
+712
+00:54:00,880 --> 00:54:02,880
+ When we double it we get eighteen.
+
+713
+00:54:04,880 --> 00:54:07,880
+ When we add five to eleven we get seventeen.
+
+714
+00:54:07,880 --> 00:54:12,880
+ When we double it we get twenty-two, which is out.
+
+715
+00:54:12,880 --> 00:54:19,880
+ So, I mean, out of the range of the set that we're intersecting with.
+
+716
+00:54:20,880 --> 00:54:24,880
+ So now we're only interested in adding five because doubling gets above twenty.
+
+717
+00:54:25,880 --> 00:54:27,880
+ So when we add five to twelve we get seventeen.
+
+718
+00:54:28,880 --> 00:54:30,880
+ When we add five to thirteen we get eighteen.
+
+719
+00:54:31,880 --> 00:54:35,880
+ When we add five to fourteen we get nineteen.
+
+720
+00:54:36,880 --> 00:54:39,880
+ Okay, I was hoping to somehow fit it in one line but not so important.
+
+721
+00:54:40,880 --> 00:54:43,880
+ When we add five to sixteen we get twenty-one.
+
+722
+00:54:44,880 --> 00:54:46,880
+ So that's larger than twenty.
+
+723
+00:54:47,880 --> 00:54:51,880
+ And so now every rule we could possibly apply gives us numbers larger than twenty.
+
+724
+00:54:52,880 --> 00:54:53,880
+ So here we can stop looking.
+
+725
+00:54:54,880 --> 00:54:55,880
+ We know that twenty is not in our set.
+
+726
+00:54:56,880 --> 00:55:01,880
+ And we know that everything else in our set must be strictly larger than twenty.
+
+727
+00:55:01,880 --> 00:55:03,880
+ So that is the intersection that we computed.
+
+728
+00:55:04,880 --> 00:55:08,880
+ So, okay, so this is the finite prefix of our set.
+
+729
+00:55:09,880 --> 00:55:11,880
+ Numbers up to twenty that are in our set.
+
+730
+00:55:12,880 --> 00:55:18,880
+ It's also maybe useful, right, to ask what is not in the set.
+
+731
+00:55:19,880 --> 00:55:22,880
+ So what is the complement of this set?
+
+732
+00:55:23,880 --> 00:55:26,880
+ So, because most numbers seem to be in the set.
+
+733
+00:55:27,880 --> 00:55:32,880
+ So we could also write this as the complement of the set within zero to twenty of the following.
+
+734
+00:55:33,880 --> 00:55:34,880
+ Well, what's not in the set is five.
+
+735
+00:55:35,880 --> 00:55:36,880
+ What's not in the set is ten.
+
+736
+00:55:37,880 --> 00:55:38,880
+ What's not in the set is fifteen.
+
+737
+00:55:39,880 --> 00:55:40,880
+ And what's not in the set is twenty.
+
+738
+00:55:41,880 --> 00:55:44,880
+ So those are the first few numbers that are not in the set.
+
+739
+00:55:47,880 --> 00:55:54,880
+ So maybe based on this we could conjecture some kind of pattern of what is and what isn't in the set.
+
+740
+00:55:58,880 --> 00:56:01,880
+ And that would be the second exercise.
+
+741
+00:56:02,880 --> 00:56:08,880
+ Now it's again the same thing, give a description of x using set-building notation.
+
+742
+00:56:09,880 --> 00:56:12,880
+ And I'll copy this finite intersection as a reminder.
+
+743
+00:56:13,880 --> 00:56:20,880
+ And again, this just means provide some kind of description that tells me what is in the set, what is not in the set.
+
+744
+00:56:23,880 --> 00:56:25,880
+ Yeah, so I'll give you a few minutes for this.
+
+745
+00:56:27,880 --> 00:56:30,880
+ Okay, let me maybe discuss this now so we can end on time.
+
+746
+00:56:33,880 --> 00:56:37,880
+ So I think most of you got the right idea of what this set should be.
+
+747
+00:56:40,880 --> 00:56:49,880
+ We observe here this finite pattern that everything is, among the elements from zero to twenty, everything is in the set except the multiple of five.
+
+748
+00:56:50,880 --> 00:56:55,880
+ And you might have convinced yourself, or at least you might have the strong suspicion that this will continue like this.
+
+749
+00:56:56,880 --> 00:57:00,880
+ And this x should consist exactly of those numbers that are not divisible by five.
+
+750
+00:57:01,880 --> 00:57:06,880
+ And since we're running out of time now, I want to give a mathematical proof of this fact tomorrow.
+
+751
+00:57:07,880 --> 00:57:11,880
+ Let me now just conclude by saying, okay, a few things about how to write this down.
+
+752
+00:57:12,880 --> 00:57:20,880
+ So we are conjecturing maybe that x is the set of all n, so that n is not divisible by five.
+
+753
+00:57:21,880 --> 00:57:25,880
+ So this, for example, this, for example, would be a perfectly fine way of writing down that definition.
+
+754
+00:57:26,880 --> 00:57:34,880
+ We could also say it's the, okay, I have also seen something like, let me pull this up.
+
+755
+00:57:35,880 --> 00:57:48,880
+ It is n without the set of all five n where n is an n.
+
+756
+00:57:49,880 --> 00:58:04,880
+ Or even n without zero, five, ten, fifteen, you know how it continues.
+
+757
+00:58:05,880 --> 00:58:07,880
+ I would also be perfectly happy with that.
+
+758
+00:58:08,880 --> 00:58:25,880
+ Or something like, you know, just in set building notation, the set of all n, so that n is not an element of, you know, either of those sets above.
+
+759
+00:58:26,880 --> 00:58:30,880
+ So n is not an element of the five n's where n is an n.
+
+760
+00:58:31,880 --> 00:58:32,880
+ Maybe use a different variable.
+
+761
+00:58:32,880 --> 00:58:33,880
+ Maybe use a different variable.
+
+762
+00:58:33,880 --> 00:58:34,880
+ I think I have literally seen this.
+
+763
+00:58:34,880 --> 00:58:35,880
+ This would be kind of okay.
+
+764
+00:58:36,880 --> 00:58:40,880
+ It is a bit confusing that you use the same variable here.
+
+765
+00:58:40,880 --> 00:58:42,880
+ Maybe I would call it five m.
+
+766
+00:58:46,880 --> 00:58:49,880
+ Or you could alternatively, of course, write it also this way.
+
+767
+00:58:49,880 --> 00:58:50,880
+ So there are many ways of writing this.
+
+768
+00:58:51,880 --> 00:58:54,880
+ So you could also just write it with this finite numeration.
+
+769
+00:58:55,880 --> 00:59:05,880
+ Just a small number of remarks on formal things that I've seen where you had the right intention, but maybe didn't write it down formally very well.
+
+770
+00:59:06,880 --> 00:59:18,880
+ So one thing I've seen is, okay, someone wrote something like this, but I mean, okay, it's awkward on the Microsoft form, I admit, but they wrote not equal to instead of not an element of.
+
+771
+00:59:19,880 --> 00:59:24,880
+ That of course would mean n is not equal to this set of no natural number is equal to this set.
+
+772
+00:59:24,880 --> 00:59:27,880
+ So that would define the set of all natural numbers, right?
+
+773
+00:59:27,880 --> 00:59:28,880
+ Okay.
+
+774
+00:59:30,880 --> 00:59:32,880
+ Then I have seen variations.
+
+775
+00:59:32,880 --> 00:59:33,880
+ Okay.
+
+776
+00:59:33,880 --> 00:59:35,880
+ I've seen this set without the zero.
+
+777
+00:59:35,880 --> 00:59:36,880
+ Okay.
+
+778
+00:59:36,880 --> 00:59:39,880
+ You have to remember that the zero is also not in this set.
+
+779
+00:59:40,880 --> 00:59:41,880
+ So be careful about that.
+
+780
+00:59:42,880 --> 00:59:45,880
+ And then I've seen variations of the following.
+
+781
+00:59:45,880 --> 00:59:48,880
+ You wanted to write the set of all five times n where n is an n.
+
+782
+00:59:48,880 --> 00:59:51,880
+ This is officially not quite set building notation, right?
+
+783
+00:59:51,880 --> 00:59:55,880
+ Because we're also applying a function rather than using a predicate, but I'm perfectly happy with it.
+
+784
+00:59:56,880 --> 01:00:00,880
+ Some of you have written things like this, n where five n or something.
+
+785
+01:00:01,880 --> 01:00:04,880
+ But this doesn't make sense.
+
+786
+01:00:05,880 --> 01:00:14,880
+ This is saying it's all the n that satisfy the predicate five n, but five n is not a predicate because it doesn't evaluate in the truth value based on the value of n.
+
+787
+01:00:15,880 --> 01:00:16,880
+ Okay.
+
+788
+01:00:16,880 --> 01:00:18,880
+ So this is just syntactically malformed.
+
+789
+01:00:18,880 --> 01:00:30,880
+ If you want to, okay, if you want to avoid this notation, five n where n is an n, you want to use proper set building notation.
+
+790
+01:00:30,880 --> 01:00:45,880
+ So you want to say it's a set of all n, then you have to, that are somehow multiple of five, then you have to write something like there exists in m and n such that n is equal to five n or something like that.
+
+791
+01:00:45,880 --> 01:00:49,880
+ So that would be the proper set building way of writing the same set.
+
+792
+01:00:49,880 --> 01:00:59,880
+ Or, you know, if instead of using the existential quantifier, let me say this is the last thing I do, you know, you just spell it out in words.
+
+793
+01:00:59,880 --> 01:01:07,880
+ That's also perfectly fine if you say, okay, let me put it down here.
+
+794
+01:01:08,880 --> 01:01:09,880
+ So we have space.
+
+795
+01:01:09,880 --> 01:01:14,880
+ So if you want to say it's a set of all n, since n is five m, four sum m.
+
+796
+01:01:14,880 --> 01:01:23,880
+ And if you want to put four sum m in the set of natural numbers, or if you want to omit the in the set of natural numbers, all of these would be fine.
+
+797
+01:01:23,880 --> 01:01:33,880
+ Maybe there's answers you've given I haven't listed here and that are also perfectly fine, but there's many different ways of writing this.
+
+798
+01:01:33,880 --> 01:01:36,880
+ But be careful that you get the syntax right.
+
+799
+01:01:36,880 --> 01:01:42,880
+ Okay, as I said, tomorrow I will actually go through a proof why this is actually true.
+
+800
+01:01:42,880 --> 01:01:44,880
+ But that's all for today, so thank you.
+
