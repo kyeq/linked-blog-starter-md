@@ -1,0 +1,368 @@
+1
+00:00:00,000 --> 00:00:04,900
+ We are now going to look at the syntax of propositional logic.
+
+2
+00:00:04,900 --> 00:00:11,100
+ A propositional formula is either an atomic formula, typically an uppercase letter.
+
+3
+00:00:11,800 --> 00:00:17,000
+ We will use lowercase letters to represent arbitrary propositional formulas.
+
+4
+00:00:17,000 --> 00:00:26,740
+ Or it's a compound formula built up using the connectives that we've seen earlier, not, and, or implies and equivalence.
+
+5
+00:00:27,740 --> 00:00:35,740
+ There are two special atomic formulas: the formula TRUE, which is a proposition which is always TRUE,
+
+6
+00:00:35,740 --> 00:00:40,740
+ and the formula FALSE, the proposition which is always FALSE.
+
+7
+00:00:42,740 --> 00:00:47,740
+ We are going to use parentheses in order to disambiguate expressions.
+
+8
+00:00:47,740 --> 00:00:55,480
+ So, for example, if we wrote P or Q implies R, this could be read either as:
+
+9
+00:00:55,480 --> 00:01:01,480
+ If P or Q is true, then R must be true, or it could be read as:
+
+10
+00:01:01,480 --> 00:01:05,480
+ Either P is true, or Q implies R is true.
+
+11
+00:01:05,480 --> 00:01:08,480
+ These are both completely different statements.
+
+12
+00:01:09,480 --> 00:01:15,480
+ We will also have an order of precedence for connectors to reduce the need for parentheses.
+
+13
+00:01:15,480 --> 00:01:28,480
+ So, for example, NOT will bind more tightly than AND, which will bind more tightly than OR, which will bind more tightly than OR, which will bind more tightly than implies, which finally will bind more tightly than equivalence.
+
+14
+00:01:28,480 --> 00:01:32,480
+ Apart from this, operations are applied right to left.
+
+15
+00:01:32,480 --> 00:01:44,480
+ So, for example, if we have P implies NOT, Q, or R implies Q, the NOT binds the most tightly and so is applied first.
+
+16
+00:01:44,480 --> 00:01:50,480
+ Then the OR is applied, after which the two implies are applied right to left.
+
+17
+00:01:50,480 --> 00:01:56,480
+ So, the right implies is applied first, followed by the left implies.
+
+18
+00:01:56,480 --> 00:02:02,480
+ We can visualize propositional formulas as trees, syntax trees.
+
+19
+00:02:02,480 --> 00:02:07,480
+ So, for example, the formula P or Q implies NOT P and Q.
+
+20
+00:02:07,480 --> 00:02:10,480
+ That is an implication.
+
+21
+00:02:10,480 --> 00:02:16,480
+ If something implies something else, the top most operator is the implication.
+
+22
+00:02:16,480 --> 00:02:20,480
+ So, we can have an implication that something implies something else.
+
+23
+00:02:20,480 --> 00:02:31,480
+ So, we can draw this out as a picture by having an implication sign at the top and saying there's a left branch and a left branch underneath it.
+
+24
+00:02:31,480 --> 00:02:33,480
+ Something implies something else.
+
+25
+00:02:33,480 --> 00:02:36,480
+ So, if we go down to the left branch, what's on the left of the implies?
+
+26
+00:02:36,480 --> 00:02:38,480
+ P or Q.
+
+27
+00:02:38,480 --> 00:02:41,480
+ So, that's an OR of two things.
+
+28
+00:02:41,480 --> 00:02:48,480
+ So, in the tree, we have an OR with two subterrees on the left of P and a Q on the right.
+
+29
+00:02:48,480 --> 00:02:51,480
+ So, P or Q implies what is implied?
+
+30
+00:02:51,480 --> 00:02:56,480
+ So, on the right of the implication sign, what is being implied?
+
+31
+00:02:56,480 --> 00:02:59,480
+ Well, NOT P and Q.
+
+32
+00:02:59,480 --> 00:03:01,480
+ So, that's a NOT of something.
+
+33
+00:03:01,480 --> 00:03:07,480
+ So, we write a NOT and under the NOT, we put down what is being NOTed, negated.
+
+34
+00:03:07,480 --> 00:03:10,480
+ What's being negated is P and Q.
+
+35
+00:03:10,480 --> 00:03:11,480
+ It's an AND of two things.
+
+36
+00:03:11,480 --> 00:03:14,480
+ Those two things being P and Q.
+
+37
+00:03:14,480 --> 00:03:19,480
+ So, it naturally gives rights to this syntax tree.
+
+38
+00:03:19,480 --> 00:03:26,480
+ As another example, P implies NOT Q or R implies Q.
+
+39
+00:03:26,480 --> 00:03:33,480
+ Well, the topmost operator is the first implies.
+
+40
+00:03:33,480 --> 00:03:38,480
+ So, we're looking at something implies something.
+
+41
+00:03:38,480 --> 00:03:40,480
+ What is doing the implication?
+
+42
+00:03:40,480 --> 00:03:41,480
+ Well, P.
+
+43
+00:03:41,480 --> 00:03:47,480
+ On the left of the implication, the topmost implication is just P.
+
+44
+00:03:47,480 --> 00:03:53,480
+ On the right is NOT Q or R implies Q.
+
+45
+00:03:53,480 --> 00:03:55,480
+ So, that is another implication.
+
+46
+00:03:55,480 --> 00:03:57,480
+ Something implies something.
+
+47
+00:03:57,480 --> 00:03:59,480
+ So, on the right, we have another implication.
+
+48
+00:03:59,480 --> 00:04:02,480
+ What is doing the implication?
+
+49
+00:04:02,480 --> 00:04:03,480
+ What's on the left?
+
+50
+00:04:03,480 --> 00:04:05,480
+ On the left is NOT Q or R.
+
+51
+00:04:05,480 --> 00:04:07,480
+ The topmost operator of that is the OR.
+
+52
+00:04:07,480 --> 00:04:08,480
+ So, it's an OR of two things.
+
+53
+00:04:08,480 --> 00:04:14,480
+ Those two things being NOT Q and R.
+
+54
+00:04:14,480 --> 00:04:18,480
+ And on the right, what is being implied is Q.
+
+55
+00:04:18,480 --> 00:04:22,480
+ So, that's how this tree is built up.
+
+56
+00:04:22,480 --> 00:04:31,480
+ We essentially look at the formula, pick out the topmost operator, put that, and then build
+
+57
+00:04:31,480 --> 00:04:35,480
+ some trees under it for the subformulas.
+
+58
+00:04:35,480 --> 00:04:41,480
+ Having done that, it's a useful way to evaluate the expression based on the truth values for
+
+59
+00:04:41,480 --> 00:04:47,480
+ the variables, and it helps us determine how we should place brackets when we're writing
+
+60
+00:04:47,480 --> 00:04:53,480
+ on the formula.
+
+61
+00:04:53,480 --> 00:04:58,480
+ Sometimes, we might write symbols, and we just get the syntax wrong.
+
+62
+00:04:58,480 --> 00:05:04,480
+ But a syntactically correct formula is called a well-formed formula, or WFF.
+
+63
+00:05:04,480 --> 00:05:06,480
+ So, for example, here's a string of symbols.
+
+64
+00:05:06,480 --> 00:05:13,480
+ NOT OPEN PRANTHISES P or OPEN PRANTHISES AND OPEN PRANTHISES Q, R, CLOSE PRANTHISES.
+
+65
+00:05:13,480 --> 00:05:17,480
+ ARROW P, CLOSE PRANTHISES.
+
+66
+00:05:17,480 --> 00:05:24,480
+ It almost looks like a propositional formula, but there are problems in it.
+
+67
+00:05:24,480 --> 00:05:26,480
+ It is NOT a well-formed formula.
+
+68
+00:05:26,480 --> 00:05:28,480
+ We cannot make any sense of it.
+
+69
+00:05:28,480 --> 00:05:33,480
+ And there's a variety of reasons why this is NOT a formula.
+
+70
+00:05:33,480 --> 00:05:34,480
+ There are a lot of problems.
+
+71
+00:05:34,480 --> 00:05:37,480
+ For example, if we look at the conjunction.
+
+72
+00:05:37,480 --> 00:05:42,480
+ Now, a conjunction is supposed to have a subformula on the left and a subformula on the right.
+
+73
+00:05:42,480 --> 00:05:44,480
+ That's not what this has.
+
+74
+00:05:44,480 --> 00:05:45,480
+ Right?
+
+75
+00:05:45,480 --> 00:05:49,480
+ The conjunction is not appearing between two subformulas.
+
+76
+00:05:49,480 --> 00:05:51,480
+ There's a comma in there.
+
+77
+00:05:51,480 --> 00:05:58,480
+ A comma isn't part of the syntax of propositional formulas.
+
+78
+00:05:58,480 --> 00:06:00,480
+ It is not a connective.
+
+79
+00:06:00,480 --> 00:06:03,480
+ Nor is the arrow.
+
+80
+00:06:03,480 --> 00:06:04,480
+ Not that arrow.
+
+81
+00:06:04,480 --> 00:06:05,480
+ Not that arrow.
+
+82
+00:06:05,480 --> 00:06:06,480
+ Not the single arrow.
+
+83
+00:06:06,480 --> 00:06:10,480
+ That is not a connective of propositional logic.
+
+84
+00:06:10,480 --> 00:06:16,480
+ And if we look, we might see one, two, three opening parentheses, left brackets.
+
+85
+00:06:16,480 --> 00:06:21,480
+ And one, two, three, four closing parentheses for right brackets.
+
+86
+00:06:21,480 --> 00:06:23,480
+ So, the parentheses do not match.
+
+87
+00:06:23,480 --> 00:06:25,480
+ There's one too many closing parentheses.
+
+88
+00:06:25,480 --> 00:06:29,480
+ So, there are a lot of problems with this string of symbols.
+
+89
+00:06:29,480 --> 00:06:32,480
+ It just cannot be parsed.
+
+90
+00:06:32,480 --> 00:06:36,480
+ It is not a valid propositional formula.
+
+91
+00:06:36,480 --> 00:06:44,480
+ We would not take this and create this string, form this string by applying the formation rules for formulas.
+
+92
+00:06:44,480 --> 00:06:51,420
+ And we wouldn't be able to draw a syntax tree for it.
+
