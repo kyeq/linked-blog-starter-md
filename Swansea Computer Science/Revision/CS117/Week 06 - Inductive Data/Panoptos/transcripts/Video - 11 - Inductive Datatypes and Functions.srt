@@ -1,0 +1,464 @@
+1
+00:00:00,000 --> 00:00:06,880
+ The following BNF equation describes a very simple programming language.
+
+2
+00:00:06,880 --> 00:00:16,060
+ Essentially a program has one of four forms, either it's a very basic program consisting
+
+3
+00:00:16,060 --> 00:00:24,120
+ of simply an assignment assigning a value e to a variable x, or it's essentially two
+
+4
+00:00:24,120 --> 00:00:29,440
+ programs sequenced together, so run the first program and when it terminates run the second
+
+5
+00:00:29,440 --> 00:00:37,460
+ program, it's sequential composition, or it's an if statement, if some boolean B is true,
+
+6
+00:00:37,460 --> 00:00:46,560
+ then execute some smaller program p1, otherwise execute some smaller program p2.
+
+7
+00:00:46,560 --> 00:00:53,780
+ And finally, it might be a while loop, while some boolean B is true, execute the smaller
+
+8
+00:00:53,780 --> 00:01:03,740
+ program p. Now b itself and e, these are boolean values and numeric values, which themselves
+
+9
+00:01:03,740 --> 00:01:10,800
+ are given by expressions that are defined inductively. So a boolean expression is either the value
+
+10
+00:01:10,800 --> 00:01:20,820
+ of true or false, or it might be b1 or b2, b1 and b2. Anyway, you might construct a boolean,
+
+11
+00:01:20,820 --> 00:01:27,820
+ or it might be a test for equality of numerical values, might say, if e1 equals e2 is true or
+
+12
+00:01:27,820 --> 00:01:35,820
+ false. And there might be many other ways of expressing booleans in your simple language. And numerical
+
+13
+00:01:35,820 --> 00:01:43,840
+ expressions might just be a number or it might be adding two smaller expressions together or
+
+14
+00:01:43,840 --> 00:01:49,660
+ subtracting one smaller expression from another one, or are there different ways of producing
+
+15
+00:01:49,660 --> 00:01:52,860
+ an expression or a value.
+
+16
+00:01:52,860 --> 00:02:01,880
+ So this is how BNF equations are typically written, for example, in programming language definitions.
+
+17
+00:02:01,880 --> 00:02:09,760
+ There, in this case, three syntax classes being defined programs p, boolean expression p, and
+
+18
+00:02:09,760 --> 00:02:19,860
+ numerical expressions e. Each of these classes is defined inductively, where in x, when it appears,
+
+19
+00:02:19,860 --> 00:02:27,880
+ it changes over program variables. So here's an example program, it's a simple program for computing
+
+20
+00:02:27,880 --> 00:02:35,880
+ the sum of the first n positive integers. So we want s in our program to be a variable which ultimately
+
+21
+00:02:35,880 --> 00:02:42,880
+ gives the value one plus two plus three plus four plus dot dot dot plus n, where n is some predefined
+
+22
+00:02:42,880 --> 00:02:50,900
+ value in the same value in the program. So to do this, a very simple program would have an index
+
+23
+00:02:50,900 --> 00:02:58,900
+ variable i, which runs through the values one through n, and the value of s, a variable which
+
+24
+00:02:58,900 --> 00:03:05,900
+ is going to sum up the index values. And it starts each of those at zero, starting the index at
+
+25
+00:03:05,900 --> 00:03:13,920
+ index at zero, and the sum at zero, and it's going to keep incrementing the index, adding the index to
+
+26
+00:03:13,920 --> 00:03:21,920
+ the sum, until the index reaches the n value n. So while i is less than n, what you want to do, you want to
+
+27
+00:03:21,920 --> 00:03:31,940
+ increment i and add its value to the running sum s. So the only thing here that didn't appear in the
+
+28
+00:03:31,940 --> 00:03:40,940
+ syntax definition with the BNF equation is we're allowing braces in our program to help parse the program.
+
+29
+00:03:40,940 --> 00:03:48,960
+ Right? So if we look at this program now, we can break it up according to our inductive definition.
+
+30
+00:03:48,960 --> 00:03:55,960
+ This program consists of two smaller programs combined with the sequential composition symbols.
+
+31
+00:03:55,960 --> 00:04:05,960
+ So it's a P1 semicolon P2. P1 itself is a basic program. It's just an assignment statement.
+
+32
+00:04:05,960 --> 00:04:14,980
+ P2 is a smaller program. But you could break it down again itself. It's itself. Two programs separated
+
+33
+00:04:14,980 --> 00:04:20,980
+ with a semicolon, the first being a basic assignment statement, and the second one being a program which
+
+34
+00:04:20,980 --> 00:04:33,980
+ is a form while B do P, which the P you could break down again. Now it's not just the programs themselves,
+
+35
+00:04:33,980 --> 00:04:41,000
+ but are defined inductively. Data types in programming languages are typically defined inductively as well.
+
+36
+00:04:41,000 --> 00:04:49,000
+ The list is a very standard data type in all programming languages.
+
+37
+00:04:49,000 --> 00:05:00,000
+ And it is defined, for example, a list of integers and defined by the BNF equation given by a list L is either the empty list,
+
+38
+00:05:00,000 --> 00:05:10,020
+ an empty list, or it's a list gotten by concatenating an integer n to the front of a smaller list.
+
+39
+00:05:10,020 --> 00:05:17,020
+ So n ranges over integers, and the colon symbol represents the operation of adding an element to the front of a list.
+
+40
+00:05:17,020 --> 00:05:31,040
+ So a list, as I say, is either the empty list, either the list containing no items, or if it's not the empty list, then it's a list obtained by adding a number n to the head of a smaller list L.
+
+41
+00:05:31,040 --> 00:05:38,060
+ The first element of a non empty list is called its head, and the rest of the list is called its tail.
+
+42
+00:05:38,060 --> 00:06:05,060
+ And it's called its tail. So for example, the list consisting of the greener values 1, 2, and 3 is the value 1 appended to a smaller list, that smaller list being a list gotten by appending the value 2 to the front of a smaller list, that smaller list being a value 3 appended to the front of a smaller list, that smaller list being the empty list.
+
+43
+00:06:05,060 --> 00:06:16,060
+ So this list is built up inductively from the empty list, by first appending 3 to it, and then appending 2 to that, and then finally appending 1 to that.
+
+44
+00:06:16,060 --> 00:06:24,060
+ The head of this list is the value 1, and the tail of the list is the smaller list consisting of the values 2 and 3.
+
+45
+00:06:24,060 --> 00:06:27,060
+ The binary tree is the larger list.
+
+46
+00:06:27,060 --> 00:06:34,060
+ A binary tree is a common data type in programming languages, and it's defined by the VNF.
+
+47
+00:06:34,060 --> 00:06:51,060
+ A tree is either just a leaf node, which will represent a star, so it's just one leaf, or it's an internal node, N, with two subnodes, subtrees.
+
+48
+00:06:51,060 --> 00:06:56,060
+ Tree 1 and tree 2 down to the left and down to the right.
+
+49
+00:06:56,060 --> 00:07:00,060
+ The tree is either a leaf or an internal node with two subtrees, T1 and T2.
+
+50
+00:07:00,060 --> 00:07:09,060
+ We can visualize the tree as a downward growing tree.
+
+51
+00:07:09,060 --> 00:07:12,060
+ In this example, there's a node N.
+
+52
+00:07:12,060 --> 00:07:21,060
+ On the left, there's a subtree N star star, and on the right, there's a somewhat larger subtree.
+
+53
+00:07:21,060 --> 00:07:40,060
+ Graphically, it's easy to see, but notationally, we can build up this tree with Ns and stars and parentheses as given in the BN configuration.
+
+54
+00:07:40,060 --> 00:07:52,060
+ Sequences of numbers, 0, A1, A2, A3, A4, are given just as functions whose domain is the inductively defined natural numbers.
+
+55
+00:07:52,060 --> 00:08:01,060
+ So we can inductively define sequences easily by seeing how they start and how to get the next one from the previous one.
+
+56
+00:08:01,060 --> 00:08:07,060
+ So for example, a factorial function N factorial, which is just the product of the first N positive integers.
+
+57
+00:08:07,060 --> 00:08:19,060
+ 1 times 2 times 3 times 4 times n is defined very simply inductively as 0 factorial equals 1.
+
+58
+00:08:19,060 --> 00:08:28,060
+ And for any other natural number N, which is not N factorial, just N times N minus 1 factorial.
+
+59
+00:08:28,060 --> 00:08:33,060
+ So 3 factorial will be 3 times 2 factorial.
+
+60
+00:08:33,060 --> 00:08:36,060
+ 2 factorial is 2 times 1 factorial.
+
+61
+00:08:36,060 --> 00:08:41,060
+ 1 factorial is 1 times 0 factorial, which is 1.
+
+62
+00:08:41,060 --> 00:08:51,060
+ So 3 factorial worked out on basic principles, gives 6.
+
+63
+00:08:51,060 --> 00:09:03,060
+ The Fibonacci numbers are defined inductively with 0 Fibonacci number, F0 is 0, the first Fibonacci number, F1 is 1.
+
+64
+00:09:03,060 --> 00:09:07,060
+ And from there, each Fibonacci number is gotten by adding the previous two.
+
+65
+00:09:07,060 --> 00:09:13,060
+ Fn is defined to be Fn minus 1 plus Fn minus 2.
+
+66
+00:09:13,060 --> 00:09:16,060
+ Add the previous two Fibonacci numbers to get the next one.
+
+67
+00:09:16,060 --> 00:09:24,060
+ So the first few Fibonacci numbers are 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, et cetera, et cetera, et cetera.
+
+68
+00:09:24,060 --> 00:09:27,060
+ Each number is just the sum of the previous two.
+
+69
+00:09:27,060 --> 00:09:34,060
+ Finally, the harmonic numbers is just the sum of the first N reciprocals.
+
+70
+00:09:34,060 --> 00:09:40,060
+ Reciprocals, 1 over 1 plus 1 over 2 plus 1 over 3 plus 1 over 4 plus dot dot dot dot plus 1 over N.
+
+71
+00:09:40,060 --> 00:09:51,060
+ Easy inductive definition starting from 0, H0 is 0, and Hn is Hn minus 1 plus 1 over N.
+
+72
+00:09:51,060 --> 00:09:55,060
+ That gives the sum of the first N reciprocals.
+
+73
+00:09:55,060 --> 00:10:03,060
+ Functions of inductively defined sets are naturally defined inductively.
+
+74
+00:10:03,060 --> 00:10:07,060
+ That is to define a function on an inductively defined data type.
+
+75
+00:10:07,060 --> 00:10:10,060
+ First specify its values for the basic data.
+
+76
+00:10:10,060 --> 00:10:16,060
+ Then define its value on other data in terms of its value on smaller data.
+
+77
+00:10:16,060 --> 00:10:27,060
+ So for example, the length of a word in a star w is defined inductively as the length of epsilon is 0,
+
+78
+00:10:27,060 --> 00:10:31,060
+ and the length of the word aw is 1 plus the length of w.
+
+79
+00:10:31,060 --> 00:10:40,060
+ Remember, a word is defined to be either the empty word epsilon or it's a word of the form aw, where a is a character and w is a smaller word itself.
+
+80
+00:10:40,060 --> 00:10:55,060
+ So we have to say what the length of epsilon is 0, the length of epsilon is 0, the length of epsilon is 0, the length of the form aw is 1, the character a, plus the length of w.
+
+81
+00:10:55,060 --> 00:11:01,060
+ A list is either the empty list or it's some element stuck on the front of a smaller list L.
+
+82
+00:11:01,060 --> 00:11:04,060
+ So we can easily define the length of a list.
+
+83
+00:11:04,060 --> 00:11:09,060
+ The length of a list, the length of the empty list is 0, there's nothing in it.
+
+84
+00:11:09,060 --> 00:11:16,060
+ And the length of the list gotten by appending A to another list L is just 1 plus the length of L.
+
+85
+00:11:16,060 --> 00:11:22,060
+ The length of L adding 1 for that value A stuck on the front of it.
+
+86
+00:11:22,060 --> 00:11:28,060
+ Finally, a tree is either a leaf node or it's an internal node with two subtrees under it.
+
+87
+00:11:28,060 --> 00:11:33,060
+ So the height, how many levels there are in a tree is defined inductively.
+
+88
+00:11:33,060 --> 00:11:40,060
+ The height of a tree consisting just of a leaf is 0.
+
+89
+00:11:40,060 --> 00:11:49,060
+ And the height of a tree consisting of an internal node N with two subtrees T1 on the left and T2 on the right.
+
+90
+00:11:49,060 --> 00:12:01,060
+ There's just 1 plus whatever the maximum height of the two subtrees is.
+
+91
+00:12:01,060 --> 00:12:08,060
+ If we have two lists L1 and L2, we can append them together.
+
+92
+00:12:08,060 --> 00:12:11,060
+ But we have to define the function of appending two lists.
+
+93
+00:12:11,060 --> 00:12:20,060
+ All we know about a list is a list is either the empty list or is an element stuck on the front of a list.
+
+94
+00:12:20,060 --> 00:12:26,060
+ So we have to define the function of appending a whole list to the front of another list.
+
+95
+00:12:26,060 --> 00:12:29,060
+ L1 appended to L2.
+
+96
+00:12:29,060 --> 00:12:34,060
+ But we can define this function inductively based on what L1 is.
+
+97
+00:12:34,060 --> 00:12:41,060
+ L1 will either be the empty list or it will be an element stuck on the front of a list.
+
+98
+00:12:41,060 --> 00:12:49,060
+ So we can append the empty list, turning a list to L, that results in just the list itself.
+
+99
+00:12:49,060 --> 00:13:01,060
+ And if we append a non-empty list, a list consisting of an A on the front of the tail L1, if we take that list and append it to L,
+
+100
+00:13:01,060 --> 00:13:10,060
+ what we get is a list consisting of the value A stuck on the front of the list that we get by appending L1 to L.
+
+101
+00:13:10,060 --> 00:13:27,060
+ As we have inductive definitions, inductive programs, inductively defined data,
+
+102
+00:13:27,060 --> 00:13:33,060
+ programs that process inductively defined data work recursively.
+
+103
+00:13:33,060 --> 00:13:46,060
+ So for example, in order to sort a non-empty list, you can sort the tail of the list and then insert the head into the list in the correct place.
+
+104
+00:13:46,060 --> 00:13:50,060
+ This procedure is called insertion sort.
+
+105
+00:13:50,060 --> 00:13:54,060
+ And it's based on this following inductive definition.
+
+106
+00:13:54,060 --> 00:13:59,060
+ To sort an empty list, the result is just the empty list.
+
+107
+00:13:59,060 --> 00:14:00,060
+ That's clear.
+
+108
+00:14:00,060 --> 00:14:07,060
+ But to sort a list that isn't empty, it's some value A stuck on the front of the list L.
+
+109
+00:14:07,060 --> 00:14:11,060
+ What we want to do is we sort that list L.
+
+110
+00:14:11,060 --> 00:14:20,060
+ And then having sorted that list L, we insert that head element A into the correct place in that sorted list.
+
+111
+00:14:20,060 --> 00:14:30,060
+ Now, we also then have to define how to insert an element into a sorted list.
+
+112
+00:14:30,060 --> 00:14:33,060
+ We can do that inductively as well.
+
+113
+00:14:33,060 --> 00:14:39,060
+ Inserting A into an empty list just gives the list which only contains the value A.
+
+114
+00:14:39,060 --> 00:14:47,060
+ And inserting the value A into a non-empty list, a list that consists of some element B stuck on the front of a list L.
+
+115
+00:14:47,060 --> 00:14:52,060
+ Well, if A is less than B, we just stick A in the front of the whole thing.
+
+116
+00:14:52,060 --> 00:15:04,030
+ But if A is not less than B, then the result will be the value B stuck on the front of the list we get by inserting A into that sorted list L.
+
