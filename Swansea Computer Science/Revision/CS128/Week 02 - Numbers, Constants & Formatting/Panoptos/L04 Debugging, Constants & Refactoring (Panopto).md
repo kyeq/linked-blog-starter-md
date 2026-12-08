@@ -12,7 +12,7 @@ tags: [CS128, CS128/week2, panopto, java, debugger, constants, magic-numbers, fi
 > [!summary] In one minute
 > Finish the **Forest Carbon** program in **tested stages**. Check each stage against a **known expected value**: either print it, or use the **debugger** (**breakpoint** → **Step Over**) to watch the variables. Use the **`Math`** library: `Math.sqrt`, `Math.floor`, `Math.ceil`, `Math.pow`, `Math.PI`. Once it works, **refactor**: move code to where it logically belongs, and replace **magic numbers** with **named constants** (`static final double WOOD_DENSITY = 350;`, **UPPER_SNAKE_CASE**, declared **inside the class, outside `main`**), following **DRY**. **Never "global variables"**: only constants go up there for now. Use `final` on local variables you set once and never change, so the compiler catches accidental changes. **Comment each logical block, not each line**, plus a header comment at the top.
 
-**Prev:** [[L03 Input, Arithmetic & Data Types (Panopto)]] · **Next:** [[L05 (Panopto)]] · **Transcript:** [[transcripts/CS-128 Lecture 4|Lecture 4 transcript]]
+**Prev:** [[L03 Input, Arithmetic & Data Types (Panopto)]] · **Next:** [[L05 Conditionals - if, switch & Boolean Logic (Panopto)]] · **Transcript:** [[transcripts/CS-128 Lecture 4|Lecture 4 transcript]]
 
 > [!note] Margaret Hamilton, who led the software development for the **Apollo** moon-landing programme, had died a few days before this lecture.
 
