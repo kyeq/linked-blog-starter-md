@@ -1,0 +1,1869 @@
+1
+00:00:01,200 --> 00:00:05,560
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Good morning. We have begun. It is CS 107.
+
+2
+00:00:06,360 --> 00:00:12,800
+I know you said CSC, but those are only year three modules. CS 107 lecture six data representation and excitement.
+
+3
+00:00:14,040 --> 00:00:19,680
+Thrill. It's me doing a lecture this time. You're already absolutely sick of Meg, and I'm sure.
+
+4
+00:00:20,120 --> 00:00:24,840
+And you're looking forward to seeing what new spice I might bring to proceedings just to mix it up a little bit.
+
+5
+00:00:25,800 --> 00:00:28,720
+Um, I think we are different in our lecturing styles,
+
+6
+00:00:29,240 --> 00:00:36,120
+and hopefully you'll find the alternation between us to be an exciting benefit rather than an irritant.
+
+7
+00:00:36,840 --> 00:00:41,720
+But if you love her and hate me or vice versa, then I can only apologise. Here we are.
+
+8
+00:00:42,920 --> 00:00:46,040
+Okay. Everything is recording. Everything is good.
+
+9
+00:00:46,400 --> 00:00:49,400
+Let us begin. Binary addition and subtraction.
+
+10
+00:00:50,280 --> 00:00:56,680
+So far in this module, we've kind of started with a bit of big picture. Then we began looking at numbers, binary numbers specifically.
+
+11
+00:00:57,800 --> 00:01:03,580
+Um, and we're going to begin the journey of turning, though using those binary numbers for more exciting things.
+
+12
+00:01:04,140 --> 00:01:09,980
+It's already exciting and useful just to have a single bit, a single two state distinction.
+
+13
+00:01:10,860 --> 00:01:15,020
+It doesn't matter that they're zeros or ones for that purpose, or they're not false or true.
+
+14
+00:01:16,020 --> 00:01:20,340
+Um, all that matters if we can distinguish between two things or represent the distinction between two things.
+
+15
+00:01:20,740 --> 00:01:24,900
+So is the, uh, is the car in gear or is it not in gear?
+
+16
+00:01:25,820 --> 00:01:32,980
+Um, is it the case that we need to do an extra security check on this, um, class of employee or not?
+
+17
+00:01:33,900 --> 00:01:37,340
+Those are already pretty important distinctions. And we can do that just with single bits.
+
+18
+00:01:38,540 --> 00:01:42,460
+Um, you'll have seen that from doing your programming. Boolean variables are useful.
+
+19
+00:01:42,860 --> 00:01:46,780
+And use them plenty already. Um, but we want to be able to manipulate them.
+
+20
+00:01:46,940 --> 00:01:50,300
+So some of the things that we've done already in this module, look at manipulating these.
+
+21
+00:01:50,540 --> 00:01:55,900
+And as we proceed a bit further, we're going to see why those manipulations are really important in the building of computers.
+
+22
+00:01:56,660 --> 00:02:00,040
+So we're going to go, uh, starting from the lecture after this one,
+
+23
+00:02:00,200 --> 00:02:05,200
+we're going to go up through circuits and logic and begin to see how those things get composed into bigger and bigger,
+
+24
+00:02:06,160 --> 00:02:09,800
+more complicated computational machines. I say, is this a packet of cigarettes?
+
+25
+00:02:10,760 --> 00:02:16,680
+It is a pack of cigarettes. Unopened packet of cigarettes. Yeah, that's very distracting.
+
+26
+00:02:17,200 --> 00:02:22,560
+Why is there a unopened packet of, I'm going to say, Chinese cigarettes. They're very pretty, right?
+
+27
+00:02:23,120 --> 00:02:30,120
+Put it aside. Um, okay. So I'm not going to go through this all in detail, but, um, you can add and subtract in binary.
+
+28
+00:02:30,440 --> 00:02:33,920
+And there are very specific rules for doing it that are relatively simple.
+
+29
+00:02:34,640 --> 00:02:39,520
+And so as we'll see later, you can actually start putting those into circuitry and doing these things with electricity.
+
+30
+00:02:41,640 --> 00:02:44,640
+Uh, multiplication slightly more complicated, but not too much more complicated.
+
+31
+00:02:47,720 --> 00:02:52,440
+Um, and actually, you can accomplish them by doing the more basic operations and kind of composing them in certain ways.
+
+32
+00:02:54,320 --> 00:02:57,400
+Of course, we don't just want to represent positive integers, natural numbers.
+
+33
+00:02:57,680 --> 00:03:03,980
+We want to be able to represent negative numbers as well. Um, so we need to have a way of encoding negative numbers.
+
+34
+00:03:04,420 --> 00:03:11,020
+And you can have the sign first where your first bit in a in a number is the sign, but it makes arithmetic kind of awkward.
+
+35
+00:03:11,780 --> 00:03:16,220
+Um, and a better way, a more common way of doing it is two's complement, which you went through last week.
+
+36
+00:03:17,980 --> 00:03:22,300
+Um, and then there's some recap there on how you do it. Okay.
+
+37
+00:03:22,980 --> 00:03:31,340
+So what are we going to do today? Uh, before we get to the, the the process of building up circuits and logic and computers and the like,
+
+38
+00:03:31,780 --> 00:03:36,140
+we're going to look a little bit about representation. So it's all very well representing single bits.
+
+39
+00:03:36,380 --> 00:03:36,660
+That's great.
+
+40
+00:03:36,900 --> 00:03:45,300
+But actually we want to start representing more complicated things from the real world in computers, in data, in computer readable formats.
+
+41
+00:03:45,940 --> 00:03:51,140
+So we're going to start with real numbers and then move towards more complex things.
+
+42
+00:03:52,540 --> 00:03:55,540
+Uh, and this, this distinction here detail against size.
+
+43
+00:03:56,340 --> 00:04:01,030
+This remains kind of a key consideration when we're thinking about representations and encoding.
+
+44
+00:04:02,750 --> 00:04:06,670
+So the world is infinite. The world is continuous.
+
+45
+00:04:09,750 --> 00:04:16,790
+That means that we're going to have to find a way to deal with the infinity, and place it in a manageable scope,
+
+46
+00:04:17,110 --> 00:04:21,350
+so that we can do stuff with it in a computer, as well as making it discrete,
+
+47
+00:04:22,070 --> 00:04:25,830
+representable by those single bits, or rather a large collection of single bits.
+
+48
+00:04:26,950 --> 00:04:36,990
+And we're going to look at a couple of those things in this lecture. Okay. So do we know what we mean by continuous and infinite continuous is.
+
+49
+00:04:37,310 --> 00:04:43,550
+There are no clear distinctions between things like if you look at my jacket you can say it's green.
+
+50
+00:04:44,110 --> 00:04:47,950
+Sure. But based on the way the light is falling on it, there are different shades of green,
+
+51
+00:04:48,190 --> 00:04:50,630
+and your eye can perceive the difference in the different shades of green.
+
+52
+00:04:50,910 --> 00:04:54,430
+And that's how you can tell that there's some kind of ridges and stuff in it.
+
+53
+00:04:55,030 --> 00:05:00,130
+Otherwise, you would just see this as a single block of colour and you'd think I had a flat arm like a cartoon.
+
+54
+00:05:01,130 --> 00:05:09,050
+Actually, some cartoons have better than that. Likewise, in time we measure time with discrete intervals, seconds and so on.
+
+55
+00:05:09,730 --> 00:05:14,450
+Um, but they flow into each other kind of naturally in the real world.
+
+56
+00:05:16,090 --> 00:05:20,610
+That is to say, between any two points in any kind of spectrum,
+
+57
+00:05:21,210 --> 00:05:31,010
+whether we're talking about time or numbers or colours or a visual scene, um, there are infinitely many possible values between them.
+
+58
+00:05:31,530 --> 00:05:33,930
+So we need to be able to work out how to represent that infinity,
+
+59
+00:05:34,570 --> 00:05:38,690
+as well as the fact that we might have numbers that could stretch as high as infinity in theory.
+
+60
+00:05:40,130 --> 00:05:48,810
+Um, and our machines are finite. We only have a limited amount of silicon electricity, metal, Silicon metal, maybe.
+
+61
+00:05:49,770 --> 00:05:53,490
+Um, so we need to be able to do some finite stuff with this.
+
+62
+00:05:54,450 --> 00:05:59,270
+And in fact, the number of bits we have gives us a limit on the amount that we can hold represent.
+
+63
+00:06:00,510 --> 00:06:04,590
+If we've got eight bits, then we have two to the power, eight possibilities 256.
+
+64
+00:06:06,150 --> 00:06:11,070
+That means that if we're representing colour this way, we could have up to 16.7 million different colours.
+
+65
+00:06:11,910 --> 00:06:15,070
+But we always have a choice. We could give more data to this.
+
+66
+00:06:15,430 --> 00:06:26,630
+We could have 16 bit or 32 bit, and we would have more opportunity either to represent a larger number of things or more precision between things.
+
+67
+00:06:29,990 --> 00:06:32,470
+And what we want to do is decide, is this right for what we need?
+
+68
+00:06:32,830 --> 00:06:36,390
+We don't want to have too much detail because then it's going to take up space unnecessarily.
+
+69
+00:06:37,510 --> 00:06:43,510
+And we also don't want too much detail. Otherwise, we end up with answers that are wrong or too imprecise for our purposes.
+
+70
+00:06:46,070 --> 00:06:51,070
+Okay, so bits are the fundamental unit of information. They're the little things that we actually store within the computer.
+
+71
+00:06:52,230 --> 00:06:56,650
+Um, but we're actually going to deal with them in lots of different in collections.
+
+72
+00:06:57,810 --> 00:07:05,090
+Okay. So let's start with real numbers. Anybody want to hazard a reminder what real numbers are?
+
+73
+00:07:07,570 --> 00:07:14,290
+They're certainly not unreal numbers. Nobody leaping at it okay.
+
+74
+00:07:14,650 --> 00:07:25,970
+So real numbers are bigger. There are bigger infinity than natural numbers or integers or even, um, q the quotient numbers.
+
+75
+00:07:26,930 --> 00:07:31,090
+Um, real numbers are any number with any degree of precision.
+
+76
+00:07:32,250 --> 00:07:40,530
+So some whole number and some fractional part, which could be zero, but it could also be an infinitely repeating, um, string of characters.
+
+77
+00:07:41,330 --> 00:07:45,730
+So one third represented, one third is a real number.
+
+78
+00:07:46,250 --> 00:07:49,610
+And if you're representing it in decimal then it's fractional part is going to be infinite.
+
+79
+00:07:51,530 --> 00:08:00,990
+Now when we're using decimal notation. The numeric positions to the right of that point are tenths, hundredths, thousandths, and so on.
+
+80
+00:08:01,830 --> 00:08:05,710
+And we represent them by saying ten to the power of minus one, minus two, minus three.
+
+81
+00:08:06,470 --> 00:08:09,950
+Other way. Other side of the point. It's ten to the power of one, two, three and so on.
+
+82
+00:08:12,430 --> 00:08:17,230
+Okay. So how are we going to represent real numbers in binary notation in the same way.
+
+83
+00:08:18,670 --> 00:08:22,390
+Um, we are going to oh, what is this radix point?
+
+84
+00:08:23,510 --> 00:08:32,390
+Hmm. An unfamiliar term perhaps. Um, the point that separates between the whole part and the fractional part is more generally called a radix point.
+
+85
+00:08:32,830 --> 00:08:36,830
+It gets called the decimal point. Most of the time when you're working in a decimal number system.
+
+86
+00:08:37,430 --> 00:08:42,950
+But if you're working in a binary number system base two, then it's not a decimal point.
+
+87
+00:08:43,830 --> 00:08:46,430
+Uh, it's more technically a radix point. Okay.
+
+88
+00:08:47,550 --> 00:08:54,250
+So instead of working in tenths, hundredths, thousandths, we're instead working in halves, quarters and so on.
+
+89
+00:08:54,570 --> 00:09:01,810
+One over two, one over four, one over 8 or 2 to the power of minus one, two to the power of minus two, two to the power of minus three, and so on.
+
+90
+00:09:03,290 --> 00:09:10,690
+It's the same idea. Um, and we can use exactly the same kind of process that we've done for representing integers.
+
+91
+00:09:12,210 --> 00:09:15,250
+Um, except we just have to. We can almost ignore that decimal.
+
+92
+00:09:15,810 --> 00:09:22,570
+Sorry, that radix point, um, and simply fill out a table in the way that we did before.
+
+93
+00:09:23,090 --> 00:09:28,450
+So last time you would have seen tables like this, but just to the left of the radix point.
+
+94
+00:09:28,970 --> 00:09:32,810
+This time they also extend to the right of the radix point, but it's exactly the same principle.
+
+95
+00:09:36,650 --> 00:09:48,810
+Okay. So this number is comprised of 2000 halves one quarter, 0/8 and 1/16.
+
+96
+00:09:50,210 --> 00:09:59,110
+So you can convert each of those into decimal, and then some of them together, and you get the result of 2.3125 in base ten.
+
+97
+00:09:59,710 --> 00:10:03,030
+That is 10.0101 in base two.
+
+98
+00:10:04,590 --> 00:10:16,190
+Okay. Simple. Now the format in which real numbers tend to actually be represented is what's called floating point representation.
+
+99
+00:10:17,110 --> 00:10:21,830
+You've probably heard of floating point. At some point you may have heard of float as a variable type.
+
+100
+00:10:22,350 --> 00:10:25,750
+That's a shorthand for floating number. You maybe you've heard of flops.
+
+101
+00:10:26,430 --> 00:10:31,710
+You've heard of flops. Put your hand up. If you've heard of flops, maybe it's a measure of performance okay.
+
+102
+00:10:32,870 --> 00:10:41,350
+It stands for floating point operations per second. So it's no longer used as much, but historically it was used as a way to, to, um,
+
+103
+00:10:42,390 --> 00:10:47,750
+indicate the performance of a computer when people were really interested in using computers for big scientific calculations.
+
+104
+00:10:48,950 --> 00:10:53,800
+And you're going to be working with real numbers. So you want to know how many operations can I do on those every second.
+
+105
+00:10:55,960 --> 00:10:59,520
+Flops, giga flops, petaflops and so on. Um, right.
+
+106
+00:11:00,160 --> 00:11:07,800
+So um, a standard form for representing real numbers is this one that's given in the middle of the slide.
+
+107
+00:11:08,280 --> 00:11:14,920
+This is used as a kind of scientific notation across all different fields of um, natural sciences and engineering and mathematics.
+
+108
+00:11:16,160 --> 00:11:23,200
+Um, and it has these four parts. Uh, that is a sign negative or positive.
+
+109
+00:11:24,280 --> 00:11:30,600
+There is a mantissa. Okay. There's a base and there's an exponent okay.
+
+110
+00:11:30,920 --> 00:11:33,360
+So maybe the mantissa is a new word.
+
+111
+00:11:34,320 --> 00:11:41,520
+Um, it's simply the bit that you're going to multiply by the base and the exponent that might be ten raised to the power of three.
+
+112
+00:11:42,040 --> 00:11:46,280
+So we'd be talking about thousands. Uh, this would be the sign.
+
+113
+00:11:46,600 --> 00:11:50,580
+And then this would be like, I don't know, you might have 3.4 times ten to the power of three.
+
+114
+00:11:51,380 --> 00:11:53,500
+Almost certainly that's on the slide, so I didn't need to spell it out.
+
+115
+00:11:53,820 --> 00:12:00,300
+And this is where the idea of this representation being called floating point is because the radix point floats left or right,
+
+116
+00:12:00,580 --> 00:12:07,460
+depending on the exponent here. So if you've got ten to the power of three, it's going to float that point three places to the left.
+
+117
+00:12:09,020 --> 00:12:12,300
+No it's going to float it three places to the right because you're going to multiply it by a thousand.
+
+118
+00:12:12,740 --> 00:12:20,060
+Okay. Um, and if we're going to represent this in binary, then what we're going to do is we're going to say, okay, we only need one bit for the sign.
+
+119
+00:12:20,500 --> 00:12:26,500
+That's straightforward. Then each of these other parts we're going to represent with a fixed number of bits.
+
+120
+00:12:27,940 --> 00:12:34,140
+And that's going to give us a limit to the scope, the range of the numbers that we can represent as well as the granularity thereof.
+
+121
+00:12:35,620 --> 00:12:46,580
+Okay. So example the sine 0 or 1 single bit plus or minus the mantissa is the significant bits of the number being represented.
+
+122
+00:12:48,120 --> 00:12:51,480
+Uh, this can be, um.
+
+123
+00:12:52,240 --> 00:12:59,080
+Uh, in certain scientific notations, you will see, uh, non integers here in floating point this is always an integer.
+
+124
+00:13:00,360 --> 00:13:05,360
+And then the base is what you're going to multiply that integer by to get the result that you actually want.
+
+125
+00:13:06,440 --> 00:13:09,760
+This is often predetermined in computers. It's going to be base two.
+
+126
+00:13:10,560 --> 00:13:14,120
+Um, and uh in sort of human readable format, it's going to be in base ten.
+
+127
+00:13:14,440 --> 00:13:17,360
+Because remember, by the way, when we're talking about representing things in computers,
+
+128
+00:13:17,960 --> 00:13:20,360
+at some point you're going to need to get that out and show it to the user.
+
+129
+00:13:20,720 --> 00:13:27,200
+So your computer also needs to be able to represent or at least present things in base ten as well as in base two.
+
+130
+00:13:28,760 --> 00:13:33,320
+But you could even think about representatives in a single bit if all you care about is doing base ten and base two,
+
+131
+00:13:33,520 --> 00:13:35,720
+then just represent that in a single bit and you save some space,
+
+132
+00:13:36,840 --> 00:13:40,840
+and then the exponent that's going to scale the number by shifting the position of the point,
+
+133
+00:13:41,120 --> 00:13:44,560
+by multiplying or dividing according to the sign of the exponent.
+
+134
+00:13:45,200 --> 00:13:50,260
+That is also an integer. Okay. Suppose we want to represent this particular number 3.14159265358979.
+
+135
+00:13:54,540 --> 00:14:01,940
+I think I might have made a mistake. Uh, aka pi um, with a finite number of bits.
+
+136
+00:14:04,460 --> 00:14:07,580
+First of all, we're going to round this to a number of significant digits.
+
+137
+00:14:08,540 --> 00:14:13,580
+So we're going to truncate it. We could either round or we could truncate depending on how much we care about precision.
+
+138
+00:14:15,180 --> 00:14:20,340
+Um then we rewrite it into that floating point form. So remember it has to be an integer in the middle here.
+
+139
+00:14:20,780 --> 00:14:25,900
+So um, we are going to move that point.
+
+140
+00:14:26,580 --> 00:14:32,220
+We're going to float that off the end basically. So from here we want it to come all the way to the end.
+
+141
+00:14:32,380 --> 00:14:36,940
+So we have to move it one, two three, four, five places to the right.
+
+142
+00:14:38,980 --> 00:14:43,180
+Hence minus five. If we were going the other way it would be positive five.
+
+143
+00:14:44,220 --> 00:14:52,080
+And then we'd end up with Uh, something bigger than that, but with five zeros after it.
+
+144
+00:14:54,840 --> 00:14:59,880
+And each of those then gets represented as integers in the way that we've already talked about the representation of integers.
+
+145
+00:15:03,280 --> 00:15:09,520
+Great. So there happens to be a standard for this which is defined in the IEEE standard 754.
+
+146
+00:15:11,960 --> 00:15:15,000
+Has anybody heard of the IEEE? Put your hand up if you've heard of the IEEE.
+
+147
+00:15:15,440 --> 00:15:19,400
+A couple of people putting up there okay. A fair number of people there have been mentioned so far in this lecture series.
+
+148
+00:15:21,080 --> 00:15:26,160
+No. Okay, good. The IEEE is the Institute for Electric and Electronic Engineers.
+
+149
+00:15:27,200 --> 00:15:34,360
+They are an organisation that founded in the sort of middle of the 20th century by merging some existing organisations for engineering.
+
+150
+00:15:35,640 --> 00:15:44,000
+Um, and they do a whole bunch of different things, um, from um they have particular working groups, they're particular societies.
+
+151
+00:15:44,760 --> 00:15:50,140
+So the Computer Society is one of their societies. That's a professional body for people working in computing.
+
+152
+00:15:52,020 --> 00:15:55,540
+Excuse me. Um, and they provide, uh, publishing.
+
+153
+00:15:56,220 --> 00:16:02,020
+They sponsor academic conferences. They happen to publish a journal called the Annals of the History of Computing,
+
+154
+00:16:02,500 --> 00:16:08,060
+which is an excellent journal with a particularly fine editor in chief. And, um, they also published standards.
+
+155
+00:16:09,220 --> 00:16:12,700
+And, um, there are a number of bodies around the world that publish standards,
+
+156
+00:16:13,220 --> 00:16:18,820
+and a standard is a fixed way to represent or do something that everybody agrees on,
+
+157
+00:16:19,260 --> 00:16:24,940
+so that you have better communication between processes that are originated by different groups or people.
+
+158
+00:16:26,100 --> 00:16:32,100
+Good. So you can imagine that if you wanted to represent that floating point style,
+
+159
+00:16:32,660 --> 00:16:38,300
+it doesn't really matter which order you put these chunks in, as long as you've got a part.
+
+160
+00:16:38,540 --> 00:16:42,100
+That's for the sign apart. That's for the exponent, and a part that's for the, uh, the fraction.
+
+161
+00:16:43,220 --> 00:16:46,920
+Um, And it also you could have those swapped about.
+
+162
+00:16:47,200 --> 00:16:48,640
+You could have different lengths for them.
+
+163
+00:16:48,880 --> 00:17:00,560
+But if everybody agrees on it, then as soon as you see a chunk of bits here, which is what, 32 bits, um, then, you know, okay, well,
+
+164
+00:17:00,800 --> 00:17:08,520
+it has to be labelled, but as soon as you read the label and you see, okay, this is IEEE 754 floating point, then you know how you can read this.
+
+165
+00:17:09,720 --> 00:17:13,200
+Great. There are other standards.
+
+166
+00:17:14,680 --> 00:17:19,640
+And there is another IEEE standard for double precision floating point numbers.
+
+167
+00:17:20,720 --> 00:17:24,080
+I'm just going to put myself into Do Not Disturb so my watch doesn't vibrate at me.
+
+168
+00:17:25,080 --> 00:17:28,700
+Did that do it? No it didn't. Got to tell it. How long on for a one hour.
+
+169
+00:17:28,960 --> 00:17:35,400
+Why not? Okay, so, um, suppose that the amount of precision that you can get out of that previous one isn't enough.
+
+170
+00:17:36,400 --> 00:17:42,770
+Uh, you want to have twice as many bits available, then, um, there is a double precision standard Available,
+
+171
+00:17:43,570 --> 00:17:47,610
+and this also crops up regularly in programming, where it's often just abbreviated to double.
+
+172
+00:17:48,090 --> 00:17:51,210
+So if you have a programming language that gives you types float and double,
+
+173
+00:17:51,770 --> 00:17:55,090
+then the double is going to have twice the level of precision of as float.
+
+174
+00:17:55,570 --> 00:18:01,610
+And if you're only storing relatively small or imprecise numbers in it, you don't need all of the space that double gives you.
+
+175
+00:18:03,330 --> 00:18:13,690
+Okay. So, um, we have a particular, uh, algorithm presented here for, um, converting numbers.
+
+176
+00:18:15,210 --> 00:18:20,410
+Um, and, uh, it's going to be pretty much the same as what we've used for integers.
+
+177
+00:18:20,890 --> 00:18:28,890
+So this is the integer calculation algorithm. And it's going to be a similar one for real numbers.
+
+178
+00:18:29,610 --> 00:18:34,210
+So we're going to be doing basically the same thing as we did before. But we also now need to do some scaling.
+
+179
+00:18:35,650 --> 00:18:40,850
+Um, and the scaling is going to take into account that exponent and is going to shift that floating point,
+
+180
+00:18:41,170 --> 00:18:48,110
+that radix point to the left or to the right. Okay, so I'm not going to go through that in detail here.
+
+181
+00:18:48,630 --> 00:18:53,790
+We've got an example to look at, and you can study the slides later and do some hand examples in the labs.
+
+182
+00:18:54,950 --> 00:18:59,950
+Okay. So we want to convert this base ten number 3.625 into binary.
+
+183
+00:19:01,070 --> 00:19:05,390
+Um we'll use the division and remainder method to first start with the whole part.
+
+184
+00:19:06,270 --> 00:19:15,310
+And then that's going to end up, um, uh, allowing us to get our, um, binary representation out one one.
+
+185
+00:19:17,590 --> 00:19:23,070
+For the fractional part, we will use the multiply uh, and whole method.
+
+186
+00:19:23,870 --> 00:19:31,950
+So uh, we're going to um, first start with that 625 that 0.625.
+
+187
+00:19:33,910 --> 00:19:38,470
+Um multiply it by two gives us one. And the fraction we have left is 0.25.
+
+188
+00:19:39,430 --> 00:19:43,010
+So we write down that one, that 0.25 that we had.
+
+189
+00:19:43,730 --> 00:19:50,250
+We're now going to multiply that by two two because we're doing binary. Of course that's a zero with a 0.5.
+
+190
+00:19:51,530 --> 00:19:54,970
+So 0.25 times two is 0.5. We haven't reached a whole.
+
+191
+00:19:55,170 --> 00:20:00,450
+So we put a zero and then our fraction is 0.5. 0.5 times two is one.
+
+192
+00:20:00,970 --> 00:20:06,050
+Fraction is zero. We have no remaining fraction. And therefore we read those holes and we get 101.
+
+193
+00:20:09,130 --> 00:20:16,410
+Okay. We'll do another quick example here 0.3.
+
+194
+00:20:18,410 --> 00:20:21,450
+The whole part very straightforward. We've just got the zero.
+
+195
+00:20:22,770 --> 00:20:26,370
+The fractional part 0.3 times two is zero.
+
+196
+00:20:26,650 --> 00:20:30,170
+With the 0.6 fraction 0.6 times two is 1.2.
+
+197
+00:20:30,890 --> 00:20:34,010
+So we put down the one. Our frac fraction remainder is 0.2.
+
+198
+00:20:35,090 --> 00:20:39,170
+Multiply that by 20.4. So that's zero with the fraction 0.4.
+
+199
+00:20:40,550 --> 00:20:44,230
+And we keep going. And then we notice we're going to start getting a repetition out.
+
+200
+00:20:44,710 --> 00:20:48,670
+And once we get a repeated cycle out, we know that this is not going to terminate.
+
+201
+00:20:50,470 --> 00:20:53,910
+You will have seen this of course in um, decimal notation.
+
+202
+00:20:55,510 --> 00:21:03,070
+Thirds are a common cause of this. Those savants also do it where you get a repeated string of numbers and it's not going to terminate.
+
+203
+00:21:03,750 --> 00:21:07,870
+So in binary we get this here as well. We get a repeated string.
+
+204
+00:21:09,670 --> 00:21:12,350
+You see it's just repeating we're ending up back where we began.
+
+205
+00:21:14,070 --> 00:21:18,990
+So at this point we're going to have to choose, um, what's our level of precision available to us.
+
+206
+00:21:19,390 --> 00:21:27,750
+And we can just fill up the entirety of that, uh, that float or that double with the repeating digits.
+
+207
+00:21:33,310 --> 00:21:35,150
+Should you be doing this in an exam situation?
+
+208
+00:21:36,270 --> 00:21:41,730
+Um, it's enough to go until you get to the repeated part, and then put dots after it to indicate that it's repeating.
+
+209
+00:21:43,090 --> 00:21:46,210
+We wouldn't ask you to write out the full 32 or 64 bits.
+
+210
+00:21:48,170 --> 00:21:57,370
+Right now, scientific notation is a particular form of this, in which the radix point is kept to the right of the leftmost digit.
+
+211
+00:21:57,850 --> 00:22:01,090
+So the way we were doing previously is you always have an integer. Scientific notation.
+
+212
+00:22:02,090 --> 00:22:07,990
+The, um, the mantissa is always between 0 and 10.
+
+213
+00:22:08,690 --> 00:22:13,250
+So scientific notation, which you've done in base ten. We have this particular number here.
+
+214
+00:22:15,130 --> 00:22:20,050
+We're going to shift that radix point to the left till we get to just a single digit to its left.
+
+215
+00:22:20,570 --> 00:22:24,530
+And so we have one, two, three, four shifts.
+
+216
+00:22:25,170 --> 00:22:26,650
+So that's ten to the power of four.
+
+217
+00:22:27,170 --> 00:22:34,850
+And then this gets represented typically speaking on computers as e plus four rather than times ten to the power of four.
+
+218
+00:22:35,290 --> 00:22:40,630
+This is just for legacy character set reasons where, um, uh, character sets,
+
+219
+00:22:40,910 --> 00:22:48,270
+which we're going to talk about probably in about, I don't know, two minutes time, um, couldn't do the superscripts.
+
+220
+00:22:49,190 --> 00:22:53,870
+So instead, uh, they would, they would have some other string of characters to represent it.
+
+221
+00:22:54,710 --> 00:22:59,030
+And there are a couple of examples there that you can go through in your own time.
+
+222
+00:22:59,310 --> 00:23:03,670
+And you'll practice some things like this in the lab worksheet as well. Good.
+
+223
+00:23:05,390 --> 00:23:08,510
+So much for numbers. Numbers are very important.
+
+224
+00:23:09,190 --> 00:23:11,350
+And representation of precision,
+
+225
+00:23:12,630 --> 00:23:21,390
+high precision numerical calculation was one of the first kinds of representation on electronic stored programmable digital computers.
+
+226
+00:23:22,710 --> 00:23:26,750
+Uh, because those tools were created as complex calculators.
+
+227
+00:23:28,110 --> 00:23:33,230
+So you want to be able to do complicated calculations with a high level of precision if you are.
+
+228
+00:23:34,550 --> 00:23:39,530
+Oh, I don't know, making sure that the new bomb that you're developing isn't going to ignite all of the oxygen
+
+229
+00:23:39,890 --> 00:23:44,890
+in the atmosphere and kill everything on Earth like they were doing in Los Alamos in 1945 on.
+
+230
+00:23:45,850 --> 00:23:52,530
+And the calculations for that were developed by a woman called Clara von Neumann for one of the very earliest computers.
+
+231
+00:23:54,410 --> 00:23:57,450
+So making sure that your calculations are precise. It's pretty important.
+
+232
+00:23:58,370 --> 00:23:59,530
+Important stuff. Or it can be.
+
+233
+00:23:59,810 --> 00:24:05,770
+It can also be making sure that in your animation of a cat leaping onto a surface, it lands on it rather than going through it.
+
+234
+00:24:07,530 --> 00:24:13,810
+But that's important as well. Okay, but text. How are we going to represent text?
+
+235
+00:24:14,370 --> 00:24:20,650
+Well, we're going to see here the beginning of an idea that crops up a lot when we come to representation of data.
+
+236
+00:24:21,210 --> 00:24:23,370
+And the idea is that you have a lookup table.
+
+237
+00:24:23,770 --> 00:24:30,530
+Essentially, you give each discrete element of the thing that you want to represent a number, and then you represent that number in binary.
+
+238
+00:24:31,290 --> 00:24:36,020
+So you assign a bit pattern or a binary number to every character that you want to be able to represent.
+
+239
+00:24:36,700 --> 00:24:40,740
+And then your text is stored as a sequence of bit patterns. Give everyone a fixed length.
+
+240
+00:24:42,100 --> 00:24:47,620
+Do I have to say this? Okay. Give everyone a fixed length. And then you don't need to include any separators between letters.
+
+241
+00:24:48,260 --> 00:24:53,100
+It's simply clear from the fact that this eight bits is one character. Then the next eight bits is going to be another character.
+
+242
+00:24:54,420 --> 00:24:59,380
+But implementing this may seem initially simple, but you have a lot of considerations.
+
+243
+00:25:01,380 --> 00:25:10,820
+Somethings creaking. Curious. Um, of course there are lots of characters that people want to represent.
+
+244
+00:25:11,820 --> 00:25:20,060
+The very earliest examples of these, um, were developed in, um, a, an English speaking context.
+
+245
+00:25:20,500 --> 00:25:22,220
+And so they used a pretty limited character set.
+
+246
+00:25:22,860 --> 00:25:28,900
+But of course, different languages have much larger character sets than the Roman alphabet used in English.
+
+247
+00:25:29,940 --> 00:25:36,240
+Um, variations of English and other languages also use uh accents or modifications.
+
+248
+00:25:38,000 --> 00:25:39,920
+Um, and you also want to be able to represent other things.
+
+249
+00:25:40,600 --> 00:25:46,120
+Note also that the organisation, the arrangement of characters can be different Arabic and Hebrew.
+
+250
+00:25:46,560 --> 00:25:53,000
+And for example. Okay, so one of the very early standards is Ascii, which you still hear kicking about.
+
+251
+00:25:53,960 --> 00:26:00,360
+Uh, that's the American standard code for information exchange. Pretty sure that the C is code.
+
+252
+00:26:00,600 --> 00:26:03,160
+It could be something else. It's definitely American standard information exchange.
+
+253
+00:26:04,280 --> 00:26:11,480
+Um, if you're struggling to remember how to pronounce it, just remember that, uh, if you're trying to unlock the problem, you sit on it.
+
+254
+00:26:11,680 --> 00:26:15,600
+Your ass is the key. Um, are there are some other.
+
+255
+00:26:16,400 --> 00:26:22,760
+Another early one used eight bit encoding, but that one wasn't very popular, so I don't have an acronym.
+
+256
+00:26:23,320 --> 00:26:30,800
+Uh, no, that's not the right word. A mnemonic for remembering it. Um, now ISO is another standardising body.
+
+257
+00:26:31,200 --> 00:26:38,380
+Now they are the International Standards organisation. So ISO standards are another, um, a way.
+
+258
+00:26:39,140 --> 00:26:42,340
+There are another. I already said that ISO is another standardising body.
+
+259
+00:26:42,660 --> 00:26:49,780
+That's enough. So they also produce a, um, a an encoding for character sets.
+
+260
+00:26:50,180 --> 00:26:53,940
+But the one that's used today is Unicode and variations of Unicode.
+
+261
+00:26:55,140 --> 00:27:04,380
+Uh, UTF um, and you see there are different character sets with a different multiple of two power of two.
+
+262
+00:27:05,300 --> 00:27:09,260
+And that is the bit length. So UTF eight is eight bit 16 to 16 bit.
+
+263
+00:27:11,100 --> 00:27:19,020
+And with UTF 32 then there are a very large number of characters, um, which cover over 150 different modern and historic scripts.
+
+264
+00:27:19,980 --> 00:27:24,580
+We'll look at Ascii first and then a bit at Unicode. They're still the two kind of major players here.
+
+265
+00:27:25,540 --> 00:27:34,240
+Um, Ascii originally seven bits with 128 unique characters, um, and then later extended to eight bits.
+
+266
+00:27:35,400 --> 00:27:39,360
+And you can see there that's the the full character sequence.
+
+267
+00:27:40,040 --> 00:27:48,360
+So you can see that we have the uppercase and lowercase letters of the Roman alphabet and a number of common symbols.
+
+268
+00:27:49,040 --> 00:27:55,520
+Now can you spot a symbol that might be in use a lot, uh, that isn't included here?
+
+269
+00:27:58,160 --> 00:28:03,920
+Particularly in this country, there's a little hint. I'm sorry.
+
+270
+00:28:04,520 --> 00:28:11,000
+Yes, absolutely. So there is no, uh, British pound sterling character in this character set?
+
+271
+00:28:11,840 --> 00:28:15,440
+Um, there is. You can see it here.
+
+272
+00:28:16,640 --> 00:28:20,680
+This is a pound sign. This is what is called a pound sign in the USA.
+
+273
+00:28:21,080 --> 00:28:27,880
+Or at least it was, um, and that caused some confusion when people were talking about standardising on character sets.
+
+274
+00:28:29,000 --> 00:28:36,100
+Um, it is also a hash symbol and often erroneously called a hash tag,
+
+275
+00:28:36,700 --> 00:28:40,380
+but a hash tag is a tag with a hash symbol on it, so by itself it's not a hash tag.
+
+276
+00:28:41,460 --> 00:28:44,660
+Uh, right. But there are these things as well.
+
+277
+00:28:44,940 --> 00:28:48,780
+What are these things? Does anybody know or can guess what those things might be?
+
+278
+00:28:52,700 --> 00:28:58,100
+Yes, I'm going to describe it like you would do things that just like new lines have.
+
+279
+00:28:58,900 --> 00:29:07,380
+Absolutely. Yeah. Yeah they are they're called control characters. Um, and they do various different things associated with communication and text.
+
+280
+00:29:07,980 --> 00:29:12,580
+So the particular one that you're talking about there, there is this LFE, which is line feed,
+
+281
+00:29:13,580 --> 00:29:18,300
+which on a line printer which would early forms of printer would print one line of characters at a time.
+
+282
+00:29:18,740 --> 00:29:22,500
+Line feed meant move to the next line in the feed to the feed of paper.
+
+283
+00:29:23,020 --> 00:29:28,100
+So lf is a new line, um, uh, act is acknowledgement, for example.
+
+284
+00:29:29,940 --> 00:29:36,960
+Um, so having a special single character for that means that you could do communication things very quickly,
+
+285
+00:29:37,320 --> 00:29:41,920
+because you could send a single, um, eight bit character to acknowledge receipt or something.
+
+286
+00:29:43,960 --> 00:29:46,320
+Now, of course, this is pretty lacking by international standards.
+
+287
+00:29:46,920 --> 00:29:53,200
+You can't even write British, um, uh, currency in it, as well as plenty of other things that you can't do.
+
+288
+00:29:53,440 --> 00:29:57,040
+Like you couldn't write Welsh in this because it's missing some of the diacritics.
+
+289
+00:29:58,520 --> 00:30:01,760
+Um, and Unicode is now the one that's the standard.
+
+290
+00:30:02,440 --> 00:30:11,800
+You occasionally get Ascii in legacy things. And, um, the first 256 characters of Unicode actually correspond to that extended Ascii set.
+
+291
+00:30:12,160 --> 00:30:16,640
+So it's kind of backwards compatible in that sense. If something is encoded as Ascii, you can interpret it as Unicode.
+
+292
+00:30:17,720 --> 00:30:25,960
+Um, and there are loads more different characters, including um, uh, Unicode, um, uh, encodings.
+
+293
+00:30:27,040 --> 00:30:33,140
+Of all the emojis, they are treated like characters, as you can probably infer from the way that you can use them.
+
+294
+00:30:34,100 --> 00:30:40,020
+Um, and, uh, there's this particular representation, this particular name for each character.
+
+295
+00:30:42,140 --> 00:30:46,860
+Uh, so this, by the way, the X means whatever is in the column here.
+
+296
+00:30:47,260 --> 00:30:55,380
+So, uh, I don't know, this sort of, I don't know, shuriken looking, uh, emoji whatever that is.
+
+297
+00:30:56,420 --> 00:31:02,580
+Um, is UTF plus 1F300 because it's in the zero column.
+
+298
+00:31:03,140 --> 00:31:08,380
+And, uh, Sean Khan over here is, uh, 1F3, eight, five.
+
+299
+00:31:11,540 --> 00:31:19,140
+Okay. So in Unicode, a whole bunch of different things, including Latin, Cyrillic, Devanagari, um,
+
+300
+00:31:19,420 --> 00:31:25,980
+ideographs from um, Chinese, Korean, Japanese, other, uh, pictogram based, uh, alphabets.
+
+301
+00:31:27,300 --> 00:31:31,400
+Um. Oh, God. Suddenly the word has gone out of my head.
+
+302
+00:31:31,640 --> 00:31:39,480
+Not deprecated. You don't really talk about deprecated languages. Um, ancient languages, maybe, uh, like Egyptian hieroglyphs.
+
+303
+00:31:40,840 --> 00:31:45,440
+Um, and, uh, of course, the emojis. Okay.
+
+304
+00:31:46,000 --> 00:31:50,920
+Brief pause. Are we doing for slides? I'm on slide 30 out of 57.
+
+305
+00:31:51,800 --> 00:31:58,480
+Okay. And we're about halfway through. Okay.
+
+306
+00:31:59,600 --> 00:32:04,720
+So we're going to talk about, uh, pictures, images.
+
+307
+00:32:05,680 --> 00:32:12,800
+But before we get there we're going to talk first about colours because images are built up of little colour pieces.
+
+308
+00:32:14,880 --> 00:32:18,800
+Um so how do we represent colour.
+
+309
+00:32:19,160 --> 00:32:22,680
+First of all what is colour. We just don't know. No, we do know.
+
+310
+00:32:23,120 --> 00:32:27,560
+It's, um. Colour is the way that the brain interprets different wavelengths of light.
+
+311
+00:32:28,040 --> 00:32:35,010
+There is a spectrum of colour, which is to say, there is a spectrum of different wavelengths of visible light and invisible light as well.
+
+312
+00:32:36,090 --> 00:32:44,370
+And they are received by specialised cells in the eye, and the brain interprets them differently based on the wavelength.
+
+313
+00:32:45,290 --> 00:32:49,770
+And so like, can I get this right. Longer wavelength they're going to be redder.
+
+314
+00:32:50,250 --> 00:32:56,210
+Shorter wavelengths are going to be bluer. Um, so wavelengths could be a way for us to represent it.
+
+315
+00:32:56,330 --> 00:33:00,530
+We can we can talk about wavelengths numerically. So we could just use those numbers to represent colours.
+
+316
+00:33:01,330 --> 00:33:06,690
+However, they tend to be very big numbers. And they're also spread out because of the way that wavelengths are represented.
+
+317
+00:33:07,250 --> 00:33:11,450
+They're spread out kind of logarithmically, which is not the easiest way to represent things in numbers.
+
+318
+00:33:12,250 --> 00:33:22,050
+So instead, computer science, computer graphics people, um, came up with, uh, much more discrete based ways of representing colours.
+
+319
+00:33:23,770 --> 00:33:28,390
+And what we do is we encode the intensity of three different frequencies red, green and blue.
+
+320
+00:33:28,830 --> 00:33:33,150
+Because if you mix light of these different frequencies together, then you can create any colour.
+
+321
+00:33:34,190 --> 00:33:41,550
+So pure green, pure red and a mixture of them are represented here on this slide.
+
+322
+00:33:42,630 --> 00:33:46,670
+Um what's the A. There's a good question. Does anybody know what the A is.
+
+323
+00:33:47,390 --> 00:33:52,230
+Red green blue. And yeah alpha which is transparent zero.
+
+324
+00:33:52,910 --> 00:33:58,350
+Bingo. Alpha is transparency. Yes exactly. So red green blue as a way.
+
+325
+00:33:58,670 --> 00:34:02,670
+RGB as a way of representing colour. Um, has a much longer history.
+
+326
+00:34:03,430 --> 00:34:11,230
+And in the world of computer graphics, particularly in the representation of models of real world things.
+
+327
+00:34:11,710 --> 00:34:16,070
+So if you're doing some designing and you want to create some 3D models of something before you make it,
+
+328
+00:34:16,550 --> 00:34:21,910
+you kind of want to be able to also, um, indicate whether you can slightly see through an element.
+
+329
+00:34:22,430 --> 00:34:29,570
+It also helps you get the lighting and the shadows looking more accurate if you can express certain colours as being more or less translucent,
+
+330
+00:34:30,570 --> 00:34:36,170
+meaning how much light they let through trans through lucent light, um, and uh,
+
+331
+00:34:36,770 --> 00:34:42,450
+therefore you get, uh, an alpha channel in, uh, one way of representing things.
+
+332
+00:34:42,850 --> 00:34:49,010
+We'll talk about that in a minute. But RGB is the standard. Three different numbers allow you to represent colours.
+
+333
+00:34:50,610 --> 00:34:58,170
+And if we use eight bits for each of these channels, then we encode colours as a triple of numbers in that range between 0 and 2, five, five.
+
+334
+00:34:59,410 --> 00:35:05,290
+Um, and there's some examples. You get a nice brown from that particular mix.
+
+335
+00:35:06,410 --> 00:35:11,650
+Um, for reasons that aren't entirely clear to me, hexadecimal is often used for colours.
+
+336
+00:35:12,370 --> 00:35:17,970
+Maybe because it means that you can represent a colour with six characters, which maybe looks a bit shorter.
+
+337
+00:35:19,530 --> 00:35:23,050
+I'm not quite sure why. Um, but that is the case.
+
+338
+00:35:23,610 --> 00:35:27,870
+And there's often a pound sign or a hash symbol placed before it.
+
+339
+00:35:28,590 --> 00:35:35,710
+Um, like in CSS and the like for styling web pages. So the brown above you convert those those.
+
+340
+00:35:36,310 --> 00:35:44,070
+Those numbers 150 is 96 in hexadecimal or 9675 is for B and zero is zero.
+
+341
+00:35:46,390 --> 00:35:55,270
+There are in fact other schemes for encoding colours as well. Um C, M, Y and Cmyk are used in printing.
+
+342
+00:35:56,510 --> 00:36:03,230
+Um, so RGB is a additive process that works, imagining you're combining light sources.
+
+343
+00:36:04,230 --> 00:36:11,230
+C eMMC is a subtractive process that's like you're mixing paints or pigments and they use cyan, magenta, and yellow.
+
+344
+00:36:12,310 --> 00:36:15,990
+Um, do you ever see newspapers anymore?
+
+345
+00:36:17,030 --> 00:36:24,450
+I mean, they're around sometimes, I guess. Uh, you'll sometimes see in the corner of newspapers, like little squares of colour,
+
+346
+00:36:25,050 --> 00:36:27,770
+which are kind of a check on the printing process to make sure that the.
+
+347
+00:36:28,490 --> 00:36:35,090
+The pure cyan, magenta, uh, and yellow and black inks are coming through at the right strength.
+
+348
+00:36:36,290 --> 00:36:45,450
+Uh, and then HSV is totally different. It's three numbers, but uh, rather than each one representing some kind of component of colour instead.
+
+349
+00:36:46,490 --> 00:36:50,090
+Hue is if you picked your wheel.
+
+350
+00:36:51,090 --> 00:36:56,050
+Are there any pens that I could write on a board with no crayons?
+
+351
+00:36:56,970 --> 00:37:00,850
+No, I shouldn't say. Can I write on a board with facts? Probably not.
+
+352
+00:37:01,730 --> 00:37:05,970
+Um, so, uh, if you might have a colour wheel.
+
+353
+00:37:07,930 --> 00:37:14,330
+Um, then, uh. I'm not gonna be able to get a colour wheel quickly enough.
+
+354
+00:37:15,530 --> 00:37:21,050
+The position on the wheel. If you imagine the colours change as they go around the wheel, then that is the hue.
+
+355
+00:37:21,570 --> 00:37:28,590
+So, like, is it more red? Is it more green? That's the hue. Saturation is how bright and vibrant the colour is.
+
+356
+00:37:29,070 --> 00:37:35,550
+So, um, this green is more saturated than the green of my jacket.
+
+357
+00:37:38,470 --> 00:37:42,150
+And then value is how light or dark it is.
+
+358
+00:37:42,830 --> 00:37:47,790
+So again this green is a higher value than my jacket.
+
+359
+00:37:48,190 --> 00:37:52,230
+They're both in the green hue but they have different saturations and values.
+
+360
+00:37:52,750 --> 00:37:59,990
+Probably slightly different hues as well. That's a bit yellower. Yeah. Uh, and then the amount of bits that you use to encode your colours,
+
+361
+00:38:00,270 --> 00:38:03,790
+depending on which model you use more bits means that you're encoding more detail.
+
+362
+00:38:04,830 --> 00:38:08,390
+There aren't extra colours that you unlock when you put more bits in.
+
+363
+00:38:08,550 --> 00:38:11,950
+You don't get um, octa green out if you start using more bits.
+
+364
+00:38:12,870 --> 00:38:16,550
+Um, but what you do get is more precision, so you can have more division between colours.
+
+365
+00:38:17,670 --> 00:38:23,050
+Um, and uh, typically speaking, humans can perceive about 10 million different colours.
+
+366
+00:38:23,410 --> 00:38:26,650
+If you do test to see, can you tell the difference between this colour and that colour?
+
+367
+00:38:27,050 --> 00:38:30,170
+You get about 10 million difference. 24 gives 16.4.
+
+368
+00:38:31,370 --> 00:38:36,250
+Sorry 16.7 million colours. Plenty. Okay.
+
+369
+00:38:36,890 --> 00:38:42,370
+So image is then how are we going to represent our images. And there's a few different ways that we can do it.
+
+370
+00:38:43,370 --> 00:38:47,690
+But the major ones we will look at will be raster and vector. Okay.
+
+371
+00:38:48,490 --> 00:38:53,330
+We want to represent shapes and colours within an image. That's what images are fundamentally comprised of.
+
+372
+00:38:53,770 --> 00:39:01,730
+And we therefore need to discretize uh, make into separable points the otherwise continuous world.
+
+373
+00:39:03,090 --> 00:39:08,610
+It also needs to be in 2D space and in colour. Um, and the, the thing that is used is a pixel.
+
+374
+00:39:09,290 --> 00:39:14,810
+Now, technically speaking, in computer graphics, a pixel is an abstract conception.
+
+375
+00:39:15,730 --> 00:39:19,610
+It has no dimensions. It's purely a point in space.
+
+376
+00:39:20,330 --> 00:39:26,020
+That's all a pixel is. it can have associated colour with it, but it doesn't have it doesn't occupy any space.
+
+377
+00:39:28,540 --> 00:39:32,580
+Colloquially, pixels are used to refer to what are technically spread pixels,
+
+378
+00:39:33,180 --> 00:39:40,060
+which is a pixel plus some area that it covers, as well as what are technically called display elements.
+
+379
+00:39:40,820 --> 00:39:46,140
+The little I'm not going to be able to point to them, but the little spots of light on a display are display elements.
+
+380
+00:39:46,940 --> 00:39:51,100
+There are things that make up the display, but they're also colloquially called pixels.
+
+381
+00:39:51,820 --> 00:39:56,100
+So if you're getting into computer graphics, bear in mind a pixel is an abstract thing.
+
+382
+00:39:56,620 --> 00:39:59,820
+It's a it's a picture element. That's where pixel comes from.
+
+383
+00:40:00,700 --> 00:40:03,340
+Um, but more colloquially, it gets used in a number of different contexts.
+
+384
+00:40:04,180 --> 00:40:09,580
+And we talk about the resolution of a device or an image to mean the amount of pixels it has.
+
+385
+00:40:09,820 --> 00:40:22,120
+Its capacity to resolve an image is its resolution. So two major ways of representing images vector graphics and raster graphics starting with raster.
+
+386
+00:40:23,000 --> 00:40:25,520
+What we're going to do is treat an image just as a collection of pixels.
+
+387
+00:40:26,120 --> 00:40:34,760
+We encode the colour for each one of them, and we say a picture is just like a big long array, a two dimensional array of,
+
+388
+00:40:35,840 --> 00:40:43,120
+um, colours, little blobs of colour, um, and commonly these, these are the most common picture formats.
+
+389
+00:40:44,080 --> 00:40:48,040
+A bitmap is just the raw, um, collection of pixels.
+
+390
+00:40:48,520 --> 00:40:56,000
+We'll talk about it in a bit. Um, but then there are compressed ones like Jif and PNG and JPEG, uh, vector graphics.
+
+391
+00:40:56,440 --> 00:41:02,800
+However, instead of instead of having a value for every single point in the picture, they describe how the picture is made.
+
+392
+00:41:03,520 --> 00:41:08,200
+So they say we have some objects in the picture and these are the properties of those objects.
+
+393
+00:41:09,080 --> 00:41:12,480
+And now get your display element to create an image of it.
+
+394
+00:41:13,040 --> 00:41:22,100
+That's called rendering. Um, and uh, if you want to change the size of an image, if you think about it, when you've got like just an array of numbers.
+
+395
+00:41:22,500 --> 00:41:24,500
+Like you've got a little grid of numbers that represents the colours.
+
+396
+00:41:25,060 --> 00:41:33,460
+If you're going to make it bigger, then you need to figure out how each of those different, um, uh, picture elements needs to be made bigger itself.
+
+397
+00:41:35,380 --> 00:41:38,860
+Whereas with vector graphics, if you've got a description of a, I don't know,
+
+398
+00:41:38,980 --> 00:41:44,220
+a circle and you say it has this particular size, you just adjust the property that says, this is how big it is.
+
+399
+00:41:45,300 --> 00:41:52,340
+Uh, and so you get much less distortion and, um, loss of quality, in fact, no loss of quality with vector graphics.
+
+400
+00:41:53,500 --> 00:41:55,020
+And a common format for this is SVG.
+
+401
+00:41:56,020 --> 00:42:04,020
+The fact that probably most of you are saying that's not a common format indicates how rarely vector graphics get used in by sort of computer users.
+
+402
+00:42:05,140 --> 00:42:14,100
+Uh, if you're doing graphics, uh, then they're used a lot more because they use are typically good for uncomplicated images like display UI elements.
+
+403
+00:42:15,660 --> 00:42:18,320
+Okay. So if we're thinking about representing this Image.
+
+404
+00:42:19,760 --> 00:42:28,040
+We can split it up into a grid of different picture elements and represent each of them as an intensity value 0 or 1 if it's black or white.
+
+405
+00:42:31,360 --> 00:42:37,280
+Because this is a pure two colour image, then we can simply encode each one with a single bit.
+
+406
+00:42:37,680 --> 00:42:42,480
+Each pixel is on or off, and then each row is just a collection of binary numbers.
+
+407
+00:42:43,080 --> 00:42:46,840
+So we simply represent this store these bits.
+
+408
+00:42:47,160 --> 00:42:52,160
+This is a bit map. Something like this image is going to be a lot more complicated.
+
+409
+00:42:54,240 --> 00:43:01,640
+It's not just 0 or 1, but we could use one byte per pixel and then represent the amount of light that's there.
+
+410
+00:43:02,360 --> 00:43:04,520
+How white or black is each particular pixel?
+
+411
+00:43:05,200 --> 00:43:11,320
+If zero is black and two, five, five is white, then all of the intimate intermediate values give us these shades of grey.
+
+412
+00:43:11,800 --> 00:43:20,980
+But what about a much more complicated image like this extremely high quality photograph of an extremely high quality cat.
+
+413
+00:43:21,780 --> 00:43:24,100
+This is Meghan's cat, by the way, and I took the photo.
+
+414
+00:43:25,220 --> 00:43:33,340
+Um, you can imagine that there's a lot more in there than just black and white and grey, and there are lots of little spots.
+
+415
+00:43:34,780 --> 00:43:47,580
+So for colour images, we can use those colour representations that we talked about the RGB and um for each particular spot in the image.
+
+416
+00:43:48,060 --> 00:43:51,180
+So we take out one of the particular spots, we work out what colour is there.
+
+417
+00:43:51,340 --> 00:43:58,500
+And then we encode that as a 24 bit or three byte, uh, colour value.
+
+418
+00:44:01,780 --> 00:44:07,660
+Now if we had an image of size 800 by 600, which is reasonably small these days,
+
+419
+00:44:08,220 --> 00:44:13,700
+that has 480,000 pixels, if we're using 24 bit colour, three bytes per pixel.
+
+420
+00:44:14,580 --> 00:44:21,760
+1,440,000 bytes. About 1.37MB. And it's still not massively bigger.
+
+421
+00:44:22,240 --> 00:44:27,320
+Would be four times that size. 5.5MB. But I've got an image on that.
+
+422
+00:44:28,560 --> 00:44:32,120
+In fact, this particular photograph is not that big.
+
+423
+00:44:33,800 --> 00:44:38,560
+It's 32,207 bytes. So how is that achieved?
+
+424
+00:44:39,560 --> 00:44:45,840
+Compression and compression is something that's going to be discussed in a reasonable amount of depth over the next few lectures,
+
+425
+00:44:46,280 --> 00:44:55,560
+but let's introduce it. This is a jpeg JPEG named after the group that developed the standard, the Joint Photographic Experts Group.
+
+426
+00:44:56,040 --> 00:44:59,720
+Gosh, lots of people coming up with standard say it's a compression scheme.
+
+427
+00:45:01,280 --> 00:45:05,080
+And what that does is it approximates areas within an image.
+
+428
+00:45:05,680 --> 00:45:11,280
+So it says let's pick rather than doing every single pixel, let's pick an area, determine like okay.
+
+429
+00:45:11,600 --> 00:45:16,260
+It's pretty much the same colour in this area. So let's just represent all of that by a single byte.
+
+430
+00:45:17,340 --> 00:45:20,780
+And this therefore means that you don't need to store every single pixel value.
+
+431
+00:45:21,340 --> 00:45:26,540
+And because human vision isn't very, very precise, then we don't need to be perfect about that.
+
+432
+00:45:26,820 --> 00:45:33,660
+And you can also fiddle with this yourself if you're creating JPEGs, like if you um, if anybody is into digital photography,
+
+433
+00:45:34,540 --> 00:45:41,940
+then the image that you get out of your camera is so-called raw format is just a bitmap, not just it's a bitmap plus some other stuff.
+
+434
+00:45:42,940 --> 00:45:50,860
+Um, but then you export it as a JPEG or a PNG or something, and you can control how much compression, what kind of image quality you want.
+
+435
+00:45:51,740 --> 00:45:56,060
+Now, as to how it's done, this is quite complicated. This uses a Fourier transform.
+
+436
+00:45:56,620 --> 00:46:02,980
+Oops. Fourier. That's French transform. That's English. Um, and so you're using frequencies.
+
+437
+00:46:03,900 --> 00:46:08,380
+You're picking out the frequencies of the colours. Remember we talked about wavelength of light.
+
+438
+00:46:09,660 --> 00:46:10,940
+Uh, brighter colours, higher frequencies.
+
+439
+00:46:11,580 --> 00:46:16,590
+You pick those out and you discard very high frequency components because the I can't really tell the difference.
+
+440
+00:46:18,150 --> 00:46:23,350
+Areas where there's a lot of change very rapidly is high frequency. Not so much change is low frequency.
+
+441
+00:46:24,630 --> 00:46:27,790
+Um, then you can use that to work out where to do your compression.
+
+442
+00:46:28,990 --> 00:46:33,990
+What that means is if you enlarge the image, you can see some of these so-called compression artefacts.
+
+443
+00:46:34,910 --> 00:46:40,390
+So the picture of this presumably Scottish fold kitten looks fine at a normal size.
+
+444
+00:46:40,870 --> 00:46:44,270
+But if you if you look at it larger, you examine it closer.
+
+445
+00:46:44,950 --> 00:46:50,830
+You can see that there are these slightly odd shaped patches that are a result of the compression.
+
+446
+00:46:51,630 --> 00:46:55,470
+You can see that they're not all the same shape as well, right?
+
+447
+00:46:56,950 --> 00:47:05,270
+What does SVG do? SVG is about um, mathematical definition.
+
+448
+00:47:06,230 --> 00:47:10,350
+Remember I said we're not going to describe every single pixel. We're going to define what's in our image.
+
+449
+00:47:11,510 --> 00:47:19,810
+And based on that we're just going to say some properties. So we're going to say we have a circle and it has this diameter and it has this colour.
+
+450
+00:47:20,650 --> 00:47:24,330
+And then we can there will be specific representations for each of those things.
+
+451
+00:47:25,490 --> 00:47:33,370
+Um numbers and number. That means circle a number. That means radius a number that means location of centre point and a number that means colour.
+
+452
+00:47:34,010 --> 00:47:41,050
+And therefore we don't need to have every single, um, pixel within this circle defined and stored.
+
+453
+00:47:41,810 --> 00:47:46,330
+It means that if we want to enlarge it, all we have to say is let's increase the radius, let's move the centre point.
+
+454
+00:47:46,730 --> 00:47:50,570
+Maybe or maybe even let's just increase the radius. So all you're doing is adjusting one number.
+
+455
+00:47:51,370 --> 00:47:58,370
+But requiring this ability to define every single image mathematically means it's not going to work very well for natural photographs,
+
+456
+00:47:59,210 --> 00:48:06,930
+like pictures of cats. Okay, now we do have another topic left, but I think we've run out of time.
+
+457
+00:48:07,570 --> 00:48:11,570
+So I'm going to move to a wrap up and we'll do representing sound next time.
+
+458
+00:48:11,930 --> 00:48:18,670
+Is it going to be me? Next time I'll tell Megan if it's not. So today we looked at representing real numbers in binary.
+
+459
+00:48:19,390 --> 00:48:27,110
+We talked about the floating point standard IEEE 754. We talked about encoding text and how you use essentially a lookup table.
+
+460
+00:48:27,630 --> 00:48:31,350
+You give a number to every different thing that you want to represent and simply look that up.
+
+461
+00:48:32,070 --> 00:48:34,590
+The common ones are the early Ascii and Unicode,
+
+462
+00:48:35,110 --> 00:48:40,870
+which is essentially a much extended version of Ascii because it uses the same process and the same first eight bits.
+
+463
+00:48:41,750 --> 00:48:47,670
+Then we began talking about encoding representing more complex things, colour and images.
+
+464
+00:48:48,350 --> 00:48:55,310
+We didn't get to sound just yet. And remember, we talked also about detail and size and how we often want to trade off between them.
+
+465
+00:48:56,470 --> 00:49:02,550
+You'll see that also when we talk about sound. So that was lecture six or most of lecture six.
+
+466
+00:49:02,790 --> 00:49:08,150
+You'll get a little bit more of that next time. And I guess we all go over to the lab.
+
+467
+00:49:09,510 --> 00:49:09,830
+Thanks again.
+

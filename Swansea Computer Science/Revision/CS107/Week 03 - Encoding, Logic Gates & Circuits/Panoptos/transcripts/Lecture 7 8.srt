@@ -1,0 +1,3153 @@
+1
+00:00:03,400 --> 00:00:06,400
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Is not going to afford.
+
+2
+00:00:10,520 --> 00:00:21,000
+It. I don't know if anybody's got their, um, going.
+
+3
+00:00:21,320 --> 00:00:25,920
+Oh, well, I'm not sure if I want to do it. It's too scary. My advice would be just join and go along and see how you feel.
+
+4
+00:00:26,840 --> 00:00:32,000
+Um, because there's so many opportunities that I think especially the first year, you should have a good go.
+
+5
+00:00:32,280 --> 00:00:36,480
+And I'd like to see what's there right now and keep myself up to date.
+
+6
+00:00:40,560 --> 00:00:45,240
+Okay. Okay. Um, other thing before you start, you should now all have personal tutors.
+
+7
+00:00:45,720 --> 00:00:48,840
+They may not have emailed you yet because I have not emailed them to say their assigned.
+
+8
+00:00:49,840 --> 00:00:55,920
+Um, but you should now see you will have a member of staff who is coming up and your main points of contact.
+
+9
+00:00:56,440 --> 00:01:02,510
+They'll probably email you in the next week or so. You get together, you have a chat with them, but it's just another opportunity for us.
+
+10
+00:01:03,270 --> 00:01:07,590
+So I think that's worth saying off the bat. Great. Um, let's just open.
+
+11
+00:01:07,910 --> 00:01:12,030
+So you've heard, uh, lecture six with Troy last week.
+
+12
+00:01:12,590 --> 00:01:15,510
+Troy said you didn't quite finish it. It's literally like 4 or 5 slides.
+
+13
+00:01:15,830 --> 00:01:19,470
+So it's the sake of completeness or do that and then we'll talk about encoding the storage.
+
+14
+00:01:19,950 --> 00:01:22,950
+So the last little bit I think you got to was representing sound.
+
+15
+00:01:24,230 --> 00:01:26,870
+Um, so you're talking about how you represent different types of data.
+
+16
+00:01:28,230 --> 00:01:33,750
+Um, so this is going to be slightly different from everything because this is just a random map type size.
+
+17
+00:01:34,110 --> 00:01:42,150
+But in terms of representing data. When we talk about how sound works, we know that it's about pressure changes.
+
+18
+00:01:43,630 --> 00:01:46,150
+And we can either capture that in an analogue or digital.
+
+19
+00:01:46,590 --> 00:01:54,470
+So uh, if anybody I don't know, I was on a phone call to my dad yesterday and when I was talking on my phone,
+
+20
+00:01:55,270 --> 00:01:57,470
+the audio was really nice and I was talking to my car.
+
+21
+00:01:57,790 --> 00:02:03,660
+The audio was awful, and that was all to do with how the voices were being sampled and the quality of the equipment.
+
+22
+00:02:04,100 --> 00:02:07,900
+And as you can tell, the quality of my car is not particularly great in comparison to my phone.
+
+23
+00:02:10,460 --> 00:02:15,140
+So if you listen to things on the radio, you will get a certain sampling policy.
+
+24
+00:02:15,620 --> 00:02:22,580
+If you listen to on a CD, you get a certain sampling quality. And that's basically how many kind of little sections it takes each time.
+
+25
+00:02:23,060 --> 00:02:28,540
+And it looks at the values, that specific point and the breadth of which it captures those points information.
+
+26
+00:02:29,580 --> 00:02:34,660
+There's the whole thing. I don't know if anybody like vinyl was super big, like maybe even five years ago.
+
+27
+00:02:34,900 --> 00:02:38,340
+Ten years ago. Yes, some people may have vinyl record players,
+
+28
+00:02:39,220 --> 00:02:47,100
+but this idea that it captures a higher fidelity of audio in comparison to your sort of digital audio machines.
+
+29
+00:02:48,580 --> 00:02:53,540
+So that's how you might represent a sound if you want a better quality.
+
+30
+00:02:54,180 --> 00:03:04,090
+Oh, I forget a little animation that, And you obviously want to do more samples more often, and that means you have more data to store.
+
+31
+00:03:04,570 --> 00:03:07,170
+So you have a higher size of your file.
+
+32
+00:03:10,370 --> 00:03:20,570
+And then you can calculate what size and file, depending on how many tracks you've got, how many samples you pick, how many bytes per second.
+
+33
+00:03:21,450 --> 00:03:30,730
+And then you can get your megabytes per minute. And of course, we know that there's lots of different types of, of, um, files in audio.
+
+34
+00:03:31,250 --> 00:03:39,730
+You might have only 3 or 5 or. And all that saying is a different protocol as it takes for how it is capturing those
+
+35
+00:03:39,970 --> 00:03:43,930
+samples and that data into what quality tends to be much smaller than something like,
+
+36
+00:03:44,730 --> 00:03:50,410
+let's say, MP3. Why is any of the stuff you talked about last week important?
+
+37
+00:03:51,290 --> 00:03:54,250
+You've got to make sure that you're getting the right data for your code.
+
+38
+00:03:57,350 --> 00:04:01,830
+And how you're representing that because you talk to learn things like binary that you need to know
+
+39
+00:04:02,150 --> 00:04:08,110
+what format your information is in to make sure that you're doing the correct types of operation on it.
+
+40
+00:04:09,750 --> 00:04:17,750
+We talked a little bit about floats. Um, or if you talked a bit about floats with, uh, choice in terms of picking data types,
+
+41
+00:04:19,150 --> 00:04:22,990
+there was actually a really interesting bit of fraud that happened, um,
+
+42
+00:04:23,790 --> 00:04:28,950
+where somebody noticed that in banking transactions when they were kind of moving money across,
+
+43
+00:04:29,710 --> 00:04:36,110
+there was like fractions of pennies that were basically in the calculations, um, that weren't going anywhere.
+
+44
+00:04:36,670 --> 00:04:46,510
+And they wrote a program that basically scraped those like .000000, 2/10 off things, and they just put it into a little side bank account.
+
+45
+00:04:47,150 --> 00:04:49,670
+And basically, I think it was somewhere in the range of like millions.
+
+46
+00:04:50,310 --> 00:04:53,860
+They could you think of like every transaction that was happening over this banking system.
+
+47
+00:04:55,060 --> 00:05:01,780
+Um, and that was all to do just with data types and. They were basically kind of scraping this a little bit of money.
+
+48
+00:05:02,380 --> 00:05:07,580
+Um, they did get caught. Out. So don't take that as a great suggestion in terms of debugging.
+
+49
+00:05:08,340 --> 00:05:12,940
+You need to know when things go wrong. What's happening? We talked a little about to complement last week.
+
+50
+00:05:14,060 --> 00:05:17,220
+Um, if an overflow happens universe. Um.
+
+51
+00:05:17,700 --> 00:05:21,820
+Why it's happening and how you correct that. And then sometimes you get those weird encodings.
+
+52
+00:05:22,500 --> 00:05:29,580
+I don't think I see this as often anymore, but every now and again it pops up where you instead of having E with an accent,
+
+53
+00:05:30,180 --> 00:05:36,580
+it might come out like this just purely because the encoding isn't set up to be able to do your accents and then,
+
+54
+00:05:37,180 --> 00:05:45,300
+you know, later modules both of this semester, uh, later lectures and later modules will expect you to know some of these things.
+
+55
+00:05:45,940 --> 00:05:49,740
+And therefore it's important for us to get there now. Okay.
+
+56
+00:05:50,260 --> 00:05:54,290
+Well, networks, encryption, etc., etc.. Okay.
+
+57
+00:05:54,810 --> 00:05:56,050
+What was your goals for last week?
+
+58
+00:05:56,250 --> 00:06:01,330
+I figured I'd put them up just so you can refresh yourself, and I guess as well, if you're double checking and recording doing any revision.
+
+59
+00:06:02,210 --> 00:06:08,650
+Useful to have that. And also you got to see a picture of my cat, which is very important to me, and I'm sad that it was not in the lecture.
+
+60
+00:06:10,170 --> 00:06:16,050
+Okay. Lecture seven. Super speedy. So we talked about real numbers in binary.
+
+61
+00:06:16,850 --> 00:06:21,090
+We talked about how we represent those, how we might do fractions and things like that.
+
+62
+00:06:22,010 --> 00:06:30,650
+Um, you might have some never ending fractions. And you talked a little bit digital about mantissa and exponent and things like that.
+
+63
+00:06:30,890 --> 00:06:36,090
+Do you remember. Yeah a little bit. Cool. You talked about text.
+
+64
+00:06:36,850 --> 00:06:41,650
+I'm really going to scoot through these because we had that kind of initial bit.
+
+65
+00:06:41,810 --> 00:06:45,770
+But I think it's useful just to have that on the screen. Just to recap what we talked about.
+
+66
+00:06:47,930 --> 00:06:51,720
+So we were talking about different data types, which we've already kind of talked about a little bit there.
+
+67
+00:06:52,120 --> 00:06:55,840
+We talk about how many characters you might have worked with, things like Ascii,
+
+68
+00:06:56,320 --> 00:07:01,680
+Unicode, great talk about image and sound and how you represent those.
+
+69
+00:07:03,200 --> 00:07:04,440
+Great, because you talk about sound now.
+
+70
+00:07:04,720 --> 00:07:11,720
+But most of these conversations at some point came back to the idea of, well, how big is the file that you're working on?
+
+71
+00:07:13,080 --> 00:07:16,320
+So we're going to have a quick run through with things like storage and transmission.
+
+72
+00:07:16,920 --> 00:07:19,800
+If you've got all this data, how on earth are you getting it from A to B?
+
+73
+00:07:21,320 --> 00:07:24,120
+We're going to look at a couple of techniques like keyword and run length encoding.
+
+74
+00:07:25,080 --> 00:07:30,400
+We're going to talk a little bit about lossy and lossless compression. What do you decide to throw out?
+
+75
+00:07:31,360 --> 00:07:37,320
+Is it important the stuff you throw out? Is it okay that you keep everything and you try to represent it as faithfully as you can?
+
+76
+00:07:37,960 --> 00:07:41,720
+And I'm going to talk a little bit about variable length code and trees.
+
+77
+00:07:43,160 --> 00:07:51,070
+So data compression. So we've talked about Representing mainly binary so far.
+
+78
+00:07:51,910 --> 00:07:54,870
+We will add a little bit into hex and things like that where we use them.
+
+79
+00:07:56,550 --> 00:08:04,150
+But when we talk about things, especially things like audio, video, those can get exponentially large files.
+
+80
+00:08:07,430 --> 00:08:12,310
+RGB fine, that's 24 bits for a colour. You've got eight for your you're red, green and blue.
+
+81
+00:08:14,030 --> 00:08:18,870
+You're starting to get up to your high def images and at times doing something with like a three metre large image.
+
+82
+00:08:19,110 --> 00:08:26,590
+And it was ridiculously big as an image. Um, that's a lot of bits just for one single picture.
+
+83
+00:08:29,950 --> 00:08:40,870
+Okay. Not so big in the kind of, um, it's a bit ratio, but you got to want to do something with that,
+
+84
+00:08:41,310 --> 00:08:48,660
+because if you're having to faithfully represent every bit every single time And you'll think I don't know.
+
+85
+00:08:48,980 --> 00:08:52,460
+Think about video if you've got one of those. Like how many frames you might have for a second.
+
+86
+00:08:53,620 --> 00:09:00,740
+You got to want to have ways where you can start to compress those files and send
+
+87
+00:09:01,020 --> 00:09:04,100
+those files and double check that there's no problem when you receive them.
+
+88
+00:09:05,380 --> 00:09:13,620
+So we want to do something like data compression, where we say we want to reduce the space that that data takes up.
+
+89
+00:09:15,500 --> 00:09:22,220
+Because you're watching something on Netflix, you don't need it to be absolutely perfect as it came out of the camera at the time.
+
+90
+00:09:22,740 --> 00:09:30,620
+You want to be able to watch it in a way that is kind of matching up with the bandwidth available on your internet provider or to your device,
+
+91
+00:09:31,020 --> 00:09:35,780
+or so you're going to want to reduce the amount of space that that data takes up.
+
+92
+00:09:37,660 --> 00:09:43,260
+And you do this with a compression ratio where you say, okay, the length of the original.
+
+93
+00:09:44,140 --> 00:09:47,840
+So let's say what like 50 million bits is your original.
+
+94
+00:09:48,840 --> 00:09:57,360
+You're going to want to do something to that image to reduce it. And then all you do is divide the top by the bottom to get your compression ratio.
+
+95
+00:09:59,480 --> 00:10:05,320
+So let's say for example, we are doing. Lossless.
+
+96
+00:10:07,800 --> 00:10:13,160
+That basically means that we want to retrieve any information without losing it.
+
+97
+00:10:13,400 --> 00:10:20,200
+So of course if you're doing something let's say rocket tree, maybe you're doing it for the government.
+
+98
+00:10:20,840 --> 00:10:28,040
+Who knows. If you do that, you don't want to lose data in transmitting something to a rocket because you need it to be super precise.
+
+99
+00:10:30,320 --> 00:10:37,560
+If you're doing something in the health care remit, you don't want to lose any data because that might be the difference between life and death.
+
+100
+00:10:38,360 --> 00:10:41,360
+So you need it to be lossless. You need to lose no data.
+
+101
+00:10:43,640 --> 00:10:52,430
+Lossy doesn't matter too much. We don't really mind if you drop a frame in a video game or you are watching your Netflix or whatever.
+
+102
+00:10:52,990 --> 00:10:56,990
+Does it really matter too much? We can lose a little bit of data because it's not actually impacting anything.
+
+103
+00:10:57,710 --> 00:11:04,590
+So you need to think in that situation. Do you want lossy or lossless types of data compression?
+
+104
+00:11:06,150 --> 00:11:10,390
+Okay. So we're going to have a little bit of a look at different techniques.
+
+105
+00:11:11,190 --> 00:11:15,270
+In particular we're going to look at bit strings purely because they're a little bit easier just
+
+106
+00:11:15,630 --> 00:11:22,270
+for us to get our heads around and just think about how they might apply to things like images.
+
+107
+00:11:22,870 --> 00:11:25,310
+Hopefully as we go through you'll be able to see the connection.
+
+108
+00:11:26,150 --> 00:11:29,590
+But it does make like just a little bit easier when we're just working with bit strings.
+
+109
+00:11:31,070 --> 00:11:36,190
+So the first one is keyword encoding, which we're going to do with just characters to begin with.
+
+110
+00:11:36,710 --> 00:11:39,710
+And they're going to be a bunch of gobbledegook because it makes it a little bit easier.
+
+111
+00:11:41,230 --> 00:11:46,140
+So if you think I don't know. Think about all the text that's on my slide.
+
+112
+00:11:49,660 --> 00:11:53,900
+And there's going to be some duplicates on those slides. Maybe not.
+
+113
+00:11:54,100 --> 00:12:01,540
+Obviously on one side. So let's just say we have an example and we want to find words that are duplicated.
+
+114
+00:12:02,060 --> 00:12:08,220
+And we want to kind of say, oh, instead of using this word that we see 20 times, we're going to use one symbol instead.
+
+115
+00:12:08,540 --> 00:12:11,580
+And every time we see that symbol, when we decode it, we just swap them out.
+
+116
+00:12:12,260 --> 00:12:15,260
+I don't know if I'm writing secret messages to other people's kids.
+
+117
+00:12:15,660 --> 00:12:19,060
+Have a little key in like replace words. It's kind of like that.
+
+118
+00:12:20,460 --> 00:12:26,980
+So let's say, for example, this shop sells fruit and bread and drinks and clothes and vegetables.
+
+119
+00:12:27,500 --> 00:12:32,700
+I don't know what shop this is, but it's selling it all the way around.
+
+120
+00:12:33,620 --> 00:12:37,340
+Quite obviously repeats itself a million times in that example.
+
+121
+00:12:38,900 --> 00:12:46,090
+So let's replace the key word instead of having And every single time that we can have two bits, let's replace it with a symbol.
+
+122
+00:12:46,690 --> 00:12:53,890
+And instead of having three characters and then we've got one and we can reduce the amount that this takes up.
+
+123
+00:12:54,890 --> 00:13:00,410
+So we've got 69 characters in this situation. We've compressed it now to 61 characters.
+
+124
+00:13:01,210 --> 00:13:04,370
+We've we've managed to save so many, so many bits.
+
+125
+00:13:04,570 --> 00:13:09,290
+So if we did our compression rate, we've managed to get a 0.88 compression rate.
+
+126
+00:13:09,610 --> 00:13:13,530
+Just use keyword encoding. Pretty straightforward.
+
+127
+00:13:16,970 --> 00:13:21,730
+So in order to do encoding and decoding, because of course we're not really using Alan's symbols.
+
+128
+00:13:22,170 --> 00:13:29,730
+If we're doing anything technical, we tend to use a mapping table where we've got what we have replaced and what we're replacing it with.
+
+129
+00:13:31,410 --> 00:13:36,610
+No, there is, but we also need to think this table, if I am, I don't know.
+
+130
+00:13:37,250 --> 00:13:40,720
+Imagine I'm sending out your coursework and it's all encoded. It's all random symbols.
+
+131
+00:13:41,760 --> 00:13:46,120
+If you don't know what scheme I've used to encode, that is completely useless.
+
+132
+00:13:46,480 --> 00:13:51,080
+It means nothing to you. And again, that becomes part of a like a cybersecurity angle.
+
+133
+00:13:51,480 --> 00:13:59,040
+You'll see it later on. But here I've got to give you the table and be like, okay, if you want to work out here's here's your decoding table.
+
+134
+00:13:59,960 --> 00:14:02,520
+Obviously, we'll take up space if we're thinking about the data.
+
+135
+00:14:04,000 --> 00:14:11,000
+Um, we're going to ignore that because that's kind of a step too far in terms of what we need to talk about in this module,
+
+136
+00:14:11,600 --> 00:14:14,480
+but it's worth just keeping in the back of your mind that whenever you're sending this,
+
+137
+00:14:14,640 --> 00:14:18,960
+you're also sending it with kind of your your cheat sheet to say how it all works.
+
+138
+00:14:21,440 --> 00:14:24,440
+Another one is read length encoding love a good run length encoding.
+
+139
+00:14:26,400 --> 00:14:31,800
+So in some kind of files, you might have stretches of data that are repeated many times in a sequence.
+
+140
+00:14:34,560 --> 00:14:36,760
+I say any examples? You can think about that as we go.
+
+141
+00:14:38,910 --> 00:14:47,750
+What's the point if we've got long duplicates of data in repeating every single thing, when we could just say,
+
+142
+00:14:47,910 --> 00:14:54,030
+hey, like this ten days in a row, let's have ten A and then we know what it means when we come to decode it.
+
+143
+00:14:54,190 --> 00:15:02,230
+We do ten days. That's called run length. So we have a flag or a character.
+
+144
+00:15:02,510 --> 00:15:05,590
+In this case you might use asterisk or a slash to be like panes.
+
+145
+00:15:05,990 --> 00:15:11,590
+It's going to repeat. You have a value to repeat and the number of times to repeat it.
+
+146
+00:15:14,390 --> 00:15:18,550
+You don't want to do it for anything less than three because you're already using three characters. So if it's AA.
+
+147
+00:15:19,270 --> 00:15:25,070
+Don't worry about it. If it's for ease, we're going to do an asterisk and a four.
+
+148
+00:15:27,990 --> 00:15:32,910
+It doesn't really happen that often. I'm not in the habit of writing a ten times in a row,
+
+149
+00:15:33,550 --> 00:15:39,450
+but if you've stopped to think about things like bit strings, then it's also happened a little bit more often.
+
+150
+00:15:40,610 --> 00:15:45,650
+So as an example, we've got the top. Here's my beautiful bit of text.
+
+151
+00:15:46,490 --> 00:15:49,490
+Whole bunch of A's and B's and C's and exclamation marks.
+
+152
+00:15:49,770 --> 00:15:57,050
+Very excited about this string text. If we encode it, then we've got our little flag to say, hey, this is going to repeat.
+
+153
+00:15:57,730 --> 00:16:01,370
+We have the character we want to repeat and we have five because it's five A's.
+
+154
+00:16:01,690 --> 00:16:06,050
+And this time I can count. We don't do anything for B because we've got three characters.
+
+155
+00:16:07,770 --> 00:16:12,450
+We count our C's. Great. We've got seven of those. We've got a plus for some reason.
+
+156
+00:16:12,970 --> 00:16:17,490
+And then we've got six exclamation marks. If we're working out how many characters we've saved.
+
+157
+00:16:19,810 --> 00:16:25,970
+Our saved version is 13. Our original version is 22, which is pretty good in terms of how much we save.
+
+158
+00:16:26,210 --> 00:16:31,010
+We've saved almost half. Now, to give you a little break from me talking,
+
+159
+00:16:31,490 --> 00:16:41,040
+can you work out what this would be Given we know this is a flag character a number of times it's repeated.
+
+160
+00:16:42,000 --> 00:16:48,400
+And if you're feeling, if you want to use your brain even more, can you figure out what the compression ratio is?
+
+161
+00:18:01,470 --> 00:18:07,750
+Aspects after school and. Um after Z4.
+
+162
+00:18:09,070 --> 00:18:13,910
+So the asterisk is a flag. So if you're decoding there's no flag.
+
+163
+00:18:14,430 --> 00:18:21,270
+Then exactly. Like 60 more seconds?
+
+164
+00:18:27,270 --> 00:18:33,740
+Yes. Are you doing a compression ratio? Does the the stars count as a character.
+
+165
+00:18:34,220 --> 00:18:38,620
+The stars count in the encoded version, so they only have one.
+
+166
+00:19:23,580 --> 00:19:29,420
+Okay. Does anybody feel brave enough to tell me what they got for the decoded text?
+
+167
+00:19:31,650 --> 00:19:36,730
+Yes. A b b b b b.
+
+168
+00:19:37,250 --> 00:19:40,250
+Yep. C c c c c d e.
+
+169
+00:19:43,050 --> 00:19:47,450
+How many kids did you have? I lost count 12345. Okay.
+
+170
+00:19:50,290 --> 00:19:53,410
+And how many characters is that in total? Uh, 14.
+
+171
+00:19:54,330 --> 00:19:58,530
+14. Anybody getting different? 13.
+
+172
+00:19:59,050 --> 00:20:02,530
+I might have added one. Accuracy. Okay, perfect.
+
+173
+00:20:03,050 --> 00:20:06,890
+So here we go. Really excited about my ABCs.
+
+174
+00:20:08,810 --> 00:20:14,770
+Anybody work out what the compression ratio was? Yes 69.
+
+175
+00:20:16,370 --> 00:20:20,130
+Did anybody else get that? Cuz I didn't do the maths. How did you do the math?
+
+176
+00:20:21,290 --> 00:20:27,330
+Um, nine divided by 13. So how many?
+
+177
+00:20:28,010 --> 00:20:35,840
+We've got 12345678, nine, ten is the exclamation mark throws me off too.
+
+178
+00:20:36,280 --> 00:20:40,320
+So we've got Ted up here and we've got 13 down here.
+
+179
+00:20:40,480 --> 00:20:46,040
+We want to give it a 13. So ten divided by 13 is seven 6/10.
+
+180
+00:20:47,120 --> 00:20:51,320
+Yes. So basically 0.77. We don't need to be too precise here.
+
+181
+00:20:51,880 --> 00:21:00,240
+And that is our compression ratio. Sometimes the main thing I see people is switching round which way they do the division to work it out.
+
+182
+00:21:00,880 --> 00:21:08,360
+And so just literally I don't mind if you're in an exam or in a coursework work and you want to write it down and be super clear to yourself,
+
+183
+00:21:08,800 --> 00:21:17,120
+how many is it in each one? But it's and in some cases you might do your encoding and it might actually be longer.
+
+184
+00:21:18,680 --> 00:21:21,680
+So the conversion ratio is not always smaller.
+
+185
+00:21:22,560 --> 00:21:28,080
+So it's definitely worth just double checking. You get it the right way round okay.
+
+186
+00:21:28,700 --> 00:21:31,740
+Another way to think about this is my beautiful little pixel art.
+
+187
+00:21:32,380 --> 00:21:41,980
+So this is an eight by eight grid. It's got a bit depth of one, which basically means you get either a black black square or a white square pixel.
+
+188
+00:21:43,020 --> 00:21:47,300
+So it's 54 bits because we've got eight rows, right?
+
+189
+00:21:48,660 --> 00:21:52,940
+If I want to represent this image, it's not a very complex image though.
+
+190
+00:21:53,140 --> 00:21:56,620
+It's quite a lot to be doing some black squares and some white squares.
+
+191
+00:21:58,100 --> 00:22:01,900
+So if I were to represent this in binary now, this would be just one length.
+
+192
+00:22:02,460 --> 00:22:05,540
+I've broken it up just visually on the screen, just to make it easier to see.
+
+193
+00:22:05,980 --> 00:22:09,220
+So we know we've got 000110000010010001.
+
+194
+00:22:15,780 --> 00:22:23,500
+Blah blah blah blah. Great. We can do some encoding on this and we can do something called um, zero one length encoding.
+
+195
+00:22:25,340 --> 00:22:28,530
+Because what we're going to do is count how many zeros we have in a row.
+
+196
+00:22:30,490 --> 00:22:37,450
+Great. This is going to make our lives so much easier. Now, how on earth do we do this?
+
+197
+00:22:37,650 --> 00:22:42,050
+It sounds pretty easy if I just, like, count the zeros. What on earth do you do when you get to that?
+
+198
+00:22:44,170 --> 00:22:50,010
+So how many zero runs? Well, we've got three zeros to start.
+
+199
+00:22:50,810 --> 00:22:55,010
+Great. And then we get.
+
+200
+00:22:55,210 --> 00:22:59,010
+Here we go. Okay. Well, that. That's the end of the row. What do we do here?
+
+201
+00:22:59,170 --> 00:23:03,050
+Well, the zero zeros in between this. So here we go. Zero.
+
+202
+00:23:04,650 --> 00:23:08,570
+We move down. We've got the next row.
+
+203
+00:23:09,050 --> 00:23:12,450
+And this is why it's important to know that it's all actually in one.
+
+204
+00:23:13,010 --> 00:23:17,410
+Because I'm sure people are going. Well you've missed out the three. Well it's not free because you've got 00000.
+
+205
+00:23:20,570 --> 00:23:25,170
+We've got five. And then we've got two.
+
+206
+00:23:25,370 --> 00:23:33,440
+But how can we break our thigh? We don't acknowledge this. Well, all we need to do if we get to the end of our own, we've got one, two, three zeros.
+
+207
+00:23:34,440 --> 00:23:38,320
+We can't account that one black pixel. That's what ends the run.
+
+208
+00:23:39,360 --> 00:23:47,880
+The only time we need to worry is if we've got two in a row. And then we say zero runs, because we know once we've got five, we stop.
+
+209
+00:23:48,280 --> 00:23:56,640
+Two we stop. And if we want to guess what the next number will be I heard it three.
+
+210
+00:23:57,920 --> 00:24:01,320
+So we've got let's think 123.
+
+211
+00:24:02,360 --> 00:24:04,800
+Great. Change your sides slightly.
+
+212
+00:24:06,960 --> 00:24:13,720
+So while it's equal if that's actually what the number will look like if we do all of them, I'm not going to force you to sit there line by line.
+
+213
+00:24:15,520 --> 00:24:19,240
+You can see all of this is taking this.
+
+214
+00:24:19,560 --> 00:24:23,520
+And it's saying, okay, we've got three zeros, we've stopped. We've got zero zeros in between.
+
+215
+00:24:24,000 --> 00:24:27,190
+So we need to acknowledge that. Then we've got five.
+
+216
+00:24:28,270 --> 00:24:32,030
+We stop, we've got two. When we stop, we've got three and we stop.
+
+217
+00:24:34,390 --> 00:24:37,950
+Great. So let's have a look.
+
+218
+00:24:38,430 --> 00:24:45,750
+This is our. Our zero one length encoding. If we just say how many rows of zeros are there.
+
+219
+00:24:45,990 --> 00:24:51,350
+That's we've now gone from 64 bits to this number.
+
+220
+00:24:53,310 --> 00:24:59,270
+But that's not bits right. Like I've just gone and shoved some decimal numbers in there.
+
+221
+00:25:02,390 --> 00:25:06,030
+And the six for some reason is balding. And that's not because I forgot about the formatting.
+
+222
+00:25:06,550 --> 00:25:11,230
+That's because that is the largest possible number in that run.
+
+223
+00:25:11,590 --> 00:25:14,430
+So we take that number and we say, right, well,
+
+224
+00:25:14,670 --> 00:25:22,070
+we can represent all of the numbers in this current version with three bits because we know we can count up to six.
+
+225
+00:25:22,470 --> 00:25:25,500
+If we've got three bits. You go.
+
+226
+00:25:26,140 --> 00:25:33,060
+So the largest number we can represent is with one word zero. And then we do a little conversion.
+
+227
+00:25:33,580 --> 00:25:37,220
+So we take that number our original number with 64 bits.
+
+228
+00:25:38,580 --> 00:25:41,740
+We've done our own length encoding. We've got how many zeros there are.
+
+229
+00:25:42,700 --> 00:25:47,100
+And then we know every single one of those decimal numbers.
+
+230
+00:25:47,420 --> 00:25:51,580
+We can represent the three bits. And we say okay well we've got three.
+
+231
+00:25:52,740 --> 00:25:55,620
+We've got zero. We've got five. We have two. We've got three.
+
+232
+00:25:56,300 --> 00:26:04,220
+So this is just the binary representation of this number and the 17 numbers here with three bits.
+
+233
+00:26:04,540 --> 00:26:09,180
+So we know it's 51 bits. So we've taken our 64 bits up here.
+
+234
+00:26:10,060 --> 00:26:14,580
+We've applied some encoding. And now we've got a slightly smaller image.
+
+235
+00:26:14,820 --> 00:26:18,700
+It's not massive. But to say this is a fairly small image in itself.
+
+236
+00:26:19,300 --> 00:26:23,650
+That's pretty good going. So it saves us ten bits.
+
+237
+00:26:24,530 --> 00:26:31,490
+We're never going to say anything, but if we're going to do a 256 by 256, we would have a much better compression.
+
+238
+00:26:32,250 --> 00:26:37,730
+Yes. Oh, I don't know. How do you know it turns a black if you do this approach?
+
+239
+00:26:40,370 --> 00:26:46,010
+That is a really good question. And I'm sure there's plenty of people that are going, I don't get the what we do when we get to a black bit.
+
+240
+00:26:46,570 --> 00:26:49,570
+So that's totally fine because it is kind of confusing.
+
+241
+00:26:51,130 --> 00:26:55,850
+So when you do your runs, you're saying you've got three zeros.
+
+242
+00:26:57,290 --> 00:27:01,170
+But if you're running, if you're doing how many zeros there are, you know,
+
+243
+00:27:01,610 --> 00:27:07,610
+if you have an end point to that run, then there must be a one at the end of it.
+
+244
+00:27:09,930 --> 00:27:17,570
+So if I had if all of that was black, then I would just be able to say, oh, well, there's 64 zeros.
+
+245
+00:27:20,190 --> 00:27:24,430
+Great. If I had all of these blanks.
+
+246
+00:27:24,950 --> 00:27:30,350
+And this one. The last was a one that I know I had 63 zeros.
+
+247
+00:27:31,350 --> 00:27:34,870
+I don't need to say I've got 63 zeros and one black pixel,
+
+248
+00:27:36,030 --> 00:27:42,510
+because in saying that I've got 63 and ending the count, I know that it must end with a black pixel.
+
+249
+00:27:45,110 --> 00:27:48,310
+So when we do three we say, okay, well one, two, three.
+
+250
+00:27:48,910 --> 00:27:51,950
+This one must be a black pixel.
+
+251
+00:27:54,430 --> 00:28:01,470
+If that's a four then we would know it be 00001. And then we can count that.
+
+252
+00:28:01,670 --> 00:28:09,390
+And that will still be 00000. So whatever that count finishes is because we know there is a one at the end of it.
+
+253
+00:28:10,670 --> 00:28:15,590
+Isn't that an example? There's two black pixels. Oh yeah. How do you know it was two.
+
+254
+00:28:16,070 --> 00:28:19,140
+So or is it just a zero. Is Zero. Okay.
+
+255
+00:28:19,580 --> 00:28:23,660
+So if, for example, all of this top row was black pixels.
+
+256
+00:28:25,180 --> 00:28:28,260
+And for some reason we've chosen to do run length encoding, which would be a bad decision.
+
+257
+00:28:31,140 --> 00:28:37,980
+You just have a zero. So you would like well the zero zeros before our one and the zero zeros here and the zero zero is here.
+
+258
+00:28:38,260 --> 00:28:44,380
+The zero. And you just have a whole bunch of zeros until you got to a grid of blank spaces.
+
+259
+00:28:44,740 --> 00:28:52,700
+And then you would have those and then there'll be a whole bunch of zeros. Yeah. So your zeros say how many black pixels are in a row.
+
+260
+00:28:53,140 --> 00:28:56,380
+We've got one zero. So we know there must be two black pixels together.
+
+261
+00:28:56,740 --> 00:29:00,060
+If that was zero zero, then we would have three black pixels in a row.
+
+262
+00:29:01,740 --> 00:29:05,740
+But super good question. That is, I would say probably the most confusing thing about this.
+
+263
+00:29:06,260 --> 00:29:11,820
+And it might just be a case if you sit down and you, you kind of play around with the, the idea of run length encoding.
+
+264
+00:29:13,060 --> 00:29:19,250
+And just so you get that idea of like how it knows it finishes a run and how it knows that the black pixels together,
+
+265
+00:29:21,010 --> 00:29:26,170
+and we won't do it with anything other than zeros and ones, because I think you get the idea enough across.
+
+266
+00:29:28,370 --> 00:29:37,930
+Um, but if we got just this number randomly, we would need to know, again, thinking about that kind of cheat sheet.
+
+267
+00:29:39,090 --> 00:29:44,970
+We would need to know what chunk size it was. We know it's three because the biggest number is a six.
+
+268
+00:29:45,810 --> 00:29:49,050
+Um, but if we just got random what, 51 bits?
+
+269
+00:29:49,970 --> 00:29:55,210
+It could be four bit words. It could be five, it could be six. So you would transmit that as well.
+
+270
+00:29:55,610 --> 00:30:00,330
+That does take a little bit of, um, kind of power to send.
+
+271
+00:30:02,090 --> 00:30:08,010
+But again, in this case we're just looking at it as a kind of mental exercise run length.
+
+272
+00:30:08,770 --> 00:30:15,170
+Is it lossless or lossy? Do we lose any data all back?
+
+273
+00:30:18,240 --> 00:30:22,120
+Lossless. Lossless. Do you wanna tell me why? Because you don't lose any of the data.
+
+274
+00:30:22,360 --> 00:30:29,120
+You can get the original from the compressed data. So I could give you the ones and zeros, the compressed version.
+
+275
+00:30:29,760 --> 00:30:33,040
+And if I said right, break it up into threes. Figure out the decimal.
+
+276
+00:30:34,400 --> 00:30:40,280
+All your zeros. Your ones you would be able to recreate like a beautiful pixel art exactly like I presented it.
+
+277
+00:30:41,280 --> 00:30:50,320
+So it's lossless. The exact data can be recreated. Um, it's important to say that you can't compress all possible data this way.
+
+278
+00:30:51,000 --> 00:30:55,040
+There's all sorts of different algorithms and briefly touch apart some of them.
+
+279
+00:30:55,840 --> 00:30:59,920
+Um, but in this case, it's pretty easy represented. It's not a very big file.
+
+280
+00:31:00,440 --> 00:31:04,560
+So this one is lossless. Other forms of encoding.
+
+281
+00:31:04,960 --> 00:31:09,640
+Oh, look at that. I said we would touch upon it. And here they are. If you've ever thought about how zip files work.
+
+282
+00:31:10,320 --> 00:31:16,950
+Don't know if that's a random thought you've ever had. How on earth do you press a button and suddenly your tons of videos are suddenly tiny.
+
+283
+00:31:17,950 --> 00:31:23,190
+That runs a very similar approach, like run length encoding.
+
+284
+00:31:25,030 --> 00:31:30,150
+There's a very cool website that talks about that in the form of poetry, which I quite like.
+
+285
+00:31:30,950 --> 00:31:36,270
+Again, I think my my yardstick of what's cool is probably very different to you guys, but it's an interesting read.
+
+286
+00:31:37,510 --> 00:31:43,110
+Um, another way is that you can try and be more efficient. Okay, so you might ask me, how do you represent text?
+
+287
+00:31:43,470 --> 00:31:49,470
+Do you do frequencies? Which takes us nicely to anybody interested in Morse code.
+
+288
+00:31:49,790 --> 00:31:54,230
+I love a bit of Morse code. We're not going to simply talk about Morse code, but think about it.
+
+289
+00:31:54,390 --> 00:31:59,310
+You have got to transmit messages between people, so they need to be mostly readable.
+
+290
+00:32:00,950 --> 00:32:05,630
+But all you can do at the time is do pulses of energy and down the wire.
+
+291
+00:32:07,230 --> 00:32:11,670
+And interestingly, the first um, Morse code over radio was from Cardiff.
+
+292
+00:32:12,190 --> 00:32:16,100
+So kind of cool, interesting fact. But you can't do voice.
+
+293
+00:32:16,620 --> 00:32:19,740
+You're not quite there yet. You've got bits of radio later on.
+
+294
+00:32:21,220 --> 00:32:25,980
+So you have got to be really efficient about how you're representing your your text.
+
+295
+00:32:27,180 --> 00:32:31,740
+Of course, we're not going to do bits because for one lesson, you're going to have to sit there for 5 million years.
+
+296
+00:32:31,900 --> 00:32:38,700
+And the scheme hadn't been invented yet. So Samuel Morse was like, oh, okay, we're going to do the third one.
+
+297
+00:32:39,180 --> 00:32:44,260
+I don't know why this set aside likes doing that. Um, you know, go back.
+
+298
+00:32:45,020 --> 00:32:50,260
+So if you've ever thought about Morse code, you'll notice that E has a dot.
+
+299
+00:32:52,060 --> 00:32:59,940
+It's the easiest letter to get to because it's the most frequent in the English language in terms of being used in sentences and words and things.
+
+300
+00:33:00,900 --> 00:33:08,700
+X has got the longest kind of code with dash dash because we're not using it.
+
+301
+00:33:08,900 --> 00:33:12,440
+So why would you have a high frequency letter be easier to get to.
+
+302
+00:33:13,080 --> 00:33:16,880
+So if you're using E, you don't want to spend four presses getting it somewhere,
+
+303
+00:33:17,320 --> 00:33:22,600
+but you want to have one, and then your least frequent you make it a little bit more.
+
+304
+00:33:23,240 --> 00:33:30,840
+Uh, you kind of push it down the encoding. And it's like trees where you can see how they figure all this out.
+
+305
+00:33:34,480 --> 00:33:44,640
+So you might have variable length bit strings. You've got to think about the the underlying representation of how you're working with this data.
+
+306
+00:33:46,320 --> 00:33:48,160
+We know that e is more common than Q.
+
+307
+00:33:48,600 --> 00:33:57,880
+So let's say we want E to be represented by less bits than the same kind of idea as Morse with row length encoding everything.
+
+308
+00:33:58,280 --> 00:34:02,400
+How the set run length, it was all threes in the case of our example.
+
+309
+00:34:03,360 --> 00:34:12,150
+But if we had loads and loads of, let's say a d, we don't want to use three bits all the time because it's the most frequent.
+
+310
+00:34:12,670 --> 00:34:15,270
+Why can't we just say it's got 1 or 2 bits or something?
+
+311
+00:34:20,830 --> 00:34:27,030
+So if we want to do this, then we need to have a really set scheme, and we need to make sure that we don't confuse it.
+
+312
+00:34:27,110 --> 00:34:30,710
+Because if we've got, I don't know, Dot, we've got dot dash in Morse.
+
+313
+00:34:31,070 --> 00:34:35,230
+How do we know that's not a dot followed by a dash character?
+
+314
+00:34:36,830 --> 00:34:40,030
+How would you decide if you've got these varying lengths?
+
+315
+00:34:42,710 --> 00:34:46,270
+Now again, don't know if anybody's ever had this shower thought of.
+
+316
+00:34:47,190 --> 00:34:53,070
+Not that people really use landlines anymore, but you kind of know like your phone knows it like tells you.
+
+317
+00:34:53,190 --> 00:34:56,310
+Oh, you're getting a phone from Macclesfield. I'll get a call from Macclesfield.
+
+318
+00:34:57,350 --> 00:35:04,110
+Um, how on earth does it know where that call is coming from? Like, does not a GPS signal attached to this.
+
+319
+00:35:05,550 --> 00:35:09,620
+And you might see, I don't know, phone calls coming in. You're like, oh I know that area code.
+
+320
+00:35:10,380 --> 00:35:18,900
+Because in the UK, the way our telephone systems are set up is they've all got different prefixes and those prefixes can't overlap on each other.
+
+321
+00:35:19,500 --> 00:35:22,940
+And again you can. This whole documents about how the telephone system works.
+
+322
+00:35:23,940 --> 00:35:27,180
+Um, but how do we ensure this kind of similar thing where we can say, well,
+
+323
+00:35:27,420 --> 00:35:30,460
+that comes from here, that's what that code is, even though they're all different lengths.
+
+324
+00:35:32,420 --> 00:35:35,620
+We go for something called Huffman trees. Love a good Huffman tree.
+
+325
+00:35:36,300 --> 00:35:40,100
+So we're going to create some binary trees where we're going to take this data,
+
+326
+00:35:41,900 --> 00:35:48,100
+and we're going to basically create a pathway of how frequently those characters turn up.
+
+327
+00:35:50,700 --> 00:35:54,780
+And what we do is we take this idea of leaves and we'll see that in a second.
+
+328
+00:35:55,140 --> 00:36:02,900
+And we look at the frequencies. We then work through until there are no leaves left, that I'll fight themselves.
+
+329
+00:36:04,900 --> 00:36:12,330
+And we do this by combining the two most frequent occurring of these leaves, these characters.
+
+330
+00:36:13,970 --> 00:36:18,330
+And then we take those two out of consideration and we kind of create a merge version.
+
+331
+00:36:19,490 --> 00:36:23,170
+And then we have got a little beginning of a tree.
+
+332
+00:36:23,410 --> 00:36:25,850
+Now, this doesn't make much sense when I have it on the side.
+
+333
+00:36:26,450 --> 00:36:32,290
+Again, useful for you to refer to when you come back to your revision so you remember what the steps are.
+
+334
+00:36:33,570 --> 00:36:38,490
+So let's say we want to encode this beautiful, useful bit of text.
+
+335
+00:36:40,490 --> 00:36:44,210
+Well we start by looking at the frequencies. Now this doesn't have to be in order.
+
+336
+00:36:44,530 --> 00:36:47,730
+Right now we literally just take the frequency. So in here we count okay.
+
+337
+00:36:47,970 --> 00:36:55,930
+We've got five days. We've got through these four C's. Well we want the shortest encoding for our most frequently used.
+
+338
+00:36:56,210 --> 00:37:00,370
+So we know out of this. Well A has got five and E has got five.
+
+339
+00:37:00,650 --> 00:37:08,720
+So those are our two most frequent. Those are going to be the ones that we need to be at the top of our tree so we don't go down too much.
+
+340
+00:37:10,320 --> 00:37:14,160
+So we're going to build that tree for the bottom up. This is that kind of leaf and node thing.
+
+341
+00:37:15,280 --> 00:37:20,920
+So what we're going to do is we're going to find the two characters with the least amount of frequency.
+
+342
+00:37:21,880 --> 00:37:26,520
+In this case we've got what. Oh no. Thank you.
+
+343
+00:37:27,440 --> 00:37:33,440
+Uh, we've got the witch. We've got one, we've got B, it's two, and we're going to join those together.
+
+344
+00:37:35,320 --> 00:37:39,880
+Okay. So we take B and D, we kind of get rid of them as individual entries.
+
+345
+00:37:40,280 --> 00:37:43,760
+And we make a new entry which is B and D together where we add the frequency.
+
+346
+00:37:44,400 --> 00:37:48,360
+So b and d is now three. There we go. And it sits by itself.
+
+347
+00:37:48,680 --> 00:37:56,920
+Now we take the next two trees. So we look through and we go oh well we've got B and D which is three.
+
+348
+00:37:57,360 --> 00:38:02,920
+And we've got F which is three. What do you do here. Well how do we decide what side they should go with.
+
+349
+00:38:06,630 --> 00:38:12,630
+Now the trick is is your B and D, even though it's got the same value as is.
+
+350
+00:38:13,070 --> 00:38:16,470
+Let's say it's a little heavier because it's actually got two representations in it.
+
+351
+00:38:17,390 --> 00:38:22,230
+And that goes on the right hand side of your tree. We merge it with F which is also a three.
+
+352
+00:38:22,750 --> 00:38:27,190
+And that's going to go on the left hand side. And we create this lovely little shape here. Okay.
+
+353
+00:38:27,550 --> 00:38:38,310
+What we keep going our next to lowest. We're going to leave our F, B and D behind because that's still quite a high uh frequency.
+
+354
+00:38:39,950 --> 00:38:43,790
+I'm going to take the next two lowest. So I'm going to say A and C.
+
+355
+00:38:43,950 --> 00:38:47,510
+In this case we'll start from the top. We had a which was five and E that was a five.
+
+356
+00:38:48,630 --> 00:38:52,150
+So up from the top we create a little little pair in down here.
+
+357
+00:38:52,310 --> 00:38:55,870
+It's not attached to anything but it's each other. Go.
+
+358
+00:38:57,550 --> 00:39:00,870
+And then we go for the next to lowest which in this case is this f,
+
+359
+00:39:01,310 --> 00:39:08,170
+d and if we attach those together, we put E on the left hand side because that was by itself.
+
+360
+00:39:08,650 --> 00:39:13,050
+And this has got a lot going on. And then finally we've got our last two.
+
+361
+00:39:13,210 --> 00:39:22,130
+We're doing this together like this. So just to see how we join this together as we go from this to this.
+
+362
+00:39:23,730 --> 00:39:29,890
+And our tree is built, but it's not quite there yet. We've got one last step, which is we need to give them labels.
+
+363
+00:39:30,330 --> 00:39:33,650
+And if you've ever done a binary tree, then you binary tree has two labels.
+
+364
+00:39:33,970 --> 00:39:40,410
+It's got zero in the world. So we're going to put zeros against all of our left branches.
+
+365
+00:39:41,210 --> 00:39:44,410
+Anywhere we go left we're going to have the zeros. Anywhere we go right.
+
+366
+00:39:44,610 --> 00:39:49,370
+We're going to have ones. And the way you can kind of remember this is the right that's got the heavier side.
+
+367
+00:39:49,690 --> 00:39:53,650
+You need to do more work. And therefore it's one zero doesn't have any value.
+
+368
+00:39:53,970 --> 00:40:02,240
+You don't need to do anything. So that's to the left. And now each of our characters has got its own unique prefix.
+
+369
+00:40:03,240 --> 00:40:09,040
+It's a little bit hard when it's kind of presented like this. So here we go.
+
+370
+00:40:09,760 --> 00:40:13,760
+If we want to represent a, then we've got zero zero. We've got B.
+
+371
+00:40:14,320 --> 00:40:21,720
+We've got 1110. We've got C we've got zero and one.
+
+372
+00:40:22,320 --> 00:40:30,080
+So this is just basically saying when you get into your from your root how do you get down to your unique character.
+
+373
+00:40:31,080 --> 00:40:36,240
+And all you do is by left and right. Yes. Wouldn't it be more efficient to have the tree be balanced?
+
+374
+00:40:38,080 --> 00:40:42,400
+No, because if it was balanced, you wouldn't have the unique prefixes.
+
+375
+00:40:44,080 --> 00:40:50,520
+So this is all about the unique prefixes because you might go, well, imagine I had.
+
+376
+00:40:51,880 --> 00:40:55,120
+In fact, I've got this. I don't even need to make it up, I should have. There we go.
+
+377
+00:40:55,840 --> 00:41:02,070
+So if we had our original text Are we going to make it into a bit of string?
+
+378
+00:41:02,350 --> 00:41:06,070
+It goes from being this. And then you can imagine okay for representing it with eight bits.
+
+379
+00:41:06,390 --> 00:41:10,350
+Each one of those is eight bits. It then becomes this long string.
+
+380
+00:41:11,790 --> 00:41:17,270
+But how on earth you know, if you're looking at this, you go zero one that it's not any one of these other characters.
+
+381
+00:41:20,350 --> 00:41:26,390
+So you get zero. Okay. If we start with zero, it could be an A, or it could be a C.
+
+382
+00:41:27,950 --> 00:41:31,110
+It can't be any of your the characters could start with one. So we can ignore all of those automatically.
+
+383
+00:41:32,470 --> 00:41:35,950
+There is no character. That's just a zero. So we know we've got to keep going.
+
+384
+00:41:37,230 --> 00:41:46,030
+Then we get a one and we go, okay, well we've got a one here, so it must be a C, but it could be something else, right?
+
+385
+00:41:46,270 --> 00:41:50,830
+How on earth do you know to stop? Like we've got all of the kind of run lengths are different.
+
+386
+00:41:51,270 --> 00:41:53,030
+We've talked about the variable length bit string.
+
+387
+00:41:54,390 --> 00:42:01,140
+Well, if we go zero, one zero and we compare it against this table, There is nothing that starts with zero and zero.
+
+388
+00:42:02,780 --> 00:42:11,660
+So we know that one is going to be a C. It can't be anything else. Let's go back a bit.
+
+389
+00:42:11,860 --> 00:42:19,540
+So I've got working out in a second. But we know essentially what I've just said is that okay it might look longer than the original.
+
+390
+00:42:20,620 --> 00:42:24,820
+We if we did eight bits then it would be much longer. Now it's less than five bits per character.
+
+391
+00:42:26,500 --> 00:42:32,100
+This is the compression rate. So if we had 20 characters or eight bits long, we know the compression is 49.
+
+392
+00:42:33,220 --> 00:42:36,580
+Then we get a pretty good compression rate. That's pretty good going.
+
+393
+00:42:39,060 --> 00:42:42,820
+And if you want to get fancier you can bring it down even more. But we won't worry too much about that.
+
+394
+00:42:44,460 --> 00:42:50,460
+So if we were decoding it we would look and go, okay, there's zero, there's a one.
+
+395
+00:42:50,980 --> 00:42:54,500
+We can't go any further. That's a see. We get to the next one and we go, okay, zero.
+
+396
+00:42:55,980 --> 00:43:03,090
+So we know again, there's not much we can do that we get zero and a zero.
+
+397
+00:43:03,530 --> 00:43:08,010
+There's nothing else it can be. So we know that's an egg. We get to our work.
+
+398
+00:43:08,210 --> 00:43:14,530
+So we knock out at this point on a is not is. We know it can only be a B, a D or an F.
+
+399
+00:43:16,170 --> 00:43:21,770
+We keep going on one, one, one. Well it's still potentially any of those three.
+
+400
+00:43:23,490 --> 00:43:27,690
+We'll get to the next one. And it's a one okay. Well we've knocked out f, f is no longer in the running.
+
+401
+00:43:28,010 --> 00:43:31,530
+That's gone off into um the side.
+
+402
+00:43:31,890 --> 00:43:36,890
+We only are now being d our first two because they're the least frequent.
+
+403
+00:43:37,250 --> 00:43:40,770
+We know it's going to be the longest message to get there. And it's zero.
+
+404
+00:43:41,250 --> 00:43:44,530
+So we know D is out of the running. There's nothing else it could possibly be after that.
+
+405
+00:43:44,730 --> 00:43:52,010
+So that becomes a B. So this is your Huffman tree and it's a prefix code.
+
+406
+00:43:52,250 --> 00:43:56,040
+So like I was saying about your uh your telephone numbers.
+
+407
+00:43:58,280 --> 00:44:04,880
+There's only like. There's no overlap. There is no way that if we're looking at see that it can be anything else.
+
+408
+00:44:05,120 --> 00:44:09,640
+Because the way that the Huffman tree works is it gives you a unique prefix code.
+
+409
+00:44:11,680 --> 00:44:15,080
+And this is like telephone numbers, just to give you a real world example.
+
+410
+00:44:15,760 --> 00:44:21,160
+So if you get a call from 0 to 0, it is always from London.
+
+411
+00:44:22,280 --> 00:44:25,840
+If you get a call from 01912, that's always from Newcastle.
+
+412
+00:44:27,280 --> 00:44:31,840
+And you can look so Swansea's 01792, there is not an 01702.
+
+413
+00:44:32,960 --> 00:44:36,480
+Anything else like anything else after that is just your unique identifier.
+
+414
+00:44:38,080 --> 00:44:41,360
+If you look at 01790 that's Spilsby. I've never been to Spilsby.
+
+415
+00:44:42,440 --> 00:44:47,720
+Okay. You've got Swindon Open 793 and there is nothing at 0179.
+
+416
+00:44:49,120 --> 00:44:55,020
+So 0179 would be this unique kind of start it.
+
+417
+00:44:55,140 --> 00:44:58,820
+If there was something at 0.79, then that would mess up all of these other codes.
+
+418
+00:44:59,700 --> 00:45:01,180
+But there's nothing at one, seven and nine.
+
+419
+00:45:01,380 --> 00:45:11,820
+The next one down is your either Swansea or Spilsby or Swindon, and you can probably tell how these were set up because all of those are S's.
+
+420
+00:45:12,860 --> 00:45:22,220
+So there is essentially something very much like the Huffman tree that gives you your unique area codes, and none of that ever overlap.
+
+421
+00:45:25,980 --> 00:45:29,780
+Can encode a data only bigger than the encoded data. I have given you this answer.
+
+422
+00:45:30,820 --> 00:45:37,500
+Um, but say, for example, we were doing that previous image and we were doing like the ones with the log square.
+
+423
+00:45:38,260 --> 00:45:44,900
+We did it with ones rather than zeros. How many ones were in a sequence? Well, we'd have to be like, oh well, the zero ones and 010 words.
+
+424
+00:45:45,140 --> 00:45:48,460
+And it would end up being ridiculous for the size of the image.
+
+425
+00:45:48,700 --> 00:45:53,650
+It would definitely be bigger. So you've got to think about what compression are you using based on the data?
+
+426
+00:45:53,930 --> 00:45:57,530
+Is it better to use one length encoding zero one length encoding. Keyword encoding.
+
+427
+00:45:58,450 --> 00:46:02,250
+Huffman encoding. What data are you working with? How much of that is it?
+
+428
+00:46:02,410 --> 00:46:05,850
+How much of it repeats? Is it worth it?
+
+429
+00:46:06,810 --> 00:46:12,890
+Yes, in some cases it might not be. So you've got to think about the time it takes to compute those encodings.
+
+430
+00:46:13,570 --> 00:46:17,690
+You've got to think about how much it takes to decompress it on the other side.
+
+431
+00:46:19,570 --> 00:46:24,050
+You've got to balance those requirements. Is how expensive is it to transmit.
+
+432
+00:46:25,330 --> 00:46:32,370
+Do you want it to be lossy or lossless. And then yeah.
+
+433
+00:46:32,650 --> 00:46:36,210
+General rule of thumb is probably never enough storage space or bandwidth.
+
+434
+00:46:37,210 --> 00:46:42,930
+So compression is mostly worthwhile. So we have a break for like five minutes.
+
+435
+00:46:43,210 --> 00:46:47,090
+You can let your brain rest and then we will power on so we can get through the next bit.
+
+436
+00:46:47,610 --> 00:47:03,200
+So let's start back again at 3:00. Well.
+
+437
+00:47:09,280 --> 00:47:12,440
+We have a compression stuff. A lot of stuff.
+
+438
+00:47:13,400 --> 00:47:19,400
+How do. How is it? I didn't know, but, I mean, you could move that.
+
+439
+00:47:24,480 --> 00:47:28,160
+We have one of our legs.
+
+440
+00:47:30,280 --> 00:47:40,680
+Oh. Yeah. By the way.
+
+441
+00:47:44,680 --> 00:47:51,910
+Just the cable. Just. I don't know what.
+
+442
+00:47:55,230 --> 00:48:00,670
+That means. Yeah.
+
+443
+00:48:04,510 --> 00:48:13,830
+You all right? Yeah.
+
+444
+00:48:21,990 --> 00:48:28,630
+Okay. Okay. Let's start again.
+
+445
+00:48:29,310 --> 00:48:36,910
+All right. I'm sorry. See you next time.
+
+446
+00:48:38,790 --> 00:48:43,590
+I feel like. I should be.
+
+447
+00:48:57,300 --> 00:49:01,540
+Thank you. Just like.
+
+448
+00:49:08,780 --> 00:49:14,020
+You. Already?
+
+449
+00:49:16,940 --> 00:49:28,540
+Promised. Yeah. I think.
+
+450
+00:49:32,740 --> 00:49:36,300
+So. You. Know?
+
+451
+00:49:42,940 --> 00:49:47,250
+I don't know. Why do you.
+
+452
+00:49:51,610 --> 00:49:56,730
+Do something like that. They'll be.
+
+453
+00:50:03,410 --> 00:50:07,250
+Fine. Oh, that's.
+
+454
+00:50:09,890 --> 00:50:19,690
+Great. Let me see that. But like you do.
+
+455
+00:50:22,330 --> 00:50:38,730
+Yeah. I mean. It's not like it can't be 600.
+
+456
+00:50:51,280 --> 00:50:57,960
+I didn't get it. It's just like now. Isn't that good?
+
+457
+00:51:01,640 --> 00:51:05,960
+That's right. That's not fun either. And then we get to leave.
+
+458
+00:51:06,320 --> 00:51:15,080
+So let's power through the next bit, which is logic gates and tables and totally different topics so we can have new things happening in our brain.
+
+459
+00:51:16,040 --> 00:51:20,720
+We're going to have a quick review of logic gates how they work. So those are kind of representation.
+
+460
+00:51:22,280 --> 00:51:29,920
+Um, basic gates, how we use things like our proof tables and a little bit about how that then goes into circuits,
+
+461
+00:51:31,840 --> 00:51:35,440
+um, and how that fits in with the broader, the broader degree.
+
+462
+00:51:35,880 --> 00:51:40,560
+So gates and circuits, just in case. It's been a while since we last heard about them.
+
+463
+00:51:41,240 --> 00:51:46,940
+Gates are The what are the tiniest kind of components in building your circuits?
+
+464
+00:51:47,380 --> 00:51:50,060
+They are just they just perform a logical operation.
+
+465
+00:51:50,620 --> 00:51:55,780
+Depending on the signal they receive, they output a different signal depending on how you designed them.
+
+466
+00:51:57,100 --> 00:52:00,100
+You put a whole bunch of these together to create your circuits.
+
+467
+00:52:00,580 --> 00:52:02,860
+So, you know, if you've ever looked at a circuit board,
+
+468
+00:52:03,060 --> 00:52:08,980
+you're never really going to be able to see a logic gate itself without using some kind of microscope.
+
+469
+00:52:10,140 --> 00:52:12,300
+Or if you're looking at a horrendously old computer,
+
+470
+00:52:12,820 --> 00:52:18,980
+even some of our really old computers that we've got are we still need a microscope to look at them.
+
+471
+00:52:19,780 --> 00:52:24,100
+There's some really cool, like videos with like these super duper microscopes.
+
+472
+00:52:24,820 --> 00:52:28,940
+Like they zoom in to circuit boards and you can literally see the gates.
+
+473
+00:52:29,340 --> 00:52:33,900
+It's pretty fun. So in terms of describing the gates we use are boolean expressions.
+
+474
+00:52:34,500 --> 00:52:42,610
+I think you've probably seen Boolean at some point where like already, if you've not seen it kind of during your uh, uh, school time.
+
+475
+00:52:44,490 --> 00:52:48,290
+Um, I've got one win7. That's the old code. It's 117 now.
+
+476
+00:52:50,210 --> 00:52:53,810
+So your logic diagrams are basically how you draw out those relationships
+
+477
+00:52:54,570 --> 00:52:59,050
+between your kind of your signal and your output and your truth table is okay.
+
+478
+00:52:59,810 --> 00:53:03,090
+You've got a table and this is one and this is zero. What's your output.
+
+479
+00:53:04,610 --> 00:53:09,010
+So types of logic gates. Quick run through these.
+
+480
+00:53:09,370 --> 00:53:13,210
+Your six main gates. You put your not your and or XOR nand nor.
+
+481
+00:53:14,450 --> 00:53:18,650
+Um I say all the seven and that's this one actually.
+
+482
+00:53:19,050 --> 00:53:25,290
+But um, we're not going to think about call nand um or nor its basic operations.
+
+483
+00:53:25,770 --> 00:53:26,730
+We will go through them.
+
+484
+00:53:28,210 --> 00:53:36,210
+Um, and if anybody is kind of more electronic, see that we're not going to kind of make the claim between implication and equivalence.
+
+485
+00:53:36,650 --> 00:53:40,410
+They're not basic gates. So let's just run through Not.
+
+486
+00:53:41,480 --> 00:53:47,200
+It's the easiest one. Just invert whatever you put into it only except one input signal.
+
+487
+00:53:48,200 --> 00:53:52,520
+You can't do multiple in this case. And it returns the opposite signal as an output.
+
+488
+00:53:52,840 --> 00:53:56,120
+So it's going to do the Boolean expression. That's our Boolean expression.
+
+489
+00:53:58,440 --> 00:54:06,920
+If you're ever drawing a Not gate this is a triangle little bubble on the end.
+
+490
+00:54:07,240 --> 00:54:10,440
+The bubble tends to negate whatever you're putting through it.
+
+491
+00:54:10,920 --> 00:54:14,800
+But the easiest thing to look at is your truth table, which is hey,
+
+492
+00:54:15,160 --> 00:54:22,680
+if the signal and the output you put in a zero, if you put it that one one at zero.
+
+493
+00:54:24,240 --> 00:54:30,920
+Now sometimes people tell me things like this and my brain has gone blank, especially after I've been listening to somebody already for an hour.
+
+494
+00:54:32,040 --> 00:54:36,840
+So let's imagine we're in a car park. Where else would you want to be?
+
+495
+00:54:37,920 --> 00:54:41,630
+And we've got little lights. when a space is vacant.
+
+496
+00:54:44,390 --> 00:54:52,230
+So it needs to be empty. We need to receive a signal at zero. When the signal is high is when we've got a car parked in there.
+
+497
+00:54:52,430 --> 00:55:02,230
+We don't want the light to be on. So beacon is not signal because present then signals one.
+
+498
+00:55:04,110 --> 00:55:13,230
+Sine theta is the opposite. The car is there. If the car is not there the sign is on.
+
+499
+00:55:14,950 --> 00:55:18,030
+So whatever the input is, it's always the opposite.
+
+500
+00:55:20,550 --> 00:55:28,790
+Now again, just because I like the level of interactivity if you're on a laptop, um, logically works quite nice if you're on mobile.
+
+501
+00:55:29,190 --> 00:55:37,190
+Logically does not work nice. Uh, go to Truth Table tools and see if you can create a lock gate with a switch and anything.
+
+502
+00:55:53,900 --> 00:56:13,420
+You are allowed to talk to each other. I'm the.
+
+503
+00:56:22,740 --> 00:56:27,660
+Worst piece of [INAUDIBLE] in the world.
+
+504
+00:56:35,970 --> 00:56:39,770
+Just like. That.
+
+505
+00:56:41,690 --> 00:56:45,010
+It's that easy to switch.
+
+506
+00:56:48,570 --> 00:56:56,970
+Switch. Let's get. Back.
+
+507
+00:57:02,090 --> 00:57:18,290
+Here. Again? If you like.
+
+508
+00:57:18,930 --> 00:57:22,090
+60 more seconds. I think most people, if they're doing it.
+
+509
+00:57:22,170 --> 00:57:29,970
+I've had a go. I don't care if you.
+
+510
+00:57:33,370 --> 00:57:37,150
+Don't make it right. Exactly. who I'm writing now. I can make this.
+
+511
+00:57:37,350 --> 00:57:48,270
+I can make a rocket. Okay. That's fine.
+
+512
+00:57:52,150 --> 00:57:55,790
+I've done it. But when I turn the switch off, the light is gone.
+
+513
+00:57:56,270 --> 00:58:02,590
+And then when I turn it on, like, ten times. So think about the car park analogy.
+
+514
+00:58:04,150 --> 00:58:13,470
+If your signal is high. Then your light goes off because it's taking a one of an input, which is you're turning on the light.
+
+515
+00:58:16,110 --> 00:58:22,510
+And it gives zero up. And if you turn the light switch off. The light will turn on.
+
+516
+00:58:23,310 --> 00:58:30,310
+Is it a good idea for a light bulb in your house? No. Probably not. But it starts to.
+
+517
+00:58:30,710 --> 00:58:33,780
+When you build it in one of the things, it can do slightly more complex stuff.
+
+518
+00:58:34,820 --> 00:58:39,900
+So we've got not. Let's talk about our next step, which is not coming up on the screen.
+
+519
+00:58:40,220 --> 00:58:43,460
+That's good. Well actually there we go.
+
+520
+00:58:43,740 --> 00:58:49,780
+And and this basically says you've got two signals as time go A and B.
+
+521
+00:58:51,260 --> 00:58:54,980
+And x is determined by whatever A and B are doing in this case.
+
+522
+00:58:56,420 --> 00:59:00,820
+Both signals have to be high in order to output a high.
+
+523
+00:59:01,100 --> 00:59:04,900
+So you can have a B high or B high. It's not going to do anything for your output.
+
+524
+00:59:05,620 --> 00:59:12,700
+Both of those signals have got to be high. I had to think long and hard about what the example would be.
+
+525
+00:59:13,580 --> 00:59:16,940
+Um, microwaves. Bear with me.
+
+526
+00:59:17,300 --> 00:59:24,500
+So you've got your microwave. You take, I don't know, your meal from the Tesco.
+
+527
+00:59:26,180 --> 00:59:32,090
+You put it in, close the door and it doesn't go.
+
+528
+00:59:34,850 --> 00:59:37,450
+You open it and you put the timer on and it doesn't go.
+
+529
+00:59:38,370 --> 00:59:42,570
+Because in all of your microwave work, you're going to have to have both of those things to be true at the same time.
+
+530
+00:59:42,810 --> 00:59:47,250
+You're going to have to close the door, and you're going to have to put the timer on and press start, but it's not going to complicate that.
+
+531
+00:59:48,450 --> 00:59:52,330
+So let's say when the door is closed, that's high.
+
+532
+00:59:53,170 --> 00:59:55,290
+When s is high then start is pressed.
+
+533
+00:59:56,650 --> 01:00:01,770
+We only want it to run when the door is closed and when start is pressed, because otherwise that is a health hazard.
+
+534
+01:00:02,210 --> 01:00:07,890
+If your microwave does that B6, unplug it. So if the door is open and start is pressed, nothing should happen.
+
+535
+01:00:09,410 --> 01:00:12,010
+If the door is closed and nobody's pressed, start. Nothing should happen.
+
+536
+01:00:13,810 --> 01:00:17,290
+Only when the door is closed you press start and both of your signals are high.
+
+537
+01:00:17,690 --> 01:00:24,890
+Should the microwave stop, which is your output, go back to your beautiful little creations and if you haven't already,
+
+538
+01:00:25,770 --> 01:00:32,280
+have two minutes to play around with an and gate which has got two switches and an LED, I can't remember there's any more output.
+
+539
+01:00:33,480 --> 01:00:39,160
+Um, but have a little go. I'll give you, like, my 60s.
+
+540
+01:00:39,960 --> 01:00:43,440
+I'm sure you can. And I will say you can talk to people next to you.
+
+541
+01:00:44,440 --> 01:00:49,360
+It doesn't even have to be about course, if you just want to have a chat for 60s. Sometimes it's good for your brain.
+
+542
+01:01:15,520 --> 01:01:18,560
+This is. One plus zero.
+
+543
+01:01:19,360 --> 01:01:22,800
+One. This one?
+
+544
+01:01:26,040 --> 01:01:35,830
+I don't remember how. Yeah, yeah.
+
+545
+01:01:37,070 --> 01:01:46,950
+You. Know.
+
+546
+01:01:47,470 --> 01:02:00,390
+Yeah. Yeah. Yeah. Yeah.
+
+547
+01:02:08,710 --> 01:02:12,790
+Yeah. Yeah. Okay.
+
+548
+01:02:13,430 --> 01:02:16,670
+Hopefully you've made some beautiful little circuits. Feel free to.
+
+549
+01:02:16,950 --> 01:02:24,710
+I don't know. Keep going. You haven't. Um, because I'm going to briefly talk about if it's on the right side or gate.
+
+550
+01:02:25,350 --> 01:02:29,260
+There we go. We're starting to get some clunky up peeps. Now here's our all.
+
+551
+01:02:30,580 --> 01:02:37,420
+So this unlike our not put like that it takes two input signals like A and B,
+
+552
+01:02:39,620 --> 01:02:47,140
+and in which case it can have one or the other or both high and it outputs a high signal.
+
+553
+01:02:48,620 --> 01:02:52,060
+The only time it doesn't is if there's nothing going in and therefore just nothing happens.
+
+554
+01:02:52,420 --> 01:02:56,260
+So it needs one or the other or both.
+
+555
+01:02:59,860 --> 01:03:06,060
+I had to think again, really long and hard about examples that are kind of at least most people have experienced them.
+
+556
+01:03:06,180 --> 01:03:10,500
+And this time I thought about cars and interior light.
+
+557
+01:03:12,940 --> 01:03:18,300
+So let's imagine I've only got a car that's got two doors, because that's as much as my brain can handle right now.
+
+558
+01:03:19,380 --> 01:03:24,300
+If either or both of the front doors are open, then the light could come up.
+
+559
+01:03:25,060 --> 01:03:28,200
+So when the driver's door is open, we get high.
+
+560
+01:03:28,920 --> 01:03:34,080
+The P is one and it's high. So the light is determined by.
+
+561
+01:03:35,080 --> 01:03:39,720
+If the driver's door is open or if the passenger door is open.
+
+562
+01:03:40,120 --> 01:03:43,720
+But if both of them are open, we don't want the light to turn off. We still want it to be open.
+
+563
+01:03:46,280 --> 01:03:56,360
+So this represents our Or. If a condition is filled in terms of the signal being high, then our output is high.
+
+564
+01:03:57,520 --> 01:04:02,760
+Does a need both always be open? That will be around when it crashes.
+
+565
+01:04:04,080 --> 01:04:08,840
+We don't need one, but we can do it as both. Now we'll go with all.
+
+566
+01:04:09,920 --> 01:04:17,800
+We'll give you the two minutes. Play with all. Or you can chat to each other for two minutes about things that aren't okay.
+
+567
+01:04:18,280 --> 01:04:22,240
+If you need a little refresh or two, I don't mind.
+
+568
+01:04:22,880 --> 01:04:30,070
+Although I do think it's kind of fun. But.
+
+569
+01:04:34,070 --> 01:04:43,510
+I can't do it. I don't know what. To.
+
+570
+01:04:48,150 --> 01:04:51,670
+Do. I don't want to.
+
+571
+01:04:55,790 --> 01:04:59,670
+Just do this. I just need to go.
+
+572
+01:05:09,150 --> 01:05:17,110
+That's all. Oh, yeah.
+
+573
+01:05:17,310 --> 01:05:23,620
+That's why it. It works.
+
+574
+01:05:26,140 --> 01:05:29,460
+I know, I know. You're good.
+
+575
+01:05:30,220 --> 01:05:33,340
+He's going to be fine. Yes.
+
+576
+01:05:35,300 --> 01:05:38,700
+That's good. Okay.
+
+577
+01:05:44,300 --> 01:05:51,740
+Yeah. Just. Randomly.
+
+578
+01:05:52,340 --> 01:05:56,700
+Unlikely. Every single one. Oh, yes.
+
+579
+01:05:57,100 --> 01:06:05,260
+I'd. Like to see the same type.
+
+580
+01:06:21,180 --> 01:06:24,450
+Of. You can do it.
+
+581
+01:06:31,010 --> 01:06:34,530
+You. Can't do something.
+
+582
+01:06:42,690 --> 01:06:46,090
+Like that. Okay. Hopefully.
+
+583
+01:06:46,490 --> 01:06:50,890
+You've all definitely done. I was just fine by my contract.
+
+584
+01:06:51,610 --> 01:06:57,570
+Right? Oh. Of course. I'm going to wait a few seconds for that. Okay, excellent.
+
+585
+01:06:59,850 --> 01:07:04,930
+Slightly different to our all. Imagine our two front doors open in our car.
+
+586
+01:07:05,530 --> 01:07:08,810
+If we open both of our front doors and our car, our light turns off.
+
+587
+01:07:09,450 --> 01:07:13,410
+Obviously not great for a car, but it has some other potential.
+
+588
+01:07:13,850 --> 01:07:19,810
+Now, bear with me. This example got a little bit more tenuous, but I think it gets the idea across.
+
+589
+01:07:21,200 --> 01:07:30,080
+forget. If you ever lived in a house that had a light switch at the top of the stairs and a light switch at the bottom of the stairs,
+
+590
+01:07:31,640 --> 01:07:36,560
+and you press one on and turn the light on, and you walk up the stairs and you press the light to turn it off.
+
+591
+01:07:37,000 --> 01:07:40,640
+And then I know you go to bed, you wake up, you press the light at the top of stairs.
+
+592
+01:07:40,920 --> 01:07:47,360
+It turns on. So it's not like one switches to turn it on and the other one turns it off like they're both in different orientations, right?
+
+593
+01:07:48,920 --> 01:07:57,240
+Let's imagine this to be our XOR. So we've got our switch at the bottom and top of stairs when the switch is up.
+
+594
+01:07:57,480 --> 01:08:05,440
+That's the one. But if they're both on you both flip them up and they're in the same orientation.
+
+595
+01:08:06,520 --> 01:08:11,600
+The light should turn on right. So that is an XOR relationship.
+
+596
+01:08:13,400 --> 01:08:19,910
+If they're both turned off then the light is off. Great. You don't need to worry if both of them are on.
+
+597
+01:08:20,350 --> 01:08:23,550
+Because of course, if we walk, if we turn on the bottom switch. So it's a one.
+
+598
+01:08:23,950 --> 01:08:32,950
+The light is on. We walk up to the top of the stairs and we press the switch up, and that becomes the one, both the one the light should turn off.
+
+599
+01:08:34,510 --> 01:08:37,630
+We go downstairs in the morning. Both switches are on. One still off.
+
+600
+01:08:38,830 --> 01:08:42,710
+We switch to the next one, like the top of the stairs that goes down to zero. The light comes on.
+
+601
+01:08:43,670 --> 01:08:47,790
+We walk down the stairs. We turn off the light. They're both zero.
+
+602
+01:08:48,430 --> 01:08:55,350
+It turns off. That's your ex all relationship. And it has this beautiful little Circe symbol with the pathway.
+
+603
+01:08:57,190 --> 01:09:02,510
+So always changes the light, but both of them in the same orientation.
+
+604
+01:09:03,430 --> 01:09:09,710
+Then the light should be off. I'm not going to make you move that way, because I think you've had enough fun for the day.
+
+605
+01:09:11,630 --> 01:09:15,510
+Um, we're going to go back down instead, and we can tell this is a negation case.
+
+606
+01:09:15,830 --> 01:09:19,290
+It's on a bubble. Oh, and it's going to be really sad with that. I'm so sorry.
+
+607
+01:09:21,770 --> 01:09:31,890
+Um, by the way, we take two inputs again, and this one is a negation balancer of two high signals.
+
+608
+01:09:32,810 --> 01:09:38,330
+We don't want anything to happen if there is no signals incoming.
+
+609
+01:09:38,730 --> 01:09:43,210
+We want a high output if either one of the two are high.
+
+610
+01:09:44,370 --> 01:09:49,290
+We want a high output. If both of them are high, then we want a low output.
+
+611
+01:09:51,250 --> 01:09:55,930
+Now imagine we're at a level crossing we've got in our car. We've made our breakfast in the microwave.
+
+612
+01:09:56,450 --> 01:09:59,170
+We turned off our lights. We're in a car waiting at level crossing.
+
+613
+01:10:00,410 --> 01:10:06,050
+It's got two barriers and the warning light should be on until both of them come down,
+
+614
+01:10:06,250 --> 01:10:17,760
+because you don't need to know the trains, running backs or whatever. So when you're near barrier or B1 is fully down we've got at one.
+
+615
+01:10:18,440 --> 01:10:24,200
+Oh, the barrier is down with the FA. One is we need to tell the light when it needs to be on.
+
+616
+01:10:24,440 --> 01:10:31,400
+And let's just say you say this, that the the light is on until both the barriers come down.
+
+617
+01:10:33,120 --> 01:10:42,200
+So neither are down. That's fine. If the barrier is down, then there's a light on the barrier is down.
+
+618
+01:10:42,400 --> 01:10:47,600
+There is a light on. At that point, the barriers are down. We don't need the light on anymore and the train can go.
+
+619
+01:10:50,000 --> 01:10:56,600
+So we have that light stop until both barriers are down and the train can go.
+
+620
+01:10:57,720 --> 01:11:05,720
+It does work. So now typically is used more in these complex situations where we need.
+
+621
+01:11:09,080 --> 01:11:14,950
+At least one signal to be high. And if both are high then we go okay we can drop the signal down to low.
+
+622
+01:11:17,110 --> 01:11:21,630
+No. Here we go. Basically, just the opposite of, uh.
+
+623
+01:11:24,550 --> 01:11:27,950
+The. Not of all. We can take our two signals.
+
+624
+01:11:29,270 --> 01:11:34,710
+You can start to see the pattern here. Okay. Well, if both of them are the same, then we have a high signal.
+
+625
+01:11:35,870 --> 01:11:39,270
+If one or both are high, then we get a low signal.
+
+626
+01:11:40,070 --> 01:11:44,430
+Are always the opposite, right? Only the zero zero. That 1A0 or these one.
+
+627
+01:11:45,190 --> 01:11:50,550
+Makes it a bit easier to remember. This is one we think about lifts.
+
+628
+01:11:51,830 --> 01:11:56,710
+So you can only move when the door doesn't see an obstruction and it's closed.
+
+629
+01:11:58,190 --> 01:12:03,990
+So if your sensors are blocked then we have a one.
+
+630
+01:12:05,750 --> 01:12:08,910
+And it's only safe when neither of those sensors are blocked.
+
+631
+01:12:09,110 --> 01:12:14,860
+So both of those signals going in and neither of them are blocked. We can go the left will move when we get a high signal.
+
+632
+01:12:15,740 --> 01:12:21,980
+If either of the two sensors are blocked, it's a zero, a low output so that the lift doesn't move.
+
+633
+01:12:23,660 --> 01:12:30,260
+So this makes it kind of gives it the instruction that it's safe to move only if both signals are low.
+
+634
+01:12:32,460 --> 01:12:36,020
+Now there's a couple of bits of our notation throughout what we've looked at.
+
+635
+01:12:36,540 --> 01:12:42,820
+So we have the pluses little dots and dashes. You will probably also see this notation.
+
+636
+01:12:44,380 --> 01:12:49,900
+So the little carrots and the not that's propositional logic which I think you'll do a little bit with ICA.
+
+637
+01:12:50,220 --> 01:12:56,260
+Perhaps you've probably seen these more often on your Or and not kind of represented in words.
+
+638
+01:12:56,740 --> 01:13:00,820
+Sometimes you use things like disjunction and conjunction. They all mean the same things.
+
+639
+01:13:01,060 --> 01:13:06,500
+It's just worth knowing that depending on kind of what it whether it's their logic tables or the boolean logic,
+
+640
+01:13:06,860 --> 01:13:15,010
+or you're probably going to see a couple of different representations of that, Um, or in your code, you might see your exclamation marks.
+
+641
+01:13:15,250 --> 01:13:21,450
+You're not. Etcetera, etcetera. Or, you know, and and, or and all in caps, depending what programming language you're using.
+
+642
+01:13:22,330 --> 01:13:24,490
+Just worth knowing kind of what all those links are.
+
+643
+01:13:26,890 --> 01:13:32,810
+The important thing is if we ask you to do a bit of work and we ask you to represent this, pick one and choose for it.
+
+644
+01:13:32,970 --> 01:13:37,730
+Obviously don't have like a plus and then I don't know or not pick one convention.
+
+645
+01:13:39,370 --> 01:13:43,770
+Not that there is a correct one, it just makes it easier for someone looking at your work to kind of know what you're doing
+
+646
+01:13:43,970 --> 01:13:47,010
+and that you know what you're doing when you're completing these types of activities.
+
+647
+01:13:48,690 --> 01:13:54,410
+So last little bit is okay. We've talked really briefly about, you know, lots of detailed work examples.
+
+648
+01:13:55,370 --> 01:14:02,410
+How do you get little signals going through gates to being able to build actual, uh, circuits?
+
+649
+01:14:04,490 --> 01:14:07,730
+Well, a logic gate, you take those symbols and you.
+
+650
+01:14:07,810 --> 01:14:15,440
+Okay, well, how on earth are we going to put this in practice? It is basically a super tiny, literally microscopic nowadays a circuit.
+
+651
+01:14:17,960 --> 01:14:21,800
+And we talk about voltages are high or low. We'll keep it really simple.
+
+652
+01:14:22,080 --> 01:14:28,040
+We'll just say like our high is one near, um, kind of ground port is zero.
+
+653
+01:14:30,160 --> 01:14:39,440
+Typically if you're using like a 3.3 or a five volt system, let's just say and we've got wind, we are high zero volts, ground zero.
+
+654
+01:14:40,560 --> 01:14:44,600
+Just to make it super clear, why do we only need to do two levels?
+
+655
+01:14:45,080 --> 01:14:50,840
+I think I mentioned it in this class before, is that actually when we say one and zero, it's never just one and zero.
+
+656
+01:14:51,120 --> 01:14:56,960
+It's never perfectly right at the top. It's never perfectly right down on the bottom because you get a little bit of fluctuation.
+
+657
+01:14:58,280 --> 01:15:01,200
+Your machinery gets old sometimes.
+
+658
+01:15:01,720 --> 01:15:07,400
+You know, people talk about radiation from space can sometimes affect, although that becomes a little bit more disputed.
+
+659
+01:15:09,700 --> 01:15:12,260
+They are a little bit more wobbly than just high and low.
+
+660
+01:15:12,500 --> 01:15:16,820
+They are not perfect all the time, and we kind of give them thresholds to kind of go round here.
+
+661
+01:15:17,180 --> 01:15:23,260
+Then it's a zero if it's the top. This is one. Um, but for our sake we just say high and low.
+
+662
+01:15:24,420 --> 01:15:32,340
+It just makes things a little bit easier. If we decided we wanted to ten ranges, then our thresholds can be much closer together, right?
+
+663
+01:15:32,580 --> 01:15:39,220
+Like, there's only so much width we can take. And if you have, I don't know.
+
+664
+01:15:40,060 --> 01:15:46,340
+These are pretty modern in terms of how long these kind of bits have been in this room, but they're still going to be affected by heat.
+
+665
+01:15:46,580 --> 01:15:51,260
+Like this is boiling down here. Circuits start to get a bit brittle.
+
+666
+01:15:52,020 --> 01:15:56,020
+They might not read the voltage just correctly as they might have done when they were first made.
+
+667
+01:15:56,900 --> 01:16:00,460
+So we just say binary zeros and ones makes it a little bit easier.
+
+668
+01:16:00,660 --> 01:16:01,900
+Rather than trying to debate fluctuations.
+
+669
+01:16:02,780 --> 01:16:10,130
+There are some systems that use that, but they never really worked out because of course things broke, so we just worked with ones and zeros.
+
+670
+01:16:11,970 --> 01:16:19,930
+So if we're constructing a gate and we say, right, we've got our wires, we've got resistors, the block, the flow of electricity,
+
+671
+01:16:21,170 --> 01:16:29,730
+and then we look at how we block that flow of electricity with these transistors, taking in that input signal that's coming down the wire transistors.
+
+672
+01:16:30,530 --> 01:16:36,610
+I mean, nowadays they are tiny. You get thousands of them and quite a lot of built in South Wales, which is pretty cool.
+
+673
+01:16:37,730 --> 01:16:40,090
+Um, because we've got like big semiconductor research places.
+
+674
+01:16:41,050 --> 01:16:53,890
+Um, so we want to try and use these transistors, the things that kind of build these gates and give it a rule.
+
+675
+01:16:54,810 --> 01:16:59,930
+But we're using the exactly the same components that we might use for or as we do with and and not.
+
+676
+01:17:00,450 --> 01:17:05,960
+And they're all the same. That's just how we put them together and how those signals and transistors and resistors work.
+
+677
+01:17:06,760 --> 01:17:15,320
+That means that we have our functioning gates. I think our resistors make sure that we don't immediately went to ground and everything blows up.
+
+678
+01:17:16,120 --> 01:17:20,720
+So if you've ever, I don't know, had something trip, things like that typically that's to do with your resistors.
+
+679
+01:17:21,880 --> 01:17:29,600
+So here we go. Here's a circuit diagram. So currently I mean for most people our resume is not something you look at often.
+
+680
+01:17:30,400 --> 01:17:35,360
+So you've got the source at the top. We have handily labelled it that is permanently work.
+
+681
+01:17:35,840 --> 01:17:40,000
+Imagine there's just the battery on the end there that is constantly giving a high signal.
+
+682
+01:17:40,920 --> 01:17:46,120
+And of course, if we just don't know how to wire that here down to our ground, it wouldn't do anything.
+
+683
+01:17:46,440 --> 01:17:51,160
+It'd be a bit pointless, but you would just have a high signal all the way across the wire until it hit the ground,
+
+684
+01:17:51,440 --> 01:17:54,600
+and it'd probably drain you back to your old past and maybe set a fire.
+
+685
+01:17:55,520 --> 01:17:59,240
+We don't want that. So we build something around it. There we go.
+
+686
+01:17:59,560 --> 01:18:03,240
+There's our ground. That's our zero. The little kind of thing down here.
+
+687
+01:18:05,230 --> 01:18:09,390
+Lines of wires anywhere. There's a straight line that is a wire.
+
+688
+01:18:11,350 --> 01:18:15,390
+So are transistors the things made in semiconductor material?
+
+689
+01:18:16,910 --> 01:18:19,910
+They're in our little circles. Our zigzag is our resistance.
+
+690
+01:18:20,350 --> 01:18:25,670
+I remember the resistor is the thing that stops the power just immediately going and then being told by it.
+
+691
+01:18:26,190 --> 01:18:31,270
+We like a good resistor, but we're most interested about what's going on in here.
+
+692
+01:18:31,830 --> 01:18:37,750
+You might be able to guess that is where our gates sit. So how on earth we build a gate?
+
+693
+01:18:39,150 --> 01:18:47,070
+In fact, there's I don't know if anybody has been to Cism, Cism, anybody else admits haha.
+
+694
+01:18:47,670 --> 01:18:52,790
+Nerds tell me to do fancy manufacturing that.
+
+695
+01:18:53,270 --> 01:18:58,710
+Exactly. So on the campus, uh, there is a cartridge that stands on itself,
+
+696
+01:18:59,270 --> 01:19:03,060
+like the semiconductor wheels people, that's like all linked in with government and industry.
+
+697
+01:19:03,540 --> 01:19:08,140
+They are literally there. They're somewhere in relation to this building.
+
+698
+01:19:08,980 --> 01:19:12,020
+You can go on tours and see like how they build all the chips and things like that.
+
+699
+01:19:12,380 --> 01:19:18,780
+Super, super cool. And they basically supply internationally. Like the best chips you can do.
+
+700
+01:19:19,500 --> 01:19:23,180
+So if you ever see a tour come up go on one. They are pretty fun.
+
+701
+01:19:24,820 --> 01:19:28,700
+But what they do at the end of the day is look at how you put these gates together.
+
+702
+01:19:30,540 --> 01:19:40,180
+So we've got three terminals. We've got a base B, a collective C and then a metre.
+
+703
+01:19:41,660 --> 01:19:50,620
+We've got a base, we've got flex. We've got a letter. So if current flows into an emitter now imagine we've got a battery up here.
+
+704
+01:19:50,780 --> 01:19:59,260
+We've got ground down here. If this ends up with a high voltage, then we know that our source is connected to the ground.
+
+705
+01:19:59,860 --> 01:20:07,610
+So we've completely completed our circuit. This causes our output voltage to drop because we're just putting it in the ground.
+
+706
+01:20:07,930 --> 01:20:12,570
+Right. Like if you imagine like lightning goes into the ground, disperses, it's not going anywhere.
+
+707
+01:20:12,890 --> 01:20:22,530
+It's not driving anything. So if we have two of these switches, will we make decisions without the base?
+
+708
+01:20:23,770 --> 01:20:35,650
+Then we can start to make gates. So if we had a wired switch, an A and B after each other coming from the supply,
+
+709
+01:20:36,610 --> 01:20:40,490
+and in there we had, let's say, a light just so we had some kind of output.
+
+710
+01:20:43,170 --> 01:20:52,090
+There is only one path. Because we need that decision to be made about that lamp.
+
+711
+01:20:52,490 --> 01:21:00,390
+We need both of those switches. If A is closed and B is open, there's no path between the two.
+
+712
+01:21:00,990 --> 01:21:05,350
+Remember, Anne needs both of those signals. In this case, both of our switches to be high.
+
+713
+01:21:07,230 --> 01:21:11,310
+If either one is closed, then nothing's going to happen. It's going to run straight to ground.
+
+714
+01:21:11,710 --> 01:21:19,870
+It's like lightning hitting the earth. Nothing happens. If both are closed, we are completing that circuit and our alarm goes on.
+
+715
+01:21:21,950 --> 01:21:25,790
+So this is our own gate. Just a little bit more practically in terms of our circuit.
+
+716
+01:21:27,110 --> 01:21:32,350
+So what does that look like? It's a little bit like this. That first kind of thing I showed you.
+
+717
+01:21:32,470 --> 01:21:39,710
+Remember, we've got our base, our art collector. We've got two of these and they're in sequence.
+
+718
+01:21:41,910 --> 01:21:51,790
+So if this one and this one are low, which means we connect.
+
+719
+01:21:54,910 --> 01:22:01,980
+If we go to ground, nothing happens. That's it. There's X. That's all that We need to make sure we don't go to ground.
+
+720
+01:22:03,180 --> 01:22:06,300
+Now, if anybody is into transistors, that's a particular type of NPN.
+
+721
+01:22:08,020 --> 01:22:08,860
+Um, pretty fiddly.
+
+722
+01:22:11,340 --> 01:22:23,820
+So we got B1 and B2 to feed those bases, and that high signal coming in here helps make the transistors conduct, which is again a lot of circles.
+
+723
+01:22:25,180 --> 01:22:31,260
+So it helps us send down the signal. This is below the pair.
+
+724
+01:22:31,660 --> 01:22:36,620
+This is above that resistor. That kind of stops the immediate kick off ground.
+
+725
+01:22:38,180 --> 01:22:43,420
+So if both are high they conduct great. The source which is x.
+
+726
+01:22:43,740 --> 01:22:49,540
+We don't have to go down here because that kind of puts a little bit of a dampener on the signal coming down.
+
+727
+01:22:50,100 --> 01:22:57,330
+Off it goes like Zeppelin. If we've got too high and therefore we have a high output.
+
+728
+01:22:59,010 --> 01:23:07,530
+If this one isn't working yet, is is NPN transistor and and gate by itself as well seems to be.
+
+729
+01:23:08,130 --> 01:23:13,250
+Yes, I think it is. My electronic knowledge is a bit outdated, but I think you're right.
+
+730
+01:23:13,490 --> 01:23:18,450
+I'd have to double check. But essentially.
+
+731
+01:23:25,650 --> 01:23:29,610
+You've got. Your source.
+
+732
+01:23:32,170 --> 01:23:38,810
+If it's broken here, if you've not got a high signal, this doesn't connect. And therefore 0.0 here.
+
+733
+01:23:39,650 --> 01:23:43,650
+If both of them are low, doesn't connect, doesn't kind of bridge that little gap.
+
+734
+01:23:45,130 --> 01:23:56,090
+So it relies on both of these being a in sequence one after another and both of them being high for that to be high.
+
+735
+01:23:57,000 --> 01:24:00,120
+So this is what that kind of, uh.
+
+736
+01:24:02,800 --> 01:24:06,040
+Logic table looks like if you're starting to implement that with actual bits of hardware.
+
+737
+01:24:08,120 --> 01:24:12,040
+There we go. Exactly what I just explained. Not gates a little bit different.
+
+738
+01:24:13,200 --> 01:24:16,640
+So this is if we had that NPN transistor in here.
+
+739
+01:24:18,080 --> 01:24:25,440
+We've got in this case our resistor above we've got an output.
+
+740
+01:24:26,760 --> 01:24:30,240
+So if there's a high signal coming into the base of the transistor.
+
+741
+01:24:34,720 --> 01:24:40,000
+Then it pulls it low. And instead of going off here it shoots it down to the ground and nothing gets to go to the light.
+
+742
+01:24:42,560 --> 01:24:47,800
+So if this is high then we get a zero on our output.
+
+743
+01:24:50,200 --> 01:24:56,670
+If this is zero if it's not connected and that kind of direct line from our battery to our ground.
+
+744
+01:24:57,670 --> 01:24:59,750
+Isn't there great? That's zero. That's one.
+
+745
+01:25:01,870 --> 01:25:10,190
+So just by taking those exact same pieces and rearranging them slightly differently, we can get our and we have two in the landscape course.
+
+746
+01:25:10,670 --> 01:25:15,470
+But in this case all we're talking about is getting our source down below ground.
+
+747
+01:25:17,470 --> 01:25:21,110
+It all depends on what that input is. Does. Okay.
+
+748
+01:25:23,110 --> 01:25:26,350
+So if there's a low signal coming into the base, the transistor doesn't let any current through.
+
+749
+01:25:26,990 --> 01:25:30,710
+Kind of breaks it here and signal is high.
+
+750
+01:25:32,470 --> 01:25:36,790
+And if you see other way around okay. Two switches in parallel make it all.
+
+751
+01:25:37,790 --> 01:25:41,950
+So we had those switches side by side and we bridged the gap.
+
+752
+01:25:43,750 --> 01:25:49,150
+And we've got two possible paths. Remember. So always if either input is high then the output is high.
+
+753
+01:25:50,270 --> 01:25:53,780
+If they're side by side you only need one of them to be high to get that high output.
+
+754
+01:25:54,780 --> 01:25:59,580
+And if even if which is closed, the lamp light.
+
+755
+01:26:00,260 --> 01:26:04,180
+If both are closed, it stays lit, both open.
+
+756
+01:26:04,460 --> 01:26:08,940
+There's no path. The lamp is off that path. We just need at least one.
+
+757
+01:26:11,420 --> 01:26:19,420
+This is what looks like had to go for a slightly different source of my image, but it's exactly the same thing.
+
+758
+01:26:20,780 --> 01:26:25,340
+We've got our source at the top, we've got our switches, we've got our out.
+
+759
+01:26:26,420 --> 01:26:30,020
+That's a resistor. It's just very specific about what resistor it is our ground.
+
+760
+01:26:30,740 --> 01:26:35,340
+And you can see this is slightly more complicated because we've got okay a wire coming here.
+
+761
+01:26:35,540 --> 01:26:42,100
+It comes into wood switch. That switch comes in and it turns out here we've got this switch down here.
+
+762
+01:26:45,580 --> 01:26:49,700
+So these are in parallel rather than in sequence. So they're running both at the same time.
+
+763
+01:26:50,700 --> 01:26:56,520
+They're both fed from the source, and their outputs are joined when it comes to the output signal.
+
+764
+01:26:58,600 --> 01:27:01,640
+You've still got your two bases in your switches.
+
+765
+01:27:03,080 --> 01:27:12,360
+You've still got two signals coming in. Unlike your not, which only have the one and either input that's high then great.
+
+766
+01:27:13,000 --> 01:27:21,480
+You're making a connection. So you go, so if this one is closed and this one is open, you've got power coming down.
+
+767
+01:27:21,880 --> 01:27:28,240
+This is open. Great great great great great. Out of those if this one is open, then great output goes.
+
+768
+01:27:28,720 --> 01:27:31,760
+If both of them are connected, output goes.
+
+769
+01:27:32,000 --> 01:27:37,520
+If neither, then it comes down here. It stops, comes down here and it stops. There is no connection to the album.
+
+770
+01:27:40,960 --> 01:27:45,160
+Except that. So if you see them in parallel, that's an order.
+
+771
+01:27:47,800 --> 01:27:53,870
+Now of course, these are very, very simple components. There are millions of these little switches.
+
+772
+01:27:55,630 --> 01:28:01,670
+You bring them together into more complex circuits. You can describe these circuits as more complex Boolean expressions.
+
+773
+01:28:02,190 --> 01:28:07,910
+Just like gates. You can be like, you know, and be not fully loaded into the gears a little bit more complicated.
+
+774
+01:28:08,830 --> 01:28:13,470
+You can do truth tables and get those to be more increasingly more complex as you work through.
+
+775
+01:28:14,070 --> 01:28:19,070
+And your logic diagrams have that graphical representation so you can begin to trace and think about,
+
+776
+01:28:19,590 --> 01:28:25,630
+particularly if you're involved in the physical design of chips, how that kind of sits within the material that you've got.
+
+777
+01:28:26,270 --> 01:28:31,710
+So this is an example of in this point, three different gates.
+
+778
+01:28:34,350 --> 01:28:37,790
+Um, and so you don't need to many gates until you can start doing some interesting stuff.
+
+779
+01:28:37,950 --> 01:28:42,230
+I don't know if anybody does anybody use a Turing tumble in school? I did yes.
+
+780
+01:28:42,510 --> 01:28:47,070
+They're really good. I've got those in my office, but not in the world. You can do like full on,
+
+781
+01:28:47,350 --> 01:28:55,100
+like calculations and orders and things like that is literally just like a game of marbles that kind of represents signals and things.
+
+782
+01:28:55,340 --> 01:29:03,180
+It's good. You can do it online as well. So this is just a more complex table that's saying, okay, well if you've got oh no,
+
+783
+01:29:04,980 --> 01:29:11,580
+if you've got three different types learning two different types of gate, you've got these two parallel, then you've got this.
+
+784
+01:29:12,540 --> 01:29:15,020
+You can represent it just like you've done the other ones.
+
+785
+01:29:16,260 --> 01:29:22,100
+And you build your truth table and say, okay, well if we want a high output then we need at least A and B to be high.
+
+786
+01:29:22,820 --> 01:29:29,540
+But you could have a C, so eventually you're going to build up slightly more complicated outputs.
+
+787
+01:29:30,660 --> 01:29:34,100
+So that is it for me today we've looked at basic gates.
+
+788
+01:29:34,940 --> 01:29:40,660
+You've looked for truth tables. You've built some circuits. And now you can go home and let your brains decompress.
+

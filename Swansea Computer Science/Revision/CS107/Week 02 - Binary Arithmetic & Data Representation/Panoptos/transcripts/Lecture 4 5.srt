@@ -1,0 +1,2901 @@
+1
+00:00:08,040 --> 00:00:12,000
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Outright Java. Hello, world. I.
+
+2
+00:00:19,720 --> 00:00:24,200
+Don't know. I don't. Know.
+
+3
+00:00:27,360 --> 00:00:30,480
+But asking a question. Yeah.
+
+4
+00:00:37,640 --> 00:00:41,240
+I don't know why it's not right. One minute passed, so I'm going to get started.
+
+5
+00:00:43,440 --> 00:00:55,360
+Mike is not allowed. There we go.
+
+6
+00:00:55,760 --> 00:00:59,420
+That's a little bit better. I'm going to do the influencer thing again because Oh, no.
+
+7
+00:00:59,940 --> 00:01:07,340
+Probably clicking here. Uh, right. So that was what week down week went down last week although okay.
+
+8
+00:01:10,180 --> 00:01:13,780
+Can we now scan in score okay.
+
+9
+00:01:14,140 --> 00:01:18,620
+That's what we get for lightly bullying the art team for a week. Um, okay.
+
+10
+00:01:19,300 --> 00:01:25,300
+Great. As a reminder, we did another piece this last week.
+
+11
+00:01:26,900 --> 00:01:30,580
+Why do we care about number basis? Why do we care about converting them?
+
+12
+00:01:31,020 --> 00:01:35,740
+Well, we care about being able to read them as soon as we get.
+
+13
+00:01:36,220 --> 00:01:41,460
+We're dealing with binary strings. Really hard to keep track of them.
+
+14
+00:01:42,220 --> 00:01:47,860
+We can use hex and octal to make those a little bit more manageable. We use them in programming.
+
+15
+00:01:49,140 --> 00:01:53,740
+Anytime we're doing anything with like lower level, uh, hardware,
+
+16
+00:01:54,980 --> 00:01:59,110
+we need to care about number of pieces because we might be doing things directly to the hardware.
+
+17
+00:02:02,390 --> 00:02:07,630
+The best direction to know is how to convert something into decimal, and how to convert from a decimal to your base.
+
+18
+00:02:08,590 --> 00:02:09,830
+We get a lot surprise on that coming up.
+
+19
+00:02:11,110 --> 00:02:16,230
+If we want to do from I don't know, let's say base eight to base 16, a way we can do that if it's going through decimal.
+
+20
+00:02:16,790 --> 00:02:21,710
+As long as you know how to get the decimal and out of decimal, the process is the same depending on which basis you choose.
+
+21
+00:02:23,790 --> 00:02:28,990
+You can use that method rather than having to go, I don't know your 14 times table to be able to do any conversions there.
+
+22
+00:02:30,830 --> 00:02:37,950
+So if we're going from base B, which just means you pick a base, in this case we need to represent what that might be.
+
+23
+00:02:39,110 --> 00:02:44,310
+Then we need to look at how each of those digits in terms of the position into a decimal,
+
+24
+00:02:44,710 --> 00:02:50,750
+and multiply it by the base to the power of wherever your position is.
+
+25
+00:02:51,510 --> 00:03:00,210
+So for example, if we're trying to convert octal into decimal, that we take are three times eight to the power two.
+
+26
+00:03:00,650 --> 00:03:02,890
+Eight is our base, two is our position in the notation.
+
+27
+00:03:04,490 --> 00:03:11,450
+And we add five times eight to the power one, two times eight, and seven times eight to power zero, which is just seven times one.
+
+28
+00:03:12,490 --> 00:03:13,170
+We add those all together.
+
+29
+00:03:14,290 --> 00:03:22,770
+We get that two, three, nine at the end, so we can easily convert between octal and our decimals exactly the same as our hex.
+
+30
+00:03:23,090 --> 00:03:26,570
+That is the only thing that we change out is what we're timing by.
+
+31
+00:03:26,850 --> 00:03:31,570
+So rather than ten times eight to the power two, we've got 16 to the power two.
+
+32
+00:03:32,850 --> 00:03:41,050
+We move through. We can do our conversions that way. Reminder in hex that we start using letters rather than digits.
+
+33
+00:03:42,290 --> 00:03:47,890
+I didn't ask, does anybody know why we decided to start using letters instead of digits?
+
+34
+00:03:51,570 --> 00:03:58,620
+Has anybody ever thought of that before? Does anybody ever again wondered like just more simples or just to represent.
+
+35
+00:04:00,660 --> 00:04:06,620
+So it is what is different between. Nine is the last number, ten is the next one.
+
+36
+00:04:07,420 --> 00:04:11,740
+What's the difference between them? There are two digits. You've got repeated.
+
+37
+00:04:12,380 --> 00:04:17,740
+Got. You said something back there that I think sounded is just two digits, so it can be confused.
+
+38
+00:04:18,580 --> 00:04:22,980
+Exactly. We can't represent ten easily with just one character.
+
+39
+00:04:24,020 --> 00:04:28,580
+So we need to be able to represent with one character. So when it gets to ten we start representing it.
+
+40
+00:04:28,700 --> 00:04:35,420
+Reluctance to kind of signify it's kind of rolled over into, um, above what we can represent.
+
+41
+00:04:36,140 --> 00:04:45,940
+So we start using letters. If we wanted to do decimal to any base, then while the number we're trying to figure out is not zero,
+
+42
+00:04:46,580 --> 00:04:51,340
+we divide it by the base, note what the remainder is and replace the quotient.
+
+43
+00:04:52,880 --> 00:04:55,200
+we do it in reverse again? This is the thing.
+
+44
+00:04:55,400 --> 00:05:03,320
+If anybody is doing this exam that I see the most often is when you're doing those divisions and you're being backwards, not.
+
+45
+00:05:03,720 --> 00:05:06,480
+Top to bottom, bottom to top to be able to get those numbers.
+
+46
+00:05:08,240 --> 00:05:16,400
+So for example, if we were trying to get from two, three, nine and our decimal two are three, five, seven in our octal,
+
+47
+00:05:16,800 --> 00:05:27,560
+the same thing we just did before we divide by eight, we figure out how many times we have, um, 29 or 8 into 29, which is 29 with a remainder seven.
+
+48
+00:05:28,360 --> 00:05:32,680
+We take that 29. We divide it again by eight. We take that remainder and divide that again by eight.
+
+49
+00:05:33,320 --> 00:05:35,400
+And then we just count the remainders of those divisions.
+
+50
+00:05:35,840 --> 00:05:41,400
+So in this case we've got remainder three, remainder five, remainder seven which means easy 357 in octal.
+
+51
+00:05:43,120 --> 00:05:47,720
+Exactly the same with our base 16 we divide by 16.
+
+52
+00:05:49,080 --> 00:06:00,210
+We keep dividing our, um, our remainder, uh, until we can count backwards and we get our conversion.
+
+53
+00:06:01,530 --> 00:06:06,490
+And then again, we've got that conversion into our letters because it's above nine.
+
+54
+00:06:08,650 --> 00:06:14,250
+If we wanted to do beta X to BC, which means we don't go through decimal, you can still do exactly the same algorithm.
+
+55
+00:06:15,050 --> 00:06:20,890
+It's just not intuitive to us. Easier to go by a decimal just makes it easier for us.
+
+56
+00:06:21,570 --> 00:06:26,450
+Of course, if you are happy to just do all of that work, you can.
+
+57
+00:06:27,930 --> 00:06:35,970
+And we did that. A brief mention about if we're doing Powers of two, then it's easy enough to convert between octal and hex.
+
+58
+00:06:36,690 --> 00:06:41,250
+You just group them right to left in either threes or fours, depending on what you want to go to.
+
+59
+00:06:41,450 --> 00:06:46,410
+Octal three hex is four and that gives us our outcome as well.
+
+60
+00:06:46,850 --> 00:06:56,470
+So some slightly easier ways for some of the options, but the division example and the multiplication example, they work no matter what.
+
+61
+00:06:57,310 --> 00:07:00,910
+So little recap if we've forgotten what we've talked about last week.
+
+62
+00:07:01,630 --> 00:07:06,910
+Um, but also perhaps, you know, precious things, a thing you might not have been able to see the things from last week, too.
+
+63
+00:07:07,190 --> 00:07:10,550
+And it is important because today we're going to talk about arithmetic.
+
+64
+00:07:11,430 --> 00:07:14,550
+So you've done a little bit of your maths. Okay.
+
+65
+00:07:15,550 --> 00:07:20,030
+Um, we're going to talk a little bit about maths here. It's fairly straightforward.
+
+66
+00:07:20,670 --> 00:07:28,110
+I would say um we'll talk a little bit more about why it's important that we do this and how important this is for number representations.
+
+67
+00:07:29,070 --> 00:07:35,710
+So binary addition I'm going to do the thing I did last week where we looked at additions and we
+
+68
+00:07:35,870 --> 00:07:41,110
+looked at conversions and we looked at decimal just to try and get the same principles down.
+
+69
+00:07:41,310 --> 00:07:49,080
+It's exactly the same principles we're just used to, I don't know, doing We've additions like this and we've probably got like,
+
+70
+00:07:50,080 --> 00:07:56,440
+I'm pretty sure where everybody in this room, no matter what time you woke up, is able to probably sit and do that.
+
+71
+00:07:56,560 --> 00:07:59,600
+Maybe you do it in your head, maybe you don't know. Write down a bit of paper either.
+
+72
+00:07:59,920 --> 00:08:05,360
+Spine. But we generally have an agreed process, right? You start right to left and you take on your carry.
+
+73
+00:08:05,720 --> 00:08:11,920
+So you might go, okay, seven plus five, we've got a two and a word because that's 12.
+
+74
+00:08:12,560 --> 00:08:19,960
+So we go we've represented our 12. We move our next column along and we do one plus eight plus seven right at 16.
+
+75
+00:08:20,560 --> 00:08:24,040
+So we get six in that column. And then we got the one here right.
+
+76
+00:08:24,720 --> 00:08:29,400
+Easy. Exactly the same if we're going to do something like this.
+
+77
+00:08:31,680 --> 00:08:38,680
+But in this case we still work right to left. And we know that we can the max we can ever have in a column as one.
+
+78
+00:08:40,040 --> 00:08:44,360
+And if we have two words that write them together, then that's going to roll over, isn't it?
+
+79
+00:08:44,440 --> 00:08:49,060
+It's going to move up one column, so we carry it just like. If we get over ten when we're adding two.
+
+80
+00:08:49,300 --> 00:08:55,900
+Decimal numbers together. So if we are starting right to left I forgot my clicker which is really annoying.
+
+81
+00:08:56,180 --> 00:09:04,940
+So you have to bear with me. We do. One plus one is two, in which case there's zero in our first column and we carry a one.
+
+82
+00:09:06,540 --> 00:09:10,060
+Now we've got one plus one plus one, which we know is three honeybees.
+
+83
+00:09:10,660 --> 00:09:14,060
+Quicker doing don't know digits on their fingers and what that might be in binary.
+
+84
+00:09:14,860 --> 00:09:19,980
+That means we get a one in this position column and we carry another one.
+
+85
+00:09:20,580 --> 00:09:26,660
+So something like that. So we don't want those all. So we've got three which is technically a one and one one in the column.
+
+86
+00:09:26,940 --> 00:09:31,020
+We're in one on the next column which is great. We don't have to worry about too many rollovers.
+
+87
+00:09:31,540 --> 00:09:34,860
+Now we can do one plus one plus zero, which is exactly what we've already done.
+
+88
+00:09:36,180 --> 00:09:46,710
+So we have a zero or a tally one when a word is 0 or 1 in the solid zero.
+
+89
+00:09:47,390 --> 00:09:55,870
+How do you carry? Perfect. Um, so until we get this one where we've got 1.00, right.
+
+90
+00:09:56,110 --> 00:09:59,270
+We don't have to do any carrying now. And it comes in this column.
+
+91
+00:10:01,110 --> 00:10:06,830
+The last carry one plus one is 010. So we get zero in this column and we carry it with one.
+
+92
+00:10:08,470 --> 00:10:13,030
+So it's actually pretty nice. Maybe if you've done it before this isn't anything new.
+
+93
+00:10:13,830 --> 00:10:15,230
+Just so you can have a little practice.
+
+94
+00:10:17,350 --> 00:10:24,870
+Can anybody well say anybody I'm going to give you like five minutes to have a go at working this one out with all of your carries,
+
+95
+00:10:25,270 --> 00:10:29,310
+knowing that one plus one is one and zero and you carry one.
+
+96
+00:10:30,350 --> 00:10:33,590
+And if you've got three, you've got one in that column, carry one.
+
+97
+00:10:35,630 --> 00:10:39,230
+Let's see what I want. So I'm going to give you some quarterbacks.
+
+98
+00:10:39,790 --> 00:10:47,490
+Have a go about feel free to do it. Your the notes of a phone on a bed of paper in your head, if you can.
+
+99
+00:12:36,710 --> 00:12:40,560
+I should say you're not talking. If you'd like to talk while we're waiting. You don't have to sit in total silence.
+
+100
+00:12:43,440 --> 00:12:57,740
+You do? Not six seconds.
+
+101
+00:12:58,280 --> 00:13:13,520
+Just go with me through it. Yeah.
+
+102
+00:13:14,720 --> 00:13:19,520
+01911. One.
+
+103
+00:13:21,280 --> 00:13:27,760
+One. One. Two.
+
+104
+00:13:28,080 --> 00:13:33,280
+Three. Two.
+
+105
+00:13:33,600 --> 00:13:36,620
+1011. Three. One. So.
+
+106
+00:13:37,740 --> 00:13:50,500
+That's. Right. Yeah. Okay.
+
+107
+00:13:53,260 --> 00:13:59,860
+And so. Yeah. And.
+
+108
+00:14:05,460 --> 00:14:09,980
+This is just wrong. All right. Let's see. Okay. Yeah.
+
+109
+00:14:12,620 --> 00:14:15,700
+Okey doke. Yeah. I feel like January in the room.
+
+110
+00:14:15,980 --> 00:14:19,620
+We've had a good go. If you're still working on it, feel free to keep working on it.
+
+111
+00:14:20,340 --> 00:14:24,460
+Um, did anybody do any conversion into decimal?
+
+112
+00:14:24,940 --> 00:14:32,060
+Doesn't even know what the two numbers are. It is five, 85 and 50.
+
+113
+00:14:32,980 --> 00:14:37,430
+So you could quite literally convert it Converted to decimal. Done that and then gives you the binary.
+
+114
+00:14:38,870 --> 00:14:47,870
+Um, who feels brave enough to give me the answer they got in binary, and you can try it out.
+
+115
+00:14:49,470 --> 00:14:54,550
+11031000, close.
+
+116
+00:14:55,430 --> 00:14:58,990
+Anybody else? 1100100. Yes.
+
+117
+00:15:00,910 --> 00:15:09,550
+That's 1100100. So running through how much of that is really.
+
+118
+00:15:09,830 --> 00:15:14,350
+Well, that's where we've got that at this point we carry that word.
+
+119
+00:15:14,590 --> 00:15:27,510
+We've got another word possible though. And we talk about this one plus one one plus one.
+
+120
+00:15:27,830 --> 00:15:34,570
+Again we carry it. This one's bit me. We have a one in here I think I'm off by that.
+
+121
+00:15:34,850 --> 00:15:40,650
+First worked for you. 000115. Left with an extra in there.
+
+122
+00:15:41,530 --> 00:15:44,610
+My bad. So this one here?
+
+123
+00:15:46,370 --> 00:15:51,530
+Nope. That is too far. I'll come back. Okay. That one is one of those words.
+
+124
+00:15:51,770 --> 00:15:57,130
+It should have zero. Not a word. That is my mistake. There we go.
+
+125
+00:15:58,930 --> 00:16:04,050
+There's another one. There's another one coming up. Um, so the first one is.
+
+126
+00:16:04,210 --> 00:16:07,770
+It's the fourth one. This one? Ah, yeah.
+
+127
+00:16:07,970 --> 00:16:11,450
+Then go see, I edited this and then I didn't edit the answer.
+
+128
+00:16:11,930 --> 00:16:19,810
+So you're capturing. Uh, so we've got one zero, not 111 no, 100011.
+
+129
+00:16:24,930 --> 00:16:28,490
+Harder because I've left that in. So I don't hit that.
+
+130
+00:16:28,730 --> 00:16:31,980
+So I don't care for the people up. Yeah. Okay.
+
+131
+00:16:33,100 --> 00:16:36,540
+So, uh. The.
+
+132
+00:16:46,780 --> 00:16:53,740
+Downside of inheriting slides. So mine is the fact that I just confused everybody by showing incorrect positions.
+
+133
+00:16:54,660 --> 00:16:57,900
+Um, that's what we should be getting at. Which equals wind.
+
+134
+00:17:01,460 --> 00:17:10,340
+Direction. So if we're doing subtraction, we get to take this idea of borrowing that we did carrying.
+
+135
+00:17:11,100 --> 00:17:17,260
+Now we get to think about borrowing. So we have the same idea with decimal.
+
+136
+00:17:18,220 --> 00:17:22,740
+And we're doing 87 -59. Of course we can't take nine away from seven.
+
+137
+00:17:23,060 --> 00:17:25,340
+We've got to borrow one from further up.
+
+138
+00:17:27,300 --> 00:17:34,960
+So instead of saying one from seven we say went from 17 and we take one from the eighth, which we'll worry about when we get there.
+
+139
+00:17:35,160 --> 00:17:38,840
+And we do our subtraction on the next call, which gives us eight.
+
+140
+00:17:39,880 --> 00:17:45,520
+We move up one column and we know, okay, we need to take one away from that eight because you've already borrowed it.
+
+141
+00:17:46,400 --> 00:17:50,640
+So now we're doing five from seven and we get 28.
+
+142
+00:17:51,840 --> 00:17:57,000
+Great. Easy. We probably don't even think about doing that nowadays if we're doing our any decimal subtraction.
+
+143
+00:17:59,160 --> 00:18:04,400
+The same thing applies to binary. So let's say we take the same numbers.
+
+144
+00:18:06,520 --> 00:18:12,320
+We've gone better than in binary. Now we're going to do our subtraction. One from one.
+
+145
+00:18:12,680 --> 00:18:18,960
+Pretty easy right. We just get a zero. We do another one from one.
+
+146
+00:18:19,840 --> 00:18:23,520
+Great. Still zero zero for one.
+
+147
+00:18:26,560 --> 00:18:29,890
+We're not taking anything away, so don't worry about it. The next one is the tricky one.
+
+148
+00:18:30,090 --> 00:18:33,250
+Suddenly we've got minus one from zero.
+
+149
+00:18:36,850 --> 00:18:39,850
+We need to borrow from one further up. How on earth does that work?
+
+150
+00:18:40,250 --> 00:18:43,490
+If we're working in binary, we have, you know, a spring 1000.
+
+151
+00:18:44,410 --> 00:18:47,770
+Instead of seven, we get 17. Very, very similar.
+
+152
+00:18:48,090 --> 00:18:55,090
+What we do is we borrow up the chain and we say, right, we're going to take that one from the next column and we're going to bring it down.
+
+153
+00:18:56,490 --> 00:18:58,970
+And while it does say ten there, we know that means two.
+
+154
+00:19:00,890 --> 00:19:07,290
+So now instead of taking one away from nothing, we're taking word away from the binary representation of two.
+
+155
+00:19:09,530 --> 00:19:17,610
+Hello. Don't know what was. So white.
+
+156
+00:19:17,890 --> 00:19:21,930
+Away from two. One. Nice and easy.
+
+157
+00:19:23,170 --> 00:19:27,950
+Except now we're running into the same issue. The next column we've already borrowed.
+
+158
+00:19:29,350 --> 00:19:35,510
+So we're actually taking one away from zero again. So we need to borrow for the next position.
+
+159
+00:19:37,910 --> 00:19:42,870
+However, you might have noticed why I'm using this as an example, because nothing we borrow from here,
+
+160
+00:19:44,310 --> 00:19:49,510
+but you have to borrow even further up the chain and take it from here.
+
+161
+00:19:51,750 --> 00:19:58,350
+We're going to have to bring that one down. So it's two, but we still not got a one in the column where we need it.
+
+162
+00:19:58,550 --> 00:20:03,470
+We're still subtracting from from our zero. And this one is not figured out yet.
+
+163
+00:20:05,990 --> 00:20:09,030
+So we borrow in the next column. We keep bringing it down.
+
+164
+00:20:09,430 --> 00:20:12,030
+But because we're borrowing from a column it's already got two in it.
+
+165
+00:20:12,150 --> 00:20:21,750
+If we're moving one further down we can leave a one in that, the middle one with the one above it now.
+
+166
+00:20:22,590 --> 00:20:26,480
+So we've got two in the column we need to subtract from.
+
+167
+00:20:27,360 --> 00:20:31,560
+We've got one in the column that we've left behind where we borrowed one from it.
+
+168
+00:20:32,840 --> 00:20:36,040
+Which means we've got one from one. Fabulous.
+
+169
+00:20:39,240 --> 00:20:42,560
+Deal with two. So we've got one left over. We've got one from one here.
+
+170
+00:20:43,160 --> 00:20:46,360
+That's not two. Just normal. One from work.
+
+171
+00:20:47,960 --> 00:20:51,880
+And we've already borrowed from that first digit. So there's actually nothing there anymore.
+
+172
+00:20:54,120 --> 00:20:57,160
+So there we go. Nice idea of borrowing.
+
+173
+00:20:58,440 --> 00:21:01,520
+And because we've got these two leading zeros, we don't need to worry about those.
+
+174
+00:21:01,840 --> 00:21:09,960
+We can just we can ignore those. And we've got other which is 28, which is exactly what we had when we did our decimals.
+
+175
+00:21:11,360 --> 00:21:17,360
+So in a slightly smaller version. Have a little try out of this.
+
+176
+00:22:39,520 --> 00:22:42,960
+Again, we are allowed to talk to each other. I promise I won't get upset.
+
+177
+00:22:44,720 --> 00:23:04,440
+I'm going to pretend it's not really concentrating. Right to left.
+
+178
+00:23:16,040 --> 00:23:19,930
+Oh. You.
+
+179
+00:23:25,050 --> 00:23:32,850
+Know. I used to, I know.
+
+180
+00:23:42,170 --> 00:23:50,730
+That's some explanation. So they gave you an easy way to remember it anyway.
+
+181
+00:23:51,210 --> 00:23:54,210
+Some. Actions.
+
+182
+00:23:55,050 --> 00:24:03,850
+You know how to get the same result. And I don't usually don't even do it.
+
+183
+00:24:05,170 --> 00:24:10,890
+So just see what. Happens. But I taught myself.
+
+184
+00:24:15,970 --> 00:24:26,910
+This is my. When. It comes to not one.
+
+185
+00:24:27,230 --> 00:24:30,990
+You know it. Maybe.
+
+186
+00:24:41,790 --> 00:24:45,350
+You know how you feel. Yeah.
+
+187
+00:24:49,470 --> 00:25:02,270
+I know, I know. But, you know, I was kind of just like, you know, how is it that.
+
+188
+00:25:05,590 --> 00:25:08,670
+You know what I never expected?
+
+189
+00:25:09,470 --> 00:25:17,520
+So. What do you think of something?
+
+190
+00:25:21,400 --> 00:25:29,280
+How did you get there? I didn't find it. But it turned out.
+
+191
+00:25:34,000 --> 00:25:56,400
+Nicely. Yeah, yeah.
+
+192
+00:26:02,720 --> 00:26:07,360
+Yeah, yeah. I don't need to bring it up.
+
+193
+00:26:10,200 --> 00:26:15,780
+On you? I usually do it by.
+
+194
+00:26:16,700 --> 00:26:24,380
+I get my. Stuff.
+
+195
+00:26:26,700 --> 00:26:32,140
+Out. Should I buy six more seconds to finish up?
+
+196
+00:26:38,820 --> 00:26:43,300
+I mean. It's just.
+
+197
+00:26:44,940 --> 00:26:51,100
+Yeah. Yeah yeah. Yeah.
+
+198
+00:26:54,820 --> 00:27:00,820
+Yeah, yeah. Yeah.
+
+199
+00:27:06,020 --> 00:27:12,820
+Yeah. It's like something. From each other.
+
+200
+00:27:13,180 --> 00:27:19,190
+start to finish. Oh. He dokie. Oh, this one's a little bit nicer than my old one.
+
+201
+00:27:19,390 --> 00:27:23,830
+And I just double checked. And it turns out I can do subtraction in binary, but apparently just not addition.
+
+202
+00:27:24,790 --> 00:27:36,870
+Who knows what these two numbers are in deaths and more. It was 313 and 313 and three, which obviously if you might have them, gives you ten.
+
+203
+00:27:37,470 --> 00:27:40,950
+I don't mind if you want to do those calculations just to double check you've got it right.
+
+204
+00:27:42,110 --> 00:27:47,550
+Uh, does anybody feel brave enough what they got for one minus one 1010?
+
+205
+00:27:49,310 --> 00:27:52,350
+Oh, okay. We got the answer, which is correct. So. Hooray!
+
+206
+00:27:53,270 --> 00:27:57,870
+Uh, one minus one is obviously zero. This is the tricky bit.
+
+207
+00:27:58,990 --> 00:28:00,590
+It's a trick like the trickiest bit.
+
+208
+00:28:00,910 --> 00:28:08,950
+It's like how on earth you do this kind of borrowing that makes total sense when you're doing decimal, because we've done it to death.
+
+209
+00:28:09,470 --> 00:28:13,930
+But suddenly it becomes kind of complicated when you're doing it with your binary.
+
+210
+00:28:15,170 --> 00:28:23,690
+So we borrow the one from the next column, and even though it says one zero, we've got to tell us how.
+
+211
+00:28:23,810 --> 00:28:28,850
+That doesn't mean it's ten. It just means it's two. We're just borrowing from the next column along.
+
+212
+00:28:29,130 --> 00:28:32,730
+So you can never represent 2 or 1 column in binary. We can do zero and one.
+
+213
+00:28:33,210 --> 00:28:37,770
+So boring for the next column. So kind of saying well what's 1 or 2 minus one.
+
+214
+00:28:39,210 --> 00:28:45,250
+But we've then got the lovely zero -0 and we're not taking anything away here.
+
+215
+00:28:45,610 --> 00:28:52,130
+So we've got 1010, which if you count on your fingers and you know your binary basis gets us ten.
+
+216
+00:28:53,170 --> 00:29:00,010
+However, this was my previous example that I had given you, and I decided that I wasn't going to do it because it was a mean.
+
+217
+00:29:02,570 --> 00:29:09,820
+Oh, yeah. Can anybody tell me why that's mean and why I've changed my mind.
+
+218
+00:29:12,220 --> 00:29:15,380
+You know, it's a really big number.
+
+219
+00:29:17,020 --> 00:29:21,180
+And you've got the basically all. If you do one -0, you borrow from the next one and there's nothing there.
+
+220
+00:29:21,340 --> 00:29:24,220
+So you borrow from the next one, you borrow for the next one and the next one and the next one.
+
+221
+00:29:25,580 --> 00:29:30,580
+Um, it's all zero until you get to that final column all the way on the left.
+
+222
+00:29:33,300 --> 00:29:36,340
+I mean, if you worked it out, it's actually fairly simple.
+
+223
+00:29:37,060 --> 00:29:42,100
+If it was a decimal. Did you have thoughts? Isn't that just, um, zero metal ones?
+
+224
+00:29:42,820 --> 00:29:48,260
+Where is the answer? I'll find out I like. I like that you've thrown your your thoughts out there.
+
+225
+00:29:49,060 --> 00:29:52,980
+It'll be very relevant to the second part of this lecture as well. I just wanted to do that.
+
+226
+00:29:53,460 --> 00:29:57,620
+Let me know what the top number is. I actually don't ever have it in my notes.
+
+227
+00:29:57,940 --> 00:30:03,260
+And 321 28128I think it was 68.
+
+228
+00:30:04,500 --> 00:30:11,760
+It's just one short 64. I was just going to say what I mean if I said, oh yeah, it's 128 minus one.
+
+229
+00:30:12,640 --> 00:30:17,000
+Great. I think if you know your binary, you've got the answer here.
+
+230
+00:30:17,240 --> 00:30:22,240
+It would just be a leading zero. And there are lots of ones because we need to represent one, two, seven.
+
+231
+00:30:24,960 --> 00:30:28,000
+So all we do is take the ones from the very left.
+
+232
+00:30:28,280 --> 00:30:33,600
+We bring them all the way down, I guess. And we go okay, well, nothing to do there.
+
+233
+00:30:33,800 --> 00:30:40,360
+We need to move it again all the way down. We need to learn that word all the way down the column.
+
+234
+00:30:41,440 --> 00:30:45,360
+And now we're doing okay. Well, there's one from two. Great.
+
+235
+00:30:45,600 --> 00:30:51,280
+Well, we know what that is. Before you borrow it in the next column.
+
+236
+00:30:52,200 --> 00:30:55,640
+That's one. So it's one -0, one -0 one -0.
+
+237
+00:30:56,360 --> 00:30:59,880
+All over to the end. We've got zero -0. We just get rid of that.
+
+238
+00:31:01,840 --> 00:31:07,370
+So even though it looks kind of complicated, all we need to do is really get that Borrowing in our head.
+
+239
+00:31:07,610 --> 00:31:11,210
+The addition? Fairly simple. We're not doing too much there.
+
+240
+00:31:12,330 --> 00:31:16,770
+The main subtraction is how you borrow from the above.
+
+241
+00:31:19,930 --> 00:31:24,370
+So. We'll also be talking about complicated ranges.
+
+242
+00:31:24,810 --> 00:31:29,530
+But this will make more sense about why we're talking about it so much. We've done addition.
+
+243
+00:31:30,050 --> 00:31:33,250
+We've done subtraction. Let's talk about our time tables.
+
+244
+00:31:35,050 --> 00:31:38,490
+So how on earth do we do multiplication with binary?
+
+245
+00:31:39,050 --> 00:31:41,050
+I would argue it's the easiest of the lot.
+
+246
+00:31:41,410 --> 00:31:46,530
+It's my favourite at least, but you need to be able to do some subtraction and addition in order to be able to do it.
+
+247
+00:31:47,570 --> 00:31:54,690
+So all you have to do is multiply one of the numbers of each digit by the other binary number, and then we just sum them all together.
+
+248
+00:31:55,530 --> 00:32:01,410
+So let's say we've got this number. Anybody can have to work out what those numbers are.
+
+249
+00:32:08,510 --> 00:32:13,510
+Inside. You want to look at this in your head? It is five and 11, so we know we should be expecting 55.
+
+250
+00:32:14,390 --> 00:32:18,030
+Of course, they're not expecting anybody to immediately know what 55 is in binary.
+
+251
+00:32:19,190 --> 00:32:23,030
+This is where I want my little, um, laser pointer. But you have to bear with me.
+
+252
+00:32:23,270 --> 00:32:31,310
+So what we do is we take our top number 101, what I want, and we times it by one.
+
+253
+00:32:32,990 --> 00:32:36,710
+And because that one is in the far right column, we start in the furthest right column.
+
+254
+00:32:36,990 --> 00:32:44,830
+And we write that number out for one zero, one essentially be the same as doing what's five times one binary, what's 181 times one.
+
+255
+00:32:45,830 --> 00:32:49,550
+It's going to be exactly what we started with 181. What do we do next.
+
+256
+00:32:49,750 --> 00:32:53,950
+So we move one column up and this time we've got another one.
+
+257
+00:32:55,110 --> 00:32:58,510
+But we're in the second column. So we want to start from the same column and write up.
+
+258
+00:32:59,070 --> 00:33:02,690
+So we do. So we put a copy of 101 starting in that second column.
+
+259
+00:33:03,810 --> 00:33:08,130
+Moving right to left. Times zero is nothing.
+
+260
+00:33:09,610 --> 00:33:14,890
+So we just put a whole bunch of zeros. You can skip this part, but it's easy for me to up there to explain how this works.
+
+261
+00:33:15,490 --> 00:33:28,410
+And then finally we do our last one. We write the word or write the number 101, starting wherever that digit is in terms of columns, we write it out.
+
+262
+00:33:29,570 --> 00:33:32,970
+The biggest mistake is forgetting your shifts. How far along the tip?
+
+263
+00:33:33,250 --> 00:33:36,530
+As long as you match up with. I tend to write it like this.
+
+264
+00:33:36,930 --> 00:33:44,090
+If you're in an exam, you want to work things out. This is a good way to do it, and all you have to do then is add these up.
+
+265
+00:33:48,890 --> 00:33:53,010
+So these are the values we need to work with. But we've got one plus nothing.
+
+266
+00:33:53,570 --> 00:33:57,530
+There's nothing in there. We've got zero plus one.
+
+267
+00:33:58,010 --> 00:34:02,340
+We've got one plus multiple zeros. So we just work through where it's left.
+
+268
+00:34:03,540 --> 00:34:06,860
+So we say right. Well, easy.
+
+269
+00:34:08,540 --> 00:34:11,900
+Next one is zero plus one one.
+
+270
+00:34:14,900 --> 00:34:24,220
+One plus 010111010. And carry one.
+
+271
+00:34:24,580 --> 00:34:31,020
+Perfect. So we're carrying one. We've then got zero plus zero plus one.
+
+272
+00:34:33,740 --> 00:34:37,060
+And one plus nothing. What?
+
+273
+00:34:37,900 --> 00:34:41,940
+What? There we go. That is your multiplication.
+
+274
+00:34:42,700 --> 00:34:49,460
+That is that easy? All you need to do is depending on that bottom number is just multiply the top number.
+
+275
+00:34:49,900 --> 00:34:54,460
+Remember to shift wherever you are in terms of the positions of the multiplying number, and then add them all together.
+
+276
+00:34:55,980 --> 00:34:59,460
+Nice and easy. So how does it go?
+
+277
+00:34:59,760 --> 00:37:44,630
+try this one. I'm just going to.
+
+278
+00:37:48,270 --> 00:37:53,670
+Bring that up right there in the middle. How did you do that?
+
+279
+00:37:55,040 --> 00:38:06,160
+Yeah. Yeah.
+
+280
+00:38:08,520 --> 00:38:12,840
+It's just the exact same thing. I used to talk to you.
+
+281
+00:38:14,880 --> 00:38:26,040
+And then. I thought, well, then ask them.
+
+282
+00:38:33,200 --> 00:38:45,080
+Oh, you do a really good job. I couldn't get a.
+
+283
+00:38:55,980 --> 00:39:00,580
+O turn them both into each other.
+
+284
+00:39:03,580 --> 00:39:06,740
+Yes, that's what I do to check on you.
+
+285
+00:39:08,020 --> 00:39:15,380
+Sorry, I just got the last seven. Ten.
+
+286
+00:39:16,340 --> 00:39:28,700
+I. Think I know.
+
+287
+00:39:32,020 --> 00:39:49,980
+The end of days. What are you doing? Oh, I want to ask you a question.
+
+288
+00:39:52,430 --> 00:39:59,150
+But I. Like.
+
+289
+00:40:27,790 --> 00:40:34,750
+You guys. I just put heroes down.
+
+290
+00:40:40,270 --> 00:40:48,890
+Yeah. That.
+
+291
+00:40:52,530 --> 00:40:56,290
+Was. Really. Really?
+
+292
+00:41:00,210 --> 00:41:09,730
+Good. So how about yourself? So I think I do not like first time.
+
+293
+00:41:12,010 --> 00:41:15,930
+I think you have any sort of like. You ready to go sign?
+
+294
+00:41:16,210 --> 00:41:21,210
+Yeah. Okay. So actually, I learned for uni because I thought I probably need to increase awareness.
+
+295
+00:41:21,810 --> 00:41:25,450
+Oh, okay. I think that's probably just about enough time.
+
+296
+00:41:27,130 --> 00:41:36,250
+Let's walk through it. So we've got 111 time 1011 which is seven times 11.
+
+297
+00:41:37,010 --> 00:41:44,170
+Seven times seven. So we know we should be getting somewhere in the range of 77 in our binary.
+
+298
+00:41:46,010 --> 00:41:53,860
+So how do we do that. Well we start off again with a little grid, and we start off by looking over 1011.
+
+299
+00:41:54,740 --> 00:42:04,540
+We take the first digit in the column, the one and we say, right, well, one of everything in that column is just one word.
+
+300
+00:42:04,940 --> 00:42:07,020
+We're starting at the very right hand side again, because again,
+
+301
+00:42:07,260 --> 00:42:14,780
+the digit that we're multiplying by is the well, I wonder if we can get a little get go use a pointer.
+
+302
+00:42:15,460 --> 00:42:19,340
+We go nice. Um, that's what was by bike.
+
+303
+00:42:19,580 --> 00:42:24,260
+And that's what needs to be in this column full well we move up one.
+
+304
+00:42:25,020 --> 00:42:32,820
+Now we're looking at this digit. And we think 0111 you start it from the same column.
+
+305
+00:42:33,100 --> 00:42:37,940
+That's what we're multiplying in. And we move up one.
+
+306
+00:42:39,500 --> 00:42:42,740
+Nice easy. Well we've got zeros. You'd have to put them in if you don't want.
+
+307
+00:42:42,940 --> 00:42:46,360
+But I do it because it's easier to keep track of what I'm doing with my numbers.
+
+308
+00:42:47,520 --> 00:42:53,840
+And last but not least, we take this first one just here, and we take a copy of this.
+
+309
+00:42:55,000 --> 00:42:59,720
+Start in the right hand column. Move up. That's what we need to work out at this point.
+
+310
+00:42:59,920 --> 00:43:04,840
+Let me just do our auditions. So we've got one and nothing.
+
+311
+00:43:05,560 --> 00:43:11,920
+At this point, I'm pretty sure we're all aware that for one. We've got a one in a one which should leave us with what?
+
+312
+00:43:12,120 --> 00:43:15,160
+In this column? Yeah. Zero. We carry one.
+
+313
+00:43:17,320 --> 00:43:21,880
+Now we've got one and one and one. We have one.
+
+314
+00:43:23,280 --> 00:43:27,360
+So we have one in this column and we carry one then.
+
+315
+00:43:27,480 --> 00:43:31,560
+Now we've got one plus all this one. Again. So we've got one in this car and we carry one.
+
+316
+00:43:32,440 --> 00:43:36,600
+We've got one plus one zero. We've got one plus one.
+
+317
+00:43:38,080 --> 00:43:43,460
+And we carry one that's 77. So Multiplication.
+
+318
+00:43:44,900 --> 00:43:50,020
+I think it's quite nice as long as you've got your your addition down and you kind of know what you're doing to bump things off the column.
+
+319
+00:43:50,980 --> 00:43:58,660
+It's pretty straightforward. So as an old final thing, the five minutes before we take a break, I have got some extra challenges.
+
+320
+00:43:59,820 --> 00:44:06,940
+We've got an addition because it's been a while since we looked at that. We've got a subtraction and then we've got a cool subtraction.
+
+321
+00:44:08,900 --> 00:44:13,440
+So see what you get when you get to the last one. I'll check back in like five minutes.
+
+322
+00:44:13,700 --> 00:45:51,610
+See how we get on. So I.
+
+323
+00:46:00,490 --> 00:46:18,530
+Guess. I don't know.
+
+324
+00:46:22,130 --> 00:46:28,170
+Zero to. You can't. Say.
+
+325
+00:46:30,930 --> 00:46:34,930
+To you. What?
+
+326
+00:46:38,810 --> 00:46:43,540
+You want to He's just two.
+
+327
+00:46:44,900 --> 00:46:56,700
+Yeah. Yeah. Let's just say one thing is not the one thing you would do in this place.
+
+328
+00:46:58,380 --> 00:47:02,220
+I was just you just. Well, is that correct for that one?
+
+329
+00:47:03,100 --> 00:47:11,380
+Um. I think. It's going.
+
+330
+00:47:16,340 --> 00:47:22,940
+To. Be the one that.
+
+331
+00:47:26,860 --> 00:47:35,580
+You keep going. I don't know. I thought you could do it.
+
+332
+00:47:37,060 --> 00:47:43,120
+I get help. But think I'm looking backwards.
+
+333
+00:47:46,120 --> 00:47:52,880
+Everyone together? Yeah, yeah.
+
+334
+00:47:54,560 --> 00:47:58,560
+We have to think about what you're. Doing.
+
+335
+00:48:01,760 --> 00:48:09,680
+One thing. Only one. Thing.
+
+336
+00:48:13,000 --> 00:48:16,560
+I like that. Yeah, I try for them.
+
+337
+00:48:18,160 --> 00:48:21,400
+You. Know.
+
+338
+00:48:28,000 --> 00:48:37,650
+I used to play. One of my songs That's what I wanted.
+
+339
+00:48:41,730 --> 00:48:48,210
+To. Get. That would be representative.
+
+340
+00:48:49,890 --> 00:48:57,810
+So you can convert the numbers and have it. Do not carry it with those numbers in the end.
+
+341
+00:48:58,410 --> 00:49:02,650
+So. But I think I do.
+
+342
+00:49:02,850 --> 00:49:12,170
+And I'm always right. I'm used to the last little 60s.
+
+343
+00:49:14,610 --> 00:49:31,130
+All right. So no worries. You don't go through all of them. There's so many.
+
+344
+00:49:37,790 --> 00:49:42,150
+Okay. Hello? Okay.
+
+345
+00:49:42,830 --> 00:49:46,510
+I want to make sure you guys get this, like, a brain break in between the two of these.
+
+346
+00:49:46,830 --> 00:49:51,590
+So. Anybody got a guest on the first one?
+
+347
+00:49:53,750 --> 00:49:56,750
+0110110 left.
+
+348
+00:49:58,190 --> 00:50:02,190
+I was going to do a reveal one by one, but then I realised I got all the answers on the next slide.
+
+349
+00:50:02,430 --> 00:50:09,550
+And that would be bad for whoever wants to tell me what the next one is. I've heard it, I think.
+
+350
+00:50:09,990 --> 00:50:13,790
+0010011. What about my evil 11101?
+
+351
+00:50:17,470 --> 00:50:20,550
+Anybody know why evil is good?
+
+352
+00:50:22,790 --> 00:50:25,870
+You need two two's complement, which we're not using in here.
+
+353
+00:50:26,070 --> 00:50:32,960
+So you couldn't really do it. Love it. So this is going to lead down to our next section which is basically that goes into negative numbers.
+
+354
+00:50:33,320 --> 00:50:37,440
+How on earth do you know the binary number is negative? You've never seen like a minus one 001.
+
+355
+00:50:38,800 --> 00:50:48,240
+How on earth do you tell a computer that you're working with negatives? So that is going to be our our next little section.
+
+356
+00:50:49,600 --> 00:50:53,520
+I was 20 and I've got big red question marks for people that might not have done two's complement yet.
+
+357
+00:50:53,880 --> 00:51:00,960
+You've got a question or a thought. I thought if it was if it was using sine numbers, it would be the answer would be zero one, zero one.
+
+358
+00:51:01,320 --> 00:51:06,240
+The last one if it was signed. Most likely I can't do it off the top of my head, so I will trust you.
+
+359
+00:51:06,840 --> 00:51:12,000
+Um, but we will look at signs and signs next because we've done our main goals for this little bit,
+
+360
+00:51:12,160 --> 00:51:15,360
+which is we've looked at arithmetic, we've looked at a bit of binary computing.
+
+361
+00:51:15,920 --> 00:51:21,160
+We've going to look ahead to other representations. So that's actually Friday's lecture for now.
+
+362
+00:51:21,760 --> 00:51:25,760
+You get a little break. So we're going to say we'll start again at three.
+
+363
+00:51:26,840 --> 00:51:30,940
+Um, also if you want to do any little research to help me while we're here.
+
+364
+00:51:31,660 --> 00:51:35,020
+Feel free to scan that and tell me if you've done any physical computing before you came to university.
+
+365
+00:51:35,900 --> 00:51:39,660
+But zero pressure. It's just useful for me to know. Um, right.
+
+366
+00:51:40,180 --> 00:51:43,220
+I'm going to mute myself, and you can talk.
+
+367
+00:51:43,580 --> 00:51:48,660
+You can do whatever. Go get a coffee from outside if you want. Um, we will reconvene at 3:00.
+
+368
+00:51:58,220 --> 00:52:06,100
+Yeah. Under-representation seven.
+
+369
+00:52:07,500 --> 00:52:10,900
+Well, yeah. Yeah, yeah.
+
+370
+00:52:15,900 --> 00:52:25,420
+Yeah. I love. That question.
+
+371
+00:52:30,150 --> 00:52:37,630
+Do you think you know? Just what to say.
+
+372
+00:52:40,190 --> 00:52:50,190
+Oh, I'm so sorry. I feel like doing. Something bad every day.
+
+373
+00:52:56,710 --> 00:53:03,310
+I don't know. Yeah, that's like one of.
+
+374
+00:53:05,510 --> 00:53:12,350
+The easiest way when you're just figuring it out. I think, you know.
+
+375
+00:53:23,670 --> 00:53:26,670
+Like religious studies or something. Yeah. Yeah. That's true.
+
+376
+00:53:27,330 --> 00:53:33,410
+No. I'm just saying.
+
+377
+00:53:33,730 --> 00:53:39,010
+I think you're doing science. To do something else.
+
+378
+00:53:41,170 --> 00:53:44,330
+And then after. So after doing something.
+
+379
+00:53:48,650 --> 00:53:53,010
+That sounds. Like actual.
+
+380
+00:53:58,410 --> 00:54:15,250
+Physical therapy. So some other science.
+
+381
+00:54:15,690 --> 00:54:20,130
+Chemistry? Maybe. It's going to be some like.
+
+382
+00:54:24,490 --> 00:54:30,830
+I think it will Oh, yeah. I'm not. The same.
+
+383
+00:54:32,390 --> 00:54:36,150
+Yeah I see. Like I said, I have no idea.
+
+384
+00:54:38,230 --> 00:54:43,470
+All right. Since 19.
+
+385
+00:54:45,830 --> 00:54:52,070
+60. Five. I know, I know.
+
+386
+00:54:52,470 --> 00:54:56,710
+This is enormous and logical, but they are.
+
+387
+00:54:59,190 --> 00:55:06,510
+Associated with this. I'm about to get off.
+
+388
+00:55:07,110 --> 00:55:11,190
+I think I can run down. I don't know.
+
+389
+00:55:13,550 --> 00:55:19,590
+I mean, I think they showed up.
+
+390
+00:55:20,350 --> 00:55:24,320
+Like, you know, not. This is not I.
+
+391
+00:55:28,000 --> 00:55:34,080
+Want you to think that. I have a voice.
+
+392
+00:55:35,720 --> 00:55:40,840
+I. Always have.
+
+393
+00:55:41,880 --> 00:55:46,240
+I. Hope you don't make any of that.
+
+394
+00:55:47,440 --> 00:55:50,640
+Come on. Let's.
+
+395
+00:55:53,360 --> 00:55:57,400
+Take it away. Right now.
+
+396
+00:56:01,880 --> 00:56:07,040
+I wish I had more time.
+
+397
+00:56:07,440 --> 00:56:14,120
+Yeah, I've got my mind. Oh, yes, I know that.
+
+398
+00:56:14,760 --> 00:56:19,160
+I. Thought I was finally.
+
+399
+00:56:27,420 --> 00:56:34,020
+Did you know? That is.
+
+400
+00:56:47,940 --> 00:56:52,620
+That right? That's right. That's whenever you borrow damage.
+
+401
+00:56:53,460 --> 00:56:59,180
+You got it? Yes. I still don't know.
+
+402
+00:56:59,340 --> 00:57:13,860
+What do I need to do? Exactly like opening the window that you can work on.
+
+403
+00:57:14,100 --> 00:57:19,020
+So, um, I'm on my way back here.
+
+404
+00:57:25,190 --> 00:57:28,870
+And you know something?
+
+405
+00:57:35,790 --> 00:57:38,990
+Is wrong. I feel good.
+
+406
+00:57:40,150 --> 00:57:44,950
+I feel. Like.
+
+407
+00:57:50,310 --> 00:57:54,070
+I'm sorry. I don't know what happened.
+
+408
+00:57:54,990 --> 00:58:07,870
+I don't. Know.
+
+409
+00:58:25,170 --> 00:58:38,050
+That's. What I mean.
+
+410
+00:58:38,770 --> 00:58:44,170
+I. Used to be like, I don't.
+
+411
+00:58:53,010 --> 00:58:57,330
+Know. All right. All right.
+
+412
+00:58:59,810 --> 00:59:04,810
+I mean, if you get showing your work. I'm not going back to you.
+
+413
+00:59:06,650 --> 00:59:12,290
+Yeah. Thank you. Thank. You.
+
+414
+00:59:15,490 --> 00:59:20,380
+All right. Yeah.
+
+415
+00:59:21,140 --> 00:59:28,220
+Yeah. Yeah.
+
+416
+00:59:31,180 --> 00:59:35,500
+I've never known that. Now. Okie dokie.
+
+417
+00:59:35,860 --> 00:59:41,220
+Hopefully that gave everybody a chance to, like, decompress and maybe get some treats, I don't know.
+
+418
+00:59:41,860 --> 00:59:48,220
+Um, but I promise that if I finished a little bit earlier rather than than late.
+
+419
+00:59:49,260 --> 00:59:54,100
+So let's crack on. My most important question is.
+
+420
+00:59:54,820 --> 01:00:01,740
+Okay, we've done all of this. Why on earth do we care? Well, I mean, I'm not thinking of you because I just think, like we've got to.
+
+421
+01:00:01,940 --> 01:00:07,500
+There are reasons that we go through this. For example, um, old computers.
+
+422
+01:00:08,340 --> 01:00:16,760
+Um, I think I think we'll do this in a couple of weeks time talking about things like memory being able to work at this level.
+
+423
+01:00:17,800 --> 01:00:25,480
+Of course, before we had a terminal, before we had a text input and we were doing everything literally with signals, switches.
+
+424
+01:00:26,520 --> 01:00:31,000
+It was really important. It's still equally important. It still works on all exactly the same things.
+
+425
+01:00:31,920 --> 01:00:37,720
+Um, all I just got a little bit easier because suddenly we could type our instructions and they flip the switches rather than us manually doing it,
+
+426
+01:00:37,920 --> 01:00:46,520
+but it still operates on the same principles. It's also way easier in terms of these systems to differentiate between high and low, off and on.
+
+427
+01:00:47,080 --> 01:00:50,320
+So that's why we use binary. It's not to say that exactly.
+
+428
+01:00:50,760 --> 01:00:54,320
+All of those signals are exactly the same signal every single time.
+
+429
+01:00:54,640 --> 01:01:01,560
+They're not. They wobble a little bit, but we know if anything is above roughly this threshold, we consider it high.
+
+430
+01:01:01,840 --> 01:01:06,400
+Anything below this threshold, we consider it low. In fact, that's my next point.
+
+431
+01:01:07,040 --> 01:01:14,730
+Um, so it's important that we know these things. So if we're working with hardware at the hardware level, Don't we know what's going on?
+
+432
+01:01:15,650 --> 01:01:19,690
+Why do we want it? Well, we know we work in bits.
+
+433
+01:01:20,530 --> 01:01:25,850
+We use bytes, and we use bits and bytes in order to represent our data.
+
+434
+01:01:27,130 --> 01:01:31,890
+Typically, we don't do that very often nowadays unless you're working on some embedded systems.
+
+435
+01:01:32,290 --> 01:01:36,810
+Of course, it's still a massive area of industry, but you've got to think about this level.
+
+436
+01:01:37,570 --> 01:01:48,530
+Not everybody will do this, but it's still important to know. And this idea of word size I'm sure people see like 34 bit, 32 bits.
+
+437
+01:01:49,690 --> 01:01:54,850
+Maybe you already know what that means. Maybe you're kind of vaguely aware, but it's just how many instructions can you get?
+
+438
+01:01:55,370 --> 01:02:03,330
+Her her word for the computer. And the bigger the words you can send, typically the better.
+
+439
+01:02:05,650 --> 01:02:11,290
+Most of us that require 64 bit now, but it's very rarely. I mean, you get your, your, uh, your 32 bits.
+
+440
+01:02:12,190 --> 01:02:17,670
+Um, and if you are coming along to the retro gaming thing on Wednesday, I think we've got the Mega Drive,
+
+441
+01:02:17,990 --> 01:02:23,470
+which very proudly claims that it is a 16 bit machine, which was pretty wimpy for 1988.
+
+442
+01:02:25,950 --> 01:02:30,470
+In terms of representation, we're going to talk about this. You might notice that we were talking about poll numbers.
+
+443
+01:02:30,830 --> 01:02:36,990
+What on earth do you do to ride? And the only thing we've got going on right ones, if you want to represent negative numbers,
+
+444
+01:02:37,350 --> 01:02:42,190
+what happens if you want to represent floats your decimals. We know companies who work in that.
+
+445
+01:02:42,390 --> 01:02:48,710
+How on earth are we going to do that if we're just working in binary? Well, we'll get to that in a second.
+
+446
+01:02:50,950 --> 01:02:54,350
+But we also know that the data can be complex. We need to do conversions.
+
+447
+01:02:56,030 --> 01:02:59,630
+We've talked about how we convert. Now we build a bit of maths behind us.
+
+448
+01:03:00,190 --> 01:03:05,150
+And I put an X settings. I move it forward so we can have that little break in terms of where we want it.
+
+449
+01:03:06,110 --> 01:03:14,400
+We've spoken about this before as well. We use this type of data is to represent everything in the machine colours, sounds, shapes, objects.
+
+450
+01:03:15,440 --> 01:03:16,640
+All of it boils down to this.
+
+451
+01:03:18,840 --> 01:03:24,400
+Think about how much difficult or how much more difficult would be if everybody has got a laptop in front of them, has looked at their phone recently.
+
+452
+01:03:24,800 --> 01:03:29,240
+If everything was just in ones and zeros, it would basically be okay.
+
+453
+01:03:29,800 --> 01:03:35,080
+This is when we get into our next little bit, which is DOS complement, which we had briefly talked about.
+
+454
+01:03:35,920 --> 01:03:39,240
+And many people in the room might know what it is or that you did it a while ago.
+
+455
+01:03:39,520 --> 01:03:44,840
+So I have a little refresher. And for those of you that might not have seen it before, let's see how well I can explain it to you this time.
+
+456
+01:03:45,480 --> 01:03:48,840
+So we're talking about data on a finite machine.
+
+457
+01:03:49,440 --> 01:03:55,200
+There is we've talked about word sizes very briefly. There is only so much we can do when we give an instruction to a computer.
+
+458
+01:03:55,600 --> 01:03:59,520
+Now these computers can take thousands and thousands of instructions, which is great,
+
+459
+01:04:00,560 --> 01:04:04,200
+but you'd be surprised how little information you can get per those instructions.
+
+460
+01:04:06,120 --> 01:04:14,020
+We need to think about how we represent our whole numbers and we need to think about, uh, the arithmetic on negative numbers,
+
+461
+01:04:14,460 --> 01:04:20,060
+because we saw suddenly we were rolling over and we were having to take away what was like eight away from three,
+
+462
+01:04:20,900 --> 01:04:25,140
+and we were left with a random number that didn't really mean anything,
+
+463
+01:04:25,660 --> 01:04:29,580
+because we hadn't set ourselves up to be able to do negative numbers of binary.
+
+464
+01:04:31,380 --> 01:04:39,220
+So in terms of finite versus infinite, we know that computers can only process a finite finite amount of data, even the best computers in the world.
+
+465
+01:04:39,940 --> 01:04:48,340
+How on earth do we think about that representation? We need to have just enough information to be able to achieve our goals.
+
+466
+01:04:50,340 --> 01:04:55,940
+I need to make sure that we don't have so little that our computer is making strange noises at us,
+
+467
+01:04:56,500 --> 01:05:00,900
+um, strange outcomes of the data that we're providing.
+
+468
+01:05:02,820 --> 01:05:10,960
+So when I talked about our signals are off switches. This is a kind of analogue versus digital.
+
+469
+01:05:11,280 --> 01:05:18,720
+A lot of our older computers were analogue computers, so they dealt with a large range of values that they could work in,
+
+470
+01:05:18,960 --> 01:05:30,040
+which is great if you're thinking about, you know, representation I think here in audio, um, anything you want, lots of ranges of data you work with.
+
+471
+01:05:30,840 --> 01:05:35,920
+Now, the problem is, is that your signals can degrade so you lose those values over time.
+
+472
+01:05:36,680 --> 01:05:41,960
+Sometimes they can be misinterpreted. It can be harder to replace them if you don't really know what that data was in the first place.
+
+473
+01:05:43,080 --> 01:05:48,000
+Sometimes it's fine to be able to take an analogue signal and convert it to digital.
+
+474
+01:05:49,320 --> 01:05:53,000
+In this case, you've got, uh, integers. Fine.
+
+475
+01:05:53,640 --> 01:06:02,160
+Great. Love that. Sometimes you've got to approximate. I'm sure at some point I feel like phones, things nowadays with recordings are pretty good.
+
+476
+01:06:02,640 --> 01:06:07,370
+But if you've, I don't know, ever had to record your voice on a really poor quality microphone.
+
+477
+01:06:08,930 --> 01:06:15,730
+For some reason I'm going to like build a there. You can like record your voice and put it out there and it doesn't sound very good.
+
+478
+01:06:16,010 --> 01:06:20,370
+It sounds so good, but muffled doesn't really have the rich tone of voice nowadays.
+
+479
+01:06:20,890 --> 01:06:23,450
+I don't know, you said the voice note, and it sounds pretty, pretty similar.
+
+480
+01:06:25,050 --> 01:06:30,170
+I know it's because you've lost a little bit of data in that digitisation. We can perceive things in terms of analogue.
+
+481
+01:06:30,690 --> 01:06:32,690
+Our brains are very good at interpreting analogue signals,
+
+482
+01:06:33,490 --> 01:06:39,050
+but we can also tell when information is lost, particularly with audio and things like that.
+
+483
+01:06:41,130 --> 01:06:46,330
+So how on earth do we use our binary representations? This is exciting.
+
+484
+01:06:46,890 --> 01:07:01,330
+The animation is out of order. If we know a bit can represent 1 or 2 things a well in a zero, we know that 3 or 2 bits can represent four things.
+
+485
+01:07:01,690 --> 01:07:04,990
+We got four different states we can represent with. With two bits.
+
+486
+01:07:06,710 --> 01:07:10,990
+Three bits. We're getting up there. Four bits, eight bits, 64 bits.
+
+487
+01:07:12,030 --> 01:07:17,430
+We can start to represent a huge number of things. We can deal with pretty complex analogue data.
+
+488
+01:07:17,790 --> 01:07:25,630
+In fact, they've got this nice little. Thing here with all of the kind of amounts that you can, you can represent.
+
+489
+01:07:28,190 --> 01:07:34,990
+Um, if we are working with 64 bit, we can get to 18 quintillion different states.
+
+490
+01:07:35,870 --> 01:07:40,350
+So if you're working with a 64 bit computer, amazing. You've got 18 quintillion options.
+
+491
+01:07:40,750 --> 01:07:47,070
+And still even then, you might not be able to represent everything you want to represent, which is a challenge.
+
+492
+01:07:48,230 --> 01:07:52,030
+Um, you also have IP addresses.
+
+493
+01:07:52,510 --> 01:07:57,790
+I'm sure you've perhaps covered those. I think we might come in a little bit later on in the module as well.
+
+494
+01:07:59,030 --> 01:08:04,880
+So those include IPv4 which had a 32 bit address, which was basically like how many?
+
+495
+01:08:05,800 --> 01:08:12,240
+Um, it was like unique identifiers. I'd say that had 4.3 billion.
+
+496
+01:08:13,800 --> 01:08:21,280
+So you could register either, let's say it was 4.3 billion bits of equipment on IP addresses and it ran out.
+
+497
+01:08:22,080 --> 01:08:25,400
+We had too many things, even though we had however many million.
+
+498
+01:08:26,080 --> 01:08:32,840
+So they were like, right, we're going to use IPV, IPV six, which was 128 bits.
+
+499
+01:08:34,000 --> 01:08:40,120
+Um, we're still okay with that one for now, but it probably won't be long until we run out again.
+
+500
+01:08:41,000 --> 01:08:47,120
+And I think people in this 2038 problem some thoughts.
+
+501
+01:08:48,080 --> 01:08:58,320
+So the idea but yeah, isn't it like Y2K but for the sign 32 bit systems.
+
+502
+01:09:00,180 --> 01:09:06,940
+So if people aren't too sure what Y2K was, um, it was coming up to the year 2000.
+
+503
+01:09:08,220 --> 01:09:14,420
+Um, all the dates on the systems, if you think about, like how you do dates on computer systems, sometimes you just have like the last two digits.
+
+504
+01:09:15,620 --> 01:09:19,340
+Um, we've been slowly moving up and we knew. Right. Okay. It was 98, 99.
+
+505
+01:09:20,620 --> 01:09:27,580
+Well, the computer thought when it went to zero zero for the new millennium that that was going to be 1900 and everything was going to break,
+
+506
+01:09:28,300 --> 01:09:32,780
+because when everything happened, they kind of hadn't thought too much about it overflowing.
+
+507
+01:09:33,780 --> 01:09:36,980
+And they're like, well, we've got all of these systems running.
+
+508
+01:09:38,100 --> 01:09:42,860
+We're going to have to do massive amounts of work. And people really did sort of like leading up to the millennium,
+
+509
+01:09:44,260 --> 01:09:49,900
+have to put in loads of hours being able to kind of update systems to make sure that these overflows didn't happen,
+
+510
+01:09:50,140 --> 01:09:53,780
+that we wouldn't have this kind of turnover and everything wouldn't suddenly just stopped working.
+
+511
+01:09:54,580 --> 01:09:58,270
+And I think broadly, it was a success because people kind of talk about Y2K.
+
+512
+01:09:58,870 --> 01:10:02,390
+You're like, ah, it was nothing. But actually, you know, people did loads of work on it.
+
+513
+01:10:02,990 --> 01:10:07,270
+Now, the problem is, is they didn't really do anything to stop the problem happening again.
+
+514
+01:10:08,110 --> 01:10:15,670
+So in 2038, by the time we get up there, we are going to reach a the maximum that we can do with a 32 bit number.
+
+515
+01:10:17,030 --> 01:10:21,150
+We will overflow and a whole bunch of systems will stop working.
+
+516
+01:10:22,230 --> 01:10:26,270
+Now the fun thing is yeah, which year is it counting from this 32 bit.
+
+517
+01:10:26,470 --> 01:10:29,470
+So I don't remember off the top of my head. Is it 1970?
+
+518
+01:10:31,110 --> 01:10:38,910
+It could be. If anybody's ever had their computer reset, sometimes it comes up with whatever the date is because that's kind of like the base date.
+
+519
+01:10:39,790 --> 01:10:44,790
+I think it could be in the 70s, but I don't remember off the top of my head, but basically 2038.
+
+520
+01:10:45,630 --> 01:10:49,430
+There's a bunch of people working on this problem, but we're not really doing it as urgently as we did with Y2K.
+
+521
+01:10:50,270 --> 01:10:56,210
+And in 2038, a whole bunch of our computing systems, including things like our banking systems, the stock exchange.
+
+522
+01:10:57,930 --> 01:11:03,810
+Um, health care systems, anything that's kind of running, particularly on Unix time will stop working.
+
+523
+01:11:04,170 --> 01:11:08,850
+So that's fun. If you want a job, get into that. Because I think in 2038 we're all going to be a little bit screwed.
+
+524
+01:11:09,370 --> 01:11:16,010
+So hooray. There we go. Career opportunities. Also a really viable option for us to go.
+
+525
+01:11:16,370 --> 01:11:21,890
+Why is this important? Super important. It's going to ruin a lot of people's days in 2038.
+
+526
+01:11:23,490 --> 01:11:29,810
+So on that note, because, you know, there's a time and I went on a slight tangent there, but I think it was hopefully at least a little bit relevant.
+
+527
+01:11:30,730 --> 01:11:36,370
+Um, representing them with natural numbers. This is how we count to 15.
+
+528
+01:11:37,250 --> 01:11:44,840
+Oh, we've got four bits. Four bits will let us count up for 16 different options between 0 and 15.
+
+529
+01:11:46,170 --> 01:11:50,090
+Great. Um, how on earth are we going to do our negative numbers?
+
+530
+01:11:51,290 --> 01:11:58,900
+We've got a couple of different options. We could say right off a bit and I'll fall a bit.
+
+531
+01:11:59,140 --> 01:12:08,780
+So we're going to say is going to be 1 or 0, and we're going to decide if that first bit is 1 or 0, whether it's going to be positive or negative.
+
+532
+01:12:09,940 --> 01:12:14,300
+And sign magnitude signed numbers, you'll hear it call a couple of different things.
+
+533
+01:12:14,500 --> 01:12:19,940
+And now if you're ever doing programming and it's asking this assigned or unsigned int, you've got an idea of what it's talking about.
+
+534
+01:12:20,980 --> 01:12:24,980
+So we've got the first bit of the four which is going to say that it's positive or negative.
+
+535
+01:12:25,700 --> 01:12:30,140
+And we've got the last three. That's going to give us some values I'm going to talk through.
+
+536
+01:12:30,460 --> 01:12:35,900
+But while you're weighing just I might this be a problem. So here we go.
+
+537
+01:12:36,060 --> 01:12:40,380
+Here's the same table we had. We've got 000000.
+
+538
+01:12:42,180 --> 01:12:49,460
+Because of course here is a positive. And with a word we've got -0. We've got our one and our minus one.
+
+539
+01:12:50,580 --> 01:12:54,080
+Fabulous. Little bit offset.
+
+540
+01:12:55,000 --> 01:12:58,440
+00102. You can see the pattern.
+
+541
+01:13:08,400 --> 01:13:12,600
+Okay. Let's cut down how many numbers you could get up to in the sort of positive side.
+
+542
+01:13:13,480 --> 01:13:19,400
+Um. What potentially can we see as an issue?
+
+543
+01:13:19,640 --> 01:13:29,680
+Maybe think a little bit about our maths. Yes. You can't add positive and negative numbers together using the standard method here.
+
+544
+01:13:31,160 --> 01:13:34,720
+Exactly. So our maths completely out of the window. Everything. I just thought you in the first lecture.
+
+545
+01:13:34,960 --> 01:13:38,200
+Let's forget about it, because we've decided this is how we're going to do our negative numbers.
+
+546
+01:13:38,920 --> 01:13:41,960
+So I don't know if you did. Oh I don't know.
+
+547
+01:13:42,440 --> 01:13:47,640
+Let's do I don't know one minus one we're going to come out with okay.
+
+548
+01:13:48,720 --> 01:13:53,010
+Not too bad. We start doing some other maths And it's not going to make sense.
+
+549
+01:13:53,850 --> 01:13:58,570
+We're not going to be able to do, I don't know, two minus minus ten.
+
+550
+01:14:00,330 --> 01:14:07,290
+It's all going to get confused. Not the best option. Of course there's already been thought about.
+
+551
+01:14:10,490 --> 01:14:13,130
+We need to think about what what happens when we kind of run out of space.
+
+552
+01:14:13,610 --> 01:14:17,370
+And the first example for this, and I'm going to sound horrendously old right now.
+
+553
+01:14:17,610 --> 01:14:21,370
+Has anybody watched the film Matilda. Some people have.
+
+554
+01:14:21,730 --> 01:14:25,770
+Yes. Okay. You've made me feel less old. There is a point in that film.
+
+555
+01:14:26,450 --> 01:14:29,490
+And for those of you who have not watched it, I don't know. I feel like it's a good hangover movie.
+
+556
+01:14:29,970 --> 01:14:34,690
+Watch it. There's a point where they get the odometer of the car, which is like how many miles it's done,
+
+557
+01:14:34,850 --> 01:14:37,490
+and it's like a little ticker thing that kind of flips over numbers,
+
+558
+01:14:38,610 --> 01:14:44,090
+and they put a little drill in it, and they flip it back to like they're trying to sell it an old car, B a new car.
+
+559
+01:14:44,730 --> 01:14:47,850
+That's not relevant. What is relevant is how those odometer work.
+
+560
+01:14:48,090 --> 01:14:51,270
+The old style ones is eventually they would get to you, I don't know.
+
+561
+01:14:51,470 --> 01:14:55,230
+9999999. They'd fill up the whole thing. You're still driving the car.
+
+562
+01:14:55,830 --> 01:14:58,910
+You drive that extra mile and it all flips back around to zero.
+
+563
+01:15:02,030 --> 01:15:11,150
+You've got it. You've had an overflow at that point. So let's bear that in mind to how we might start working with our negative binary.
+
+564
+01:15:13,350 --> 01:15:16,630
+So let's say we have our positive and negative.
+
+565
+01:15:16,990 --> 01:15:23,190
+But let's say as well that the ground previously we had sort of our first digit B,
+
+566
+01:15:23,590 --> 01:15:29,590
+whether it was positive or negative, and then it was the same after each one. So that kind of mirroring each other, well,
+
+567
+01:15:29,830 --> 01:15:38,350
+let's say instead we count from zero and then we do n minus positions out from zero depending on what digit we're talking about.
+
+568
+01:15:42,470 --> 01:15:49,170
+This is what it's called two's complement. Or if you want to be fancy modular Arithmetic, but two's complement sum.
+
+569
+01:15:52,330 --> 01:15:57,530
+So instead it looks a little bit something like this. So before we have zero at the top we didn't need a -0.
+
+570
+01:15:58,530 --> 01:16:02,930
+We need the -0. It's just zero. We're not doing anything with it. Now we've got zero being our middle.
+
+571
+01:16:03,770 --> 01:16:10,930
+If we're counting up we add just our binary operator to do it this way. We're adding up our binary bob plus all the same, all our zeros.
+
+572
+01:16:11,650 --> 01:16:16,450
+Great. And if that's positive. But what we do is we count backwards with our negative.
+
+573
+01:16:17,250 --> 01:16:24,970
+So instead of minus one being 1001 we've got 111.
+
+574
+01:16:25,810 --> 01:16:30,210
+We've rolled over into our negative. So we work backwards like this.
+
+575
+01:16:30,410 --> 01:16:35,690
+And in fact I've got a nice little graphic. There we go. There's another way to visualise it so far.
+
+576
+01:16:36,010 --> 01:16:45,850
+Zero in the middle. And then our lowest negative number is our 11111 and so on until 13 is -120 on this one.
+
+577
+01:16:47,340 --> 01:16:53,980
+So this becomes a slightly easier way for us to do some maths with negative binary numbers.
+
+578
+01:16:54,420 --> 01:16:56,060
+It's using this idea of two's complement,
+
+579
+01:16:56,540 --> 01:17:03,860
+which is basically we've got zero in the middle and roll out the other side, plus one from zero all the way up.
+
+580
+01:17:04,660 --> 01:17:07,980
+Your minus one starts at 111 works its way down.
+
+581
+01:17:08,700 --> 01:17:13,420
+And I guess it depends how many, uh, bits you want to work with here.
+
+582
+01:17:13,660 --> 01:17:20,020
+I've just had four, but this has got got your eight in it because this gives you weigh your options.
+
+583
+01:17:20,660 --> 01:17:24,380
+So here's again a similar tables. What we had of how many decisions you could make.
+
+584
+01:17:25,620 --> 01:17:34,140
+So you've got your unsigned int which is we don't we can't do anything with negatives all the way up to whatever it was.
+
+585
+01:17:34,380 --> 01:17:37,980
+Ah 18 quintillion something in that first column.
+
+586
+01:17:39,500 --> 01:17:43,260
+We hold it if we do assigned in because of course we've got zero in the middle and
+
+587
+01:17:43,380 --> 01:17:48,280
+we want to do X amount with all bets on one side for positive and on are negative.
+
+588
+01:17:49,120 --> 01:17:51,160
+So what? We're still working with the same amount of data.
+
+589
+01:17:51,520 --> 01:17:57,920
+We can only go up to half as much or half as higher number, which means we can start to do more exciting things.
+
+590
+01:17:58,400 --> 01:18:04,280
+But it does have limitations in terms of what number we can count.
+
+591
+01:18:04,560 --> 01:18:09,640
+And if anybody remembers the rocket, the Ariane rocket. I think I do have a side on this,
+
+592
+01:18:09,840 --> 01:18:17,400
+but just to kind of have a slightly different thoughts at the moment is that basically they moved from an unsigned int big number.
+
+593
+01:18:18,480 --> 01:18:22,000
+But he said, ah, let's do some unsigned. And then it went too fast.
+
+594
+01:18:23,600 --> 01:18:27,600
+The number it was counting went over because they were still working on the unsigned.
+
+595
+01:18:28,720 --> 01:18:31,840
+They were expecting 18 quintillion not whatever half of that is.
+
+596
+01:18:33,560 --> 01:18:36,760
+And everything kind of broke because it could no longer do the maths.
+
+597
+01:18:39,000 --> 01:18:46,810
+Still super important because I mean, that was a little while ago and I think it was like 2004, but it's still a very similar principle now.
+
+598
+01:18:48,010 --> 01:18:51,530
+I think it was something more recently than the banking thing, but I'll see that when I get to the slide.
+
+599
+01:18:52,490 --> 01:18:56,050
+Okay. Two's complement. So you get to a number and two's complement.
+
+600
+01:18:56,450 --> 01:19:02,850
+All we need to do is invert the bits and add one. What do we mean by that.
+
+601
+01:19:04,690 --> 01:19:14,330
+So here we go. If we want to make five and negative five what we do is we take our one we invert it.
+
+602
+01:19:14,490 --> 01:19:19,970
+So it's a zero. On the next column 011 becomes zero.
+
+603
+01:19:22,050 --> 01:19:25,650
+So on and so forth. And so we get 1010. That's it.
+
+604
+01:19:25,850 --> 01:19:29,210
+Great. And then we add one to the result.
+
+605
+01:19:29,770 --> 01:19:36,090
+That's how we show up is a negative. And then we know that minus five becomes 1011.
+
+606
+01:19:39,130 --> 01:19:45,790
+All we need to do to be able to make a positive into a negative by the way around.
+
+607
+01:19:46,510 --> 01:19:51,350
+If you want to make minus two with a positive two, we've got a one at the start.
+
+608
+01:19:51,590 --> 01:20:00,710
+We know it's a you know, it's a negative number. If we know that minus one is all ones, minus two is going to be one down from that can be 110.
+
+609
+01:20:01,990 --> 01:20:05,430
+We flip them all. Fabulous. We add one to the end.
+
+610
+01:20:06,670 --> 01:20:11,270
+Let me get one to do. Lovely. What about maths?
+
+611
+01:20:12,430 --> 01:20:17,030
+Yeah. So we've already done this once. We've done our R two plus three.
+
+612
+01:20:17,310 --> 01:20:23,830
+I've got the decimal one here just to make it easier on ourselves this time. So we know zero plus one is one.
+
+613
+01:20:24,390 --> 01:20:28,430
+Great. We've got one. Plus one is going to be zero here. We're going to carry the one.
+
+614
+01:20:29,150 --> 01:20:32,190
+Great. Two plus three is five. Exactly what it says.
+
+615
+01:20:32,510 --> 01:20:39,400
+Yeah. What about if we did something like this.
+
+616
+01:20:41,960 --> 01:20:49,840
+If we're doing that just ahead, I'm pretty sure I trust everybody to do five plus minus six and know how to do it.
+
+617
+01:20:49,960 --> 01:20:55,440
+We get minus one. How do we do that with our binary?
+
+618
+01:20:56,440 --> 01:21:01,720
+There must be something weird to it, right? Like, we've added ones in places. We've now got a boiler with zero depending on if it's positive.
+
+619
+01:21:04,280 --> 01:21:10,080
+Have a little go. Just for two minutes of doing that and seeing what we get to.
+
+620
+01:21:34,720 --> 01:22:31,580
+Do. All right. Two.
+
+621
+01:22:34,620 --> 01:22:37,910
+Thousand Yeah.
+
+622
+01:22:38,950 --> 01:22:49,710
+It'd be like. Two.
+
+623
+01:22:57,670 --> 01:23:12,070
+Okay. Would you like six more seconds? What is it like?
+
+624
+01:23:34,570 --> 01:23:38,330
+Okie dokie. This one's pretty straightforward in terms of how we do it.
+
+625
+01:23:39,010 --> 01:23:43,530
+Exactly the same rule, no different rules. We just add things together.
+
+626
+01:23:44,210 --> 01:23:49,690
+Fabulous. Look at that. Now the bonus is, is we know straight away, even without having to go and look at anything.
+
+627
+01:23:50,570 --> 01:23:53,970
+But that's going to be a negative number because it's starting with one. All right.
+
+628
+01:23:54,210 --> 01:23:58,490
+It's all worked out. Is it the correct negative number.
+
+629
+01:23:58,770 --> 01:24:04,010
+Well here's our little table from before. We can see all the way down there on the bottom right there are minus one is in fact also.
+
+630
+01:24:04,530 --> 01:24:15,490
+Whoa whoa whoa whoa. So unlike the previous example I gave, we know that this is going to work out what happens though.
+
+631
+01:24:16,410 --> 01:24:19,570
+If I say have a little go with this one.
+
+632
+01:24:21,410 --> 01:24:25,690
+Got minus three plus minus two to come out of minus five.
+
+633
+01:24:26,130 --> 01:25:17,860
+What happens with this one? Let's do the same thing.
+
+634
+01:25:32,920 --> 01:25:42,840
+These. Last 60s on that one.
+
+635
+01:25:57,320 --> 01:26:01,960
+I think everyone's pretty much dead. What is the interesting thing about this example?
+
+636
+01:26:08,360 --> 01:26:13,400
+We have an overflow, so we add all 105556. We carry one.
+
+637
+01:26:14,600 --> 01:26:18,720
+Great. Well now we're a little bit stuck because we've still got an extra point.
+
+638
+01:26:18,960 --> 01:26:24,120
+What on earth do we do with that? Our numbers don't do. I think they aren't capable of giving us an option.
+
+639
+01:26:25,800 --> 01:26:31,100
+Let's look on here. We have A11001.
+
+640
+01:26:33,420 --> 01:26:36,740
+We do have A1011 which is minus five.
+
+641
+01:26:37,420 --> 01:26:43,540
+So what we can do is we just ignore any ones that overflow in this case,
+
+642
+01:26:45,860 --> 01:26:53,660
+and we just take our four bits that we're working with in the case of this particular example, and we get our correct answer.
+
+643
+01:26:56,100 --> 01:27:01,780
+What about our arithmetic. So here's a pop solved.
+
+644
+01:27:02,500 --> 01:27:07,380
+What happens if we want to take two away from three. That's great.
+
+645
+01:27:07,620 --> 01:27:10,700
+I mean minus one. We know we're capable of doing that.
+
+646
+01:27:12,700 --> 01:27:16,820
+But just have a go at seeing if you can. You can do that math and see what it comes out with.
+
+647
+01:27:32,550 --> 01:27:40,550
+I'm going to give him 30s for this, because hopefully pretty much as soon as you've done that first carry that.
+
+648
+01:27:47,590 --> 01:27:55,950
+It's also big orange lashes. That should help. Thank.
+
+649
+01:28:01,310 --> 01:28:09,950
+You. Oh. I am so brave enough to tell me what happened.
+
+650
+01:28:17,670 --> 01:28:21,590
+So the first bit is pretty straightforward. I think everybody probably went to that like, yeah, okay.
+
+651
+01:28:21,990 --> 01:28:25,390
+When are we from? From zero. We carry down the one from the next column.
+
+652
+01:28:25,850 --> 01:28:28,730
+Great. You've got a one in that first the first answer box.
+
+653
+01:28:29,010 --> 01:28:35,370
+And now we've got one away from zero, but we've got nothing else we can borrow on from further up that chain.
+
+654
+01:28:36,090 --> 01:28:41,170
+There's no there's no words. We're stuck. What do we do?
+
+655
+01:28:43,170 --> 01:28:50,090
+That's a kind of interesting quirk when we're working with minesweepers.
+
+656
+01:28:53,490 --> 01:29:06,130
+Because if we instead did minus plus three or we did plus minus three, we would end up with the correct result.
+
+657
+01:29:09,170 --> 01:29:15,930
+So if you've got two positives taken away from each other and we result in negative, we have a problem.
+
+658
+01:29:18,090 --> 01:29:22,690
+But if instead we did I don't know. We've got two up there through there when we're not changing anything.
+
+659
+01:29:23,730 --> 01:29:29,380
+But we wanted to add our minus one or our minus three.
+
+660
+01:29:29,620 --> 01:29:35,260
+So if we go to one minus three which is 1101. Have a little go.
+
+661
+01:29:35,460 --> 01:29:42,940
+If you do 0010 plus 110, what did you come out with?
+
+662
+01:29:44,020 --> 01:29:47,900
+I've not got it on the board. I don't think we could find it. Oh, do I have two?
+
+663
+01:29:48,540 --> 01:29:57,220
+But I've got the answers. I'm not going to fill it up. So 0010 plus 1101.
+
+664
+01:29:59,220 --> 01:30:04,780
+What does that come up with? Yeah.
+
+665
+01:30:04,940 --> 01:30:09,860
+I'm going to give you 60s just to work that one out. It's not too bad, but that's not on the board.
+
+666
+01:30:19,060 --> 01:30:22,600
+Does anybody get the correct answer? yeah.
+
+667
+01:30:23,120 --> 01:30:27,960
+For one. For one, which is minus one, it's exactly the same, right?
+
+668
+01:30:28,200 --> 01:30:32,280
+And I love analogies. Sometimes my brain kind of wanders off and I'm like, I can't relate this to anything.
+
+669
+01:30:32,800 --> 01:30:38,620
+Imagine you've got a clock and you want to move it back three hours.
+
+670
+01:30:38,920 --> 01:30:42,260
+You can move it. I mean, you can do this, right? You move it back three hours.
+
+671
+01:30:42,680 --> 01:30:45,880
+Great. You could also move it forward. Nine. Right.
+
+672
+01:30:46,240 --> 01:30:50,200
+It's still going to end up in the same spot. It's exactly the same thing.
+
+673
+01:30:50,440 --> 01:30:55,240
+You can either minus plus three or you can plus minus three.
+
+674
+01:30:55,640 --> 01:31:00,360
+It's just because you've got a loop that goes all the way round all you want to think about.
+
+675
+01:31:01,400 --> 01:31:09,160
+So you end up with. There you go. My example on the board. So if you wanted to do arithmetic with two complement and you won't do subtraction,
+
+676
+01:31:11,640 --> 01:31:18,000
+then you add a minus number rather than minus a number just to make sure that
+
+677
+01:31:18,160 --> 01:31:22,730
+it goes all the way around and doesn't Run out of things to subtract from.
+
+678
+01:31:23,810 --> 01:31:27,930
+So if you have your two minus three like this in two's complement,
+
+679
+01:31:30,170 --> 01:31:35,370
+you don't want to make sure that you negate the same number and add the two together.
+
+680
+01:31:35,810 --> 01:31:38,250
+So remember I said that you could flip the bits and add one.
+
+681
+01:31:39,130 --> 01:31:47,250
+All you need to do if you want to do some maths it's just negate that second number then subtraction and then you get your result.
+
+682
+01:31:48,930 --> 01:31:51,930
+Now we use this idea of overflows a few times.
+
+683
+01:31:52,170 --> 01:32:01,930
+So far we've only used numbers that we can fit within our four bits we've not done I don't know anything above uh seven.
+
+684
+01:32:04,850 --> 01:32:10,810
+And in this case. Okay, imagine we've got our minus eight plus seven.
+
+685
+01:32:11,610 --> 01:32:14,890
+If we do five plus five, we're going to run out of space.
+
+686
+01:32:17,170 --> 01:32:22,190
+If you do Zero. One plus one. Zero. One. You're going to end up with what, one zero?
+
+687
+01:32:22,510 --> 01:32:25,670
+One zero? We don't have that in our.
+
+688
+01:32:26,070 --> 01:32:29,430
+I go back to our little table. Oh, there we go.
+
+689
+01:32:29,630 --> 01:32:34,430
+We don't have A1010 unless it's a minus six.
+
+690
+01:32:37,750 --> 01:32:42,030
+So we've gone out of bounds of what we can calculate by doing five plus five.
+
+691
+01:32:42,910 --> 01:32:49,510
+Oh 55. And we've ended up with minus six.
+
+692
+01:32:49,870 --> 01:32:53,790
+We run out of the numbers we could possibly work with, much like the 2038 problem.
+
+693
+01:32:54,350 --> 01:33:00,030
+It's going to keep going around and start doing math that we don't want it to do, because we've run out of runway in which to do those calculations.
+
+694
+01:33:01,590 --> 01:33:07,430
+So if we did 5 to 5 again, we get 1010. We know it's minus six and not ten.
+
+695
+01:33:08,550 --> 01:33:11,830
+If we decided that's the scheme we're using, if we use inside we're fine.
+
+696
+01:33:12,070 --> 01:33:16,270
+We've got we've got ten. Great. If we're using side we've got minus six.
+
+697
+01:33:16,710 --> 01:33:20,800
+Not so good if we did. Minus five.
+
+698
+01:33:21,040 --> 01:33:24,160
+Minus five. And we changed minus five to.
+
+699
+01:33:24,480 --> 01:33:27,800
+Plus minus five. Then we end up with zero. 110.
+
+700
+01:33:32,200 --> 01:33:36,280
+Which is six, not five minus or minus five.
+
+701
+01:33:36,480 --> 01:33:40,520
+Minus five. So it should be minus ten. So it works.
+
+702
+01:33:40,920 --> 01:33:45,200
+Or we are just like that clock analogy. There's only so much we can kind of calculate and represent.
+
+703
+01:33:46,120 --> 01:33:56,280
+And if we overflow it's going to give us something that we're not expecting. We need to make sure that our calculations don't overflow.
+
+704
+01:33:57,160 --> 01:34:01,600
+In fact I've got it. Here we go. Here's our oh, it's 96. It's even earlier than I thought it was.
+
+705
+01:34:02,640 --> 01:34:06,160
+Um. It exploded.
+
+706
+01:34:06,920 --> 01:34:09,920
+That was basically the long story short. They overflowed.
+
+707
+01:34:10,520 --> 01:34:14,640
+They didn't think about what numbers they were working with. They didn't think about what basis.
+
+708
+01:34:15,040 --> 01:34:19,820
+They didn't think about the the kind of side and unsigned side of things, other exploits.
+
+709
+01:34:20,460 --> 01:34:24,540
+But I think in 1996 is, I don't know, a million years old.
+
+710
+01:34:25,300 --> 01:34:33,220
+There are more modern ones. Um, 2032 also happened, um, in their banking, uh, mail system.
+
+711
+01:34:34,340 --> 01:34:38,860
+There was an issue with some, uh, I think it was Microsoft India.
+
+712
+01:34:39,140 --> 01:34:43,140
+I think with their exchange that broke, that was only in 2011, not long ago.
+
+713
+01:34:44,220 --> 01:34:50,260
+Um, the Boeing 787. The thing you do not want to break volume on it in the middle of the sky.
+
+714
+01:34:51,100 --> 01:34:57,940
+Um, they didn't turn it off and it overflowed and they had to reboot the aircraft again.
+
+715
+01:34:58,340 --> 01:35:00,620
+Not something you want to have on while you're in the middle of the sky.
+
+716
+01:35:02,220 --> 01:35:07,420
+Um, and of course, we have this 2038 problem where essentially the Unix type system runs out.
+
+717
+01:35:09,140 --> 01:35:16,230
+We go around the clock, and so then they are, I don't know, the 20th of January 2038 is the something of June 1974,
+
+718
+01:35:18,030 --> 01:35:24,270
+and you've got banking transactions that massively rely on this, and you're trying to send your mortgage payment.
+
+719
+01:35:24,670 --> 01:35:31,870
+I know mortgages are quite a way off, but you try and send, I don't know, your student loan payments 2058 and everything suddenly balances.
+
+720
+01:35:32,950 --> 01:35:38,150
+Not so great. So you'll be glad to know that is truth.
+
+721
+01:35:38,430 --> 01:35:42,030
+Confident. You have looked at data on financial regimes.
+
+722
+01:35:42,390 --> 01:35:46,270
+You've looked at representation of whole numbers, and you've done a little bit of arithmetic on those.
+
+723
+01:35:47,270 --> 01:35:54,230
+You are done. You are free. Also reminding people about on Wednesday afternoon, we've got a little retro gaming event.
+
+724
+01:35:54,510 --> 01:36:02,910
+If anybody wants to have a play on some of the old machines, we'll have to set up in 0140, just do it in a completely.
+
+725
+01:36:10,670 --> 01:36:10,670
+Different.
+

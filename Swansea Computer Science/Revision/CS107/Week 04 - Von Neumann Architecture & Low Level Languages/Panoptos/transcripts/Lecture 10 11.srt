@@ -1,0 +1,3685 @@
+1
+00:00:02,320 --> 00:00:09,160
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Okay, fine fine, fine. Everybody suddenly got super quiet, so I'm going to take that.
+
+2
+00:00:09,320 --> 00:00:11,160
+So we're all ready to learn about von Neumann architecture.
+
+3
+00:00:14,120 --> 00:00:19,240
+Okay, before we get into the von Neumann architecture, I've got one little reminder and it's for myself.
+
+4
+00:00:20,040 --> 00:00:28,840
+And also apparently not my clicker. Um, people that are on your own industry, um, you should all be enrolled in CS 102,
+
+5
+00:00:29,920 --> 00:00:36,320
+which is an extra module on your on your kind of, um, online internet things.
+
+6
+00:00:38,160 --> 00:00:40,200
+And it basically it doesn't have any credits or assessments.
+
+7
+00:00:40,680 --> 00:00:47,840
+You just need to go do some of the sessions, and you need to do that in order to kind of be eligible to continue on the year and industry pathway.
+
+8
+00:00:49,080 --> 00:00:56,040
+Everybody should be on that. Please do double check if anybody is thinking they might be interested in swapping onto the year in industry,
+
+9
+00:00:57,040 --> 00:01:01,240
+please send me an email because then we can get you set up on that module as well.
+
+10
+00:01:02,120 --> 00:01:05,600
+I think it's maybe like 2 or 3 lectures. It's really not very much.
+
+11
+00:01:06,440 --> 00:01:10,960
+Um, but it just means that you're kind of like all signed off if you want to go and do a placement between years two and three.
+
+12
+00:01:11,400 --> 00:01:18,120
+There'll be a year two equivalent module as well. Um, so I just thought worth putting it up there to remind me to tell you as well.
+
+13
+00:01:19,680 --> 00:01:22,440
+Okay. With that was quick little recap.
+
+14
+00:01:23,280 --> 00:01:33,080
+So last week where we spoke, we talked about different kinds of logic gates and you know, what the input did and the kind of impact on the output.
+
+15
+00:01:34,640 --> 00:01:42,760
+Um, and those are like very individual. And then with Troy, you looked in a little bit more detail of kind of how gates worked.
+
+16
+00:01:43,720 --> 00:01:49,120
+I've got another little diagram just to kind of talk us through what that was.
+
+17
+00:01:49,440 --> 00:01:52,680
+Again, just to recap, we also talked about circuit equivalence.
+
+18
+00:01:53,320 --> 00:01:55,920
+So this is worth having a little go over if we go at 100%.
+
+19
+00:01:56,600 --> 00:02:03,040
+Remember what we did last week were talking about how you kind of build together all the different gates,
+
+20
+00:02:03,320 --> 00:02:07,560
+what that means in terms of inputs and outputs and also those truth tables.
+
+21
+00:02:07,800 --> 00:02:16,720
+You remember, we kind of had those big tables of kind of what that looked like when you applied, um, kind of different operations, your and your ors,
+
+22
+00:02:17,000 --> 00:02:17,960
+your laws, your ex ors,
+
+23
+00:02:20,040 --> 00:02:27,760
+because all of that will kind of feed into especially things that are doing in this lecture because we try to kind of have that.
+
+24
+00:02:28,080 --> 00:02:32,920
+So what that why it matters. So keep that in mind.
+
+25
+00:02:34,800 --> 00:02:38,720
+Now ages ago, two weeks ago, we talked a little bit about binary addition.
+
+26
+00:02:39,200 --> 00:02:48,800
+And I just wanted to super quickly recap on this to link back to the idea of adders and full adders and kind of how they worked.
+
+27
+00:02:49,480 --> 00:02:54,640
+So we know when we kind of add two numbers together, and I'm literally just working with two digits here.
+
+28
+00:02:55,320 --> 00:02:58,840
+If we're doing take binary addition, then the 0 to 0 nothing happens.
+
+29
+00:02:59,200 --> 00:03:04,200
+We're not putting any figure in anywhere. We don't need to worry if we've got a zero and a one.
+
+30
+00:03:06,280 --> 00:03:10,360
+We have a cell we don't need to carry. Great. Pretty sure we're all happy with that at this point.
+
+31
+00:03:11,200 --> 00:03:16,280
+The main one is if we're adding two worlds with binaries, we've got like one and a one together.
+
+32
+00:03:17,200 --> 00:03:25,320
+Then we carry one and ask them at that point it's zero, because then we need it to be one and zero and binary to represent two.
+
+33
+00:03:27,280 --> 00:03:33,640
+Why bother saying that? Well, we could end up with more complicated sums if we're trying to add three binary items together.
+
+34
+00:03:33,880 --> 00:03:37,840
+If we ever had sort of one plus one, and we'd already carried one for previous some.
+
+35
+00:03:38,600 --> 00:03:39,600
+What on earth do we do?
+
+36
+00:03:41,040 --> 00:03:47,960
+And in particular, you can see it highlighted it especially for us that if we are working with anything where we've got carries and sums,
+
+37
+00:03:49,200 --> 00:03:50,040
+it gets a little bit more complicated.
+
+38
+00:03:50,560 --> 00:03:58,850
+If we've just got one binary digits high doesn't make too much difference, but it starts to get more complicated when we're working with our carriers.
+
+39
+00:04:00,450 --> 00:04:06,170
+And this is where that idea of your more complex circuits and logic gates comes in.
+
+40
+00:04:07,370 --> 00:04:13,250
+So this is another, and I'm sure people are looking at it like, did you do that?
+
+41
+00:04:14,090 --> 00:04:17,490
+Did see, it just kind of looks a bit complicated when I just throw out the diagram.
+
+42
+00:04:18,930 --> 00:04:22,810
+You might recognise it, recognise some of the gates that are happening in there.
+
+43
+00:04:23,170 --> 00:04:28,170
+But why on earth is it? Take some and carry. How on earth does that link to anything that I've just talked about with binary arithmetic?
+
+44
+00:04:29,650 --> 00:04:32,450
+Well, this is a nice little summary side of your different types of adders,
+
+45
+00:04:32,690 --> 00:04:40,170
+but I figured we'd have just a couple of minutes to run through that link between Binary Edition and the full adder.
+
+46
+00:04:41,090 --> 00:04:49,010
+So here we go. I've made some nice extra slides. These are not on the ones online, so you get the bonus of seeing them live.
+
+47
+00:04:50,010 --> 00:04:53,050
+So let's say we've got three input signals.
+
+48
+00:04:53,690 --> 00:05:00,450
+Remember my little columns? I was like ones and zeros on the other side. So let's say one is in our A signal.
+
+49
+00:05:01,170 --> 00:05:05,010
+We've got zero in B and we've got another secret signal happening up here.
+
+50
+00:05:05,170 --> 00:05:09,170
+But we will come to that one. We don't really mind too much about that one right now.
+
+51
+00:05:10,530 --> 00:05:14,330
+So we've got an XOR gate. So A and B differ.
+
+52
+00:05:14,850 --> 00:05:18,290
+We output one. As you can see the nice and labelled on diagram.
+
+53
+00:05:18,970 --> 00:05:22,010
+So we've got one and zero coming in. This gate gives us a one output.
+
+54
+00:05:23,530 --> 00:05:30,130
+Great. What's next. Well we've got our one from the output of this gate.
+
+55
+00:05:31,050 --> 00:05:39,210
+And we've got our carry from a previous segment. That kind of sneaky extra binary digit coming in into this gate.
+
+56
+00:05:39,650 --> 00:05:46,970
+We've got a one and a one and therefore with our XOR are some is zero.
+
+57
+00:05:48,970 --> 00:05:52,290
+So just like if we're thinking about what and when.
+
+58
+00:05:52,850 --> 00:05:53,730
+When we're just adding it together.
+
+59
+00:05:54,090 --> 00:06:00,290
+And finally, we know that that final column, when we write down it can be zero, but we need to have a one carried elsewhere, right?
+
+60
+00:06:01,090 --> 00:06:08,450
+So that's what the rest of this does. So once we're happy with this top bit, we've got some being zero.
+
+61
+00:06:08,810 --> 00:06:15,090
+We check out our bottom done here. So this is our. And so we know we've got a one and zero going into our.
+
+62
+00:06:15,290 --> 00:06:20,250
+And we know and only outputs a one if both are high.
+
+63
+00:06:20,490 --> 00:06:24,450
+In this case they're not. That's going to output a zero in this.
+
+64
+00:06:24,970 --> 00:06:29,450
+We've got another and gate. We've got a one and a one coming down here.
+
+65
+00:06:30,050 --> 00:06:41,130
+So in this case our and gate here out of the one. And then we've got our 0 or 1 in the last little bit of our full adder.
+
+66
+00:06:41,410 --> 00:06:51,330
+And therefore we carry one. So if we're adding one zero and a one together in binary we can get a sum of zero and a carry of one.
+
+67
+00:06:53,090 --> 00:06:58,130
+What happens if you just trace that through just in your head? Briefly? What happens if A is one?
+
+68
+00:06:59,650 --> 00:07:07,690
+B is one and C is one. So imagine that in your in your binary arithmetic as well.
+
+69
+00:07:08,010 --> 00:07:11,810
+Just to kind of like another way of thinking about it.
+
+70
+00:07:14,170 --> 00:07:18,930
+So we would have one and one as our XOR.
+
+71
+00:07:21,490 --> 00:07:29,890
+If you can't remember how that works before you call it up here. Anybody feel brave enough to tell me what would happen?
+
+72
+00:07:35,890 --> 00:07:40,210
+What would the output of that one be? Would it be one or would it be zero? Both of those are high.
+
+73
+00:07:43,370 --> 00:07:47,450
+Zero up here. So you've got a zero going in.
+
+74
+00:07:47,610 --> 00:07:52,530
+Now we've got a one and a zero. What would the output be of this one?
+
+75
+00:07:54,050 --> 00:07:59,770
+One. So we would have a sum of one. In which case that would go in the column that we're currently working in.
+
+76
+00:08:01,250 --> 00:08:05,290
+And. What would happen with our carry.
+
+77
+00:08:06,890 --> 00:08:12,050
+Would we carry one. Or we could do this. One.
+
+78
+00:08:13,530 --> 00:08:16,650
+So this is how that binary arithmetic works even though it's a super.
+
+79
+00:08:17,410 --> 00:08:21,890
+If you were just writing it down, great. You've got the logic flow. That is how you can take the logic flow.
+
+80
+00:08:22,130 --> 00:08:26,210
+And using those gates, build and add on.
+
+81
+00:08:27,130 --> 00:08:30,650
+Now of course, that only operates on basically three bits at most.
+
+82
+00:08:31,610 --> 00:08:35,090
+So if you want to operate in even more bits, you're going to put a bunch of these in sequence.
+
+83
+00:08:35,450 --> 00:08:39,570
+So you're able to work with more data than three bits.
+
+84
+00:08:40,970 --> 00:08:44,930
+So that's just a super quick review of the full asset. You have Multiplexes.
+
+85
+00:08:46,730 --> 00:08:55,810
+And even though there's this great big table up here that looks, you know, what on earth is going on with our signals and the D0 to D7.
+
+86
+00:08:56,410 --> 00:09:02,850
+All this is, is how on earth do you tell the computer what kind of instruction you want to give it?
+
+87
+00:09:03,930 --> 00:09:08,890
+So you have two control lines, or your three control lines are done there.
+
+88
+00:09:10,370 --> 00:09:18,570
+And you're going to say, depending on what combination of these signals, I want you to connect a data line coming in from here.
+
+89
+00:09:20,850 --> 00:09:25,250
+So let's say we want to connect the D5, this one.
+
+90
+00:09:25,810 --> 00:09:31,850
+Then we make our signal zero high, our signal one low, and our signal to high.
+
+91
+00:09:32,810 --> 00:09:40,810
+And based on how that kind of talks to your data inputs here, it will connect it up.
+
+92
+00:09:43,740 --> 00:09:48,500
+And kind of close. Close the gate. Close those logic gates inside this little ship.
+
+93
+00:09:50,060 --> 00:09:58,340
+So then you would say, okay, well, if I have this signal in 101, that's going to connect my D5 to the output.
+
+94
+00:09:58,900 --> 00:10:03,300
+If you want it to net D0, then it will be low. Not that would happen. You don't really want any data happening there.
+
+95
+00:10:04,260 --> 00:10:10,140
+If you want D7 then all of those signals would have to be high and that would connect D7 to your your F,
+
+96
+00:10:10,340 --> 00:10:13,540
+which is your output going on to another bit of your circuit.
+
+97
+00:10:14,100 --> 00:10:17,580
+So this is kind of like the the control element. This is really cool.
+
+98
+00:10:18,420 --> 00:10:25,260
+Again really cool. I think there really cool videos on YouTube where people talk about kind of the control units and how multiplexers work.
+
+99
+00:10:25,460 --> 00:10:31,540
+If you want a kind of more walkthrough example. And finally matches how on Earth.
+
+100
+00:10:31,860 --> 00:10:35,420
+And again, we'll talk a little bit about memory today. And that is a big component of that.
+
+101
+00:10:35,980 --> 00:10:43,460
+How on earth do you kind of store anything in a computer if it's all Powered with with signals.
+
+102
+00:10:44,820 --> 00:10:46,620
+Then your latches look a little bit like this.
+
+103
+00:10:49,420 --> 00:10:54,620
+And if you sit through and kind of figure out, okay, well, if this signal is high and this signal is low,
+
+104
+00:10:55,420 --> 00:10:58,980
+well, we've got the output of this signal talking as part of the input.
+
+105
+00:10:59,380 --> 00:11:03,460
+This gate down here and down here. So these are two Nand gates.
+
+106
+00:11:04,300 --> 00:11:11,020
+Um, and arguably when we talk about solid state drives, if anybody is super into building their own computers, and I think to be fair,
+
+107
+00:11:11,260 --> 00:11:17,580
+and those things are solid state now rather than, than just your typical hard drives, this is basically what they're built out of.
+
+108
+00:11:18,220 --> 00:11:21,500
+They end up being much quicker way to kind of store data.
+
+109
+00:11:22,780 --> 00:11:26,460
+And again, this is kind of the overview side a little bit of an example going on here.
+
+110
+00:11:27,300 --> 00:11:32,300
+So say for example we've got our S signal is low.
+
+111
+00:11:32,860 --> 00:11:43,860
+Our R signal is high. Then our top Nand gate we've got one input zero straight infinite s, so r x is one.
+
+112
+00:11:46,780 --> 00:11:53,500
+Because it's a flip of whatever y is. Because of course we're taking the output here and putting it into Nand.
+
+113
+00:11:55,220 --> 00:12:00,500
+So we get to flip them. Remember the the opposite of an and gate.
+
+114
+00:12:03,500 --> 00:12:10,020
+If we want to hold that bit there's a way to kind of. We're doing some um processing data.
+
+115
+00:12:10,300 --> 00:12:13,740
+We need it to just hold. Well that is rather than just send it straight through.
+
+116
+00:12:13,980 --> 00:12:19,060
+We need I don't know, we're maybe reading something from memory. Then we have it in this configuration.
+
+117
+00:12:20,900 --> 00:12:25,780
+So both our signals are high and we read particularly our X signal for this moment.
+
+118
+00:12:28,940 --> 00:12:29,980
+And that kind of holds it in place.
+
+119
+00:12:30,220 --> 00:12:36,060
+It's almost like I don't know, imagine that you're kind of crossing hands with somebody else and you're holding them in that position.
+
+120
+00:12:36,500 --> 00:12:46,460
+That's kind of what this is, kind of show it visually, and it means nothing can happen to the inputs here that isn't impacting over here.
+
+121
+00:12:46,660 --> 00:12:49,860
+So they're kind of holding them to like like a latch, a physical latch.
+
+122
+00:12:51,540 --> 00:12:54,660
+You can also reset bits. So you've done your calculation.
+
+123
+00:12:55,420 --> 00:12:58,780
+You want to clear that x signal.
+
+124
+00:13:01,220 --> 00:13:09,580
+Then you're going to flip this one down here. And because that one's flipped you end up with 13 the signal down here.
+
+125
+00:13:10,220 --> 00:13:13,220
+And in that version you clear that from I go back one.
+
+126
+00:13:14,060 --> 00:13:17,300
+You clear that from a one to a zero.
+
+127
+00:13:18,940 --> 00:13:21,980
+So when you think about I don't know, how do you know the end of the signal is there.
+
+128
+00:13:23,420 --> 00:13:30,180
+This is the use of latches. So hopefully that is set it up a little bit.
+
+129
+00:13:31,020 --> 00:13:36,420
+Um kind of watch these recording. And again, YouTube videos are great for these things just because they're super visual.
+
+130
+00:13:37,660 --> 00:13:41,820
+Um, we're going to talk about von Neumann architecture just by show of hands.
+
+131
+00:13:42,500 --> 00:13:47,660
+Who remembers what von Neumann architecture is? Today?
+
+132
+00:13:48,700 --> 00:13:52,300
+Um, because I'm obviously going to start from the beginning again. Um.
+
+133
+00:13:53,540 --> 00:13:57,220
+Von Neumann. Ooh, exciting. I can see everybody's thrilled.
+
+134
+00:13:58,100 --> 00:14:02,180
+But it is actually super interesting, mainly because I am a huge history nerd.
+
+135
+00:14:02,540 --> 00:14:05,660
+And there's that question out in the in the brackets about who deserves the credit.
+
+136
+00:14:06,420 --> 00:14:11,900
+The sneaky thing is, is that von Neumann kind doesn't. We all know his name is a random competition.
+
+137
+00:14:13,020 --> 00:14:16,540
+Um, and yet we all go, yeah, all the women. We totally know what he did.
+
+138
+00:14:17,620 --> 00:14:21,380
+He basically just wrote his name on stuff. Not intentionally, but he wasn't trying to fame anybody else's work.
+
+139
+00:14:22,060 --> 00:14:26,860
+Um, he was just taking notes in the meeting. But we're going to talk about, uh, von Neumann.
+
+140
+00:14:27,260 --> 00:14:35,020
+We're going to talk about feature code, execute and also bottlenecks and how nowadays we, um, design machines around those bottlenecks,
+
+141
+00:14:36,180 --> 00:14:42,220
+but especially if you're doing sort of single threaded programs, which means basically there is kind of one execution happening at a time.
+
+142
+00:14:43,100 --> 00:14:45,100
+This is super important to think about.
+
+143
+00:14:46,700 --> 00:14:55,100
+And, you know, I think maybe from second year there might be some more kind of like concurrency, parallel programming, um, things going on.
+
+144
+00:14:55,780 --> 00:14:59,420
+But for now, this is kind of how we just assume computers work.
+
+145
+00:15:00,100 --> 00:15:05,580
+So for the stored program, you programmed everything by wiring stuff.
+
+146
+00:15:06,740 --> 00:15:11,860
+Um, so this is this is the the Eniac in 1945. I think we briefly talked about it right at the beginning.
+
+147
+00:15:12,940 --> 00:15:16,380
+Um, you can see there's all of that, like spaghetti of wires, right?
+
+148
+00:15:17,620 --> 00:15:21,700
+If you wanted to reprogramme the computer, there was no lovely, like, terminal.
+
+149
+00:15:23,060 --> 00:15:26,660
+There wasn't even really a screen. There was a bunch of wires.
+
+150
+00:15:26,940 --> 00:15:31,460
+And you would have to physically connect different bits of the circuit to make things happen.
+
+151
+00:15:32,460 --> 00:15:36,540
+So if you wanted to Reprogramme. You have to move wires.
+
+152
+00:15:36,940 --> 00:15:40,820
+There you go. You see? You see these two ladies programming the computer.
+
+153
+00:15:42,020 --> 00:15:46,260
+But the problem is, it could take days before you got any kind of answer.
+
+154
+00:15:47,460 --> 00:15:50,860
+And I've got their names. Here we go. Uh, came in Jean Bartok.
+
+155
+00:15:53,620 --> 00:15:58,340
+Uh, I just got a lot of people, but I can't recall the name of the top of my head, but they were in charge of basically rebuilding.
+
+156
+00:15:59,060 --> 00:16:04,820
+Now, imagine, I'm sure at this point, everybody's got some kind of like, I don't know, exceptional error in their code.
+
+157
+00:16:05,620 --> 00:16:08,740
+I imagine that you spend a day moving all those wires.
+
+158
+00:16:09,300 --> 00:16:14,260
+You spend another day waiting to see if you get the output. And it just it's not going to give you a nice error code at this point, right?
+
+159
+00:16:14,420 --> 00:16:18,260
+It's just not going to work. Or it might sell fire depending on how badly you've done it.
+
+160
+00:16:19,620 --> 00:16:26,260
+You would have to spend ages. So John von Neumann, he was Hungarian mathematician.
+
+161
+00:16:28,460 --> 00:16:35,110
+He was brought in to a whole bunch of projects. um, Manhattan Project as well.
+
+162
+00:16:36,190 --> 00:16:39,310
+Um, pretty well respected for his mathematical knowledge.
+
+163
+00:16:40,110 --> 00:16:46,750
+And they said, hey, could you come along and kind of tell us a little bit, or have a chat to us about how we can improve this process?
+
+164
+00:16:48,830 --> 00:16:56,070
+Because it's sort of towards the end of the war at this point. But he did not come up with the idea of this architecture.
+
+165
+00:16:58,430 --> 00:17:05,950
+There we go. Ed back was the next thing I'm not expecting. I remember to head back, but is there the Ed back report is what's important.
+
+166
+00:17:06,950 --> 00:17:16,230
+So this was around 1945. And the idea was, okay, well, you're you're storing everything in the computer.
+
+167
+00:17:16,870 --> 00:17:20,870
+This hadn't been done. The storage was literally like where the wires were.
+
+168
+00:17:21,150 --> 00:17:28,910
+There was no memory. So how about we think about a way?
+
+169
+00:17:29,230 --> 00:17:30,710
+If it's just numbers, it's just switches.
+
+170
+00:17:31,190 --> 00:17:39,950
+We can hold programs in memory, but to do that, we're going to have to have a whole new architecture underneath this,
+
+171
+00:17:40,190 --> 00:17:46,270
+because that way is it connects A to B and it just it did things and then you've got some kind of output.
+
+172
+00:17:48,310 --> 00:17:54,950
+There wasn't really any processing. So there's a report.
+
+173
+00:17:55,630 --> 00:17:59,670
+Very exciting. It's tiny tiny tiny text. And it's really bright in here.
+
+174
+00:18:00,230 --> 00:18:05,790
+His name is here literally just because he was writing notes, a whole bunch of other people in the room at the time.
+
+175
+00:18:06,630 --> 00:18:11,670
+But now we know at the polynomial architecture purely because people just say, oh yeah, have you seen the report by von Neumann?
+
+176
+00:18:13,230 --> 00:18:19,190
+There we go. Take them as Eckhart. And yeah, actually they built the Ed out.
+
+177
+00:18:19,470 --> 00:18:22,150
+They'd already proposed this. They'd already thought about it.
+
+178
+00:18:24,430 --> 00:18:28,830
+Alan Turing had already talked about this bit as well, about how you could store programs in memory.
+
+179
+00:18:29,550 --> 00:18:37,510
+There was the the Ace computer. Um, that was in more detail, but because it was circulated with his name on it, it stuck.
+
+180
+00:18:37,910 --> 00:18:41,190
+And that's how a lot of kind of people's names get out there.
+
+181
+00:18:41,430 --> 00:18:45,670
+Not less so because they invented it, but just because that's the name that gets passed around.
+
+182
+00:18:48,190 --> 00:18:55,870
+So stored program computers. The idea that a computer wouldn't store a program is almost like unfathomable to us.
+
+183
+00:18:56,310 --> 00:18:59,950
+We're so used to our computers being able to store everything and increasingly be able
+
+184
+00:19:00,150 --> 00:19:05,990
+to store more and more stuff that it's always just saying a thought program computer,
+
+185
+00:19:07,230 --> 00:19:10,390
+thinking about the data we've already heard, talked about that in the first bit of of this module.
+
+186
+00:19:12,750 --> 00:19:16,470
+There's no real difference between instructions and data in memory.
+
+187
+00:19:16,950 --> 00:19:21,430
+It's all just about how you pass those instructions. They're all stored somewhere.
+
+188
+00:19:23,470 --> 00:19:28,070
+But how on earth do we go about, um, thinking about our stored programs.
+
+189
+00:19:28,830 --> 00:19:32,590
+And in fact, I love a good analogy just to help it make sense in my head.
+
+190
+00:19:33,550 --> 00:19:38,550
+Um, and I was at work for the weekend. Thank you for people that came along to see all the retro computing stuff.
+
+191
+00:19:39,430 --> 00:19:43,590
+Um, I was working with, with kids, so, I don't know, eight years old.
+
+192
+00:19:44,590 --> 00:19:50,030
+We were talking about things like Ram and processing and the hard drive and the idea that,
+
+193
+00:19:50,310 --> 00:19:54,470
+okay, well, if you've got a stored program, imagine that's the food in your fridge.
+
+194
+00:19:55,830 --> 00:20:00,910
+You don't want that out all the time. You want it somewhere safe, but you've got to go over to your fridge, you've got to take it out,
+
+195
+00:20:01,310 --> 00:20:04,630
+and then you've got to put it somewhere to do things to it, chop it, whatever.
+
+196
+00:20:06,830 --> 00:20:15,430
+So your thought program computer is like your fridge didn't exist in the olden times, both in computers and in kitchens.
+
+197
+00:20:16,030 --> 00:20:20,390
+But it helps us. It gives us the ability to do more complex things.
+
+198
+00:20:21,910 --> 00:20:26,030
+So the first stored program machines Manchester, baby.
+
+199
+00:20:27,310 --> 00:20:29,470
+If anybody is from Manchester or goes to Manchester,
+
+200
+00:20:29,950 --> 00:20:37,630
+you can see the Manchester baby in the museum opposite the the university that had 32 words of storage.
+
+201
+00:20:38,270 --> 00:20:43,950
+So basically nothing later on the EDSAC at Cambridge.
+
+202
+00:20:45,430 --> 00:20:47,230
+That was specifically your own research machine.
+
+203
+00:20:48,950 --> 00:20:55,270
+Um, but the ed back the thing that kind of started this whole conversation about new architectures that didn't run for six years,
+
+204
+00:20:55,710 --> 00:21:02,870
+so it was just an idea for six years. But let's talk a little bit more about what that looks like,
+
+205
+00:21:04,230 --> 00:21:14,070
+because every single computer from the typical bear in mind that's 1945, 99% of computers, I would say, use this architecture.
+
+206
+00:21:17,190 --> 00:21:20,430
+Recursively. Why? Obviously you can reinvent you.
+
+207
+00:21:20,510 --> 00:21:23,750
+So quantum computing I've said this before. That's a whole different ball game.
+
+208
+00:21:24,670 --> 00:21:28,550
+That is a different architecture. There's another architecture. We all have one slide on.
+
+209
+00:21:29,550 --> 00:21:34,390
+But why is a von Neumann architecture so prolific? Well.
+
+210
+00:21:38,070 --> 00:21:47,110
+The defining feature of this course is that we need to think about how data is prepared, how it's sent, and how it's interpreted.
+
+211
+00:21:47,870 --> 00:21:54,150
+And that's why we've got the data representation and computer architecture, because you can't really divorce those two topics.
+
+212
+00:21:56,390 --> 00:21:59,510
+So we need to think about how that data travels within the machine.
+
+213
+00:21:59,990 --> 00:22:06,310
+Now we're talking about we talked a lot about the logic and a little bit about sort of the equivalence and logic of truth tables and things like that.
+
+214
+00:22:06,750 --> 00:22:10,630
+What does it do on the actual machine? So we've got this idea of what works.
+
+215
+00:22:10,950 --> 00:22:15,750
+And we'll we'll look at that a little bit more in more detail. But how does we send those instructions.
+
+216
+00:22:19,270 --> 00:22:23,390
+And how do we send those instructions such that we don't kind of rush everything at once.
+
+217
+00:22:23,670 --> 00:22:27,310
+We've not got race conditions very occasionally we can still have those,
+
+218
+00:22:27,550 --> 00:22:33,230
+but a lot of people have spent loads of time to try and prevent things like bottlenecks and others.
+
+219
+00:22:33,470 --> 00:22:39,190
+Being able to understand what causes those bottlenecks is also makes us will help us make better programmers.
+
+220
+00:22:41,110 --> 00:22:44,470
+So this is a very simplified version of the von Neumann architecture.
+
+221
+00:22:45,430 --> 00:22:52,310
+We've got an input device. Let's say that now doesn't have to be but keyboard.
+
+222
+00:22:53,230 --> 00:22:57,750
+All right. The keyboard is then going to go into my computer.
+
+223
+00:22:58,590 --> 00:23:02,670
+And within that computer we've got a few components. This is the sort of top level.
+
+224
+00:23:03,030 --> 00:23:06,550
+We've got our control unit which is going to make decisions for us.
+
+225
+00:23:06,830 --> 00:23:12,910
+We've got the ALU the arithmetic logic unit, and we also got the memory unit,
+
+226
+00:23:13,110 --> 00:23:17,310
+which is going to deal a bit with okay, well, what on earth are we doing when we store things.
+
+227
+00:23:18,030 --> 00:23:22,000
+And then we've got our output We might make some change.
+
+228
+00:23:23,000 --> 00:23:26,360
+We want to see that change in this case, again, very top level.
+
+229
+00:23:26,840 --> 00:23:33,640
+I get to see what's on the computer. So our control unit is going to tell the processor what to do.
+
+230
+00:23:34,240 --> 00:23:41,760
+I remember the processor is literally the switches. So we need something that tells us which is what to do when we have some kind of input.
+
+231
+00:23:42,920 --> 00:23:47,200
+And inside the control unit we've got the instruction register the program counter.
+
+232
+00:23:47,880 --> 00:23:54,040
+We will come back to that in more detail. The ALU again, everything in computers is binary.
+
+233
+00:23:54,600 --> 00:24:01,720
+So we need something that's going to deal with that binary. That's the ALU. That's what's going to give us different outputs different operations.
+
+234
+00:24:03,120 --> 00:24:06,280
+Or does that memory break.
+
+235
+00:24:07,960 --> 00:24:16,800
+Pretty self-explanatory. And then the bus which I haven't labelled very handling is how local all these things talk to each other.
+
+236
+00:24:17,400 --> 00:24:21,520
+In particular you've got The input device to the central processing unit.
+
+237
+00:24:21,840 --> 00:24:27,880
+You've got the central processing unit for the memory unit. That is the connection between all of these separate components.
+
+238
+00:24:28,440 --> 00:24:34,760
+Again, they are a whole bunch of those little logic gates that have got very specific roles.
+
+239
+00:24:37,360 --> 00:24:44,400
+So control unit. The control unit is essentially the thing that gives you your timing, your signals.
+
+240
+00:24:46,720 --> 00:24:49,760
+If you like analogies, it is like the conductor of the orchestra.
+
+241
+00:24:50,240 --> 00:24:53,720
+It tells what to go when it is kind of the main point.
+
+242
+00:24:54,000 --> 00:24:57,600
+If that goes in your computer, you have to be very specific to get this to break.
+
+243
+00:24:58,840 --> 00:25:02,920
+But that is the thing that is telling everything else what to do.
+
+244
+00:25:04,520 --> 00:25:12,720
+That is given as telling your arithmetic unit. It's telling your memory. It also within that has the instruction register in the program counter.
+
+245
+00:25:14,120 --> 00:25:19,600
+I feel that the names are fairly explanatory, but again I've got a walk through, step by step.
+
+246
+00:25:19,920 --> 00:25:26,360
+Wait, one of those does. This contains the instructions.
+
+247
+00:25:26,840 --> 00:25:34,520
+So if you think you've written a program and think about the code, some very early bits about like assembly language kind of line by line,
+
+248
+00:25:34,840 --> 00:25:38,520
+it's all lines are much longer now when we're writing our code than it used to be.
+
+249
+00:25:38,880 --> 00:25:43,360
+But imagine you've got to take each instruction and you've got to break back and say, well,
+
+250
+00:25:43,560 --> 00:25:50,800
+this is the instruction that we're working on, and our program counter keeps an eye on what instruction comes next.
+
+251
+00:25:51,880 --> 00:25:55,520
+So you're currently operating on one, but you've got one that's kind of queued up and ready to go.
+
+252
+00:25:57,440 --> 00:26:01,360
+We'll see more of this in the decode execute cycle. There we go.
+
+253
+00:26:01,520 --> 00:26:07,360
+More on this later ALU. So you need to be able to add subtract multiply.
+
+254
+00:26:12,080 --> 00:26:19,360
+So this is your basic arithmetic To be able to again be thinking about all of your your logic gates.
+
+255
+00:26:22,040 --> 00:26:22,880
+You're going to need your hands.
+
+256
+00:26:23,120 --> 00:26:31,480
+You're not your oars in lots of different ways in order to make decisions about the inputs that you're getting, provide those operations.
+
+257
+00:26:34,000 --> 00:26:48,520
+And. Very early computers did not have registers, but registers are essentially very, very fast oars within the processor in that processing unit.
+
+258
+00:26:50,200 --> 00:26:55,680
+And it means that you can kind of bring data from main memory into the processing unit,
+
+259
+00:26:55,880 --> 00:27:02,000
+and you can access it within usually kind of one clock cycle versus multiple clock cycles that you can see when we go through fetch,
+
+260
+00:27:02,240 --> 00:27:07,440
+decode, execute, it takes a little bit longer to go and fetch things. And it might do if you're storing things in the register.
+
+261
+00:27:09,840 --> 00:27:14,240
+And one of the ways that we can address things like bottlenecks.
+
+262
+00:27:15,600 --> 00:27:19,880
+If we've got things that kind of handily accessible, we go.
+
+263
+00:27:21,320 --> 00:27:28,000
+CPU. If you've ever built to be built their own computer. A lot of people also probably have to deal with one of these.
+
+264
+00:27:29,360 --> 00:27:40,120
+Even if you haven't seen one. So this is typically where you find your control unit that the main brain and your ALU.
+
+265
+00:27:44,760 --> 00:27:52,960
+So also typically that with more modern CPUs you've got registers, cache memory, a whole bunch of extra fancy things.
+
+266
+00:27:54,080 --> 00:27:55,480
+And that just means it speeds up.
+
+267
+00:27:56,840 --> 00:28:08,280
+Because realistically that has not changed massively over the last, well, let's say in terms of size and visuals, 15 years.
+
+268
+00:28:08,920 --> 00:28:20,360
+But of course, every year in March, maybe until now, um, or Nvidia might release something new, but even faster and do more cycles per second.
+
+269
+00:28:22,200 --> 00:28:30,600
+More cores to make better decisions. And that's all about a very, very tiny little architecture.
+
+270
+00:28:33,200 --> 00:28:41,120
+What about memory? So we've got addresses I talked about like we could use hacks for talking about memory addresses.
+
+271
+00:28:44,040 --> 00:28:48,880
+In this case we've got a bit just so I can fit it all on one side. We've got a whole bunch of addresses in Melbourne.
+
+272
+00:28:50,280 --> 00:28:59,760
+And next, each address you can have a byte. So we're storing using things like our latches our data.
+
+273
+00:29:01,840 --> 00:29:04,880
+We've got our unique physical address on the left.
+
+274
+00:29:05,680 --> 00:29:10,200
+Content on the right. And computers can usually access these.
+
+275
+00:29:10,480 --> 00:29:14,530
+They only want to read and write. Doesn't have to be too complicated with memory.
+
+276
+00:29:14,930 --> 00:29:19,290
+But the big issue is, well, okay, well, what does that mean?
+
+277
+00:29:21,050 --> 00:29:33,890
+If we look at. This bit or this byte in this memory address, hopefully you're looking at that thinking oh well okay.
+
+278
+00:29:34,090 --> 00:29:38,570
+Well it's a number right. It's it's binary. It could be an instruction though.
+
+279
+00:29:38,810 --> 00:29:44,210
+It could be a natural number. It could be a signed integer. Remember all of the different ways we can represent that data.
+
+280
+00:29:44,930 --> 00:29:48,570
+We have got no idea of actually knowing what.
+
+281
+00:29:48,970 --> 00:29:53,610
+Because that's just how it's stored, right? We can't say oh hey by the way, actually that's that's an integer.
+
+282
+00:29:54,410 --> 00:29:58,170
+What's a signed or unsigned integer which completely changes what that could possibly be.
+
+283
+00:29:59,530 --> 00:30:04,530
+It needs to have some context. How on earth do you provide context if it's just sat there completely divorced from nothing else?
+
+284
+00:30:04,810 --> 00:30:09,290
+It can't be attached to anything because it's literally just that little pocket where that little bit of stuff.
+
+285
+00:30:11,010 --> 00:30:14,490
+There we go. We've got the the work. Yeah, it could be the number 17. It's unsigned.
+
+286
+00:30:15,850 --> 00:30:20,890
+If it's Ascii, it could be the character F read as an instruction.
+
+287
+00:30:21,450 --> 00:30:24,770
+And it depends what um, architecture you're running on.
+
+288
+00:30:24,930 --> 00:30:29,450
+It might tell the CPU. Hey, actually, you're there's nothing here. Load the next word into the register.
+
+289
+00:30:29,890 --> 00:30:33,450
+It could be a command. It could be an image.
+
+290
+00:30:33,930 --> 00:30:40,530
+Remember we talked about kind of how images can be represented. It could just be one medium grey pixel could be anything.
+
+291
+00:30:41,610 --> 00:30:45,770
+And again it goes back to what you do. First you've got to have that context about what you're loading in.
+
+292
+00:30:48,050 --> 00:30:53,050
+How do you do that. And this is also super important.
+
+293
+00:30:53,610 --> 00:30:59,250
+If anybody is interested in that say some security elements.
+
+294
+00:31:02,210 --> 00:31:05,250
+Then somebody says, oh, here's some data.
+
+295
+00:31:05,530 --> 00:31:11,730
+Here's here's like a little bite. And somebody manipulated that.
+
+296
+00:31:11,890 --> 00:31:15,290
+And that is not accounted for in the program.
+
+297
+00:31:15,730 --> 00:31:16,530
+And you end up with an overflow.
+
+298
+00:31:17,490 --> 00:31:27,930
+Then you could take down a whole system just by tweaking one little thing in a memory address, because it's not what was expected.
+
+299
+00:31:34,970 --> 00:31:38,130
+So you've got all of these bits of memory. We've talked about context.
+
+300
+00:31:38,690 --> 00:31:42,610
+We'll look at what that means again through an example in a second. But keep that in mind.
+
+301
+00:31:43,530 --> 00:31:47,490
+Your bus generic system communication system.
+
+302
+00:31:47,890 --> 00:31:51,810
+It could be um wires fibre wireless.
+
+303
+00:31:53,290 --> 00:31:59,530
+It's basically an agreed series of instructions that say I am going to package up this data nicely.
+
+304
+00:32:01,330 --> 00:32:05,810
+Sometimes they package that up with a little bit of context and say, hey, this is a character.
+
+305
+00:32:07,010 --> 00:32:12,130
+Hey, this is this. And they sent it from one unit to another.
+
+306
+00:32:12,410 --> 00:32:16,290
+So that might be. So now between main memory and the CPU.
+
+307
+00:32:17,050 --> 00:32:25,850
+It could be input to main memory. All of this is then controlled in terms of timings by your CPU.
+
+308
+00:32:29,050 --> 00:32:32,330
+In this case this is a dedicated bus.
+
+309
+00:32:33,530 --> 00:32:37,890
+It is specifically just to communicate with the elements here.
+
+310
+00:32:40,490 --> 00:32:45,450
+And the control unit that gets to decide who uses it.
+
+311
+00:32:45,530 --> 00:32:49,450
+Because of course you might have lots of messages. Think about how many instructions could go per second.
+
+312
+00:32:50,050 --> 00:32:54,890
+How on earth do you make sure that you don't, I don't know, lose track of who's doing what.
+
+313
+00:32:55,090 --> 00:32:57,330
+Or you lose some data. If it goes somewhere you're not expecting.
+
+314
+00:33:00,930 --> 00:33:08,490
+Typically, though, it's worth knowing that the kind of modern, modern processors kind of got rid of the front side bus.
+
+315
+00:33:09,530 --> 00:33:17,050
+Doesn't really exist. It's mostly within the CPU now, but it's a nice diagram just to kind of visualise, okay, you've got these components.
+
+316
+00:33:18,090 --> 00:33:22,850
+This is how they go. Oh this is by one side.
+
+317
+00:33:23,370 --> 00:33:29,690
+There is a slightly different architecture. So worth knowing about is the Harvard architecture building earlier than the bottom line.
+
+318
+00:33:29,850 --> 00:33:35,810
+Because the normal wasn't until 1945 um, this had instructions on punched tape.
+
+319
+00:33:36,050 --> 00:33:41,850
+So you would kind of have a little machine that would feed in reams of punched tape, and the data was kept elsewhere.
+
+320
+00:33:43,850 --> 00:33:48,610
+And essentially you had your your separate instruction and data paths,
+
+321
+00:33:49,370 --> 00:33:56,610
+and it meant that you could do instruction and data simultaneously because you kind of had like two different bosses, let's say.
+
+322
+00:33:58,170 --> 00:34:04,850
+But you can imagine that was quite costly. You kind of had two different computing processes happening at the same time.
+
+323
+00:34:06,010 --> 00:34:14,170
+Um, it is still used. You may see kind of like the Harvard standard for things like microcontrollers.
+
+324
+00:34:15,690 --> 00:34:22,610
+I think typically I think if I remember, maybe I do, you know,
+
+325
+00:34:23,850 --> 00:34:30,530
+I think I do know is use a Harvard, um, design worth googling because I'm not 100% sure,
+
+326
+00:34:30,930 --> 00:34:38,970
+but I'm pretty sure things like washing machines and and traffic lights use, um, your Harvard architecture a little bit more than your one.
+
+327
+00:34:39,290 --> 00:34:43,090
+Yeah, we've kind of got a little bit less processing to do.
+
+328
+00:34:45,170 --> 00:34:55,490
+Okay, so with that overview, the fetch the code execute cycle is the best way to kind of talk through how that system operates within itself.
+
+329
+00:34:58,690 --> 00:35:03,650
+How does the CPU run that, run a program that you give it.
+
+330
+00:35:05,770 --> 00:35:08,810
+Everything your computer does relies on this.
+
+331
+00:35:09,810 --> 00:35:14,250
+Unless, of course, you've got a quantum computer. But I assume most people don't have one of those at home.
+
+332
+00:35:16,050 --> 00:35:27,010
+Fetch the code. So. You've got a series of instructions you want to give your CPU an instruction cycle.
+
+333
+00:35:29,130 --> 00:35:36,050
+We're going to fetch the next instruction in the list. I guess kind of like if we're reading a recipe, we work through one at a time.
+
+334
+00:35:37,810 --> 00:35:41,170
+Once we fetch that instruction, we need to understand what it's actually telling us.
+
+335
+00:35:43,410 --> 00:35:48,970
+Then, depending on what that instruction is, we might need to go to memory to retrieve some information.
+
+336
+00:35:51,090 --> 00:35:54,210
+And then we need to do the thing. Pretty straightforward.
+
+337
+00:35:56,450 --> 00:36:03,900
+Here's a nice diagram. Because of course, once you've done that, you don't fetch the code execute.
+
+338
+00:36:04,420 --> 00:36:07,860
+You then need to fetch the next instruction decode that.
+
+339
+00:36:08,100 --> 00:36:14,460
+Execute. Fetch. Decode. You only stop, fetch, decode, execute if you've got a halt,
+
+340
+00:36:14,820 --> 00:36:21,660
+in which case you're waiting for another input to trigger the next fetch, decode, execute, or you've turned off your computer.
+
+341
+00:36:22,580 --> 00:36:29,820
+So. Here is one way of visualising that fetch decode execute cycle.
+
+342
+00:36:31,260 --> 00:36:33,460
+And we're going to just talk through each bit.
+
+343
+00:36:33,740 --> 00:36:39,980
+And then we're going to go through a work example of what that actually changes within the architecture.
+
+344
+00:36:41,340 --> 00:36:52,380
+So let's start with fetch. So we're going to give the program counter which is here we go to program counter.
+
+345
+00:36:56,060 --> 00:37:00,060
+And address That was the address in memory that we want to fetch.
+
+346
+00:37:00,420 --> 00:37:03,860
+We don't know what's there yet. The CPU is currently doing nothing.
+
+347
+00:37:08,340 --> 00:37:14,620
+So we. Check what's going on in here that we're going to work through in more detail.
+
+348
+00:37:15,860 --> 00:37:18,860
+Well then we need to decode it. We bring it back.
+
+349
+00:37:19,180 --> 00:37:23,540
+We need to do something with it. We get that data.
+
+350
+00:37:26,340 --> 00:37:31,860
+Put it into a data register. And we need to do something a particular number.
+
+351
+00:37:34,500 --> 00:37:41,340
+Maybe we need to add or multiply or subtract. And then we need to put it back into memory.
+
+352
+00:37:45,820 --> 00:37:49,340
+And again just repeat. But at that point we've taken something from the instruction register.
+
+353
+00:37:51,180 --> 00:37:57,060
+But we'll work through that example after we've had a look at that overall diagram.
+
+354
+00:37:59,020 --> 00:38:04,380
+So control unit has that instruction says hey go to a point in memory.
+
+355
+00:38:06,260 --> 00:38:10,820
+The program however is telling you where to go. If there's nothing in your program counter, it's not doing anything.
+
+356
+00:38:12,980 --> 00:38:15,540
+You're probably there's no instructions in there.
+
+357
+00:38:15,660 --> 00:38:18,860
+If you've got nothing in your program counter or it's finished running and it's just sat there doing nothing.
+
+358
+00:38:19,780 --> 00:38:23,780
+So I don't know if you've wrote Hello World and that's it. Just print Hello World.
+
+359
+00:38:24,220 --> 00:38:29,500
+It stops. It's printed. There's nothing else happening because there's no other instructions until you press run again.
+
+360
+00:38:31,460 --> 00:38:34,580
+You've got your memory location, literally just one place.
+
+361
+00:38:36,940 --> 00:38:41,420
+And depending on how many like the size of your word, depends how much information you get.
+
+362
+00:38:41,620 --> 00:38:45,060
+One time you've got your program counter, you've got register.
+
+363
+00:38:46,260 --> 00:38:54,420
+We've already kind of looked at bits of these already. And then we will place it into the instruction at this point.
+
+364
+00:38:57,460 --> 00:39:01,140
+We can then begin to decode it. So we've gone. We've got the thing from memory.
+
+365
+00:39:03,260 --> 00:39:10,860
+Then we're at number two going to here in this diagram. Decode I remember everything is binary just numbers.
+
+366
+00:39:12,820 --> 00:39:18,860
+The program counter is going to hold the next instruction. So that's kind of your your queued and next point.
+
+367
+00:39:20,740 --> 00:39:25,500
+Your instruction register is the thing that holds your instruction that you're working on right now.
+
+368
+00:39:27,540 --> 00:39:30,300
+Also super useful if you're ever doing anything that's kind of security critical,
+
+369
+00:39:30,820 --> 00:39:35,220
+is that you can duplicate these and make sure that you've got two things in in an instruction register,
+
+370
+00:39:35,580 --> 00:39:40,500
+because if one falls over, you can hot switch to your next instruction register and don't lose anything.
+
+371
+00:39:45,940 --> 00:39:49,660
+So then it goes to the ALU. You've got your data, you've decoded it.
+
+372
+00:39:50,260 --> 00:39:56,300
+You've told your your registers, what they're supposed to do. Well, yeah.
+
+373
+00:39:56,660 --> 00:40:01,140
+Data. So we're going to read memory and go down.
+
+374
+00:40:01,420 --> 00:40:05,700
+Plus ask for something. Bring it back. If you've got a fancy ailed you, it might put it in a register.
+
+375
+00:40:07,140 --> 00:40:12,300
+I say fancy. Most of them nowadays have them. Maybe you need to add those two numbers.
+
+376
+00:40:13,540 --> 00:40:16,940
+There's no point in going. I need one number. I need another number.
+
+377
+00:40:19,140 --> 00:40:22,940
+You've just got the addresses to start. So off you go. Send those instructions.
+
+378
+00:40:24,060 --> 00:40:29,740
+Put them in your register. Much easier to operate on. And then you need to do your execution.
+
+379
+00:40:31,260 --> 00:40:38,420
+So your CPU is going to pass that decoded instruction from step two.
+
+380
+00:40:38,780 --> 00:40:47,180
+In previous ones. It said what you want to do or what memory you needed and what you need to do to it.
+
+381
+00:40:49,140 --> 00:40:53,940
+So now we are executing that instruction on whatever is data has been retrieved.
+
+382
+00:40:58,340 --> 00:41:04,780
+And then you repeat. So I remember doing fetch decode.
+
+383
+00:41:05,220 --> 00:41:08,300
+And I think once you've seen it enough times it's like yeah it makes sense.
+
+384
+00:41:08,660 --> 00:41:11,820
+But I'm sure some people are going I'm not entirely sure there's all these things about registers.
+
+385
+00:41:13,180 --> 00:41:21,340
+Um, so I thought we would do that worked example that first kind of, um, boxy diagram thing, just to like, fully get it in our heads.
+
+386
+00:41:22,940 --> 00:41:30,380
+So this is the boxy diagram thing from before because I couldn't find any that looked nice, that had good examples.
+
+387
+00:41:30,980 --> 00:41:34,900
+So this is our architecture. This is a 1 million architecture.
+
+388
+00:41:35,420 --> 00:41:39,860
+We've got our CPU, we've got our bus. Currently idling is doing nothing.
+
+389
+00:41:40,500 --> 00:41:44,020
+We've got memory obviously much better than this. So I've just got a couple of things.
+
+390
+00:41:44,700 --> 00:41:49,990
+My little program is load 200 AD 201 to 202.
+
+391
+00:41:50,940 --> 00:41:59,340
+Hope it's just adding things together. And what it's doing is it's loading from this is where it's stored in memory.
+
+392
+00:41:59,660 --> 00:42:03,940
+But it's saying, hey, load what's in 200, which is 45, add 201.
+
+393
+00:42:05,140 --> 00:42:11,100
+Great. There we go. Store some memory address 202 which is currently luckily for us.
+
+394
+00:42:11,380 --> 00:42:14,460
+Empty. I don't want to get this one to go. Okay. We're done.
+
+395
+00:42:15,140 --> 00:42:22,460
+That's it. It's just adding things. So let's add those two memory two two numbers set in memory.
+
+396
+00:42:24,220 --> 00:42:29,060
+But we're going to think about the instructions it needs to do this. We're going to think about memory locations.
+
+397
+00:42:29,660 --> 00:42:34,460
+We're going to think about the maths and also the right to memory. And sorry.
+
+398
+00:42:35,660 --> 00:42:39,700
+So fetch is our first in our cycle.
+
+399
+00:42:39,980 --> 00:42:46,830
+We're going to fetch load 200 because currently in our program counsel is saying hey this is what we need to do right now.
+
+400
+00:42:47,950 --> 00:42:55,390
+We've got 100 in memory that give us what's in there.
+
+401
+00:42:57,390 --> 00:43:05,710
+So down it goes, the bus. Our buses are doing something. And go to address 100 in memory one seven spoilers.
+
+402
+00:43:07,310 --> 00:43:12,190
+And it's going to get those 200 000 recordings.
+
+403
+00:43:14,630 --> 00:43:18,510
+So it goes along the bus and then it takes it back.
+
+404
+00:43:21,310 --> 00:43:26,230
+So it's going to take that load 200 instruction. It's going to put it in our instruction register.
+
+405
+00:43:27,310 --> 00:43:33,070
+And the thing you may have noticed is now our program counter which checks what's next, is at 101.
+
+406
+00:43:34,150 --> 00:43:43,430
+We don't need to worry about 101 right now. What we care about right now is we fetch something, and the thing we need to do next is decode it.
+
+407
+00:43:48,310 --> 00:43:51,830
+So we've got where we need to do something with 200.
+
+408
+00:43:53,390 --> 00:43:57,990
+We know our memory. That's what we want to operate on. And we know load.
+
+409
+00:44:01,070 --> 00:44:04,350
+Obviously in an actual library, slightly more complicated than the sake of this.
+
+410
+00:44:04,510 --> 00:44:15,990
+We've got load 200. We have defined in our architecture that the instruction load is go to the value, get the value and hold it in the processor.
+
+411
+00:44:17,110 --> 00:44:22,990
+We know we're doing the math. It's probably going to end up on this side. Do we have to do anything with the bus?
+
+412
+00:44:24,350 --> 00:44:29,430
+Not yet. We're processing things in in our in our control unit of the CPU.
+
+413
+00:44:29,910 --> 00:44:34,910
+We don't have to go anywhere. We're just making decisions about the information that we've got in our instructions.
+
+414
+00:44:37,510 --> 00:44:40,550
+Then we've got to execute. There we go.
+
+415
+00:44:41,310 --> 00:44:44,750
+We've got load 200, which we know is going to have to talk about it again.
+
+416
+00:44:44,990 --> 00:44:49,070
+So off goes down a bus trip. Two of seven. We check here okay.
+
+417
+00:44:49,270 --> 00:44:57,030
+We've got 45. And then our next step as we bring it back up we've gone.
+
+418
+00:44:57,590 --> 00:45:02,270
+We've fetched it from memory. We fetched it from our hypothetical fridge back.
+
+419
+00:45:02,590 --> 00:45:08,110
+It goes up to the bus and it gets stored in something called the accumulator of our arithmetic unit.
+
+420
+00:45:12,190 --> 00:45:16,870
+Now we've completed that, we kind of get the oh, we're done.
+
+421
+00:45:18,910 --> 00:45:24,110
+So we're going to look back to our program counter about what we do next.
+
+422
+00:45:27,030 --> 00:45:37,790
+And we're on that next loop of our fetch decode execute. So we're gonna go down to what we've run this program down, it goes through the bus.
+
+423
+00:45:38,070 --> 00:45:45,710
+We're going to go to address one and one and retrieve whatever's there. We bring it back up the bus, we put it into our instruction register.
+
+424
+00:45:48,750 --> 00:45:52,790
+The program panel goes up. When we've completed it, we've fetched something.
+
+425
+00:45:53,230 --> 00:46:00,150
+It's that they're ready in our instruction register. Our accumulator hasn't changed.
+
+426
+00:46:00,830 --> 00:46:05,270
+We've not done anything to it. We've literally just gone, hey, we want this thing. Put it here so we can do something with it.
+
+427
+00:46:06,390 --> 00:46:10,150
+Move our program counter. Now we need to decode that exactly the same.
+
+428
+00:46:12,390 --> 00:46:16,670
+Our instruction we've got add. Great. Off that goes.
+
+429
+00:46:18,350 --> 00:46:22,470
+We want to add 201. So we don't have 201 yet.
+
+430
+00:46:22,910 --> 00:46:26,110
+It's not anywhere in our control unit or in our CPU.
+
+431
+00:46:27,870 --> 00:46:32,750
+Down it goes to bus. Go to 201 brings it out.
+
+432
+00:46:32,910 --> 00:46:40,830
+In this case it's going to go into the data register because we're adding Two.
+
+433
+00:46:42,470 --> 00:46:51,670
+Another work is that we don't need to store this one. This can kind of sit temporarily in our in our data register at four of seven.
+
+434
+00:46:51,910 --> 00:46:56,470
+And this is just for adding two numbers. Now imagine how much adding you've got to do elsewhere.
+
+435
+00:46:59,150 --> 00:47:03,030
+Count goes up. Great. We have decoded.
+
+436
+00:47:04,270 --> 00:47:07,950
+Now we need to execute that addition because we've got the Add.
+
+437
+00:47:08,190 --> 00:47:12,230
+It wasn't just loading something into memory with loading and overwriting our accumulator.
+
+438
+00:47:13,150 --> 00:47:21,670
+We're adding synths in the data register. So now we're going to do the act and it goes to the ALU itself.
+
+439
+00:47:22,150 --> 00:47:25,430
+We take our accumulator. We take our data register add them together.
+
+440
+00:47:26,990 --> 00:47:30,630
+Not too exciting. We don't need to do any bus trips.
+
+441
+00:47:30,950 --> 00:47:36,350
+We don't have to do anything right now. That's all happening inside our CPU.
+
+442
+00:47:38,110 --> 00:47:44,030
+Great. Super fast. Now we've got 64 in our accumulator.
+
+443
+00:47:44,630 --> 00:47:56,430
+We've done our maths. We've written it back. Great. Problem is, we've got one more instruction 102, which is an install which just sat waiting.
+
+444
+00:47:56,630 --> 00:47:59,910
+So if our computer turned off right now, nothing would change, right?
+
+445
+00:48:00,190 --> 00:48:05,510
+Because our memory hasn't changed at all. We've got stuff that's kind of happening up here, but nothing's stored.
+
+446
+00:48:07,310 --> 00:48:12,670
+So next cycle we're going to fetch the instruction at 102, which is our store.
+
+447
+00:48:14,110 --> 00:48:16,670
+Great. I'm pretty sure we're starting to get how this works.
+
+448
+00:48:17,030 --> 00:48:21,110
+Our program counter goes up, but we're not doing anything with the program counter until we finish this cycle.
+
+449
+00:48:22,550 --> 00:48:25,750
+Down it goes. Retrieve the thing from from our memory, our instruction.
+
+450
+00:48:27,270 --> 00:48:30,790
+Back up it goes into the instruction register. Now we've got store.
+
+451
+00:48:34,470 --> 00:48:37,640
+We're going to carry it out. And Okay. Well, storing.
+
+452
+00:48:38,160 --> 00:48:43,440
+Okay. Accumulator back down. It goes to our home address 202.
+
+453
+00:48:45,360 --> 00:48:49,160
+Great. Now we've got something in there. We're still ready for our last instruction.
+
+454
+00:48:51,040 --> 00:48:56,240
+So we can move one down from our program counter. Our next instruction is halt code that.
+
+455
+00:48:56,960 --> 00:49:01,120
+Okay, great. We don't need to do anything else for stopped machine stops.
+
+456
+00:49:02,880 --> 00:49:07,960
+And now if our computer turns off, we have got 64 in memory.
+
+457
+00:49:09,000 --> 00:49:12,240
+Hooray! So that is your fetch decode. Execute.
+
+458
+00:49:13,360 --> 00:49:19,160
+Just for two numbers. It was all of that happening. And all of those kind of trips up and down the bus.
+
+459
+00:49:23,520 --> 00:49:28,040
+But one thing you might have noticed is it's okay.
+
+460
+00:49:28,360 --> 00:49:32,760
+Well, for all of that, all sorts of trips up and down the bus, great. And things happening over here and instructions.
+
+461
+00:49:33,360 --> 00:49:39,440
+But for the most part this was some kind of doing nothing. They were saying, well, hey, the next program is this and this is.
+
+462
+00:49:41,160 --> 00:49:45,720
+Now imagine this happens millions of times per second and that's it.
+
+463
+00:49:45,840 --> 00:49:52,240
+You know, it's like 10% of that time. It's just waiting for things to come up and down the boss.
+
+464
+00:49:53,720 --> 00:50:00,400
+So you might have, let's say, a super wheezy computer that can do loads of instructions super fast,
+
+465
+00:50:00,960 --> 00:50:06,720
+but you have got a very poor line between your control unit and your memory.
+
+466
+00:50:07,960 --> 00:50:09,600
+Like, I don't know, I guess it's hard, right?
+
+467
+00:50:09,760 --> 00:50:16,680
+But let's say a really old hard drive, your computer is only going to be as fast as you can get those instructions up.
+
+468
+00:50:19,480 --> 00:50:26,920
+So it's an important thing when we're thinking about things like bottlenecks. What is each part of this architecture doing?
+
+469
+00:50:28,040 --> 00:50:32,920
+Are you optimising for how you're asking for those instructions? Oh, there we go.
+
+470
+00:50:33,840 --> 00:50:40,280
+a little late, so the process has spent a lot of time waiting. How do you get around things like bottlenecks?
+
+471
+00:50:43,040 --> 00:50:46,480
+You might have a catch. Talk a little bit more about different types of memory.
+
+472
+00:50:46,760 --> 00:50:51,360
+I have a little break in a second, but this is something inside the CPU cache.
+
+473
+00:50:51,880 --> 00:50:54,280
+You probably talk a lot about when you might build a computer.
+
+474
+00:50:55,120 --> 00:51:00,440
+Essentially just a little memory store that's nice and close that you don't have to spend ages kind of putting things down.
+
+475
+00:51:00,640 --> 00:51:04,200
+You usually get a dedicated cache for things like your graphics cards and things like that.
+
+476
+00:51:05,360 --> 00:51:10,200
+It's not the same as a register. Important to say a register is a location.
+
+477
+00:51:12,160 --> 00:51:16,000
+A cache is. Let's just say it's like a big bin.
+
+478
+00:51:16,880 --> 00:51:22,360
+Everything goes in there. Register holds a word cache.
+
+479
+00:51:23,240 --> 00:51:28,000
+Way bigger. Your register is very, very focussed. Cache has kind of got everything thrown on in there.
+
+480
+00:51:30,200 --> 00:51:40,480
+Register is one cycle cash again, little Valencia, but still quicker than go all the way down to me memory,
+
+481
+00:51:40,840 --> 00:51:46,840
+which might take a few hundred cycles, which realistically we don't notice nowadays depending on the speed of your CPU.
+
+482
+00:51:50,480 --> 00:51:54,720
+But in keeping these separate. And the reason I put the Harvard architecture in there,
+
+483
+00:51:54,880 --> 00:52:01,440
+talking about kind of like these parallel processes is nowadays that kind of parallel parallelisation can take place
+
+484
+00:52:01,840 --> 00:52:12,440
+inside von Neumann architecture purely by the the quality of the components nowadays from where they were in the 1940s,
+
+485
+00:52:13,200 --> 00:52:22,040
+1950s. We can pipeline in the sense of, okay, well, if we've got these instructions that we can track connections in,
+
+486
+00:52:22,160 --> 00:52:26,560
+and as soon as one instruction goes out, we can have another call working on a process.
+
+487
+00:52:28,720 --> 00:52:33,680
+Because nowadays, if you've ever looked at CPUs, it might say how many calls it's got,
+
+488
+00:52:34,040 --> 00:52:39,480
+which basically means you've got multiple different control units that can take instructions.
+
+489
+00:52:40,560 --> 00:52:44,720
+You just need to make sure that the way they talk to each other means you're not getting information out of sync.
+
+490
+00:52:47,160 --> 00:52:50,440
+So in terms of you had the EDSAC, which was your your Cambridge,
+
+491
+00:52:51,480 --> 00:52:55,360
+you could get a few hundred instructions a second, but I think it's pretty good for 1949.
+
+492
+00:52:56,760 --> 00:53:03,080
+Um, people that got laptops or phones or whatever, you can get billions of instructions now,
+
+493
+00:53:04,320 --> 00:53:10,720
+like the the scale of these things is crazy when you try and visualise them and especially they sound really terrible.
+
+494
+00:53:11,280 --> 00:53:19,240
+I remember getting my first memory stick and I can't even remember how much was on it.
+
+495
+00:53:19,360 --> 00:53:23,160
+It was like basically nothing super expensive. I think it was like £50 or something.
+
+496
+00:53:24,000 --> 00:53:29,680
+Um, and you could draw maybe ten documents on it. And nowadays I can buy Like a terabyte USB stick.
+
+497
+00:53:30,880 --> 00:53:37,360
+And that's not even that long ago. So the way that we're kind of processing our data is massively exploded.
+
+498
+00:53:39,000 --> 00:53:49,160
+Um, speed, size, price, power. Think about how much gaming computers and games consoles have changed in the last 2030 years.
+
+499
+00:53:50,840 --> 00:53:58,920
+But none of the ways they work change. It's still exactly the same process for your computer from the 1940s to the computers you've got now.
+
+500
+00:53:59,960 --> 00:54:03,320
+Still exactly the same. Caveat.
+
+501
+00:54:04,720 --> 00:54:09,600
+Not every machine works this way. GPUs have obviously got way more arithmetic units.
+
+502
+00:54:10,760 --> 00:54:14,280
+That is basically why you buy those if you buy them separately, of course.
+
+503
+00:54:15,040 --> 00:54:20,440
+Um, because they are specifically built to crunch a whole bunch of maths super quickly.
+
+504
+00:54:21,880 --> 00:54:25,240
+Um, and yeah, birthdays are. Quantum machines use qubits.
+
+505
+00:54:26,440 --> 00:54:31,800
+The way they hold states is entirely different. So fetch, decode, execute definitely does not work the same on those.
+
+506
+00:54:33,120 --> 00:54:36,640
+So this is what we've done so far. Let's give ourselves.
+
+507
+00:54:39,800 --> 00:54:43,620
+Let's do ten minutes. So back here in five minutes.
+
+508
+00:54:43,880 --> 00:54:59,440
+Half a few times I go get coffee. I was thinking.
+
+509
+00:55:08,880 --> 00:55:17,440
+Oh yeah. Let's try. I come in schedule.
+
+510
+00:55:24,320 --> 00:55:27,890
+I think I'll get over it. Yes.
+
+511
+00:55:28,690 --> 00:55:36,570
+I. Was able to get away.
+
+512
+00:55:36,970 --> 00:55:41,570
+It is also insisted that she might have to become a.
+
+513
+00:55:47,290 --> 00:55:51,570
+Potential. That's why I have the high school.
+
+514
+00:56:04,050 --> 00:56:14,850
+Today. I know, that's the problem.
+
+515
+00:56:19,170 --> 00:56:25,890
+But the price of it. Yeah. Someone just wants French fries.
+
+516
+00:56:29,530 --> 00:56:34,050
+If you have a group of people. I wonder.
+
+517
+00:56:39,610 --> 00:56:45,170
+What? Happens. Next.
+
+518
+00:56:48,930 --> 00:56:54,930
+It would be basically a little weird. But sometimes.
+
+519
+00:56:58,850 --> 00:57:02,050
+There's a few. More expensive?
+
+520
+00:57:06,850 --> 00:57:10,850
+Ones. Oh. Yeah.
+
+521
+00:57:11,370 --> 00:57:15,490
+I feel like I started this, so as soon as I opened.
+
+522
+00:57:21,850 --> 00:57:26,170
+Like the cheese, but that's. Just.
+
+523
+00:57:29,730 --> 00:57:34,570
+That's not what I. Like.
+
+524
+00:57:45,170 --> 00:57:48,170
+About. The world.
+
+525
+00:57:48,850 --> 00:57:56,650
+Yeah, exactly. You know what I.
+
+526
+00:58:00,490 --> 00:58:04,490
+Mean? That's what they look like. They're trying to get back.
+
+527
+00:58:05,930 --> 00:58:10,930
+I'm not taking my time. Well, that's your problem.
+
+528
+00:58:11,850 --> 00:58:16,370
+Well, it's. Going to be randomly peaceful.
+
+529
+00:58:16,970 --> 00:58:24,290
+And when it comes to peace Yes, I told him about.
+
+530
+00:58:27,690 --> 00:58:31,010
+Having sex with my son.
+
+531
+00:58:31,730 --> 00:58:34,970
+He has not let me know. She's like.
+
+532
+00:58:35,690 --> 00:58:41,770
+She's like, you need to question that. I don't blame you for what I believe.
+
+533
+00:58:43,490 --> 00:58:49,130
+Are you. Okay.
+
+534
+00:58:49,810 --> 00:58:58,250
+Yeah. Yeah. I know, I know, I know.
+
+535
+00:58:58,490 --> 00:59:03,170
+I don't want to.
+
+536
+00:59:09,090 --> 00:59:12,090
+Sound like. That.
+
+537
+00:59:15,450 --> 00:59:18,570
+I do not. Thank you, sir.
+
+538
+00:59:19,690 --> 00:59:24,330
+I'll tell you. I'll let you know.
+
+539
+00:59:28,850 --> 00:59:33,570
+I mean, you shouldn't have to be like this, Jeremiah.
+
+540
+00:59:35,010 --> 00:59:39,130
+It's not. Just.
+
+541
+00:59:42,570 --> 00:59:46,290
+About us. It's like a whole other thing.
+
+542
+00:59:47,210 --> 00:59:51,890
+He has, like, a showdown here. Oh, God.
+
+543
+00:59:52,210 --> 00:59:55,650
+Somebody must survive the rest of the lecture. Right.
+
+544
+00:59:59,730 --> 01:00:05,570
+Away. Oh. I wonder what that one.
+
+545
+01:00:07,050 --> 01:00:11,210
+I think it's going to be okay. Yeah. Yeah. I gotta go today.
+
+546
+01:00:11,610 --> 01:00:17,970
+Yeah. Let me get this. She's like, if I wasn't there.
+
+547
+01:00:19,330 --> 01:00:23,890
+What are you doing? It's not.
+
+548
+01:00:26,530 --> 01:00:37,610
+Like. That. There are more important things than people.
+
+549
+01:00:39,650 --> 01:00:47,850
+What are you hiding? I will show. You how to.
+
+550
+01:00:51,250 --> 01:00:56,850
+Make a phone call. Yeah, it's like a.
+
+551
+01:01:03,370 --> 01:01:07,130
+Spider. Nothing.
+
+552
+01:01:08,090 --> 01:01:12,210
+Yeah. Okay. Okay. This is nice.
+
+553
+01:01:14,740 --> 01:01:23,020
+One. So. I guess he's already going into failure.
+
+554
+01:01:23,380 --> 01:01:27,900
+Literally. Yeah.
+
+555
+01:01:29,020 --> 01:01:33,300
+You have to remember. So, you know, to get rid of any delay.
+
+556
+01:01:35,700 --> 01:01:38,780
+Yeah. Like really screenshots.
+
+557
+01:01:39,380 --> 01:01:46,220
+And he goes, oh. Yeah.
+
+558
+01:01:48,700 --> 01:01:53,460
+You got that right. Yeah.
+
+559
+01:02:00,220 --> 01:02:10,940
+Yeah. Yeah. So 2300. Yeah. I think that's fine.
+
+560
+01:02:15,780 --> 01:02:21,100
+It's like I'm gonna kill myself because. I like the old.
+
+561
+01:02:27,220 --> 01:02:41,180
+Way of doing that, but. I.
+
+562
+01:02:45,740 --> 01:03:02,020
+Feel. Like I was like.
+
+563
+01:03:07,580 --> 01:03:17,220
+Oh. Nothing is. I mean.
+
+564
+01:03:24,300 --> 01:03:29,740
+What is happening? To me.
+
+565
+01:03:31,260 --> 01:03:38,260
+I. Don't like the way I do.
+
+566
+01:03:38,500 --> 01:03:41,860
+Building a computer using like knitting methods.
+
+567
+01:03:42,740 --> 01:03:54,820
+083. 196.
+
+568
+01:03:57,700 --> 01:04:03,060
+Oh my God. Oh my God. I, uh, I did.
+
+569
+01:04:04,300 --> 01:04:12,060
+Oh, yeah. I've got one of mine.
+
+570
+01:04:13,860 --> 01:04:18,380
+You have. To get around the rings.
+
+571
+01:04:29,380 --> 01:04:33,220
+I was getting ready. I left my window.
+
+572
+01:04:33,620 --> 01:04:37,420
+Yeah, I make that ten minutes to grab a seat.
+
+573
+01:04:37,860 --> 01:04:41,540
+Am I gonna finish up today by talking about memory and processing?
+
+574
+01:04:43,020 --> 01:04:46,780
+So with von Neumann, we looked at fetch Codex.
+
+575
+01:04:47,340 --> 01:04:54,540
+Cute stuff. Now we're going to look at how memory works and how do modern computers do all the things that they do,
+
+576
+01:04:54,860 --> 01:05:02,340
+knowing that there's kind of this architecture underlying them. So we'll look a little bit at computing specifications.
+
+577
+01:05:03,180 --> 01:05:10,500
+We're talking about Ram and ROM. Look at some older magnetic disks which um, we don't use anymore.
+
+578
+01:05:11,580 --> 01:05:13,420
+We typically use our solid state,
+
+579
+01:05:13,620 --> 01:05:18,820
+and we're going to look a little bit about how that all fits in with things like our Nand gates that I mentioned before.
+
+580
+01:05:22,020 --> 01:05:30,820
+And we're going to talk a little bit about sync time latency rate transfer and what this means, particularly for things like recognition.
+
+581
+01:05:32,500 --> 01:05:38,500
+So. Who here is bought a new computer in the last I don't know let's say five years.
+
+582
+01:05:38,860 --> 01:05:44,380
+All tried to build one. Yeah. So people great. Who has recently looked at the specs of computers.
+
+583
+01:05:46,020 --> 01:05:50,060
+Yeah. So people are like no, absolutely not. I respect that.
+
+584
+01:05:51,180 --> 01:05:55,260
+Well you're reading somebody might look something like this and you get it all given to you.
+
+585
+01:05:55,420 --> 01:06:01,340
+Agree? Okay, here's a big long list of everything it can do. So it's a mid-range Intel.
+
+586
+01:06:02,460 --> 01:06:07,580
+Great. You can reach for like 20MB of cash in this work.
+
+587
+01:06:08,660 --> 01:06:13,740
+Uh, it's got a dedicated processor for graphics. It's got 16 gigs of Ram.
+
+588
+01:06:14,460 --> 01:06:18,660
+Great. It's got some connections to the outside world, which we always need.
+
+589
+01:06:19,580 --> 01:06:23,620
+Um, it's also got on the next page.
+
+590
+01:06:23,900 --> 01:06:29,140
+I couldn't fit it all in without it being absolutely tiny. How it got all of your display ports.
+
+591
+01:06:29,700 --> 01:06:34,340
+Audio disk drive. Nobody has a disk drive anymore. We used to start my computer's disk drive, either.
+
+592
+01:06:35,260 --> 01:06:38,340
+Memory card reader. You always need one, and nobody ever has one.
+
+593
+01:06:39,700 --> 01:06:42,900
+In this case, we're not doing anything too fancy for cooling. Ray.
+
+594
+01:06:43,260 --> 01:06:48,900
+Okay. Optional extras, keyboard, mouse. And we've got a case in this case.
+
+595
+01:06:50,660 --> 01:06:55,420
+But what does all of this mean? Because sometimes we see all these things.
+
+596
+01:06:55,700 --> 01:07:01,020
+It's just. Yeah, here it is. We expect you to know what every single element of this, uh, advert is.
+
+597
+01:07:02,820 --> 01:07:07,020
+But all of these things are quite important. If you're debating how you want to use the computer.
+
+598
+01:07:08,740 --> 01:07:12,940
+So we're going to have a little look through at, particularly in this case memory and processing.
+
+599
+01:07:13,740 --> 01:07:20,540
+Because if I want to buy a computer I want to know how quickly it can do things, especially because I don't have a console.
+
+600
+01:07:20,900 --> 01:07:26,620
+I like to play games on my computer. I need to do things like Ram and storage and graphics card,
+
+601
+01:07:26,860 --> 01:07:33,820
+because nowadays games are ridiculously huge and nothing I've ever got can fit all the games I want on it.
+
+602
+01:07:34,660 --> 01:07:41,940
+Um, but I'm also thinking about ports and how that fits in with, I don't know, like my keyboard and mouse and TV screen,
+
+603
+01:07:42,580 --> 01:07:51,100
+etc. etc. so having a little look at the tech job, well, we've got a processor.
+
+604
+01:07:51,620 --> 01:07:54,860
+We're pretty happy with that. We've spent an hour basically talking about how that works.
+
+605
+01:07:56,260 --> 01:08:04,830
+That's the thing that's going to execute the instructions in terms of key rule of thumb, number of callers is how many things it can do at once.
+
+606
+01:08:05,350 --> 01:08:06,910
+So we're going to avoid the bottleneck.
+
+607
+01:08:07,510 --> 01:08:15,470
+If you've ever had to use a really, really old laptop specifically, um, that might have had a Pentium processor in it.
+
+608
+01:08:15,870 --> 01:08:21,950
+Incredibly slow. Very frustrating. Maybe your parents are still got one, like kicking around the house that they take out every now and again.
+
+609
+01:08:22,550 --> 01:08:26,710
+So slow rising nuts basically.
+
+610
+01:08:27,470 --> 01:08:37,710
+More cores is good. Great. The speed of how fast those cores can process things and get those instructions even better and faster.
+
+611
+01:08:38,470 --> 01:08:47,430
+The higher the gigahertz, the better. So your gigahertz, if you've never looked into it before, that's how many cycles which is effective.
+
+612
+01:08:47,830 --> 01:08:53,110
+Because execute cycles how many cycles it can do a second car and off the top of their head all at home.
+
+613
+01:08:53,230 --> 01:09:01,630
+But my computer is getting a bit geriatric now. 4.7GHz is 4.7 cycles per second.
+
+614
+01:09:03,670 --> 01:09:07,190
+Pretty darn fast. If we had, what, three.
+
+615
+01:09:09,590 --> 01:09:13,230
+Three cycles for for adding two numbers. You've got 4.7.
+
+616
+01:09:14,030 --> 01:09:17,310
+Our days with the 4.7GHz clock.
+
+617
+01:09:18,230 --> 01:09:23,470
+However. Will people play along.
+
+618
+01:09:24,350 --> 01:09:28,030
+Do people know what processor they've got in their computer? It's okay if you don't.
+
+619
+01:09:28,470 --> 01:09:31,830
+I just need a few people to kind of nod. Okay. Who prefers.
+
+620
+01:09:34,790 --> 01:09:37,950
+AMD processors. Okay.
+
+621
+01:09:38,630 --> 01:09:41,710
+Thank you. Who prefers in the media?
+
+622
+01:09:43,630 --> 01:09:46,710
+Oh, Dan, I agree. Okay. Yes.
+
+623
+01:09:47,510 --> 01:09:55,630
+Um, could you remake the CPUs? Um, they make graphics cards primarily, but they do do CPU stuff as well.
+
+624
+01:09:56,430 --> 01:09:59,950
+Oh, yeah, but not standard consumer suffer?
+
+625
+01:10:00,230 --> 01:10:07,630
+Really? Not as often, no. They do a lot of heavy number crunching ones.
+
+626
+01:10:07,950 --> 01:10:11,630
+So not really that you would get in a typical computer unless you want to pay loads of money.
+
+627
+01:10:12,230 --> 01:10:16,790
+I've got very old one though. What other processes do people use?
+
+628
+01:10:18,190 --> 01:10:21,270
+Intel. Hunter. Intel. Those brave.
+
+629
+01:10:21,990 --> 01:10:26,590
+That's my previous one. Why buy one or the other? Do people have preferences or is it just what's there?
+
+630
+01:10:29,510 --> 01:10:37,470
+Somebody told you? Oh, yeah. Like if you get an Intel processor that's better than an AMD, you give it all the time because, I mean,
+
+631
+01:10:38,270 --> 01:10:45,790
+I used to have an Intel processor, but when I compare that, I believe that AMD is much more efficient.
+
+632
+01:10:46,550 --> 01:10:54,830
+I mean, the amount of money you found in the AMD processor will most likely will be much better.
+
+633
+01:10:55,990 --> 01:11:03,710
+Well, in my experience. So you could have two processes or three things before and you compare them.
+
+634
+01:11:04,510 --> 01:11:08,390
+And they might give you the same specs. They might have the same number of cores.
+
+635
+01:11:08,870 --> 01:11:15,950
+They might have the same clock speed. But people choose different different architectures for different reasons.
+
+636
+01:11:16,270 --> 01:11:19,230
+Because even though that's the advertisement, it's not what you get consistently.
+
+637
+01:11:21,590 --> 01:11:29,190
+So depending on the rest of the architecture of the machine, what you want, what advertising tells us as well,
+
+638
+01:11:29,790 --> 01:11:35,830
+then you're going to look at loads of different elements of processes and kind of choose the one that suits you best,
+
+639
+01:11:36,150 --> 01:11:42,510
+or you just go, hey, I want that overall machine and everybody comes to the processor and you don't have to think too much about it.
+
+640
+01:11:43,630 --> 01:11:47,790
+You're also going to think a little bit about cache size, so that the cache is a way around the bottleneck.
+
+641
+01:11:48,230 --> 01:11:51,590
+It's kind of you catch all of your processing loads of data,
+
+642
+01:11:52,070 --> 01:11:57,990
+you're going to want to think about the size of your cache for your processor, but you also have to think about Ram.
+
+643
+01:11:58,950 --> 01:12:01,150
+The Ram is your random access memory.
+
+644
+01:12:02,430 --> 01:12:10,270
+Um, if you're thinking about that kind of example, that's where all of your fetches go when you're trying to kind of process them.
+
+645
+01:12:11,590 --> 01:12:14,750
+It allows you to work with larger programs as well.
+
+646
+01:12:17,150 --> 01:12:21,350
+Key elements to think about here is how what is the size of that cache of the Ram?
+
+647
+01:12:21,670 --> 01:12:25,470
+Sorry. What is the speed?
+
+648
+01:12:27,350 --> 01:12:32,470
+How fast can you read and write from that cache? This is things like your, um, your DDR.
+
+649
+01:12:34,630 --> 01:12:38,510
+How are you getting information to and from your Ram?
+
+650
+01:12:42,310 --> 01:12:46,910
+Secondary storage. How much information you store on your secondary memory?
+
+651
+01:12:50,910 --> 01:12:56,350
+In terms of what's important here. Again, size. How much do you, uh, fit in memory?
+
+652
+01:13:00,830 --> 01:13:06,830
+What's the speed? And some of it is down to again how it's built.
+
+653
+01:13:07,670 --> 01:13:12,430
+Now I think those things are solid state. I'm sure I've got a lovely diagram on that later on.
+
+654
+01:13:15,750 --> 01:13:20,910
+But for now, we'll just take it as an SSD has a faster starting, faster loading.
+
+655
+01:13:25,510 --> 01:13:29,830
+Which is also going to affect things for your processing of information.
+
+656
+01:13:31,270 --> 01:13:34,510
+I don't know about that. So let's have a little think about different types of memory.
+
+657
+01:13:36,190 --> 01:13:42,470
+And we'll go back a little bit. Because our Ram okay great.
+
+658
+01:13:42,710 --> 01:13:45,070
+We can access we can change all of our locations.
+
+659
+01:13:45,710 --> 01:13:52,270
+Thinking back to kind of our boxy diagram here, down here thinking about where we store all of our information.
+
+660
+01:13:53,950 --> 01:14:00,070
+We failed to access all of that directly. ROM is we read it, but we can't change it.
+
+661
+01:14:00,670 --> 01:14:05,350
+We can't load anything back. We're just reading now.
+
+662
+01:14:05,710 --> 01:14:12,590
+Ram is something called volatile. It's volatile. Basically means that we can give it instructions.
+
+663
+01:14:13,110 --> 01:14:20,350
+We can do things to it. Well, we've got electrical voltage, but as soon as we remove that voltage, everything's lost.
+
+664
+01:14:21,710 --> 01:14:25,070
+So Ram runs when our computer is running. As soon as we turn it off.
+
+665
+01:14:26,230 --> 01:14:31,390
+We lose all of its contents. So, I don't know. You're working on a document nowadays.
+
+666
+01:14:31,750 --> 01:14:35,110
+It's much less current. You're not saving it to the cloud. Which spoiler.
+
+667
+01:14:35,630 --> 01:14:41,790
+You should save everything for the cloud. Um, you're just working on a local machine and you've not saved it.
+
+668
+01:14:41,910 --> 01:14:47,030
+The power goes out. It's gone because it was in Ram.
+
+669
+01:14:48,030 --> 01:14:53,520
+You've lost voltage. All of it's gone. ROM is non-volatile.
+
+670
+01:14:55,320 --> 01:15:03,480
+Everything is hardcoded in there. It will stay. Once you've written to it or once the information is there.
+
+671
+01:15:04,320 --> 01:15:08,080
+Which means you can read from it. In between, you know, turning on and off, everything stays.
+
+672
+01:15:09,960 --> 01:15:18,120
+And we don't need to change it, so we don't need to worry too much. Now the important thing is as wrong is also randomly accessible.
+
+673
+01:15:18,560 --> 01:15:23,360
+So we talk about random access memory up here. Ronald is also randomly accessible.
+
+674
+01:15:26,720 --> 01:15:34,920
+But typically we differentiate them by talking about Ram without reading right and wrong.
+
+675
+01:15:36,040 --> 01:15:39,240
+It's really just another movie. Oh, here we go.
+
+676
+01:15:40,520 --> 01:15:41,800
+Little link back. Things about latches.
+
+677
+01:15:42,240 --> 01:15:52,480
+So, Ram, do you think about latches storing our information every time we charge it, we're going to change our inputs and outputs.
+
+678
+01:15:53,840 --> 01:15:58,920
+And as soon as we remove those signals from our latch, we lose what's stored in their.
+
+679
+01:16:03,640 --> 01:16:07,200
+Main memory. That was our main bottom bit.
+
+680
+01:16:08,640 --> 01:16:16,080
+That's what we access for our CPU. And our secondary memory.
+
+681
+01:16:18,280 --> 01:16:25,080
+That might be your backup. This optical disc solid state drives anything extra that you have in.
+
+682
+01:16:31,880 --> 01:16:38,040
+Magnetic disks. So typically in your hard disk this is what it looks like.
+
+683
+01:16:38,200 --> 01:16:44,560
+We've got these little platters here. They're coated in a magnetic material and they spin.
+
+684
+01:16:44,920 --> 01:16:50,360
+I don't know super fast 5000 Purpose per minute.
+
+685
+01:16:50,840 --> 01:16:57,920
+I think 5000 revolutions. And essentially your data is stored in these little sort of magnetic regions.
+
+686
+01:17:00,360 --> 01:17:05,280
+And on top of these you've got your red and violet head.
+
+687
+01:17:06,400 --> 01:17:12,040
+You've got spindle rotates around. And the track.
+
+688
+01:17:13,520 --> 01:17:18,320
+So your, your track is split all the way around kind of a little bit.
+
+689
+01:17:18,440 --> 01:17:21,520
+Like if anybody's played a vinyl disc that's your track.
+
+690
+01:17:21,840 --> 01:17:23,240
+This is where you really write that data.
+
+691
+01:17:25,240 --> 01:17:37,480
+You've got your sector, which is just your, uh, a little element of your, uh, your track that has a fixed size, as you said,
+
+692
+01:17:37,640 --> 01:17:43,000
+but you can fit and then you've got your block, which is everything,
+
+693
+01:17:43,760 --> 01:17:50,840
+all of that data on the disc between your tracks, and it is the sort of minimum storage element.
+
+694
+01:17:54,000 --> 01:17:59,560
+So even if you've got your block with your minimum map storage,
+
+695
+01:18:01,800 --> 01:18:08,120
+I think traditionally it's like 512 bytes would be within their, um, or within a sector.
+
+696
+01:18:08,520 --> 01:18:15,400
+Sorry. With my sector, about 512. Now it's about four kilobytes, something like that.
+
+697
+01:18:17,760 --> 01:18:25,480
+But if you wanted to read a single byte from your block, you're going to have to read the whole block.
+
+698
+01:18:25,720 --> 01:18:33,240
+Even if you want an element, you have to read the whole thing and fetch out the one byte that you want.
+
+699
+01:18:35,760 --> 01:18:42,520
+So you're selling it. Oh, here we go. We got it. That's all of your tracks on your drive.
+
+700
+01:18:45,920 --> 01:18:51,480
+You've got the heads that you come across, they all kind of move together.
+
+701
+01:18:54,760 --> 01:18:57,880
+But importantly, they don't actually sit on.
+
+702
+01:19:01,200 --> 01:19:10,640
+The desk. They hover slightly above because what they're doing is reading the magnetic kind of pull of the disc.
+
+703
+01:19:13,080 --> 01:19:17,280
+Oh, there we go. Move it. So it's it's just above checks.
+
+704
+01:19:17,880 --> 01:19:25,880
+The magnets are good to read. And there is kind of one element per surface depending on how many discs you've got.
+
+705
+01:19:28,440 --> 01:19:31,800
+Um. Oh, basically just a bit.
+
+706
+01:19:31,920 --> 01:19:37,600
+That holds it all upright. Not that slow. So how do you access it?
+
+707
+01:19:38,600 --> 01:19:41,760
+It does take a bit of time. These are infinitely.
+
+708
+01:19:42,800 --> 01:19:47,640
+Uh, slower than probably what most machines are running now.
+
+709
+01:19:49,680 --> 01:19:55,120
+So you've got six times, which is how long does it take to get the the arm over the correct track?
+
+710
+01:19:57,440 --> 01:20:02,640
+You've got things like latency and time for that sector of the disk to be rotated.
+
+711
+01:20:03,920 --> 01:20:09,560
+How how many revolutions are happening per minute. How long does it take to get to that element in the disk?
+
+712
+01:20:12,760 --> 01:20:17,400
+How long does it take to read that disk? All of these are factors in your memory.
+
+713
+01:20:20,240 --> 01:20:27,440
+And how fast can you get the data from that bit of the disk read by the the arm.
+
+714
+01:20:28,600 --> 01:20:33,520
+And off the goes, I don't know over to the bus to do the auditions or whatever plants you think you're doing at that.
+
+715
+01:20:36,400 --> 01:20:43,010
+Now think about how if you've got 4.7 cycles per second.
+
+716
+01:20:45,570 --> 01:20:49,810
+You've got all of these rotations happening as well with the disk trying to find where that bit is.
+
+717
+01:20:49,970 --> 01:21:02,090
+You're telling memory where it is. If you have got even if it's milliseconds, let's take one millisecond per retrieval.
+
+718
+01:21:09,050 --> 01:21:13,090
+Millisecond average then that's going to massively have gone.
+
+719
+01:21:14,290 --> 01:21:17,450
+So 4.7 billion times four milliseconds. You're going to see that for minutes.
+
+720
+01:21:19,210 --> 01:21:24,490
+So these are pretty slow. People don't tend to use magnetic disks anymore.
+
+721
+01:21:24,810 --> 01:21:28,570
+Hard against. Optical disks.
+
+722
+01:21:28,890 --> 01:21:30,530
+Nobody uses these either really.
+
+723
+01:21:32,570 --> 01:21:40,450
+But we're talking about in the fact that we've got, um, hey, here's one of my CDs are shiny because we shoot lasers at them instead of using magnets.
+
+724
+01:21:41,690 --> 01:21:46,530
+That's how we read and write data. DVDs can store it a bit more.
+
+725
+01:21:47,370 --> 01:21:51,330
+Slightly different protocol, but it's still a spiral track, right?
+
+726
+01:21:51,530 --> 01:22:00,570
+Like, it's still picking things up from the disk. And even though it's like still vinyl record ESC in the sense that the data is in a spiral pattern,
+
+727
+01:22:01,090 --> 01:22:10,410
+you can skip between elements, you can skip songs on a on a CD, you can skip on a DVD Blu ray even more.
+
+728
+01:22:11,330 --> 01:22:15,130
+And if anybody's ever wanted to add Blu ray and Blu ray, it's because the laser is now Blu.
+
+729
+01:22:16,530 --> 01:22:25,010
+Um, and that means because of the different frequency of the laser, you can transfer data on its equipment.
+
+730
+01:22:27,090 --> 01:22:34,930
+Oh, there we go. Solid state drives onto something a little bit more modern. So these are storing data in your flash memory.
+
+731
+01:22:35,370 --> 01:22:40,090
+Now, I'm sorry that it's quite small. Um. but that's not really important.
+
+732
+01:22:40,490 --> 01:22:43,410
+That's just a cover that it's not really important. That's just the cover.
+
+733
+01:22:44,090 --> 01:22:51,170
+The printing between here is you've got your interface connector, you've got your cash chip here.
+
+734
+01:22:51,450 --> 01:23:00,410
+I think you've got a controller chip. And the most important thing is you've got your Nand memory chips.
+
+735
+01:23:00,850 --> 01:23:05,610
+And they're perfect on both sides of the board here. So this is where your Nand gates come in.
+
+736
+01:23:07,010 --> 01:23:13,490
+So they store data in these these memory chips using Nand gates,
+
+737
+01:23:14,690 --> 01:23:18,130
+which means that they can hold a bit even without having power through them all the time.
+
+738
+01:23:20,290 --> 01:23:24,210
+The most important thing that you see here is nothing's moving.
+
+739
+01:23:24,970 --> 01:23:29,850
+There are no moving parts with those disks. And I don't know if anybody remembers computers from probably when they were very,
+
+740
+01:23:30,050 --> 01:23:33,730
+very little, they made all sorts of wonderful, like clunking, whirring sounds.
+
+741
+01:23:34,370 --> 01:23:35,930
+And nowadays we turn on computers like,
+
+742
+01:23:36,130 --> 01:23:42,530
+what if we were starting with like as many computers we've got here and they've got all the old computers we had,
+
+743
+01:23:42,730 --> 01:23:49,530
+like, I would have to really shout, but mine is the fan that's happening down here, because this is like an absolute heat furnace.
+
+744
+01:23:50,810 --> 01:23:54,010
+We're over here, the computers, because there's very little moving parts.
+
+745
+01:23:54,370 --> 01:23:58,690
+Nowadays there's a couple, um, but not a memory. So they're nice and quiet.
+
+746
+01:24:01,050 --> 01:24:10,050
+Another thing is, if you drop your computer and of course, we'll all be very sad if we drop our computer, it might damage something.
+
+747
+01:24:10,410 --> 01:24:15,130
+I think it really hits. But nothing happens to the memory because nothing is moving.
+
+748
+01:24:17,250 --> 01:24:23,410
+If you dropped a magnetic disk drive, you would be lucky if you could retrieve things from it,
+
+749
+01:24:23,530 --> 01:24:27,090
+because everything had got jumbled up and knocked out of the way and nothing really made sense anymore.
+
+750
+01:24:27,810 --> 01:24:31,770
+No moving parts, way better. And these use those integrated circuits.
+
+751
+01:24:33,890 --> 01:24:40,330
+Um, we talked, I think, a little bit about Cism and the stuff they're doing with semiconductors and how that, um, kind of the,
+
+752
+01:24:40,610 --> 01:24:50,650
+the flow of electricity and things like that, you sort of look into uses flash memory doesn't need, um, electricity.
+
+753
+01:24:54,810 --> 01:24:59,170
+And kind of just uses the transistors, those logic gates, faster, quieter.
+
+754
+01:25:00,930 --> 01:25:04,730
+And you can drop them, but it probably still wouldn't recommend it.
+
+755
+01:25:07,170 --> 01:25:10,290
+So let's have a little go back to processing how to talk about different types of memory.
+
+756
+01:25:12,290 --> 01:25:16,970
+How do we get the computers to do more work for us? How would we get them to do several things at work?
+
+757
+01:25:17,850 --> 01:25:21,730
+Well, we already know. Typically we can do one instruction at a time.
+
+758
+01:25:22,730 --> 01:25:27,290
+We looked at our fetch, decode, execute great everything, shares one bus.
+
+759
+01:25:27,610 --> 01:25:31,850
+It's basically one communication channel. Processor was being a bit quiet.
+
+760
+01:25:32,050 --> 01:25:39,890
+Wasn't doing too much. We talked a little bit about the, um, scaling and about pipeline and things like that.
+
+761
+01:25:41,090 --> 01:25:45,250
+This can still be so because of course, even if you've got multiple cores,
+
+762
+01:25:45,810 --> 01:25:49,770
+you still need to keep everybody updated on what's being processed in lots of other cores.
+
+763
+01:25:50,090 --> 01:25:53,570
+Right? Because if it's like, hey everybody just do something, I don't know.
+
+764
+01:25:53,970 --> 01:25:59,730
+Let's pretend we all have to calculate a massive number, and I give every single one of you a single job to do this,
+
+765
+01:26:00,490 --> 01:26:05,170
+maybe duplicate it with a couple of other people, and I just kind of put a whole bunch of members on the board and they go, go.
+
+766
+01:26:07,770 --> 01:26:13,370
+It's probably not going to get the numerical answer that I want because everything like, oh, well,
+
+767
+01:26:13,530 --> 01:26:17,770
+I've done this calculation and you pass it to somebody else to do and who's passing what to do.
+
+768
+01:26:18,010 --> 01:26:27,330
+And it gets complicated. If I put you all, let's imagine we open a factory and I've got a conveyor belt of people.
+
+769
+01:26:27,570 --> 01:26:32,450
+You're all set in a line, and, you know, you get one number from one person, you do your calculation, you pass it on.
+
+770
+01:26:34,010 --> 01:26:42,130
+You know exactly where that information is going. But it's kind of difficult because I've only got one bus happening.
+
+771
+01:26:42,650 --> 01:26:46,530
+You are the boss in this case. I can't give you multiple things.
+
+772
+01:26:46,730 --> 01:26:51,490
+You can only do one calculation at once. So there are options.
+
+773
+01:26:52,450 --> 01:26:56,170
+But we've got to think about the trade off between how complicated that's going to be.
+
+774
+01:26:57,010 --> 01:27:01,290
+How do I tell you what to do? Well, we can do parallel computing.
+
+775
+01:27:02,170 --> 01:27:07,650
+So I could break the room in half. And you're both doing the same sums.
+
+776
+01:27:08,450 --> 01:27:14,730
+One person over here. That job is mirrored over here. And that means we can do several operations at the same time.
+
+777
+01:27:16,330 --> 01:27:24,490
+Um, if you've ever been at a node to the supermarket and you've got all the checkouts and one checkout gets super busy,
+
+778
+01:27:24,810 --> 01:27:29,740
+so they open another one and they're all doing the same thing. It's just getting items through.
+
+779
+01:27:30,380 --> 01:27:37,620
+Getting your paid. Getting you out much quicker than there is one supermarket till and everybody must queue.
+
+780
+01:27:38,460 --> 01:27:41,380
+Even if it's kind of easy. It doesn't really matter what order people go in that situation,
+
+781
+01:27:43,900 --> 01:27:49,900
+but if I said we need to crack one egg, multiple people don't make that job easier, right?
+
+782
+01:27:50,260 --> 01:27:56,740
+Like it's a one person job. If I have many eggs in each cracking, in which case we could have multiple people doing that.
+
+783
+01:27:57,180 --> 01:28:04,300
+But it's not always the case of saying more people on a job, more things, more processes happening is a good thing.
+
+784
+01:28:04,500 --> 01:28:14,140
+It depends on what problem you're trying to solve. So different approaches, we can have a bit level.
+
+785
+01:28:14,380 --> 01:28:18,900
+We can work with our um smallest grain of instruction.
+
+786
+01:28:20,660 --> 01:28:21,660
+We can have an instruction level,
+
+787
+01:28:21,860 --> 01:28:30,140
+which was kind of what we were doing in our instruction register where we had different like one line of instructions We can have data level,
+
+788
+01:28:30,500 --> 01:28:33,740
+we can have task level. So I can be like, okay, you guys need to crack eggs.
+
+789
+01:28:34,060 --> 01:28:37,980
+You guys need to check out people at the supermarket doing completely different things.
+
+790
+01:28:42,340 --> 01:28:47,060
+If you're doing multiple different things and you kind of need your own control processing units,
+
+791
+01:28:47,340 --> 01:28:50,340
+you need to know, okay, well, you're doing this maths, you're doing this maths.
+
+792
+01:28:50,580 --> 01:28:55,300
+And that's where we get multiple cores doing different things.
+
+793
+01:28:55,500 --> 01:28:59,420
+So it doesn't even have to be the same task. We could be I don't know.
+
+794
+01:28:59,580 --> 01:29:03,900
+We're playing a game and some of the causes working on this. Some of the other cores are working on that.
+
+795
+01:29:07,100 --> 01:29:12,940
+And I think in the jargon machine, I don't know how many calls it was, but they're all doing slightly different things.
+
+796
+01:29:16,100 --> 01:29:20,580
+If we're doing bit level parallelism. So we've gone from core. Now we're looking at bit.
+
+797
+01:29:22,740 --> 01:29:26,980
+What this can do is this widens the words that we can work with.
+
+798
+01:29:27,140 --> 01:29:30,500
+So again, what is the size of instruction in bits that we can work with.
+
+799
+01:29:31,580 --> 01:29:38,420
+So we can start to process these at the same time. So let's say we've got a little a little computer a little eight bit computer.
+
+800
+01:29:40,580 --> 01:29:47,260
+It can process eight bits of information at any one time. If we have a 16 bit value we need to do something with a bit.
+
+801
+01:29:48,220 --> 01:29:54,020
+We need two operations. We don't get one takes one cycle takes first and second.
+
+802
+01:29:55,020 --> 01:29:59,340
+Great. If we add a 16 bit word size, great.
+
+803
+01:29:59,660 --> 01:30:03,420
+We could do just one. We don't have to chunk it up.
+
+804
+01:30:05,540 --> 01:30:09,900
+And I think you looked at an eight bit adder probably right at the end with Troy.
+
+805
+01:30:11,660 --> 01:30:18,180
+You would need two applications of that adder to be able to deal with any input value.
+
+806
+01:30:19,300 --> 01:30:30,260
+If we have 16 bit value it can go through. And in case I think we briefly touched upon word size, but I did figure it's worth putting.
+
+807
+01:30:31,060 --> 01:30:35,220
+Um, it's the width of the register. So remember how that, like, registers are really, like focussed.
+
+808
+01:30:36,100 --> 01:30:39,460
+They can typically call one thing at once. That is your word size.
+
+809
+01:30:40,220 --> 01:30:47,460
+That's how I handle all information. Kind of like when you do it. So that's how much your, your arithmetic unit can work with.
+
+810
+01:30:47,700 --> 01:30:52,220
+How much data can go on fast. Um, and it limits how much memory can be addressed.
+
+811
+01:30:54,140 --> 01:30:59,380
+Sometimes you'll see, um, I don't know if anybody's looked on their steam folders or whatever you have like 32 bit, 64 bit.
+
+812
+01:31:00,100 --> 01:31:09,220
+And a lot of the time, like 32 bit, uh, games can run on a 64 bit machine, but 64 bit games can't run on a 32 bit machine because it just can't cope.
+
+813
+01:31:12,300 --> 01:31:19,260
+Um, and of course 32 bit. If anybody started doing the math, that limits I think it's four gig.
+
+814
+01:31:20,660 --> 01:31:24,420
+Um, so as soon as your programs go over four years of restrictions go over.
+
+815
+01:31:25,020 --> 01:31:28,980
+You can't cope with them anymore. And that's how we ended up moving to 64 bit.
+
+816
+01:31:31,900 --> 01:31:41,100
+Oh, I'm going backwards. Okay. So if we had eight bit it would need to operation 16.
+
+817
+01:31:41,660 --> 01:31:49,940
+We could do a single operation. Great. We could have instruction level.
+
+818
+01:31:50,540 --> 01:31:54,140
+So we have cores. We have bit level instructions.
+
+819
+01:31:55,420 --> 01:31:59,780
+Again this is a little bit like what is everybody doing when they're working towards a person.
+
+820
+01:32:00,060 --> 01:32:04,420
+We can give one one instruction to deal with another execution.
+
+821
+01:32:05,860 --> 01:32:12,420
+Um imagine you're using the laundry machines on campus and I know they're painful.
+
+822
+01:32:12,860 --> 01:32:22,940
+I'm sorry. You're doing your laundry and you've got multiple loads of laundry to do so.
+
+823
+01:32:23,260 --> 01:32:29,700
+You take one look, set a laundry challenge, you put it in, and while you're waiting for that laundry to be washed, you're prepping the next load.
+
+824
+01:32:30,220 --> 01:32:33,820
+And then that comes out and you're drying it. And while that's drying, you can put in another load.
+
+825
+01:32:34,620 --> 01:32:42,500
+So you've got a series of different instructions happening while something is being dried in the tumble dryer.
+
+826
+01:32:42,820 --> 01:32:48,020
+You've got something in the washer. So you can pipeline that.
+
+827
+01:32:50,100 --> 01:32:52,780
+You've got the process. You're trying to kind of fit as much into the process.
+
+828
+01:32:53,180 --> 01:32:57,740
+You're not going, I'm going to take my laundry, wash it, dry it, fold it, put it away,
+
+829
+01:32:57,980 --> 01:33:01,340
+and then I'm going to go to the next and I'm going to wash it and dry it too long.
+
+830
+01:33:02,020 --> 01:33:05,980
+It would take too long to do that. Many loads exactly the same concept for computing.
+
+831
+01:33:07,940 --> 01:33:18,580
+And then you've got superscalar. So you can have multiple execution units which will let you do multiple instructions.
+
+832
+01:33:22,260 --> 01:33:25,860
+Now this is a little bit, like I say driving on the motorway.
+
+833
+01:33:26,940 --> 01:33:32,700
+You've got three lanes and a slightly slower process can take the slightly slower lane.
+
+834
+01:33:33,020 --> 01:33:34,580
+A slightly faster process can take it.
+
+835
+01:33:35,220 --> 01:33:40,540
+Now it kind of still looks quite sequential because you're going to set off those instructions at different times.
+
+836
+01:33:40,700 --> 01:33:47,660
+They're going to arrive at different times, but it means that you can use the bandwidth of the processor and within it,
+
+837
+01:33:47,780 --> 01:33:54,340
+it lets you decide how those instructions are processed. And then you've got data.
+
+838
+01:33:57,340 --> 01:34:00,780
+And how you might work with data to get your parallelism.
+
+839
+01:34:02,620 --> 01:34:11,260
+You might have single instruction, multiple data. So let's say we've gone through exams and I now need to work out all of your marks.
+
+840
+01:34:12,900 --> 01:34:19,390
+But I want to do it with the same formula. And I want to do it all at the same time Because people have the same exam.
+
+841
+01:34:19,750 --> 01:34:23,550
+It's all the same process. How on earth do I do that?
+
+842
+01:34:26,110 --> 01:34:30,150
+So I want to apply that instruction to everybody in parallel.
+
+843
+01:34:31,350 --> 01:34:33,070
+And this is the same with graphics, right?
+
+844
+01:34:33,390 --> 01:34:38,950
+If you think about how graphics are not on a machine, I need to know what's happening to all of those pixels at once.
+
+845
+01:34:39,670 --> 01:34:42,870
+So I'm going to end up having screen tearing and it's gonna look a bit dodgy.
+
+846
+01:34:45,030 --> 01:34:48,750
+So you want to have one instruction applied to multiple data.
+
+847
+01:34:49,710 --> 01:34:52,750
+So I don't need to tell all of the course what to do.
+
+848
+01:34:53,230 --> 01:34:56,430
+I just say, hey here's all the data. Chunk it up. Apply this instruction.
+
+849
+01:34:57,830 --> 01:35:08,590
+Great. Okay. So we can also have.
+
+850
+01:35:12,150 --> 01:35:18,910
+Multiple insertions of the data on the top Well, we can run different instructions on different data.
+
+851
+01:35:19,350 --> 01:35:24,870
+Let's say I don't know people on laptops. You might have a browser open.
+
+852
+01:35:25,870 --> 01:35:29,110
+You might be, I don't know, googling these things as I'm talking. To be very diligent.
+
+853
+01:35:29,510 --> 01:35:33,550
+You could be, I don't know, looking at Instagram, although I don't think people look at Instagram on laptops really.
+
+854
+01:35:34,470 --> 01:35:38,430
+You've got loads of stuff going on and your computer is not chugging to a halt.
+
+855
+01:35:39,190 --> 01:35:42,630
+It's doing lots of things at once. It's got multiple instructions on multiple data.
+
+856
+01:35:43,350 --> 01:35:50,430
+So now you open task manager or equivalent. Then all of these things are going to be dealt with with different cores.
+
+857
+01:35:51,630 --> 01:35:57,510
+Because you've only got a certain amount of data you can hold in one core, you're going to have lots of different ones doing lots of different things.
+
+858
+01:35:57,990 --> 01:36:06,110
+Especially nowadays, I'd say this is the most common, especially multi-core CPUs, because we needed to do lots of things.
+
+859
+01:36:07,590 --> 01:36:17,110
+Maybe if you're on a very specific machine, useful work, you might not have this, but this tends to be one of the most common types of parallelism.
+
+860
+01:36:18,470 --> 01:36:21,470
+Okay, also how Google might work.
+
+861
+01:36:21,710 --> 01:36:27,190
+You've got loads of people asking loads of different things of Google. Google needs to do lots of different things back.
+
+862
+01:36:28,590 --> 01:36:36,070
+Multiple data, multiple instructions. And yet Google very rarely breaks down.
+
+863
+01:36:38,790 --> 01:36:42,790
+So brief story time. I really wanted to play this game.
+
+864
+01:36:42,950 --> 01:36:46,110
+Who has played this game? Anybody? Yeah, a couple of people.
+
+865
+01:36:46,630 --> 01:36:51,750
+I really love this game. I love the first one. Turns out I can't run this because my computer is too old and I'm really sad.
+
+866
+01:36:52,590 --> 01:36:56,630
+And graphics cards are really expensive. My graphics card I bought when I was doing my PhD.
+
+867
+01:36:56,950 --> 01:37:06,150
+So it's old. Um, let's imagine because I was writing this and I thought this was coming out and I did can I Run it?
+
+868
+01:37:06,270 --> 01:37:10,510
+And it said beautifully that my computer could run it, and then they changed the minimum requirements.
+
+869
+01:37:12,310 --> 01:37:15,430
+Fine. I am not bitter. Let's just apply this to this game.
+
+870
+01:37:16,710 --> 01:37:20,070
+So this is the requirements. Very kind.
+
+871
+01:37:20,790 --> 01:37:24,470
+Allowing windows tanks. I'm pretty sure I'm running Windows 10. It's fine.
+
+872
+01:37:25,550 --> 01:37:30,350
+Uh, it needs 16 gigs of Ram. It needs 120GB of SSD space.
+
+873
+01:37:31,510 --> 01:37:40,310
+Fine. I've also got that. Um, then it's got a minimum requirement here with the CPU of a core i5 or a Ryzen five.
+
+874
+01:37:41,110 --> 01:37:45,990
+Fine. Um, it's also got a requirement for Vram.
+
+875
+01:37:46,710 --> 01:37:50,430
+This is what let me down. Mine is only four gig. It really doesn't like running.
+
+876
+01:37:50,910 --> 01:38:02,430
+I start losing bits of graphics and it's really disappointing. But would the jargon machine that we looked at when we did this run these requirements,
+
+877
+01:38:03,110 --> 01:38:06,430
+thinking about memory, the type of memory, how it's chunking that up.
+
+878
+01:38:09,190 --> 01:38:13,710
+So if we think about frames and you know, I'm sure some people are super into like frames per second.
+
+879
+01:38:14,150 --> 01:38:18,270
+As you can tell, I'm less so because I just read whatever my computer can run.
+
+880
+01:38:19,550 --> 01:38:24,350
+So if we say 30 frames per second, I am personally fine with 30 frames per second,
+
+881
+01:38:26,550 --> 01:38:33,830
+that gives us about 33 milliseconds to run each frame to do 60 frames per second, but 16 milliseconds.
+
+882
+01:38:34,670 --> 01:38:40,950
+This is where all of this comes together. Because if we're not doing those calculations quick enough or clock efficient enough,
+
+883
+01:38:41,230 --> 01:38:44,310
+our memory access isn't quick enough, our viral access isn't quick enough.
+
+884
+01:38:45,350 --> 01:38:56,630
+Then we start to drop frames. So if we have a CPU core at 4.7GHz, we've got, okay, how many clock cycles?
+
+885
+01:38:56,990 --> 01:39:00,910
+75 million cycles in 16 milliseconds.
+
+886
+01:39:01,990 --> 01:39:05,230
+But remember you've got you're moving around.
+
+887
+01:39:05,590 --> 01:39:09,830
+And if you've not played it like a 3D RPG's action game thing.
+
+888
+01:39:10,470 --> 01:39:14,950
+Um, we're moving around. You've got enemies. You've got sound happening.
+
+889
+01:39:19,150 --> 01:39:22,830
+Is that enough for what we wanted to do?
+
+890
+01:39:25,830 --> 01:39:30,070
+Remember, situations can take multiple cycles depending what we're doing.
+
+891
+01:39:30,430 --> 01:39:34,070
+We need to write things back. There is also autosave in modern games.
+
+892
+01:39:34,710 --> 01:39:38,990
+Great. We've also got to think about that. We're sharing one bus.
+
+893
+01:39:40,750 --> 01:39:45,350
+We're probably doing some fancy things for parallelism in terms of how it's programmed, if you've ever sort of.
+
+894
+01:39:45,790 --> 01:39:51,910
+I think the the most recent Star Wars game, a common brain cycle at school, um, survivor,
+
+895
+01:39:52,590 --> 01:39:56,510
+maybe that was slated on release because it was just massively dropping frames.
+
+896
+01:39:56,870 --> 01:40:05,110
+It was basically impossible to use no matter what architecture you were running. Um, because they hadn't optimised how it was running.
+
+897
+01:40:06,950 --> 01:40:14,120
+So you're still working on, even if I ain't got the best computer in the world, how the game runs and how that's programmed,
+
+898
+01:40:14,680 --> 01:40:20,720
+and how that's writing and reading and accessing different elements of your architecture that's also going to impact.
+
+899
+01:40:22,600 --> 01:40:27,560
+So CPU, we've got 3.7 million pixels per frame.
+
+900
+01:40:28,560 --> 01:40:35,200
+Crazy number. And that's going to imply your instructions across all of that data.
+
+901
+01:40:37,560 --> 01:40:42,160
+There we go. This is the jargon machine versus versus the minimum.
+
+902
+01:40:44,840 --> 01:40:49,440
+We've got a whole bunch of higher if you've sit and read these things.
+
+903
+01:40:50,480 --> 01:40:56,040
+Um so the i5 that's newer than this one here is a great pass.
+
+904
+01:40:56,640 --> 01:41:00,840
+Excellent. Um, it's actually even higher than I think the recommend it.
+
+905
+01:41:00,960 --> 01:41:05,720
+Never mind the minimum. Um, we've got, uh, Ram.
+
+906
+01:41:06,360 --> 01:41:10,600
+We're good. They're great storage.
+
+907
+01:41:11,720 --> 01:41:15,520
+Also great. I wish I had a terabyte operating system.
+
+908
+01:41:16,000 --> 01:41:20,000
+We're also good, so we should run. Hopefully.
+
+909
+01:41:22,480 --> 01:41:25,960
+But again, we're probably going to want to just double check.
+
+910
+01:41:28,000 --> 01:41:36,440
+Probably look at Reddit and see what they say. But in terms of reading the spec for memory and processing, this is looking okay.
+
+911
+01:41:38,960 --> 01:41:48,960
+So pulling together what we've talked about today, processing is just how quickly we can get the fetch decode execute cycle completed.
+
+912
+01:41:51,880 --> 01:41:56,360
+Thinking about how we access memory is also going to impact how quickly our computers can deal with our instructions,
+
+913
+01:41:58,720 --> 01:42:05,760
+and our clock speed is going to be super important when we're considering how many instructions we can get, how many instructions we can process.
+
+914
+01:42:08,400 --> 01:42:12,520
+Word size. How can we fit down the bus in one cycle?
+
+915
+01:42:15,000 --> 01:42:20,880
+But we can add in cores, GPUs like some of the number crunching we were talking about.
+
+916
+01:42:21,840 --> 01:42:24,160
+We can sense updated GPU to do some extra processing,
+
+917
+01:42:25,000 --> 01:42:32,960
+because they are great at crunching numbers and very occasionally being stolen to run on my computer.
+
+918
+01:42:34,680 --> 01:42:37,960
+So we've also got things that we talked about.
+
+919
+01:42:38,160 --> 01:42:46,040
+Latency we talked about. We can write speed. Also worth knowing, but I would say slightly less people now because it knows everything is on an SSD.
+
+920
+01:42:48,040 --> 01:42:54,240
+That is what you've done today. Hopefully you can read that and recognise the elements of what we've discussed.
+
+921
+01:42:54,920 --> 01:42:56,600
+You are now free to run.
+

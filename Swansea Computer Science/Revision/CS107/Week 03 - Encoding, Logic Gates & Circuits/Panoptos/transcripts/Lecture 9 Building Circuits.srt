@@ -1,0 +1,1353 @@
+1
+00:00:00,320 --> 00:00:03,560
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Good morning folks. Welcome to CS 107 lecture nine.
+
+2
+00:00:05,560 --> 00:00:08,360
+We are coming to the end of week three,
+
+3
+00:00:09,200 --> 00:00:15,480
+and we continue the odyssey of putting together some of the most important components and concepts in computing,
+
+4
+00:00:16,480 --> 00:00:21,000
+with a view to trying to understand something of that journey between, um,
+
+5
+00:00:21,440 --> 00:00:27,760
+the most fundamental pulses of electricity and some of the applications of computing some of the key applications of computing.
+
+6
+00:00:30,400 --> 00:00:36,240
+Last lecture, Meghan talked you through logic gates and the six types of logic gates.
+
+7
+00:00:37,680 --> 00:00:46,800
+Um, with these particular, uh, um, particular gates sometimes being treated as basic, sometimes being treated as not basic.
+
+8
+00:00:47,920 --> 00:00:53,200
+Um, and depending on exactly how you're implementing that, they may be more or less simple.
+
+9
+00:00:54,520 --> 00:00:57,600
+Um, and uh, we're going to be talking about circuits today.
+
+10
+00:00:58,840 --> 00:01:03,890
+So you may remember that what a gate does is performs one basic operation on an electrical signal.
+
+11
+00:01:04,770 --> 00:01:13,290
+Gates, sorry. Circuits are formed by combining gates together. Um, and um there are different ways to describe gates.
+
+12
+00:01:13,850 --> 00:01:20,410
+You can use a truth table to show for the various different inputs on the different wires, what the different outputs are.
+
+13
+00:01:21,410 --> 00:01:26,410
+You can draw a logic diagram, um, or have a Boolean expression.
+
+14
+00:01:27,370 --> 00:01:34,370
+The notation for those expressions does tend to vary. Here we are going to use plus dot multiplication.
+
+15
+00:01:35,450 --> 00:01:42,090
+So addition multiplication and a prime or an apostrophe a little tick to indicate not.
+
+16
+00:01:42,690 --> 00:01:52,250
+They are equivalent to the the v, the upside down v and the uh rotated 90 degrees left and mirrored um,
+
+17
+00:01:53,130 --> 00:02:00,940
+uppercase L that get used in propositional logic. What we'll be doing is talking about a few circuits in particular.
+
+18
+00:02:02,460 --> 00:02:10,060
+There'll be a brief explanation of why we write, and with the dot or multiplication and or with the plus or summation.
+
+19
+00:02:11,300 --> 00:02:18,900
+And we're going to specifically look at three types of circuit, um adders, um multiplexers and latches.
+
+20
+00:02:20,020 --> 00:02:25,860
+Uh, three of the most fundamental kinds of circuit that are comprised of those gates that you learned about in the last lecture,
+
+21
+00:02:26,900 --> 00:02:31,620
+um, and which can be compiled to make more complicated circuitry.
+
+22
+00:02:32,340 --> 00:02:40,900
+And fundamentally then, um, integrated circuits that, uh, uh, implement the logic of computation.
+
+23
+00:02:42,980 --> 00:02:48,380
+Good. Okay. So what does it mean for two circuits to be equivalent?
+
+24
+00:02:49,740 --> 00:02:52,860
+Uh, well, equivalent means equal value.
+
+25
+00:02:53,540 --> 00:02:57,510
+So equivalences. We're looking at the values being the same. They don't have to be identical.
+
+26
+00:02:58,830 --> 00:03:01,430
+They don't have to be exactly the same, but they have to have equal values.
+
+27
+00:03:02,350 --> 00:03:08,630
+And we define equal values as producing the same output when provided with identical inputs.
+
+28
+00:03:09,710 --> 00:03:17,870
+So you could think about, for example, the fact that um, six times three is equivalent to three plus three.
+
+29
+00:03:18,590 --> 00:03:22,470
+Nope. Sorry. Six plus six plus six. That's quicker to say. So they're equivalent.
+
+30
+00:03:22,950 --> 00:03:24,550
+They're not identical because they're different operations,
+
+31
+00:03:25,070 --> 00:03:29,710
+but they're equivalent in the sense that they produce the same output for identical inputs.
+
+32
+00:03:30,430 --> 00:03:33,750
+So repeated multiplication, repeated addition and multiplication are equivalent.
+
+33
+00:03:35,710 --> 00:03:50,910
+Um, and an example here in a Boolean expression is that uh a and b or c is equivalent to a and b or a and c um.
+
+34
+00:03:51,510 --> 00:03:55,390
+And you can get this by writing out the truth table for them.
+
+35
+00:03:56,470 --> 00:04:03,010
+And you can see by going through them one at a time that if you look at each of the different, um inputs, then the outputs match.
+
+36
+00:04:03,450 --> 00:04:08,610
+Therefore the expressions are equivalent. It's also the case that we can use Boolean algebra.
+
+37
+00:04:10,130 --> 00:04:18,730
+Um, an algebra is a um, a series of basic notions, but importantly a series of rules.
+
+38
+00:04:19,410 --> 00:04:24,810
+So these rules state how you can transform expressions and have them maintain equivalence.
+
+39
+00:04:26,250 --> 00:04:30,730
+Uh, and they each have a particular name. And we talk about these as properties of the operators.
+
+40
+00:04:31,570 --> 00:04:40,650
+So we say that multiplication as well as um, a conjunction that's and are commutative.
+
+41
+00:04:42,450 --> 00:04:46,050
+Both I should indicate this here. Um,
+
+42
+00:04:46,450 --> 00:04:52,650
+both conjunction and disjunction and and or are commutative in the sense that
+
+43
+00:04:52,810 --> 00:04:59,620
+you can swap the operators around and the order doesn't make a difference. There are other operators that are not commutative, but these ones are.
+
+44
+00:05:00,140 --> 00:05:03,620
+Associative is the property that you can switch brackets around in particular ways.
+
+45
+00:05:04,300 --> 00:05:08,900
+Distributive is the one that we saw before. That is showing that you can, um,
+
+46
+00:05:09,900 --> 00:05:16,980
+distribute the operator inside the brackets to being outside the brackets or the other way around so that you can compress or expand an expression.
+
+47
+00:05:18,420 --> 00:05:23,180
+Um, identity is a key property which allows you to state what is identical.
+
+48
+00:05:23,820 --> 00:05:33,340
+So an identity is saying that in the case of disjunction, anything or zero is the anything.
+
+49
+00:05:34,060 --> 00:05:51,620
+Anything or false is the anything. Um, and uh complement is an indicator that you can swap the value that um, a and not A is zero.
+
+50
+00:05:51,900 --> 00:05:56,910
+It's not possible that you can have a and not A be true at the same time and with or.
+
+51
+00:05:57,750 --> 00:06:01,630
+A or not a is always true because it has to be one of those two things.
+
+52
+00:06:02,590 --> 00:06:08,750
+Um, this goes together with De Morgan's law, uh, as it's often named after mathematician Auguste de Morgan,
+
+53
+00:06:09,710 --> 00:06:14,830
+but it's also called the law of the Excluded middle. So the idea is that everything has to be true or false.
+
+54
+00:06:15,510 --> 00:06:21,830
+There isn't any other value in the system of Boolean algebra that any, um, variable could take.
+
+55
+00:06:22,150 --> 00:06:25,150
+It has to be one of those. True, one of those two. Okay.
+
+56
+00:06:26,310 --> 00:06:31,750
+Um, so these properties should look pretty similar because they are the same properties as um,
+
+57
+00:06:32,350 --> 00:06:38,710
+uh, uh, addition and multiplication at least, uh, so far is here.
+
+58
+00:06:39,510 --> 00:06:46,430
+The um, multiplicative identity is one and so is the, uh, this is sorry, this is saying anything.
+
+59
+00:06:47,350 --> 00:06:56,400
+And one is always anything. Anything and true is, is that thing, uh, And anything or.
+
+60
+00:06:56,760 --> 00:07:01,280
+Zero is the anything. So these are the identities. Uh, true and false.
+
+61
+00:07:01,760 --> 00:07:08,960
+One and zero are the identities for and and or, respectively, in the same way that one is the multiplicative identity,
+
+62
+00:07:09,480 --> 00:07:17,480
+anything multiplied by one is that thing x one is always x, um, and or it's the additive identity.
+
+63
+00:07:17,960 --> 00:07:28,880
+You can add zero to anything and it doesn't change its value. So why therefore are we using these um, different symbols to refer to and and to or.
+
+64
+00:07:29,400 --> 00:07:36,600
+Well, you've kind of seen that some of the rules are the same. And if you think about it in the context of binary binary addition and binary
+
+65
+00:07:37,000 --> 00:07:44,040
+multiplication bear a very strong resemblance to the results of and and or.
+
+66
+00:07:45,520 --> 00:07:48,720
+So here's our binary addition table and our binary multiplication table.
+
+67
+00:07:49,280 --> 00:07:54,650
+And if we compare the addition table with the ore table.
+
+68
+00:07:55,330 --> 00:07:58,930
+You can see that they are the same. Apart from this one extra zero.
+
+69
+00:07:59,210 --> 00:08:00,890
+That's here. And we'll handle that in a bit.
+
+70
+00:08:02,010 --> 00:08:12,610
+But, um, this is helpful because this means that we can implement, um, addition and multiplication using logic using and and or.
+
+71
+00:08:13,090 --> 00:08:18,010
+Which is how it's possible to do addition and multiplication in an electronic circuit.
+
+72
+00:08:18,330 --> 00:08:22,010
+And then ultimately in a computer, it's fundamentally being done through logic.
+
+73
+00:08:23,130 --> 00:08:27,330
+Um, and a little bit of extra stuff to handle this carrying situation.
+
+74
+00:08:28,570 --> 00:08:30,690
+So that's why those same operators get used.
+
+75
+00:08:31,650 --> 00:08:40,130
+Um, you will see, uh, that notation being used as well as the V and the upside down V, which does have a name but don't remember what it is.
+
+76
+00:08:40,210 --> 00:08:45,930
+It's a bit like a gamma I guess, but it isn't a gamma. Um, but what we really want to do is use circuits to do stuff.
+
+77
+00:08:47,450 --> 00:08:56,420
+Okay, so we've discussed in previous lectures how information of various different kinds, like sounds and pictures and colours and.
+
+78
+00:08:57,180 --> 00:09:02,380
+Numbers can be represented using binary values. And we want then to be able to do stuff with those binary values.
+
+79
+00:09:03,340 --> 00:09:06,740
+Gates can do things with binary values, very basic things, but things nevertheless.
+
+80
+00:09:07,860 --> 00:09:11,380
+And combining those together, we can get circuits that can do more advanced things.
+
+81
+00:09:12,820 --> 00:09:16,340
+And that is what we're going to be looking at. Do a quick check that Panopto is recording.
+
+82
+00:09:16,900 --> 00:09:26,180
+Good. Um, and then of course, we're talking about doing this sort of in the abstract, but it's possible to use the physical implementations of these.
+
+83
+00:09:26,500 --> 00:09:31,220
+And remember, transistors are physical implementations of gates to build this behaviour into hardware.
+
+84
+00:09:31,860 --> 00:09:36,380
+And this is the kind of thing that was being done on a relatively big scale in the early days
+
+85
+00:09:36,620 --> 00:09:41,780
+of electronic computing with valves and maybe even earlier with electromechanical relays,
+
+86
+00:09:42,380 --> 00:09:49,540
+which are switches that move about with electromagnets, um, but are now done on a very, very, very small scale in integrated circuits.
+
+87
+00:09:50,260 --> 00:09:54,880
+But it's the same fundamental principle underneath them. So let's begin with adders.
+
+88
+00:09:56,120 --> 00:10:01,800
+Adders are a type of venomous snake found in the UK, but more importantly, they are a kind of circuit.
+
+89
+00:10:02,480 --> 00:10:05,720
+A logical circuit which is designed to perform addition of binary values.
+
+90
+00:10:09,320 --> 00:10:15,000
+Right. So. If you remember back to that previous little table that I had,
+
+91
+00:10:15,240 --> 00:10:21,960
+you saw that there was that one additional bit that it was appearing in the some value column, and now we're splitting it out.
+
+92
+00:10:22,640 --> 00:10:26,360
+We're talking about the sum and the carry or the carry out.
+
+93
+00:10:26,840 --> 00:10:32,480
+So remember back to binary addition. Um, most of the cases you get a single digit out.
+
+94
+00:10:32,640 --> 00:10:36,080
+But one of the cases when you're adding together one and one, the result is one zero.
+
+95
+00:10:36,760 --> 00:10:42,600
+Therefore you have two bits which you need to think of, and most of the time the carry out is going to be zero apart from here.
+
+96
+00:10:43,000 --> 00:10:49,040
+So what we want to do is build a circuit to represent this behaviour. And the question is going to be which gates are we going to use to do that?
+
+97
+00:10:51,050 --> 00:10:55,730
+Now I like to think about how to achieve that by looking at the truth table and working backwards from there.
+
+98
+00:10:56,170 --> 00:11:02,050
+That does work. At these smaller levels, we're going to see a more complicated example later, in which case it might be a bit tricky to do that.
+
+99
+00:11:02,210 --> 00:11:06,010
+And instead you think about composing the circuits. Right.
+
+100
+00:11:06,890 --> 00:11:13,650
+So what we're going to start with is a so-called half adder. That's going to compute the sum of two bits and produce the correct carry bit as well.
+
+101
+00:11:14,050 --> 00:11:18,370
+In other words we're going to look at this. But why is this a half adder.
+
+102
+00:11:19,170 --> 00:11:26,570
+Why is this not a full adder. This sure looks like it's adding two binary bits together.
+
+103
+00:11:28,170 --> 00:11:31,770
+But what are we missing here? Anybody want to hazard a guess?
+
+104
+00:11:32,130 --> 00:11:36,850
+Yeah, exactly. A carry in. So it's all very well adding two bits together.
+
+105
+00:11:37,170 --> 00:11:39,250
+But you probably want to be able to add longer numbers together.
+
+106
+00:11:39,810 --> 00:11:46,810
+And therefore the previous edition from a different place in the longer number might also have produced a carry.
+
+107
+00:11:47,050 --> 00:11:48,130
+And therefore you need to handle that.
+
+108
+00:11:48,610 --> 00:11:59,700
+So looking at the sum column and the carry out column, the question is can we see a an operation that produces the same truth, the same value.
+
+109
+00:12:00,180 --> 00:12:07,580
+Can we see an equivalent value to what we're looking for here? In fact the sum column has XOR behaviour.
+
+110
+00:12:09,100 --> 00:12:13,500
+We get a zero when they're the same and a one when they're different.
+
+111
+00:12:13,820 --> 00:12:18,540
+So that's XOR. And the carry out has the and behaviour.
+
+112
+00:12:20,780 --> 00:12:29,420
+You see this is the the same the equivalent to and therefore we can use those gates to create this circuit.
+
+113
+00:12:30,820 --> 00:12:36,300
+So here is the little diagram of the circuit. We see our A and our b y is coming in.
+
+114
+00:12:36,460 --> 00:12:42,260
+They're going to carry a one or a zero. So I shouldn't say carry. They're going to bring in a one or a zero.
+
+115
+00:12:43,060 --> 00:12:50,510
+And then it's going to produce two values. That's some value through the XOR gate and the carry value through the end gate.
+
+116
+00:12:52,870 --> 00:12:56,750
+Great. So that's what our half adder is going to do.
+
+117
+00:12:57,310 --> 00:13:00,190
+But as mentioned earlier, we're missing something.
+
+118
+00:13:00,830 --> 00:13:07,590
+We are missing a third input value because if we're adding two digits together at position n within a binary number,
+
+119
+00:13:08,270 --> 00:13:17,190
+we need to carry from position n minus one, because let's say we are currently adding together the position five bits in an eight bit number.
+
+120
+00:13:17,750 --> 00:13:23,910
+Then the position four bits might have summed together to produce one zero or yeah,
+
+121
+00:13:24,150 --> 00:13:27,550
+one zero, in which case there would be a carry which we would have to take into account.
+
+122
+00:13:29,310 --> 00:13:33,590
+So we're going to extend our half adder to create a full adder.
+
+123
+00:13:34,310 --> 00:13:37,590
+And the full adder has its truth table looking like this.
+
+124
+00:13:39,910 --> 00:13:44,550
+The C is the carry from the previous edition.
+
+125
+00:13:45,670 --> 00:13:49,560
+So you can kind of see that it verify that it makes sense here.
+
+126
+00:13:50,000 --> 00:13:56,320
+If everything that's coming in your A and your B and your carry are all zero, then you're going to have a zero sum and a zero carry out.
+
+127
+00:13:56,800 --> 00:14:00,800
+Conversely, if they're all one then you want your result to be 3 or 1 one in binary.
+
+128
+00:14:01,200 --> 00:14:05,720
+So that's going to be a sum of one and a carry out of one. Or we could pick one.
+
+129
+00:14:05,960 --> 00:14:10,360
+Your A and your B are one but your carry out is zero. Your carry in is zero.
+
+130
+00:14:10,760 --> 00:14:14,920
+Therefore we have a result of one zero. So the sum is zero and the carry out is one.
+
+131
+00:14:15,840 --> 00:14:23,960
+And we kind of compose these together. You can see one of the half adders is here and one of them is here okay.
+
+132
+00:14:24,320 --> 00:14:27,640
+So our full adder has half adder one here.
+
+133
+00:14:28,360 --> 00:14:33,200
+And you can see that the sum from one of them is going to become the sum from the other,
+
+134
+00:14:33,720 --> 00:14:39,160
+and the carry from the other is going to add up to the carry coming out of the full adder.
+
+135
+00:14:40,680 --> 00:14:46,080
+Here's our carry from the previous adder. And you see there it's the second half adder.
+
+136
+00:14:46,320 --> 00:14:50,210
+So we've put them together. And we've also got an oar.
+
+137
+00:14:50,730 --> 00:14:54,370
+Gate. Okay.
+
+138
+00:14:55,170 --> 00:15:02,770
+Why do we need the Or gate? Well, if we look back here, we can see that if we've got the result of this one, uh,
+
+139
+00:15:03,330 --> 00:15:11,250
+being a one or the result of this being one, the carry from each of them being a one.
+
+140
+00:15:12,330 --> 00:15:17,210
+Uh, we look here and we look here, we can see that we want to do an all of those.
+
+141
+00:15:19,050 --> 00:15:24,530
+Okay. Right. So we can express this as well as in a circuit.
+
+142
+00:15:24,770 --> 00:15:28,170
+We can express it in an expression where we can see that the sum.
+
+143
+00:15:28,810 --> 00:15:33,730
+Let's look back at the table. Uh, if we're looking at the sum, it's a x or b x or c.
+
+144
+00:15:35,210 --> 00:15:46,550
+Um, so it's a one if there is a one in any of these columns in a, sorry, in a single one of these columns, um, or indeed in all of them.
+
+145
+00:15:46,790 --> 00:16:03,230
+And the carry out, um, is the result of, uh, A and B or but more complicated acts or, B and C.
+
+146
+00:16:04,270 --> 00:16:11,350
+So we are looking at the digits in the position and the carry in to determine the result of this overall circuit.
+
+147
+00:16:13,590 --> 00:16:20,750
+Okay. So the full adder is therefore going to add together these three things.
+
+148
+00:16:21,750 --> 00:16:27,070
+Um which is great. And our representations are often, as I mentioned earlier, eight bits, which is a byte.
+
+149
+00:16:27,390 --> 00:16:31,190
+And if we want to be able to do um, byte wise addition,
+
+150
+00:16:31,990 --> 00:16:39,230
+then we need to combine eight full adders together to create a single eight bit adder that lets us add together those two values.
+
+151
+00:16:40,710 --> 00:16:44,670
+Um, and just to demonstrate it, you don't have to follow every single aspect of this.
+
+152
+00:16:45,070 --> 00:16:49,240
+This is more complicated than we would expect you to remember. But you can see that there are eight here.
+
+153
+00:16:49,920 --> 00:16:56,600
+You can see that there is a carry in that potentially may come in, as well as there being a carry out.
+
+154
+00:16:57,880 --> 00:17:09,320
+Um, and altogether, um, the, the outputs from each are being fed into the next rather carry is being fed along anyway.
+
+155
+00:17:11,280 --> 00:17:19,640
+Right now of course, you get to a certain point where you have a limit on the number of the amount, the size of the number that you can represent.
+
+156
+00:17:20,720 --> 00:17:26,480
+Um, and that's where you start saying, okay, well, even if there is a carry, I'm going to ignore that because I've reached the limit of my precision.
+
+157
+00:17:28,000 --> 00:17:32,960
+So if you said eight bits and eight bit number is the absolute maximum that I could possibly deal with in my system,
+
+158
+00:17:33,680 --> 00:17:37,440
+then I'm not going to bother with this carry out anymore and I simply ignore it.
+
+159
+00:17:37,600 --> 00:17:43,840
+Or if you could instead say if there is a one in the carry out from my eight bit here, I'm going to say,
+
+160
+00:17:44,080 --> 00:17:47,890
+uh oh, I've reached an overflow error and I'm going to raise some kind of warning flag instead.
+
+161
+00:17:50,410 --> 00:18:01,010
+Great. So much for addition. And the key idea being that you can compose together these circuits, which by themselves,
+
+162
+00:18:01,570 --> 00:18:10,410
+each do basic things to create more complex circuits in the same way that the switches combined to make gates, the gates combined to make circuits.
+
+163
+00:18:10,770 --> 00:18:18,250
+You can combine circuits to make more advanced circuits, and then ultimately you end up with the ability to add large numbers together.
+
+164
+00:18:19,090 --> 00:18:21,410
+And if you can add large numbers, then you can multiply large numbers.
+
+165
+00:18:22,690 --> 00:18:28,250
+And you can also subtract them and divide them because you do reversing and repeating of those same operations.
+
+166
+00:18:29,690 --> 00:18:35,330
+And that's how you end up with dedicated little, um, components in an integrated circuit.
+
+167
+00:18:37,650 --> 00:18:42,290
+Okay. So now we move on to our next circuit component, the multiplexer.
+
+168
+00:18:44,900 --> 00:18:50,300
+Now a multiplexer is used in passing values around a computer.
+
+169
+00:18:51,100 --> 00:18:54,620
+This is something that we often want to do because we have lots of different components within a computer.
+
+170
+00:18:55,340 --> 00:18:58,780
+We might be moving them in and out of storage towards a processing area.
+
+171
+00:18:59,820 --> 00:19:05,620
+Um, we may be, uh, performing calculations on them, so we may move them about between processor subcomponents.
+
+172
+00:19:07,020 --> 00:19:12,700
+Um, and of course, we may wish to put values into and out of auxiliary input and output devices.
+
+173
+00:19:13,300 --> 00:19:18,820
+Io. Um, and we pass electrical signals down wiring to get to their destination.
+
+174
+00:19:19,460 --> 00:19:27,820
+But we don't want loads of unnecessary wires. We could have a kind of, um, what is it factorial that you do here?
+
+175
+00:19:28,060 --> 00:19:31,540
+Kind of a combinatorial. Everything is connected to everything else.
+
+176
+00:19:31,900 --> 00:19:36,860
+But then you would end up with absolutely tons of wires, and most of the time they're not going to be in use.
+
+177
+00:19:37,420 --> 00:19:41,740
+You don't tend to have every single wire in use at all times.
+
+178
+00:19:42,420 --> 00:19:47,630
+What you want to be able to do is have a limited number of wires and then switch between them as appropriate.
+
+179
+00:19:48,350 --> 00:19:51,630
+And this same basic idea also scales up to buses. More generally.
+
+180
+00:19:52,910 --> 00:19:54,990
+What we do want to do is make sure that the signals get routed.
+
+181
+00:19:55,350 --> 00:20:00,470
+Occasionally we don't want signals to overlap, to occupy the wire together or to go to the wrong destination.
+
+182
+00:20:01,310 --> 00:20:08,230
+So we need to have some way of controlling where a particular signal is going to end up,
+
+183
+00:20:08,430 --> 00:20:12,710
+or to indicate what that particular signal is intended for or to do.
+
+184
+00:20:14,310 --> 00:20:23,390
+For that, we use a multiplexer, uh, also known as a mux multiplexer is a circuit that is going to use some input control signals,
+
+185
+00:20:24,390 --> 00:20:31,230
+which are going to be called s, uh, to determine which of our input data signals d get routed to the output f.
+
+186
+00:20:32,750 --> 00:20:35,830
+So suppose we have eight possible different data signals.
+
+187
+00:20:36,270 --> 00:20:40,390
+Then we use three control signals to determine which one is routed to the output.
+
+188
+00:20:41,360 --> 00:20:46,600
+Now. Why can why? Three control signals for this particular example.
+
+189
+00:20:49,720 --> 00:20:52,880
+Three control signals for eight data signals. Yeah.
+
+190
+00:20:53,680 --> 00:20:57,060
+Because there are eight combinations of three seconds.
+
+191
+00:20:57,600 --> 00:20:59,880
+Absolutely. Yes. Two to the power of three is eight.
+
+192
+00:21:00,280 --> 00:21:06,080
+So if we use three bits a three bit control signal then we can uniquely identify each of those eight different signals.
+
+193
+00:21:07,480 --> 00:21:14,080
+And that's the particular sort of diagram we have here is uh eight different data signals.
+
+194
+00:21:15,080 --> 00:21:16,800
+And depending on the pattern of these bits,
+
+195
+00:21:17,080 --> 00:21:23,360
+that's going to indicate which one of those is currently active and therefore what should be taken out at the other end.
+
+196
+00:21:24,920 --> 00:21:27,120
+So we need a particular table to control this.
+
+197
+00:21:28,120 --> 00:21:34,640
+Um, and we can write down our combination of those eight of those, uh, eight different variety variations,
+
+198
+00:21:35,400 --> 00:21:39,520
+those three different bits, and associate each of those with one of the output signals.
+
+199
+00:21:40,240 --> 00:21:42,820
+So here we have zero associated with D zero.
+
+200
+00:21:45,100 --> 00:21:52,700
+Um, I guess this would be, uh, one associated with D4, for example, if you chose to read it as a three bit number.
+
+201
+00:21:54,740 --> 00:21:56,300
+So how are we going to implement that?
+
+202
+00:21:57,060 --> 00:22:07,740
+Well, with the truth table or with the, the table of connections, we can, um, determine which of these is going to end up in the output.
+
+203
+00:22:08,340 --> 00:22:17,340
+So we could trace an example here. Uh, if we look at D5, for example, we want to indicate that D5 is the signal that we're going to allow.
+
+204
+00:22:18,140 --> 00:22:25,420
+This is D5 going in here. Um, d5 is going to have S1 set to high to one.
+
+205
+00:22:26,500 --> 00:22:33,500
+Uh, sorry. S0 set to one. S1 is off. S2 is one, so s0 goes through the one here.
+
+206
+00:22:35,260 --> 00:22:41,030
+S1 goes through the not here and S2 goes through this thing.
+
+207
+00:22:41,630 --> 00:22:50,350
+Uh, the signal here. So we're going to be feeding into here a one we're going to feed into here or one through this.
+
+208
+00:22:50,630 --> 00:22:59,270
+Not and we're going to feed through here also into this five now because the dots remember the dots indicate a join.
+
+209
+00:22:59,910 --> 00:23:02,190
+If the lines just go over each other it's not a join.
+
+210
+00:23:02,830 --> 00:23:14,310
+You can trace other paths through this and verify that each combination of um the input signal bits, um, determines which of these gets routed to F.
+
+211
+00:23:16,750 --> 00:23:25,110
+Okay. At the other end of the output line, we may have a D multiplexer or D mux, which allows us to do the opposite.
+
+212
+00:23:25,950 --> 00:23:31,230
+We use those control signals as a routeing switch to say which of the several output lines our signal will be broadcasting.
+
+213
+00:23:32,110 --> 00:23:38,670
+So the D mux at the other end of the um, at the other end of the line would first receive the control signal to say,
+
+214
+00:23:39,000 --> 00:23:43,000
+hey, the next signal that's coming through is going to be this particular, um, signal.
+
+215
+00:23:43,440 --> 00:23:48,600
+So you should route it there. Then there will come the signal and then some kind of end of communication.
+
+216
+00:23:52,520 --> 00:24:02,480
+Right. And thus we have a multiplexer. Now we also want to be able to use digital circuits.
+
+217
+00:24:05,400 --> 00:24:14,240
+To store information. Memory is one of the um,
+
+218
+00:24:16,120 --> 00:24:22,880
+one of the things that distinguishes an electronic stored program computer and enables it to do a bunch of the things that it does.
+
+219
+00:24:23,760 --> 00:24:27,840
+Um, very early computers didn't have storage like this.
+
+220
+00:24:28,280 --> 00:24:33,640
+And so, um, the all of the data, if we take the example of Colossus, for example,
+
+221
+00:24:34,360 --> 00:24:39,850
+used at the codebreaking work in Bletchley Park, not for Enigma, but for a different cipher called the Lorenz cipher.
+
+222
+00:24:40,930 --> 00:24:45,090
+Um, one of the things that made it awkward to use is that it had no way to store information,
+
+223
+00:24:45,970 --> 00:24:51,090
+so the signals that were going into it to be processed had to be fed in on a paper tape.
+
+224
+00:24:51,730 --> 00:24:58,450
+Now, if you want to try repeatedly to crack the same message, then you have to feed that paper tape in again and again and again and again.
+
+225
+00:24:58,730 --> 00:25:04,050
+Every time you want to try a different key at cracking it or actually do a particular kind of frequency analysis.
+
+226
+00:25:05,370 --> 00:25:09,250
+Um, and that was frustrating because over time the paper tape gets worn.
+
+227
+00:25:09,570 --> 00:25:13,170
+It has a tendency to break. You also have to watch it carefully and make sure that it's working.
+
+228
+00:25:13,730 --> 00:25:22,290
+So, um, the need to store information within computers, um, was a key, um, development.
+
+229
+00:25:23,130 --> 00:25:34,490
+The ability to do it was a key development. And some of the earliest examples were, um, mercury delay lines and um, uh, cathode ray tubes.
+
+230
+00:25:35,210 --> 00:25:37,740
+I might say a bit more about those towards the end.
+
+231
+00:25:38,220 --> 00:25:44,620
+If we've got the time for it, um, these days, uh, we have, um, digital circuits being used to store information.
+
+232
+00:25:45,860 --> 00:25:48,980
+Um, and we're going to look at a particular example of that in a moment.
+
+233
+00:25:49,580 --> 00:25:56,700
+Now these circuits form a sequential circuit. The output of the circuit is also used as an input of the circuit to keep it stable.
+
+234
+00:25:57,380 --> 00:26:00,380
+And that idea actually does go back to the mercury delay line.
+
+235
+00:26:00,620 --> 00:26:01,620
+So I guess I'll mention it briefly.
+
+236
+00:26:02,860 --> 00:26:08,020
+The problem with trying to keep information inside a computer is that everything inside the computer is happening at the speed of electricity,
+
+237
+00:26:08,580 --> 00:26:14,660
+which is extremely fast. So what you want to do is try to find a way to keep that those pulses of electricity,
+
+238
+00:26:15,220 --> 00:26:20,300
+which are what are carrying the information, you want to keep them around for longer so that you can do stuff with them.
+
+239
+00:26:21,340 --> 00:26:27,380
+Um, and if you're just constantly firing it up and down the same cable, it's really going to use a lot of electricity and it's going to be wasteful.
+
+240
+00:26:28,100 --> 00:26:36,950
+So an early way of storing, um, storing information was to use a mercury delay line where you have a long tube filled with mercury,
+
+241
+00:26:37,510 --> 00:26:41,030
+the metal mercury, and you fire the electrical signal into that.
+
+242
+00:26:41,270 --> 00:26:48,070
+And because the mercury has a higher resistance, um, it takes this longer to travel to the end of the tube.
+
+243
+00:26:48,790 --> 00:26:55,430
+So, okay. It's not it's still like sub one second, but it's slower than if it was just going along a cable.
+
+244
+00:26:55,910 --> 00:27:02,150
+So the signal goes along the tube slowly and then zips back along the wire and then along the tube more slowly again.
+
+245
+00:27:02,630 --> 00:27:07,430
+And then the fact that it's kept in this sort of delayed circuit is what allows it to be used as memory.
+
+246
+00:27:07,750 --> 00:27:12,390
+And you can go and test on that particular line and say, what is the value that's being stored here?
+
+247
+00:27:12,750 --> 00:27:18,270
+Actually, it's a series of pulses. Um, so it's the same principle, but it's now being done in electronics.
+
+248
+00:27:19,750 --> 00:27:23,190
+Um, and constructing this, we can store a single bit of information.
+
+249
+00:27:23,710 --> 00:27:27,670
+That's what we're going to look at here. Uh, a single gate can store a single bit.
+
+250
+00:27:28,510 --> 00:27:32,590
+And of course, you simply have lots and lots and lots and lots of them. And that's how you can store more bits.
+
+251
+00:27:33,510 --> 00:27:38,930
+Uh, and the particular circuit we're going to look at is called an SR latch a set reset latch.
+
+252
+00:27:40,570 --> 00:27:44,450
+Okay. So what does this thing do?
+
+253
+00:27:44,650 --> 00:27:49,490
+Here's the circuit for it. You could begin looking at it and sort of start to work out what's going on here.
+
+254
+00:27:50,090 --> 00:27:57,450
+We've got a couple of gates, I believe those are, uh, and gates with inverters on the other side of them.
+
+255
+00:27:57,930 --> 00:28:05,530
+Maybe I check my, uh, can I check my cheat sheet for to make sure that I've got the right, uh, the right thing here?
+
+256
+00:28:07,210 --> 00:28:10,970
+Uh, a knot is a little bubble, if I'm correct. Yes.
+
+257
+00:28:11,570 --> 00:28:15,410
+So what we've got here is, uh, now I'm losing myself.
+
+258
+00:28:17,410 --> 00:28:20,650
+Yeah, there we go. We've got Nand gates. Essentially. That's what these things are.
+
+259
+00:28:21,010 --> 00:28:24,250
+They are not. And gates, it's an and and then you invert the result.
+
+260
+00:28:26,370 --> 00:28:31,250
+And this can store a single binary value. This particular kind of gate this particular kind of circuit.
+
+261
+00:28:31,570 --> 00:28:38,300
+Sorry. Um you update it by changing the signal either on S or on R, actually both of them.
+
+262
+00:28:38,660 --> 00:28:46,780
+And that affects the x and the y. If x is one and y is zero, then the value that's being stored is one.
+
+263
+00:28:47,300 --> 00:28:50,860
+If it's the other way round, then the value that's being stored is zero.
+
+264
+00:28:53,340 --> 00:28:57,100
+And actually this can be designed in a variety of different ways depending on the gate that's being used.
+
+265
+00:28:57,380 --> 00:29:03,500
+And the example we use uses Nand gates. Um, you may remember that earlier in a previous lecture,
+
+266
+00:29:03,820 --> 00:29:08,100
+it was mentioned that Nand gates and XOR gates are some of the most useful ones in circuit design.
+
+267
+00:29:08,860 --> 00:29:16,060
+It's because they get used for these common, um, uh, utility circuits.
+
+268
+00:29:18,460 --> 00:29:23,180
+Okay. So, um, we have to make one important assumption for this gate to work.
+
+269
+00:29:23,620 --> 00:29:26,780
+That's and R are never both zero at the same time.
+
+270
+00:29:27,420 --> 00:29:33,630
+They are. Then the circuit is going to have a problem. And the way that this circuit is actually designed.
+
+271
+00:29:34,270 --> 00:29:40,270
+And we're going to go through this in some detail. Guarantees that those two outputs, x and Y, are always the complements of each other.
+
+272
+00:29:41,230 --> 00:29:43,990
+That's that. One of them will be one and the other will be zero.
+
+273
+00:29:44,990 --> 00:29:52,830
+Note complement with an E complement means something that goes alongside something else and provides a counterpart to it.
+
+274
+00:29:53,470 --> 00:29:57,030
+Compliment with an eye is like saying you look nice.
+
+275
+00:29:58,430 --> 00:30:06,350
+Um, don't get those two things mixed up. So the value of x at any point in time is therefore the current state of the circuit.
+
+276
+00:30:06,670 --> 00:30:10,190
+That's what I said earlier. If x is one then the value stored is one.
+
+277
+00:30:10,510 --> 00:30:17,310
+If x is zero then the value is zero. That's what the next bullet point said, right?
+
+278
+00:30:19,190 --> 00:30:22,310
+If they are both one, then the value is not going to change.
+
+279
+00:30:22,550 --> 00:30:26,910
+It's going to be stable to set the value of x back to.
+
+280
+00:30:27,190 --> 00:30:33,720
+To set the value of x to one, we put s to zero and then change s back to one to stabilise it again.
+
+281
+00:30:34,360 --> 00:30:38,360
+So we want them both to be one to keep the value the same. Both zero is an error.
+
+282
+00:30:39,080 --> 00:30:44,120
+To set the value of x to zero, we're going to set R to zero and then change it back to one again to stabilise.
+
+283
+00:30:44,640 --> 00:30:45,800
+I'm going to go through why this works.
+
+284
+00:30:46,600 --> 00:30:51,360
+Setting them both to zero at the same time is an invalid action that's not allowed with this particular circuit.
+
+285
+00:30:53,720 --> 00:31:04,640
+Here's the truth table for it. And you'll notice now there's this new column note which is appeared.
+
+286
+00:31:05,200 --> 00:31:11,880
+Because actually this truth table is a bit confusing. It's a it's a temporal system.
+
+287
+00:31:12,600 --> 00:31:19,200
+It's not just a kind of stable system whereby electricity constantly flowing through it is always going to be producing the same outputs.
+
+288
+00:31:19,920 --> 00:31:25,640
+There is some aspect of changing the voltage which is going to create the behaviour that we want.
+
+289
+00:31:27,160 --> 00:31:29,920
+And this is where the simple truth table breaks down a little bit.
+
+290
+00:31:31,120 --> 00:31:36,610
+So changing the value in SRE is what causes the voltage change in the system as it goes through the circuit,
+
+291
+00:31:37,090 --> 00:31:41,490
+which will then impact the outputs of other gates. So let's do a worked example.
+
+292
+00:31:43,250 --> 00:31:46,890
+The initial state we have s at one. Oh I went back.
+
+293
+00:31:48,330 --> 00:31:51,410
+S is at one, R is at one and X is at one.
+
+294
+00:31:52,130 --> 00:31:57,050
+The system is stable. It's storing x. So what are the values of these question marks here.
+
+295
+00:31:57,290 --> 00:32:01,730
+We have a few other places in the circuit that could end up impacting things. Let's look through them.
+
+296
+00:32:02,850 --> 00:32:07,570
+This particular wire here is equal to x because it's the same wire.
+
+297
+00:32:07,850 --> 00:32:09,770
+They're joined together. This is going to be one as well.
+
+298
+00:32:10,730 --> 00:32:16,650
+That means that we can work out the value for y here, because we've got the one and the one going into the Nand gate.
+
+299
+00:32:17,010 --> 00:32:20,130
+So one and one, one and one is one.
+
+300
+00:32:20,610 --> 00:32:26,250
+Flip it to zero. We can we can. Therefore I have just computed the output of that Nand gate.
+
+301
+00:32:27,290 --> 00:32:31,460
+And now we can follow this around again. And we can see that this here is equal to.
+
+302
+00:32:31,660 --> 00:32:41,220
+Why? Because it's the same wire. The output goes there and it goes into S, and therefore we can see that one and zero is zero.
+
+303
+00:32:41,900 --> 00:32:45,380
+Flip it with the knot at the other end of the gate. That takes us to one.
+
+304
+00:32:45,900 --> 00:32:51,260
+The output doesn't change. Our circuit is stable. The latch is storing that value in one.
+
+305
+00:32:51,660 --> 00:32:56,300
+The value of x. Right now we want to change that value.
+
+306
+00:32:56,940 --> 00:33:00,100
+So we're going to change the signal going into R to zero.
+
+307
+00:33:02,820 --> 00:33:06,540
+Update it to be zero. This is the this is the input by the way.
+
+308
+00:33:06,980 --> 00:33:11,340
+Note that um these two inputs to these gates are part of the circuit.
+
+309
+00:33:11,940 --> 00:33:16,740
+The way that we get additional inputs in oops is through the S and the R here.
+
+310
+00:33:17,420 --> 00:33:23,820
+So we update this to be zero. And that zero and one is zero.
+
+311
+00:33:24,420 --> 00:33:30,680
+Nand it to one. Then we update the output of the Nand here to be one that is equal to why it's the same.
+
+312
+00:33:30,880 --> 00:33:34,560
+Why? So it updates as well. And we've now got one going into that top gate.
+
+313
+00:33:35,560 --> 00:33:41,760
+One and one is one. Nand it to zero not it back to zero.
+
+314
+00:33:42,240 --> 00:33:48,000
+And therefore we update the output here to zero. That's equal to x.
+
+315
+00:33:48,240 --> 00:33:57,320
+It's the same wire it updates as well. Zero and zero is zero not to one doesn't change the output.
+
+316
+00:33:57,760 --> 00:34:02,520
+Our circuit is now stable. The SR latch is now storing the value zero.
+
+317
+00:34:03,440 --> 00:34:08,520
+Remember we're reading off the value in X. Finally we set the R back to one.
+
+318
+00:34:09,000 --> 00:34:15,960
+It doesn't change the output or have any effect on the values, but we do it so that we can update either S or R without it breaking.
+
+319
+00:34:20,320 --> 00:34:23,680
+That's why the temporality, the behaviour over time is important.
+
+320
+00:34:25,880 --> 00:34:29,010
+A few things for you to try here. Work through this. Latch yourself.
+
+321
+00:34:30,050 --> 00:34:35,370
+What happens if we set both of them to zero? What's going to be the result? And how do we initialise the starting values?
+
+322
+00:34:36,210 --> 00:34:41,290
+A couple of things to think about. Right.
+
+323
+00:34:41,850 --> 00:34:45,810
+Well, I have come to the end of the lecture. A slightly shorter one today.
+
+324
+00:34:46,690 --> 00:34:49,290
+Um, we've been through circuit equivalence in Boolean algebra,
+
+325
+00:34:50,490 --> 00:34:55,530
+talked about some notation, looked at some circuits, adders, multiplexers and the latch.
+
+326
+00:34:56,250 --> 00:35:05,490
+I would like to invite anybody who is interested in, um, the history of computing and South Wales or the history of South Wales or both together,
+
+327
+00:35:06,370 --> 00:35:13,810
+to a public talk that's being given by an emeritus professor here, Professor John Tucker, the digital revolution and us.
+
+328
+00:35:15,090 --> 00:35:18,250
+Um, he says electronic computers became public in 1946.
+
+329
+00:35:19,530 --> 00:35:26,410
+Their technical development, applications and availability have transformed the post-war world politically, economically, socially and personally.
+
+330
+00:35:27,450 --> 00:35:33,700
+But this talk will describe how our region, South Wales, contributed and reacted to the so-called digital revolution,
+
+331
+00:35:34,740 --> 00:35:41,900
+and also talk about the aims of Swansea University's History of Computing collection to rescue, preserve and learn from local experiences.
+
+332
+00:35:43,300 --> 00:35:46,700
+That is in the Swansea city centre this Sunday at lunchtime.
+
+333
+00:35:47,780 --> 00:35:56,220
+If you're around, come and see one of the university's finest public speakers in Professor Tucker and learn something about South Wales to boot.
+
+334
+00:35:57,380 --> 00:36:02,580
+And, um, registration is needed for numbers, but it is free.
+
+335
+00:36:02,980 --> 00:36:09,820
+So the QR code there is about registration. I'll put the link on the canvas module as well, but please do consider coming along.
+
+336
+00:36:10,700 --> 00:36:15,220
+Um, in the meanwhile, I guess you've got about 20 minutes or so till the lab.
+
+337
+00:36:15,980 --> 00:36:24,260
+So, um, feel free to have a stroll on the beach in the pleasant sunshine perhaps, and I will see you over in 104 very soon.
+
+338
+00:36:25,020 --> 00:36:25,420
+Thank you folks.
+

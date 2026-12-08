@@ -1,0 +1,2685 @@
+1
+00:00:04,880 --> 00:00:11,880
+[Auto-generated transcript. Edits may have been applied for clarity.]
+I've got so many things on my calendar today, but most importantly. We're doing pretty well so far.
+
+2
+00:00:12,320 --> 00:00:18,360
+We're doing what we're doing so far. So far. We couldn't get into the first room.
+
+3
+00:00:18,720 --> 00:00:22,200
+So we're back here. We're going to the first room. Audio doesn't work in this room.
+
+4
+00:00:23,960 --> 00:00:28,920
+Have you put in that ticket? Oh, that is clunky. Yeah.
+
+5
+00:00:31,160 --> 00:00:37,080
+Oh, okay. Oh, I wonder if Reese was on the radio.
+
+6
+00:00:40,560 --> 00:00:45,340
+Why is everything happening like in this game? Yes. In the same three hours?
+
+7
+00:00:45,800 --> 00:00:51,800
+Yeah. All right. I've got some lovely little emails from students saying that they're going to be like.
+
+8
+00:00:54,000 --> 00:00:59,870
+I'll probably say to them, you don't. You don't need to. This It's fine.
+
+9
+00:01:09,270 --> 00:01:14,710
+Oh, I need to remember as well. I've got important things on the next slide, so I need to add two things.
+
+10
+00:01:15,030 --> 00:01:22,550
+One is you don't need to tell us. And the second one is somebody left a jacket at the induction social.
+
+11
+00:01:23,870 --> 00:01:27,790
+I don't know if they're in this room. I should really send out an email.
+
+12
+00:01:33,870 --> 00:01:38,150
+Oh, me being a walker and not having good audio. It's going to be fun.
+
+13
+00:01:39,830 --> 00:01:45,110
+Yeah. Carry the laptop.
+
+14
+00:01:45,470 --> 00:01:50,030
+Yes. That is exactly what I want. Might be enough charge in this.
+
+15
+00:01:50,430 --> 00:01:57,710
+I did. I think it will take a while. It's going like 75%. But it isn't connected to your laptop.
+
+16
+00:01:59,300 --> 00:02:03,980
+but you could click it on and then the people in the room. Anyway, I think I'll be okay.
+
+17
+00:02:04,300 --> 00:02:07,420
+This room is pretty good. Oh, no, no, it's a good one.
+
+18
+00:02:08,060 --> 00:02:11,740
+Yeah, I think it just needs to sit in there for a little while.
+
+19
+00:02:14,100 --> 00:02:19,420
+Okay. Give it 60s. What do you think is the urgency for the attendance monitoring scanner not working?
+
+20
+00:02:19,980 --> 00:02:23,500
+Hmm. I would just put it high.
+
+21
+00:02:23,980 --> 00:02:27,740
+Yeah. Everything's an emergency. Yeah. Make things work.
+
+22
+00:02:28,540 --> 00:02:32,780
+Yeah. But I feel people have, like, naturally just quieten down.
+
+23
+00:02:33,020 --> 00:02:39,660
+So I'm going to take the opportunity to get started. Uh, I think I should have met most of you by this point.
+
+24
+00:02:40,580 --> 00:02:43,700
+If you haven't had a chance to meet me. My name is Megan.
+
+25
+00:02:44,060 --> 00:02:51,140
+I am also the head of year one, which basically means if you've got any problems broadly within this year, you get to come talk to me first.
+
+26
+00:02:51,660 --> 00:02:54,860
+Or maybe, I don't know, it's not just problems. Maybe it comes with nice things as well.
+
+27
+00:02:55,580 --> 00:02:59,180
+Uh, I'm joined by my colleague Troy, who is going to wave?
+
+28
+00:03:00,620 --> 00:03:03,700
+There we go. Oh, thank you for waving back. And.
+
+29
+00:03:05,140 --> 00:03:13,700
+Right. I realised that in academia, we have a terrible habit of using acronyms or codes that people don't know yet.
+
+30
+00:03:14,420 --> 00:03:18,900
+So if I'm talking with people, I say CS 107. That is what we've got on the slide.
+
+31
+00:03:19,180 --> 00:03:25,180
+It doesn't necessarily tell you what the title of the module is. So this module is data representation and computer architectures.
+
+32
+00:03:26,580 --> 00:03:34,260
+This will be kind of the all encompassing module that will teach you lots of different bits from computing all the way from,
+
+33
+00:03:35,180 --> 00:03:43,300
+I don't know, very basic things about how computers deal with data all the way up into how they are applied in modern day.
+
+34
+00:03:44,220 --> 00:03:50,140
+A couple of notes before we begin. We do have a series of that ology in the department, so please do not bring any nut based products with you.
+
+35
+00:03:50,260 --> 00:03:55,370
+Do not eat them in any lecture theatres or in any lab rooms or things like that.
+
+36
+00:03:56,170 --> 00:04:02,810
+Um, because we don't want anybody getting ill. It is airborne. So just don't do any eating of nut based products.
+
+37
+00:04:04,170 --> 00:04:07,690
+The second thing is, it's really nice that people are emailing me to tell me that they're going to be late.
+
+38
+00:04:07,970 --> 00:04:12,690
+Don't worry. It happens. There's so many of you you can imagine if everybody's late, I get like 100 emails.
+
+39
+00:04:13,130 --> 00:04:17,650
+It makes me really sad because then I've got 100 emails I need to go through and figure out what's going on.
+
+40
+00:04:18,170 --> 00:04:21,970
+Don't worry if you're going to be late. Um, we totally expect that things will happen.
+
+41
+00:04:22,450 --> 00:04:29,170
+Buses might be late. You might run late from another lecture. Just turn up when you can and just be mindful of other people when you come in.
+
+42
+00:04:30,050 --> 00:04:34,250
+Um, totally fine. What was the third thing I said I was going to say about the attendance?
+
+43
+00:04:35,450 --> 00:04:38,530
+Oh yeah, we know about the attendance scanner. We're going to put in a ticket.
+
+44
+00:04:39,450 --> 00:04:40,810
+Another like random thing.
+
+45
+00:04:41,010 --> 00:04:46,290
+We'll probably hopefully not say very much, which is basically we're just going to report it and get the people that can fix it to fix it.
+
+46
+00:04:46,970 --> 00:04:54,010
+The other thing was, if you came along to the induction social last week and you left a jacket, I have the jacket.
+
+47
+00:04:54,960 --> 00:04:59,920
+It has your jacket. Amazing. I have it just in case you were worried about it.
+
+48
+00:05:00,280 --> 00:05:03,480
+If you've not got a lecture immediately after this, we can go grab it.
+
+49
+00:05:03,960 --> 00:05:07,520
+Cool. That's one thing off my list, right? Introduction.
+
+50
+00:05:09,120 --> 00:05:13,800
+Just to get our heads in the zone for today. What are we going to do?
+
+51
+00:05:15,120 --> 00:05:18,200
+The first one is we're going to have a brief introduction to the field of computer science.
+
+52
+00:05:18,720 --> 00:05:24,960
+As if you've got into this room without knowing what that is. We'll look a little bit about the layers of the computer system.
+
+53
+00:05:25,320 --> 00:05:29,960
+Maybe you've done this and A-levels or college or something like that, but it's worth it just for the refresher.
+
+54
+00:05:33,040 --> 00:05:38,280
+But a little bit of history of hardware and software. Now you will rapidly learn the basics.
+
+55
+00:05:38,680 --> 00:05:45,840
+You and I are massive nerds about this, so we're going to inflict that a little bit on you and hopefully bring some of the cool kind of historic
+
+56
+00:05:46,200 --> 00:05:50,600
+computing things we've got in some of our archives out for you to have a chance to have and play with and see.
+
+57
+00:05:51,720 --> 00:05:58,590
+And then we're going to look at the rest of the module with the rest of this semester is going to look like in terms of this particular content.
+
+58
+00:06:00,350 --> 00:06:05,390
+So starting off, what is a computer? Really ridiculous question.
+
+59
+00:06:05,790 --> 00:06:11,390
+I love asking this question because nobody can really decide actually what a computer is.
+
+60
+00:06:11,550 --> 00:06:17,070
+And this is not like a big philosophical argument about, oh, like to be a computer, it needs to have a keyboard and a mouse.
+
+61
+00:06:17,670 --> 00:06:22,710
+But it's just that actually, over time, what a computer means has changed massively.
+
+62
+00:06:25,350 --> 00:06:32,150
+I'm going to just I'm not going to ask anybody to answer this unless you feel super confident, but I'm just going to like, do like a hands up thing.
+
+63
+00:06:33,190 --> 00:06:41,270
+Um, who thinks that computers were defined like the word computer was used before 1950?
+
+64
+00:06:45,350 --> 00:06:51,990
+Good. Before 1920. A little bit of change, 1900.
+
+65
+00:06:54,950 --> 00:06:58,030
+1850. 1800.
+
+66
+00:07:00,390 --> 00:07:05,070
+Well, I like there was like some really competent people that it kind of was like, oh, I'm not sure we've got one remaining.
+
+67
+00:07:06,830 --> 00:07:11,070
+If you feel confident and you can, like, just completely break eye contact with me because it's totally fine.
+
+68
+00:07:12,270 --> 00:07:18,030
+Have you got any idea? Roughly. When do you feel like 1700?
+
+69
+00:07:19,310 --> 00:07:23,590
+1500? Or higher?
+
+70
+00:07:27,670 --> 00:07:36,390
+Yeah. There was a thought over here. For when she was like, when was that?
+
+71
+00:07:36,510 --> 00:07:39,670
+I was 18, yeah, about 1805.
+
+72
+00:07:42,630 --> 00:07:48,630
+About 1850, 1805, 1850. That is a really good guess that I love that.
+
+73
+00:07:49,270 --> 00:07:52,460
+Okay. I'm gonna, like, spoil the suspense of which nobody was really excited about.
+
+74
+00:07:52,620 --> 00:07:57,540
+About me. Um, 1613 was the first use of the word computer.
+
+75
+00:07:58,700 --> 00:08:04,260
+Um, it actually didn't mean computer like this. It was somebody who did computations.
+
+76
+00:08:06,260 --> 00:08:15,300
+It was somebody who usually kind of worked in astronomy or in navigation tables, and they did lots and lots of maths.
+
+77
+00:08:15,700 --> 00:08:18,780
+That was really kind of process driven to make sure that you got good calculations.
+
+78
+00:08:19,820 --> 00:08:30,780
+So if that ever comes up in a pub quiz. 16, 13, 1800s, we've got a couple of people come by like Ada Lovelace, like Charles Babbage.
+
+79
+00:08:32,140 --> 00:08:41,460
+We get a little bit more about the machine specifically. And then 1945, which is also a big period for our computing history.
+
+80
+00:08:42,300 --> 00:08:47,620
+We get something that's a little bit more familiar to us in the form of an electronic device or system of devices used to store,
+
+81
+00:08:48,140 --> 00:08:54,370
+manipulate, communicate information, perform complex calculations, or control or regulate other devices or machines.
+
+82
+00:08:55,370 --> 00:09:01,410
+Even though that's from 1945, we can still apply that to most of the things we consider to be computers today.
+
+83
+00:09:03,930 --> 00:09:06,970
+Okay. What is computer science?
+
+84
+00:09:07,890 --> 00:09:12,730
+This is an argument. If anybody is in halls with people doing, I don't know, biology or chemistry.
+
+85
+00:09:14,170 --> 00:09:17,570
+The eternal argument is why is it computer science? It's not real science.
+
+86
+00:09:18,330 --> 00:09:21,330
+You will hear this repeatedly from many people.
+
+87
+00:09:22,130 --> 00:09:30,330
+So why? Why call it a science? But part of it is a little bit political at the time to try and justify why this was its own brand of study.
+
+88
+00:09:31,050 --> 00:09:36,450
+Of course, you know, in the 1940s a lot of computing came out of electrical engineering and maths,
+
+89
+00:09:36,970 --> 00:09:42,090
+and it sat in those departments, or sometimes physics. Quite commonly it was part of the physics department in universities.
+
+90
+00:09:42,970 --> 00:09:46,650
+And to try and separate itself into actually, this is a brand new scheme of things.
+
+91
+00:09:47,570 --> 00:09:51,680
+We tried to make it more of a science, but of course it's more than just being a computer.
+
+92
+00:09:53,200 --> 00:10:01,640
+This was the first. One of the first definitions, 1956. So a little bit later than 1940s, people were trying to make it its own thing.
+
+93
+00:10:03,240 --> 00:10:06,280
+Looking at the construction, programming, operation and use of computers.
+
+94
+00:10:10,400 --> 00:10:15,000
+In particular, we think about hardware. We think about software. We also think about people.
+
+95
+00:10:16,840 --> 00:10:24,280
+How do people use computers? How does their brain kind of work such that we can get the most out of having a computer in front of us?
+
+96
+00:10:25,000 --> 00:10:30,840
+Because if you were one of those early computers and you were doing all of those mathematical kind of tables,
+
+97
+00:10:32,440 --> 00:10:36,040
+and I don't know if, has anybody played frisbees, does anyone remember that from school where it was like,
+
+98
+00:10:36,240 --> 00:10:40,680
+if it was multiple three, it had to be fizz, and if it was multiple and nobody could get that,
+
+99
+00:10:40,800 --> 00:10:44,240
+I don't know, like I couldn't get past 20, my brain completely blew screens.
+
+100
+00:10:44,640 --> 00:10:49,920
+I'm gone because my brain's not built to do those types of calculations and not make mistakes.
+
+101
+00:10:50,320 --> 00:10:55,640
+But we could give it to a computer and it could go and go and go and go until, I don't know, maybe the hardware error of doing those calculations.
+
+102
+00:10:57,400 --> 00:11:03,440
+They are great at not making mistakes as long as the hardware doesn't fail, and b we've not programmed them incorrectly.
+
+103
+00:11:05,240 --> 00:11:12,040
+So we've got to think about it in a scientific way. We've also got to think about the differentiation between our hardware and software.
+
+104
+00:11:12,840 --> 00:11:16,240
+Our hardware is obviously the physical parts of the computing system.
+
+105
+00:11:17,000 --> 00:11:21,560
+Sometimes that can be your peripherals. Sometimes that's thinking about the circuits and how that works.
+
+106
+00:11:22,520 --> 00:11:30,280
+And then your software is essentially how do you tell the hardware bits of your computer what to do rather than having to physically manipulate them?
+
+107
+00:11:30,440 --> 00:11:33,680
+You've got a point. Go for it if you can pick it. It's hardware.
+
+108
+00:11:34,520 --> 00:11:40,160
+That's the classic definition Oxford English Dictionary right there.
+
+109
+00:11:42,840 --> 00:11:47,030
+But also if you're thinking about your computer, you also hear a hear lots about like the layers of architecture.
+
+110
+00:11:47,750 --> 00:11:51,670
+Here's a super kind of brief cut down of what that means.
+
+111
+00:11:52,790 --> 00:11:58,430
+This comes from I think it's Dale and Lewis, which is computer science illuminated. If anybody wants to do some extra reading on the side.
+
+112
+00:11:59,270 --> 00:12:03,470
+It's definitely worth a read. But essentially information is in everything.
+
+113
+00:12:04,350 --> 00:12:08,750
+And we have got this little electronic box in which we need to represent some things.
+
+114
+00:12:09,230 --> 00:12:17,630
+And it's our job as computer scientists to look at a situation and try and make it make sense so we can put it into the computer.
+
+115
+00:12:18,910 --> 00:12:25,430
+How do we think about the user? The wetware. I hate that word, but here it is in the in the diagram.
+
+116
+00:12:27,150 --> 00:12:34,750
+How do we think about how we get from a user who wants to achieve some goal and the opportunities and constraints that the system provides,
+
+117
+00:12:35,150 --> 00:12:42,750
+whether that's the bit we can kick or whether it's the bit that we are going to program, we need to understand what these components actually are.
+
+118
+00:12:44,030 --> 00:12:49,420
+And in order to do this, we do abstraction. This is a genuine thing.
+
+119
+00:12:49,620 --> 00:12:53,860
+I would start preparing these slides and all I really, really wanted was a cheeseburger.
+
+120
+00:12:56,140 --> 00:12:59,580
+I wanted to not cook that cheeseburger or go anywhere to buy the ingredients.
+
+121
+00:13:00,140 --> 00:13:08,860
+I just wanted that cheeseburger to appear. I open up my app of choice and I put in what I want and it arrives to me.
+
+122
+00:13:10,020 --> 00:13:13,060
+This is a perfect example of abstracting a problem.
+
+123
+00:13:15,540 --> 00:13:21,100
+How on earth is this abstraction? Well, I don't need to think about any of this.
+
+124
+00:13:21,780 --> 00:13:30,060
+So when I go into the app and I click Order Cheeseburger, there are 1001 things happening on the back end that I don't need to care about.
+
+125
+00:13:30,940 --> 00:13:37,380
+Of course, I don't know. In a couple of years time, or maybe even now, all of this will make sense to, you know what all these bits are.
+
+126
+00:13:37,740 --> 00:13:41,660
+I'm not expecting anybody to understand any of this now,
+
+127
+00:13:42,820 --> 00:13:47,730
+but the idea is that there's lots of different people that are caring about all these little bits and how they work together.
+
+128
+00:13:48,090 --> 00:13:51,090
+People paid quite a bit of money to figure out how all these little bits go together.
+
+129
+00:13:53,170 --> 00:13:58,250
+You know what? Your users who care about that at all, because that's super complicated.
+
+130
+00:13:59,330 --> 00:14:03,250
+And if things go wrong, how on earth is your user going to do anything about it?
+
+131
+00:14:03,410 --> 00:14:05,730
+Suddenly they're getting random error messages or suggestions.
+
+132
+00:14:07,290 --> 00:14:16,090
+No, you need to keep them completely out of this because they don't need to know about the event bus or where your SQL stores happening.
+
+133
+00:14:16,970 --> 00:14:20,410
+They don't need to know about a notification service, they just want to know.
+
+134
+00:14:20,810 --> 00:14:24,290
+I want a burger. It's this much money and it's on its way. Great.
+
+135
+00:14:28,570 --> 00:14:33,170
+So we've talked about the abstract a little bit. We'll talk about this a few times throughout the module.
+
+136
+00:14:35,010 --> 00:14:42,690
+Abstraction is great. Abstraction means that we don't need to care about lots of little basic level detail.
+
+137
+00:14:44,250 --> 00:14:47,690
+If the task means we don't need to care about it, of course.
+
+138
+00:14:48,450 --> 00:14:52,410
+Spoilers. This module does care quite a bit about that nitty gritty detail,
+
+139
+00:14:54,090 --> 00:14:58,170
+because somebody needs to deal with that detail at some point, and maybe that's going to be you.
+
+140
+00:14:59,970 --> 00:15:05,170
+This is where those little kind of communications between all those different services happen.
+
+141
+00:15:06,770 --> 00:15:14,090
+They become concrete. They become realised and abstracts away from all of that.
+
+142
+00:15:14,610 --> 00:15:18,810
+Nobody's going in and individually kind of triggering each of those. Great.
+
+143
+00:15:19,730 --> 00:15:24,690
+That might be somebody's job here one day doing the app, doing the front end, thinking about the abstracted view.
+
+144
+00:15:25,210 --> 00:15:32,930
+But of course you're going to need to understand all the little bits too. So this is why we kind of title this The big picture.
+
+145
+00:15:33,290 --> 00:15:39,450
+We're taking a big kind of overview of computing for this first hour or so.
+
+146
+00:15:40,570 --> 00:15:43,920
+So we are able to understand what it means. What are the properties of these systems?
+
+147
+00:15:44,200 --> 00:15:48,680
+How do they work? A lot of the time they're just kind of magic, right?
+
+148
+00:15:50,640 --> 00:15:52,440
+Like when you connect to the internet,
+
+149
+00:15:52,840 --> 00:15:58,600
+it's your brain intimately aware of exactly how it happens and how that information goes from your computer to another computer.
+
+150
+00:16:01,080 --> 00:16:07,840
+How on earth do you get that cheeseburger? Because there's lots of little bits working together.
+
+151
+00:16:08,480 --> 00:16:14,760
+You've got the interface, the network, servers, databases, payments, loads of stuff, and it just takes one thing to go wrong.
+
+152
+00:16:15,920 --> 00:16:19,320
+Who knows what's gone wrong in the card swiping system, but something's gone wrong there.
+
+153
+00:16:20,480 --> 00:16:23,480
+So somebody is going to have to go and know what that concrete detail is,
+
+154
+00:16:25,200 --> 00:16:32,440
+to be able to fix it and be able to be allowed to fix it, because we don't get any, any input in that either.
+
+155
+00:16:33,800 --> 00:16:41,790
+Okay. First question I'm going to ask anybody to ask, but just where computers from and how the new is in my module last year.
+
+156
+00:16:42,310 --> 00:16:49,230
+Apologies. You will have seen some of these slides before. But why on earth did we decide we needed computers anyway?
+
+157
+00:16:51,430 --> 00:16:56,790
+Solve problems to solve problems. And what these problems do over time is they change.
+
+158
+00:16:57,470 --> 00:17:00,550
+So let's cast our minds back about 12,000 years ago.
+
+159
+00:17:00,950 --> 00:17:08,510
+We are all now farmers. We've just decided we've gone from nomads and are picking and like, picking berries and scavenging off the land.
+
+160
+00:17:08,790 --> 00:17:17,190
+We're just starting to do some farming and suddenly we have got food, more food than we probably need.
+
+161
+00:17:17,510 --> 00:17:22,110
+Right. And maybe over this side we're doing wheat, maybe over this side.
+
+162
+00:17:22,310 --> 00:17:23,030
+But haven't we got cows?
+
+163
+00:17:24,070 --> 00:17:33,030
+You kind of want to share sell to each other, but you need to understand how much of each thing you've got, and you need to be able to keep a track.
+
+164
+00:17:33,310 --> 00:17:37,990
+Say, if I give you half of this, you give me half of this money for that.
+
+165
+00:17:38,230 --> 00:17:42,420
+Like, could could we. Could we just keep a track of that? So the Babylonians.
+
+166
+00:17:44,020 --> 00:17:48,980
+Um, well, in Samaria, actually, uh, they were one of the first people to start trying to write this down.
+
+167
+00:17:49,700 --> 00:17:58,900
+They had these lovely clay tablets, and he would essentially, uh, have five columns you would put in your your little scratch tally marks.
+
+168
+00:17:59,860 --> 00:18:05,740
+They had specific symbols. And this would essentially let you keep a track of how much you had.
+
+169
+00:18:06,500 --> 00:18:09,860
+And if you added something in, you would be able to kind of keep track.
+
+170
+00:18:10,740 --> 00:18:17,020
+Smooth out. Usually this kind of like soft clay on top. And you would be able to scratch in smooth over.
+
+171
+00:18:18,220 --> 00:18:24,140
+Great. We had the beginnings of some manual calculation. And when you've got a growing population,
+
+172
+00:18:24,980 --> 00:18:31,260
+you've started to got villages and towns and you're having to do a little bit of this, uh, tracking of what you've got.
+
+173
+00:18:34,100 --> 00:18:38,100
+Is this a computer? It's doing a little bit of computation for you.
+
+174
+00:18:38,220 --> 00:18:42,460
+It's helping you solve a problem. It's not obviously got any electric components in it just yet.
+
+175
+00:18:44,140 --> 00:18:49,660
+So you've made loads of money. But we've done as much trading as we can between our work and our cows.
+
+176
+00:18:50,900 --> 00:18:57,140
+We moved a little bit further afield. Nobody's buying. Let's go get on a boat and see who else might want to buy things.
+
+177
+00:18:58,660 --> 00:19:07,540
+So we start doing some sailing, but I don't know if you have ever had to, I don't know, get somewhere you've never been before without Google Maps.
+
+178
+00:19:09,060 --> 00:19:13,700
+It's kind of hard. I'd imagine you're in the sea and you've got no visible landmarks.
+
+179
+00:19:14,420 --> 00:19:20,580
+How on earth are you going to find your way? Well, you're going to look at the stars, but of course, they change all the time.
+
+180
+00:19:21,100 --> 00:19:27,860
+Sailors knew this, so they had to be able to calculate how on earth they were going to get from place to place and not get lost.
+
+181
+00:19:28,180 --> 00:19:32,460
+Because of course, if your boat goes massively out of the way, you've essentially lost all that money.
+
+182
+00:19:33,900 --> 00:19:37,930
+So we started to use some mechanical calculators, and maybe you might have heard of the anti-Castro.
+
+183
+00:19:39,090 --> 00:19:44,330
+This was in the 1900s. It was found in a shipwreck off of Greek Island.
+
+184
+00:19:45,970 --> 00:19:49,010
+And originally it's only about the size of a shoe box.
+
+185
+00:19:49,330 --> 00:19:53,010
+These bits, but so big. And it doesn't look.
+
+186
+00:19:53,170 --> 00:19:58,050
+Particularly exciting. They just shoved it in the back room of a of a museum, I think.
+
+187
+00:19:59,090 --> 00:20:02,690
+And they were looking at all the other stuff that was in this, this trading ship that had sunk.
+
+188
+00:20:03,050 --> 00:20:07,490
+And wow, look at all these cool, these cool things. And everyone thought, that's just a bit of metal.
+
+189
+00:20:07,970 --> 00:20:14,210
+Doesn't matter. We'll keep it because we should. And then they found when they X-rayed it, actually, this thing was full of gears.
+
+190
+00:20:16,050 --> 00:20:20,530
+And they were like, what on earth could this be? No idea.
+
+191
+00:20:21,690 --> 00:20:26,090
+And eventually there's like, some beautiful, like, reimagining of what it would have looked like.
+
+192
+00:20:26,650 --> 00:20:33,010
+They figured that it was a device that would help them kind of set the stars that they could see.
+
+193
+00:20:33,490 --> 00:20:38,000
+And then they could use it to calculate their their star maps so they would know where to go.
+
+194
+00:20:39,160 --> 00:20:45,960
+And for ages people are like, no, no way, that's a thing. Way too early for it to possibly be any kind of computing device.
+
+195
+00:20:46,560 --> 00:20:51,600
+But eventually they proved that at least they assume because there's no documentation or anything like that.
+
+196
+00:20:51,720 --> 00:21:02,120
+That's easy to find, but it all kind of matches up. So we've done our trade, we've now got money, we've now got loads of population.
+
+197
+00:21:04,480 --> 00:21:11,600
+Now we've got actors who you need to figure out how many people you've got in your town so you can tax them properly,
+
+198
+00:21:11,960 --> 00:21:16,120
+because then you're able to do things like infrastructure and education and things like that.
+
+199
+00:21:17,440 --> 00:21:22,840
+How on earth do you start counting population? Of course, if it was just us in the room, we could do some manual counting.
+
+200
+00:21:23,280 --> 00:21:26,880
+But imagine, I don't know, you had to count all of the people that are on campus right now.
+
+201
+00:21:27,800 --> 00:21:32,640
+Some people are going, some people are leaving, some people are arriving. How on earth do you keep a track?
+
+202
+00:21:32,840 --> 00:21:39,390
+Well, actually, there was a competition. The 1880 census in the U.S. took eight years to complete.
+
+203
+00:21:40,590 --> 00:21:45,670
+By the time they collected everything and started counting it and there was a competition and they said,
+
+204
+00:21:46,110 --> 00:21:51,830
+well, we're doing another census in I think it was 1890. How on earth are we going to do this quicker?
+
+205
+00:21:53,510 --> 00:21:57,510
+Come and bring your ideas. And this guy called Herman Hollerith, who has the most amazing moustache.
+
+206
+00:21:58,030 --> 00:22:02,310
+But I did not put his picture on the screen, so you just have to Google him. He had been on a train,
+
+207
+00:22:02,710 --> 00:22:09,910
+and he had seen the little punchy kind of slippers that the conductor had had that basically said where you got on how much it was,
+
+208
+00:22:10,310 --> 00:22:14,590
+and he was like, oh, this is a really cool idea. How about we use something similar?
+
+209
+00:22:15,470 --> 00:22:26,470
+We run it through a machine and we just basically clip where, you know, age, um, location, whatever, whatever's on the census we run it through.
+
+210
+00:22:26,830 --> 00:22:33,630
+And this little machine would basically say how many kind of holes there'd been in one place and then it would just count up.
+
+211
+00:22:34,350 --> 00:22:40,110
+Great. We can now do our census much, much quicker and have it more accurate.
+
+212
+00:22:40,470 --> 00:22:46,190
+And we don't have to have thousands of people employed counting and putting in all of these things manually.
+
+213
+00:22:50,030 --> 00:22:53,150
+Now we've got international trade, we've got money, we've got a great economy.
+
+214
+00:22:53,630 --> 00:23:00,230
+So now we've got to go to war about it. So we're going to have to figure out how to do defence and offence.
+
+215
+00:23:01,830 --> 00:23:08,270
+And this is where I hesitate to say first, because we've just had a third year lecture on what actually is the first computer.
+
+216
+00:23:09,630 --> 00:23:11,670
+But you have the US military who were saying, right, well,
+
+217
+00:23:11,950 --> 00:23:17,830
+all of our ballistics were calculated not necessarily entirely by people, but a lot of the time by people.
+
+218
+00:23:18,390 --> 00:23:22,030
+It was kind of slow if you're like, hey, there's a boat there, and we need to shoot it out of the water.
+
+219
+00:23:23,270 --> 00:23:31,100
+So is there any way that we can do this quicker? Well, let's have a calculating machine that is programmed not by typing anything in.
+
+220
+00:23:31,220 --> 00:23:34,580
+It was literally programmed by moving those wires into different parts of the plug board.
+
+221
+00:23:35,900 --> 00:23:40,740
+This was the Electronic Numerical Integrator and computer, and it was general purpose.
+
+222
+00:23:41,300 --> 00:23:47,100
+So it had multiple different roles. It was pretty quick I think 5000 editions per second.
+
+223
+00:23:47,460 --> 00:23:52,060
+How long has that been happening just now? Or okay, maybe it just doesn't like my picture.
+
+224
+00:23:52,460 --> 00:23:56,340
+I was hoping it hadn't been doing that the whole lecture. If things like that do happen, just let me know.
+
+225
+00:23:57,060 --> 00:24:01,100
+Oh. Oh. I'm sorry. Come back please.
+
+226
+00:24:02,780 --> 00:24:08,820
+If it keeps going, I might turn it off. So it's not flickering, but just I'm going to skip the next slide.
+
+227
+00:24:09,060 --> 00:24:12,180
+It obviously doesn't like me talking about the idea. Okay.
+
+228
+00:24:16,140 --> 00:24:19,820
+It seems to be all right now. So we've built the first computer.
+
+229
+00:24:21,900 --> 00:24:23,380
+Please always read this in mind.
+
+230
+00:24:23,620 --> 00:24:29,670
+If anybody ever asks you what the first computer is, because it's a very long description that we won't be able to have in one hour.
+
+231
+00:24:30,050 --> 00:24:36,330
+Even though I really want to have that discussion, we're thinking about hardware at this point.
+
+232
+00:24:37,890 --> 00:24:41,490
+A lot of this is going to be about what we can build with the materials we've got in the 1950s,
+
+233
+00:24:42,330 --> 00:24:48,250
+because we've had all of this war, we've had to do really good at making the best, quickest computers we could.
+
+234
+00:24:49,610 --> 00:24:53,850
+And then all of a sudden we had let's be generous and say, no war.
+
+235
+00:24:54,810 --> 00:25:00,330
+Obviously there was, but we had a whole bunch of people that had been trained into how to build and use computers,
+
+236
+00:25:01,650 --> 00:25:07,970
+and they had some really cool scientific ideas, and suddenly they were kind of left because what are they going to do?
+
+237
+00:25:08,130 --> 00:25:14,050
+There's no war. They've been kicked out of maybe some secret military development R&D programs.
+
+238
+00:25:14,770 --> 00:25:18,010
+They're kind of just kicking around, and the government kind of goes, ah, okay,
+
+239
+00:25:18,210 --> 00:25:23,970
+we're going to scoop you all up and we're going to make you make things for us. So we end up having some technological superiority.
+
+240
+00:25:25,730 --> 00:25:29,560
+So we had things called vacuum That, Hubert? Of course not.
+
+241
+00:25:30,360 --> 00:25:37,160
+Vacuum. I really wish I'd have remembered to have brought them today, but maybe we can bring them to a next lecture.
+
+242
+00:25:37,880 --> 00:25:43,680
+We do have a couple of fun tubes. Um, these are essentially used for circuitry.
+
+243
+00:25:45,320 --> 00:25:48,200
+Uh, they could obviously have one state or another state.
+
+244
+00:25:48,480 --> 00:25:57,600
+And this is the beginning of where we start to think about things like this, however really, really warm and quite often just failed.
+
+245
+00:25:59,520 --> 00:26:03,000
+That's one of the reasons we don't use them today. They're not very efficient.
+
+246
+00:26:03,600 --> 00:26:08,280
+Um, they break a lot. Then we moved into things called magnetic parts.
+
+247
+00:26:09,200 --> 00:26:12,360
+And we do have some of these, I think, and hook big.
+
+248
+00:26:13,920 --> 00:26:19,520
+Let's use those for some storage. Make the most beautiful noises.
+
+249
+00:26:20,120 --> 00:26:24,680
+All computers made really nice sounds. Modern computers? No, they're kind of boring.
+
+250
+00:26:25,920 --> 00:26:31,960
+Listening to one of these. Go is very, very nice. And essentially we will do another thing about read and write.
+
+251
+00:26:32,200 --> 00:26:40,280
+So I might try bring some then. Um, but these things are big and slow and expensive.
+
+252
+00:26:40,920 --> 00:26:44,720
+So we didn't really like this. So we went on to the next thing.
+
+253
+00:26:46,040 --> 00:26:51,160
+I like how it is very. Great.
+
+254
+00:26:51,520 --> 00:26:54,920
+We could we can just store some data. But it was kind of limited.
+
+255
+00:26:56,000 --> 00:27:05,280
+We could do a little bit of programs and data. Now alongside our development of hardware, we started to look at things like, well.
+
+256
+00:27:08,360 --> 00:27:11,600
+What did you think? Like machine code, which we'll do a little bit later in this module.
+
+257
+00:27:11,880 --> 00:27:17,960
+We'll look a little bit more in detail about that binary very, very basic level.
+
+258
+00:27:18,200 --> 00:27:23,480
+So think back to the kind of layers of architecture we are quite literally as far down as we can go.
+
+259
+00:27:23,640 --> 00:27:28,150
+We're doing instructions to the circuits themselves of what is high.
+
+260
+00:27:28,390 --> 00:27:39,470
+What is low? What does that mean? Of course, there's only so much you can do with ones and zeros before you kind of run out of memory or patience,
+
+261
+00:27:41,470 --> 00:27:44,550
+because you imagine you're typing ones and zeros, it suddenly goes.
+
+262
+00:27:46,550 --> 00:27:51,230
+I'm not working. There's no way you can easily define what's gone wrong because you're doing ones and zeros.
+
+263
+00:27:51,790 --> 00:27:57,830
+You have to sit through and count every single one. So we decided to try and abstract a little bit more.
+
+264
+00:27:58,070 --> 00:28:00,910
+Rather than giving direct instructions to the hardware.
+
+265
+00:28:01,710 --> 00:28:06,590
+We made things called assembly language, which was essentially a little bit more human readable.
+
+266
+00:28:07,470 --> 00:28:10,990
+Like this little excerpt here, even though it might not make sense right now.
+
+267
+00:28:11,630 --> 00:28:15,230
+You can kind of see there's like a push and a move and pop. Great.
+
+268
+00:28:16,190 --> 00:28:20,910
+Kind of means a little bit more to us than ones and zeros. So that would sit a little bit before.
+
+269
+00:28:21,230 --> 00:28:26,660
+And then you would just have to write basically a little translation that would take those terms and break them down into your ones and zeros.
+
+270
+00:28:27,900 --> 00:28:33,620
+Great. I could have saved it for my points.
+
+271
+00:28:33,940 --> 00:28:37,140
+I actually have on the side. So you write an assembly.
+
+272
+00:28:37,980 --> 00:28:45,700
+But are you writing in assembly? And what is then kind of translated runs on the hardware as machine code.
+
+273
+00:28:48,860 --> 00:28:51,100
+So we're pretty happy with this for a while. It's working pretty well.
+
+274
+00:28:52,420 --> 00:28:55,980
+But then of course our hardware, we're doing something slightly more interesting.
+
+275
+00:28:56,340 --> 00:29:03,980
+And you will see my little kind of window has shrunk from 60 to 65 rather than the other one, which was much longer than five years.
+
+276
+00:29:06,420 --> 00:29:09,220
+Now, of course, we still have today, although they look quite different.
+
+277
+00:29:10,580 --> 00:29:17,180
+These replaced our vacuum tubes, so we had all of these beautiful vacuum tubes that kept on failing and were too hot.
+
+278
+00:29:19,260 --> 00:29:26,050
+And we had something that was pretty fast, pretty durable and most importantly, pretty cheap.
+
+279
+00:29:26,730 --> 00:29:26,730
+Now,
+
+280
+00:29:26,890 --> 00:29:37,930
+one of the cool things about South Wales in particular is we do a lot of work around some of the bits that makes transistors work in terms of memory.
+
+281
+00:29:38,290 --> 00:29:43,810
+We started thinking, well, we've gone from our big drums, let's have a look at our magnetic cores.
+
+282
+00:29:47,690 --> 00:29:55,050
+Instead of having to spend ages getting that data off the drum, doing something with it, writing pretty quick.
+
+283
+00:29:55,810 --> 00:29:59,090
+Much quicker. Still pretty big physically.
+
+284
+00:29:59,690 --> 00:30:00,690
+Still taking up a lot of space.
+
+285
+00:30:02,690 --> 00:30:10,810
+And then we had our magnetic which replaced the tape specifically, and that meant that we could directly access data again,
+
+286
+00:30:11,290 --> 00:30:16,690
+rather than having to go all the way around the houses and do some more complicated processes to get that data.
+
+287
+00:30:17,050 --> 00:30:22,050
+So we're a little bit cheaper, a little bit quicker, a little bit more reliable.
+
+288
+00:30:24,690 --> 00:30:32,450
+So we started to be able to do more stuff with our software. Moving on from our machine code to our assembly assembly.
+
+289
+00:30:33,050 --> 00:30:37,250
+Still not the easiest to read if you're not kind of trained in what that is.
+
+290
+00:30:37,770 --> 00:30:43,530
+So we started to move to high level languages, things that read a little bit more like English to you or me.
+
+291
+00:30:43,850 --> 00:30:50,730
+The more people were able to learn how to program, some of these included things like Fortran, Algol, COBOL, Lisp.
+
+292
+00:30:51,570 --> 00:30:54,570
+You might have heard of some of these before. If you haven't also totally fine.
+
+293
+00:30:55,930 --> 00:30:58,970
+These were again very, very early programming languages.
+
+294
+00:30:59,330 --> 00:31:05,050
+But if you look that up, I can guarantee you that you could probably have a pretty good idea of what the program is doing, because,
+
+295
+00:31:05,290 --> 00:31:12,010
+again, it's written in pretty human readable language that would then be translated all the way down into your machine code.
+
+296
+00:31:12,250 --> 00:31:18,450
+So it's still doing the same things at the hardware level, but way easier for us to read.
+
+297
+00:31:19,810 --> 00:31:26,760
+To update. to check when we've got any problems. We always started to talk about things called compilers and interpreters,
+
+298
+00:31:27,600 --> 00:31:35,560
+which would essentially do that translation sound from our human readable languages to our human readable languages.
+
+299
+00:31:36,240 --> 00:31:40,560
+They still needed to run, right? If we just type in the words da da da da da da.
+
+300
+00:31:41,880 --> 00:31:46,200
+Nothing is going to happen. They still needed to be compiled.
+
+301
+00:31:53,240 --> 00:31:58,760
+Okay, again, five, five times.
+
+302
+00:31:59,240 --> 00:32:05,640
+We're doing a lot of things in this short period of time. Our integrated circuits replace circuit boards.
+
+303
+00:32:06,120 --> 00:32:09,880
+We get a little bit more smaller form factor. Again we're getting quicker.
+
+304
+00:32:10,160 --> 00:32:18,280
+We're getting faster, we're feeling more reliable, which is important. And we talk about transistors, but now we're using them for memory instead.
+
+305
+00:32:19,600 --> 00:32:21,910
+They don't need to be involved in making any decisions.
+
+306
+00:32:22,390 --> 00:32:31,550
+They are being used the memory of a terminal, because before that point, if you were programming things,
+
+307
+00:32:32,110 --> 00:32:36,510
+you would have to do that on your punch cards, just like the the Hollerith tabulating machine for the census.
+
+308
+00:32:37,430 --> 00:32:43,870
+A lot of that was, to be fair. A lot of it was you wrote down something, somebody translated it literally.
+
+309
+00:32:44,510 --> 00:32:48,150
+You got a punch card, you put it in a machine and you typed and not words.
+
+310
+00:32:48,550 --> 00:32:51,430
+It was like specific instructions that would take your punch card through,
+
+311
+00:32:51,950 --> 00:32:57,310
+hammer in some holes that would then be taken to the, let's say, one computer in the entire campus.
+
+312
+00:32:57,750 --> 00:33:01,110
+And in fact, I think have we got this one as he went upstairs?
+
+313
+00:33:02,390 --> 00:33:04,790
+It was probably a little bit later than that, though, wasn't it? Yeah.
+
+314
+00:33:06,150 --> 00:33:13,830
+We've got one part of the the first computer in Swansea, and it's literally just the faceplate and it's about this big.
+
+315
+00:33:14,750 --> 00:33:22,780
+The whole machine might have been this big. And so you had basically one machine in the whole university that could run this.
+
+316
+00:33:22,980 --> 00:33:27,780
+You were allotted a time that could be, if you were lucky, maybe a couple of days before you could run your program.
+
+317
+00:33:28,660 --> 00:33:33,140
+Now, imagine if you did that and you had a mistake. You would basically get that didn't compile.
+
+318
+00:33:33,660 --> 00:33:41,060
+Sucks to be you. Back in the queue. The terminal starts to make things a little bit easier so you can at least see what's happening.
+
+319
+00:33:41,740 --> 00:33:45,380
+It's not just a machine at this point. You can interact with it a little bit.
+
+320
+00:33:47,860 --> 00:33:53,700
+So again, just like before, the hardware and the software developments are kind of keeping in step with each other.
+
+321
+00:33:54,540 --> 00:34:00,380
+You are using all of that abstraction. You're making it slightly easier for yourself with what you can do.
+
+322
+00:34:01,820 --> 00:34:11,020
+When you start to build specific applications, you start to have different, I should say, 1970s onwards.
+
+323
+00:34:11,420 --> 00:34:20,300
+It's not happening in the 1970s, but as you're starting to have more options, You can do more things with your computer.
+
+324
+00:34:23,380 --> 00:34:26,380
+Now, again, if anybody is interested in knowing more.
+
+325
+00:34:26,980 --> 00:34:30,740
+We do have the history of computing collection. I should have bought pictures and stuff in.
+
+326
+00:34:34,700 --> 00:34:41,740
+If anybody ever goes on a wander around the building, we've got, I say, not this building, the computational foundry.
+
+327
+00:34:42,580 --> 00:34:45,460
+Have you got lectures in the computational foundry? Yes. Okay, cool.
+
+328
+00:34:46,620 --> 00:34:53,900
+On the first floor there is some lovely cabinets with some, like 1980s computers in.
+
+329
+00:34:54,500 --> 00:35:02,020
+And on the fourth floor, right near my office, there is like a big board room, which you can kind of sneak into if nobody's using it.
+
+330
+00:35:02,420 --> 00:35:05,580
+And that's where the first Swansea computer is kept.
+
+331
+00:35:06,620 --> 00:35:10,580
+Um, but if people are interested more broadly in old retro computing,
+
+332
+00:35:11,020 --> 00:35:16,650
+although I distinctly remember having a lecture about the history of computing when I was in my first year and be like, oh, the history of computing.
+
+333
+00:35:17,050 --> 00:35:22,290
+Why do I need to care about that? Like. Computing is about the future. And then I totally figured out, actually, it's super interesting.
+
+334
+00:35:23,290 --> 00:35:27,090
+Um, but if anybody's interested, I guess you can also just talk to us.
+
+335
+00:35:27,890 --> 00:35:29,970
+Um, but have a wander round and see if you can find things.
+
+336
+00:35:31,610 --> 00:35:36,330
+And because I remember being in first year and being like, why should I care about anything that you're telling me?
+
+337
+00:35:36,490 --> 00:35:40,210
+Why should I care about this module? Oh, I've got one slide to try and convince you.
+
+338
+00:35:41,130 --> 00:35:47,090
+Um, why? Need to care about, I don't know, old programming languages you might not have never heard of.
+
+339
+00:35:47,930 --> 00:35:52,570
+Um. Why do I need to care about hardware from the 1970s?
+
+340
+00:35:53,650 --> 00:36:01,530
+There are many good reasons for this. The first one is COBOL, but 1959 really old, um, still wins.
+
+341
+00:36:01,810 --> 00:36:07,610
+95% of our financial transactions in the world is, oh, it's going to say it's about 3 trillion daily,
+
+342
+00:36:07,810 --> 00:36:12,530
+but it's literally on the slide, um, worth knowing about.
+
+343
+00:36:12,810 --> 00:36:13,050
+And in fact,
+
+344
+00:36:13,210 --> 00:36:19,040
+there's going to be a massive crisis in a couple of years of people that don't know anything about cobalt and everything is still running on cobalt.
+
+345
+00:36:20,000 --> 00:36:28,400
+So if you want to find a niche, cobalt 64 bit, are we going to have problems when the time changes?
+
+346
+00:36:30,440 --> 00:36:34,120
+That is a good question. Um, it can run on anything.
+
+347
+00:36:34,760 --> 00:36:43,640
+I guess it depends what hardware it's running on. Um, but very possibly, uh, I've just got I've got a student doing a project on that.
+
+348
+00:36:44,080 --> 00:36:50,880
+Actually, uh, but more broadly, if somebody wasn't immediately enthralled with the idea of learning cobalt,
+
+349
+00:36:52,000 --> 00:36:56,240
+um, which we won't teach you in this, in this module necessarily, but we'll teach you bits about it.
+
+350
+00:36:56,800 --> 00:36:59,200
+Um, just being able to understand how our computer works.
+
+351
+00:36:59,640 --> 00:37:03,200
+Hey, makes your family think your magic, and you'll be that it support for the rest of the time.
+
+352
+00:37:03,720 --> 00:37:08,320
+But it's just good to know how things work. Because if you know how they work, eh, you can fix it for yourself.
+
+353
+00:37:08,920 --> 00:37:13,590
+Awesome. B, if somebody kind of says something like, this is how this should work.
+
+354
+00:37:13,830 --> 00:37:16,590
+You can tell them. Aha! No, actually, I know things about computers.
+
+355
+00:37:17,830 --> 00:37:24,910
+It's important to be able to decide what you're happy with your computer doing versus what somebody else likely in the US,
+
+356
+00:37:25,270 --> 00:37:29,350
+has decided that you should be doing with your computer. So all valuable things to learn.
+
+357
+00:37:31,470 --> 00:37:34,470
+Okay, that was our first little overview.
+
+358
+00:37:38,390 --> 00:37:41,510
+Of course, this module has got two hours.
+
+359
+00:37:43,590 --> 00:37:48,830
+We're not going to do the full two hours today because this is just an intro. But typically at this point we would have a little break.
+
+360
+00:37:49,430 --> 00:37:55,470
+And then you can like decompress for a little bit and then we'd start again. Uh, because we've not got loads to go through.
+
+361
+00:37:55,630 --> 00:37:59,070
+I'm just going to keep going and let you go early. Does anybody have an issue with that?
+
+362
+00:38:00,470 --> 00:38:04,830
+Excellent. I thought that would be the case. Have you got lectures after this school?
+
+363
+00:38:05,750 --> 00:38:09,150
+Okay, great. In which case we'll keep going.
+
+364
+00:38:12,710 --> 00:38:15,750
+Typically when people start a module, you might have other other lecturers do this.
+
+365
+00:38:15,910 --> 00:38:19,590
+We start off by telling you, you know, this is what the module is.
+
+366
+00:38:19,870 --> 00:38:23,990
+These are the assignments. This is how it's going to work. That's what I'm going to do next.
+
+367
+00:38:24,310 --> 00:38:29,030
+I figure it's nice having a little kind of, uh, taste perception of what a lecture looks like,
+
+368
+00:38:29,190 --> 00:38:35,230
+and then we can get into some of the kind of, I'm not going to say more boring stuff because it is useful for you to know.
+
+369
+00:38:36,190 --> 00:38:43,070
+Um, but of course, many people in the room might not have ever been on a university module before, so it's worth trying to explain how it works.
+
+370
+00:38:44,110 --> 00:38:54,550
+So this module. Essentially we have got aims, which is how do we know we've efficiently computed something in order to do this.
+
+371
+00:38:54,750 --> 00:39:02,350
+We cover things like algorithmic thinking. If anybody did computational thinking or heard of computational thinking, some of this will look familiar.
+
+372
+00:39:02,710 --> 00:39:09,550
+But we need to know what are the steps that we need to take and a computer takes in order to solve particular problems.
+
+373
+00:39:11,180 --> 00:39:16,860
+We need to think about how that's represented in a computer. So we talked a little bit about memory, a little bit about processing speeds.
+
+374
+00:39:17,300 --> 00:39:22,100
+And of course, you know, memory processing speeds have changed massively even in the last 10 or 15 years.
+
+375
+00:39:23,180 --> 00:39:24,340
+But we still need to know how that works.
+
+376
+00:39:25,300 --> 00:39:33,900
+So we're going to think about how do we represent data such that we can manipulate it, that we can make changes, we can output that data.
+
+377
+00:39:35,580 --> 00:39:39,980
+We are done with our programming. Of course, we've got a whole module in programming, which I think starts with Neil's module.
+
+378
+00:39:40,860 --> 00:39:44,620
+Um, so that would be specifically about programming in Java.
+
+379
+00:39:46,100 --> 00:39:51,260
+I've also been talking a little bit about design, and this isn't kind of the the art side of design, but it is.
+
+380
+00:39:51,700 --> 00:39:55,100
+Okay. Well, you've got a computer that needs you to present information in a particular way.
+
+381
+00:39:56,180 --> 00:40:04,460
+You've got a problem. How on earth do you meet in the middle? How do you design a program such that a computer is able to solve it?
+
+382
+00:40:05,820 --> 00:40:16,850
+And we'll do that through a series of topics. This topic is essentially a good way to help me remember how we're going to talk about things,
+
+383
+00:40:17,170 --> 00:40:20,250
+but broadly, just give us a little shape of the type of things we're going to do.
+
+384
+00:40:20,770 --> 00:40:23,810
+So we're going to look at how we begin to represent data numerically.
+
+385
+00:40:25,290 --> 00:40:29,290
+How on earth are machines like these built? How on Earth we get them right?
+
+386
+00:40:29,850 --> 00:40:38,250
+How do we go from a whole bunch of circuits that, you know, abstractly, we know do X, Y, and Z, but you put electric in them and they just work.
+
+387
+00:40:38,810 --> 00:40:42,290
+How on earth do we get that running? Where do we use these in?
+
+388
+00:40:42,450 --> 00:40:49,010
+Our everyday use of computers is maybe not the most exciting title, but how do we use these in day to day life?
+
+389
+00:40:50,130 --> 00:40:59,570
+And how do those concepts apply to everyday life? And where are we applying these different types of computers in terms of delivery?
+
+390
+00:41:00,250 --> 00:41:01,290
+How are we going to do this?
+
+391
+00:41:01,450 --> 00:41:10,920
+Well, we know already we've got the day before in this room, I think for the whole duration of the the module will do two hours.
+
+392
+00:41:11,200 --> 00:41:15,640
+And like I say, we'll probably have a little break in the middle for five minutes just to let your brains relax.
+
+393
+00:41:16,040 --> 00:41:19,120
+I don't know, look at Instagram or whatever. The kids do this these days.
+
+394
+00:41:19,440 --> 00:41:23,840
+TikTok. I don't play music out loud. We'll do that.
+
+395
+00:41:24,400 --> 00:41:28,720
+We all got on the phone. Also in the same room.
+
+396
+00:41:29,280 --> 00:41:34,880
+Nice. So you'll always be in this room. This will be general kind of classics that will tell you things.
+
+397
+00:41:35,400 --> 00:41:39,640
+You, of course, can ask questions at any point. That is not a guarantee that we will know the answer immediately.
+
+398
+00:41:40,360 --> 00:41:46,720
+We will admit this and we will go away and find out for you. But I'm happy for people to kind of contribute.
+
+399
+00:41:47,440 --> 00:41:51,800
+I would never have put my hand up in a lecture. So if you're one of those people that's like, ah, I've got things I want to say,
+
+400
+00:41:52,360 --> 00:41:55,800
+but I don't want to say them out loud in front of a room full of people in case they think I'm stupid.
+
+401
+00:41:56,760 --> 00:42:00,760
+Just come down and talk to me like I quite frequently will make myself look stupid up here.
+
+402
+00:42:00,920 --> 00:42:04,600
+So hopefully I'll make you feel comfortable. Come down and ask me questions. Totally fine.
+
+403
+00:42:06,440 --> 00:42:10,400
+Take notes. Take notes however you like. You can use laptops. You can use notebooks.
+
+404
+00:42:11,760 --> 00:42:14,800
+Um. You can. I don't know, annotate lecture slides.
+
+405
+00:42:15,360 --> 00:42:19,480
+Anything you do now during these lectures means that it at least is a little bit more in your head,
+
+406
+00:42:19,920 --> 00:42:25,000
+so you're not getting to the end of the module and be like, ah, now I've got to sit an exam on top of this.
+
+407
+00:42:25,160 --> 00:42:29,240
+We've also got labs. We've essentially what we call practical sessions. Why do we call them labs?
+
+408
+00:42:29,600 --> 00:42:34,320
+I don't know, I came here and I thought that was weird to what we do in labs is practical sessions.
+
+409
+00:42:34,720 --> 00:42:38,160
+These will happen on Fridays directly after our lecture, which is great.
+
+410
+00:42:38,360 --> 00:42:43,680
+We just all kind of wander over together. Awesome. It will be in the purple on the first floor.
+
+411
+00:42:44,120 --> 00:42:47,680
+And if you have not found this room yet, wander around until you found it.
+
+412
+00:42:48,040 --> 00:42:52,000
+Make the most of of kind of being around so you know where all your lectures are.
+
+413
+00:42:53,360 --> 00:43:00,240
+These will be kind of hands on sessions. We will give you some activities. In fact, I think they're possibly already published on the canvas page.
+
+414
+00:43:01,320 --> 00:43:05,480
+So you can have a look at those now and get a feel for the kind of things we'll do,
+
+415
+00:43:05,640 --> 00:43:09,070
+and basically means you get to work through hands on different things that we've talked about,
+
+416
+00:43:10,470 --> 00:43:18,790
+and they will be linked to the things we do in lectures. So if you miss any, do catch up with things in terms of the delivery.
+
+417
+00:43:19,870 --> 00:43:24,870
+Oh very important. Put our names down just in case we forgot we share the module.
+
+418
+00:43:26,310 --> 00:43:33,590
+Uh, we'll be alternating. So we figured for the first session, we would both be here because it's useful, you know, our faces.
+
+419
+00:43:34,750 --> 00:43:37,990
+Um, and if you came the next week and there's only one person here and you're like, ah,
+
+420
+00:43:38,230 --> 00:43:41,390
+I'm in the wrong room, and you kind of, like, sheepishly walk out, I was like, no, come back.
+
+421
+00:43:42,030 --> 00:43:46,390
+You know? No, you're in the right room. Um, we're both teaching it.
+
+422
+00:43:46,590 --> 00:43:53,750
+You can ask either of us questions and you can do that in or drop in hours if you were in the induction lecture.
+
+423
+00:43:54,510 --> 00:44:00,670
+You might know a little bit about dropping hours. However, I realise that's a lot of information in like a two hour slot drop an hours.
+
+424
+00:44:01,470 --> 00:44:05,020
+Every single lecture you have will have drop in hours and they should tell you when they are.
+
+425
+00:44:05,500 --> 00:44:09,020
+Basically, it just means our door is kind of proverbially open.
+
+426
+00:44:09,620 --> 00:44:10,780
+Some people physically have them open.
+
+427
+00:44:11,020 --> 00:44:16,060
+Sometimes you've got to knock, but it means they are expected to be there and you can ask questions about the module.
+
+428
+00:44:16,820 --> 00:44:19,420
+You can email an advance, be like, oh, I'd like to talk about blah, blah blah.
+
+429
+00:44:20,060 --> 00:44:23,100
+That's great because it lets my brain figure out kind of what's happening.
+
+430
+00:44:24,380 --> 00:44:27,900
+Um, I should also put on Mondays.
+
+431
+00:44:28,940 --> 00:44:33,310
+Both are on Mondays because someone on my teaching is 10 to 11.
+
+432
+00:44:33,580 --> 00:44:38,660
+4 to 5. So basically directly after this. Yeah, directly after this as well.
+
+433
+00:44:39,500 --> 00:44:46,780
+Um, yours are I have to say, um, don't worry, if you are looking for vegans and you keep getting an office not found.
+
+434
+00:44:47,060 --> 00:44:51,300
+Dara, I was really happy to get that office with that.
+
+435
+00:44:52,780 --> 00:44:59,350
+Um, I am on Tuesdays and Thursdays at the same time each day, 10 to 11.
+
+436
+00:44:59,980 --> 00:45:03,210
+Um, and my office is just down the corridor from Megan's in Inform Stephan.
+
+437
+00:45:03,930 --> 00:45:09,050
+Does anybody know what the error code 407 means? No, I don't know.
+
+438
+00:45:09,210 --> 00:45:12,490
+Either. I don't even know if there is an error. Code 407. I know it was 401 and 403.
+
+439
+00:45:13,130 --> 00:45:17,290
+And what's that? I'm a little teapot. This is a really fun error code.
+
+440
+00:45:17,530 --> 00:45:21,970
+That I'm a little teapot. I don't know why it exists, but it is my favourite HTTP error code.
+
+441
+00:45:22,130 --> 00:45:26,570
+So great. That's the kind of thing that passes for humour in computer science situations. I hope you like it.
+
+442
+00:45:27,490 --> 00:45:29,010
+Um, yeah.
+
+443
+00:45:30,650 --> 00:45:42,970
+Uh, also, um, I have, um, other ways that you can, uh, you can see me, um, like booking, booking pages and stuff like that, um, on my web pages.
+
+444
+00:45:43,410 --> 00:45:47,570
+But generally speaking, for this module, the best way to see me is coming to the drop in.
+
+445
+00:45:47,690 --> 00:45:51,770
+Um, uh, and also, you can ask us questions at the end.
+
+446
+00:45:52,450 --> 00:45:56,330
+So do you see that bad saying it again? Sure.
+
+447
+00:45:57,290 --> 00:46:02,970
+Um, not if people make enough use of dropping hours. Maybe it's scary to come and chat to us.
+
+448
+00:46:03,170 --> 00:46:06,850
+I'll be fair, it's like one of my favourite bits of the day because my other job is replying to emails.
+
+449
+00:46:07,530 --> 00:46:11,050
+That's not the most exciting job, so I'd much prefer you come interrupt me.
+
+450
+00:46:11,370 --> 00:46:18,250
+And also, if you are finding something challenging and you're like again, oh no, people are going to think I'm stupid.
+
+451
+00:46:19,010 --> 00:46:20,970
+The worst thing to do is not ask for help in that situation.
+
+452
+00:46:21,730 --> 00:46:25,850
+So if you're like, oh, we've done loads of binary arithmetic and I'm really not getting it,
+
+453
+00:46:26,010 --> 00:46:30,610
+please just come and sit and like we can talk through it more than happy to again.
+
+454
+00:46:31,490 --> 00:46:35,010
+Way better than doing emails. So this goes for this module.
+
+455
+00:46:35,570 --> 00:46:38,810
+Any other module. Make the most of the support that's there.
+
+456
+00:46:39,010 --> 00:46:47,170
+And I should say as well. Just a reminder every day 12 till two there is the computer science academic support which is
+
+457
+00:46:47,530 --> 00:46:52,730
+essentially like our PhD students put on where you go in to the code on the right hand side,
+
+458
+00:46:53,010 --> 00:46:56,690
+there's like a cool glass display case in there.
+
+459
+00:46:56,930 --> 00:47:04,120
+There is a little room. It is on every single week of teaching, and you can just go in and be like, I can't go to one of these hours.
+
+460
+00:47:04,560 --> 00:47:10,080
+I'm stuck with this and they'll be able to help or at least point you in the direction of where you might be going wrong.
+
+461
+00:47:10,640 --> 00:47:21,200
+But again, caveat can't help with things like coursework worth knowing no, but they can do like more kind of low level problems.
+
+462
+00:47:21,840 --> 00:47:25,520
+Like I'm struggling to understand how inheritance works.
+
+463
+00:47:26,120 --> 00:47:33,880
+They like can go through examples and stuff with you. So it's a bit more kind of like that level of tutoring support rather than it's
+
+464
+00:47:34,120 --> 00:47:39,000
+not just drop in and ask a question about how does this work at university, but they probably can't help with that.
+
+465
+00:47:39,200 --> 00:47:41,600
+But they are there to help with your learning as well. Exactly.
+
+466
+00:47:42,800 --> 00:47:49,520
+Um, well, I skipped slightly, but essentially dropping hours as the academic the computer science academic support.
+
+467
+00:47:50,280 --> 00:47:55,440
+Super useful assessment. Ooh, scary. It's not scary.
+
+468
+00:47:56,080 --> 00:48:01,630
+Again, if there's any issues with it, just contract to us. But it's worth saying upfront the kind of things that we'll be doing.
+
+469
+00:48:02,350 --> 00:48:05,590
+So the first one is looking at the first section of the course.
+
+470
+00:48:05,910 --> 00:48:14,870
+Of course, that makes sense, which will be looking at numbers of data and building a machine that is 15% of your module grade for this module.
+
+471
+00:48:16,230 --> 00:48:22,030
+So if you've got 50% in this coursework, you would get 7.5% towards your final grade.
+
+472
+00:48:22,510 --> 00:48:29,910
+And again, of course we're aiming for 40% and above, unless you are on the year in industry, which seems to be 65% and above.
+
+473
+00:48:30,550 --> 00:48:31,470
+Just throwing that out there.
+
+474
+00:48:31,630 --> 00:48:39,710
+So if you do remember, you'll have another coursework which will be on the latter half of the module, which will be in November.
+
+475
+00:48:40,310 --> 00:48:44,710
+That's 20% a little bit bigger. I should say these are sort of multiple choice.
+
+476
+00:48:45,550 --> 00:48:49,870
+So hopefully even less scary. That's one.
+
+477
+00:48:51,470 --> 00:48:56,390
+Now again, if maybe you weren't able to make it on last Monday or you were,
+
+478
+00:48:57,510 --> 00:49:00,820
+I don't know, Overwhelmed with the amount of information happening on Monday.
+
+479
+00:49:01,940 --> 00:49:08,060
+In January there is exams and you will have an exam for each module you do hours.
+
+480
+00:49:08,580 --> 00:49:15,340
+65% is usually it'll change a little bit between modules depending on who kind of designed the module in the January.
+
+481
+00:49:15,860 --> 00:49:21,980
+Very exciting. Everything in the module is has the potential to come up on the exam.
+
+482
+00:49:22,380 --> 00:49:26,820
+One of the questions I get asked a lot is what should I study? And I go everything.
+
+483
+00:49:27,860 --> 00:49:31,380
+So again worth doing your notes now just to revise as you go.
+
+484
+00:49:32,140 --> 00:49:38,900
+And then it makes it easier when you do some revision. My big advice is do a little bit every week.
+
+485
+00:49:40,140 --> 00:49:46,580
+Some people are like, oh, do something every day. I'm going to be realistic. Spend a little bit of time each week just refreshing.
+
+486
+00:49:47,140 --> 00:49:50,940
+Maybe you've got, I don't know, 2 or 3 hours between some lectures.
+
+487
+00:49:53,140 --> 00:49:54,020
+Go and have some food,
+
+488
+00:49:55,060 --> 00:50:01,620
+relax a little bit and then try to be a little bit strict with yourself to spend a lot of time just refreshing what you've done.
+
+489
+00:50:03,980 --> 00:50:12,100
+Yes. Um, because you will have three exams, they will all roughly be at the same time in January.
+
+490
+00:50:13,420 --> 00:50:17,180
+So it's worth making sure that you have got everything clear before that point.
+
+491
+00:50:18,900 --> 00:50:25,580
+Also, with my head of year one hat on, I had a lot of students last year who had failed modules,
+
+492
+00:50:26,700 --> 00:50:30,500
+and they came to me and they said, oh, I failed modules, I failed the reset.
+
+493
+00:50:31,020 --> 00:50:32,500
+I might have to reset first year.
+
+494
+00:50:33,180 --> 00:50:39,620
+And when I looked, they hadn't done all their course works and they're like, oh, well, you know, maybe I could just sit the exam at 65%.
+
+495
+00:50:40,580 --> 00:50:45,300
+Like if I just got 50 something percent, 60% that I pass, do not do that.
+
+496
+00:50:45,620 --> 00:50:50,260
+Do not be tempted to do that because then we will have to have the conversation where I go, why didn't you do the coursework?
+
+497
+00:50:50,740 --> 00:50:56,770
+And people went, oh. So please do all of the assessments that are available to you.
+
+498
+00:50:57,130 --> 00:51:01,610
+Because even if you don't do your best at them, a you know you're going to have to revise that for the exam.
+
+499
+00:51:02,410 --> 00:51:06,450
+B every little bit contributes towards your final mark. Super important.
+
+500
+00:51:07,570 --> 00:51:12,370
+That goes for all of your modules. Cannot stress that enough. Okay.
+
+501
+00:51:12,890 --> 00:51:17,290
+All right. What do we want from you to arrive on time?
+
+502
+00:51:17,530 --> 00:51:21,930
+If you don't arrive on time, just make sure that you're not disruptive. Everybody was great today.
+
+503
+00:51:22,170 --> 00:51:26,210
+If they came in a bit late. Totally fine. I don't mind. Sometimes things happen.
+
+504
+00:51:26,450 --> 00:51:31,010
+Buses are late. I've already said it, but it's so important.
+
+505
+00:51:31,330 --> 00:51:36,050
+I'll say it twice. Drop an hour's. Great. Come and chat.
+
+506
+00:51:37,010 --> 00:51:42,850
+Even if you're not sure. I don't think I did that until I was in my third year because I was, like, super shy.
+
+507
+00:51:44,330 --> 00:51:49,130
+I wish I had done it earlier. Totally worth doing sooner rather than later.
+
+508
+00:51:50,050 --> 00:51:53,130
+And again, flag any issues early.
+
+509
+00:51:54,010 --> 00:52:00,280
+One of the other things I hear in kind of my role as head of year one is people saying, oh, well, I was, I don't know,
+
+510
+00:52:00,520 --> 00:52:07,040
+really ill or something terrible happened and I didn't tell anybody and this would have been months ago.
+
+511
+00:52:08,240 --> 00:52:13,880
+And I can't help you if it's months ago, if you tell me straight away, I'm like, this thing is happening to me.
+
+512
+00:52:14,720 --> 00:52:20,840
+Then we can point you in the right direction. And maybe, I don't know, maybe you break a bone before an exam.
+
+513
+00:52:21,160 --> 00:52:25,680
+It means you can't get in. It happens. Let us know and we can help.
+
+514
+00:52:25,960 --> 00:52:30,160
+But do it sooner rather than later. Don't just not turn up to things. Don't just not submit.
+
+515
+00:52:31,040 --> 00:52:36,240
+Try. Tell us as soon as it becomes a problem. We're so like it's not out of our remit.
+
+516
+00:52:36,600 --> 00:52:40,520
+We see this all the time, chat to us and we can be like, yeah, okay,
+
+517
+00:52:40,760 --> 00:52:46,200
+you need to go and talk to this person or do this, or we can kind of help in this way.
+
+518
+00:52:46,920 --> 00:52:52,040
+So tell us before it becomes an issue goes both ways.
+
+519
+00:52:52,240 --> 00:52:55,950
+Of course you need to have expectations of Troy and I.
+
+520
+00:52:56,830 --> 00:52:57,950
+And some of this involves.
+
+521
+00:52:58,510 --> 00:53:05,070
+If you email us that we have to respond in two working days very occasionally it may be especially at the start of semester.
+
+522
+00:53:05,950 --> 00:53:12,510
+It may be slightly longer, but we do our best to get back to you. You should expect that we are available during our drop in hours.
+
+523
+00:53:13,630 --> 00:53:18,390
+Again, sometimes we have circumstances we can't control. We will put things on canvas to be like really sorry,
+
+524
+00:53:18,830 --> 00:53:24,030
+dropping hours of cancel today because I'm horrendously ill and I shouldn't be in contact with other human beings.
+
+525
+00:53:24,830 --> 00:53:30,950
+We should let you know. Also, we're saying keep an eye on your canvas announcements because that may happen.
+
+526
+00:53:32,190 --> 00:53:39,510
+So just keep an eye. And finally that we put in our sides any of our recordings online now.
+
+527
+00:53:40,190 --> 00:53:44,870
+This doesn't say, for example, I'm not entirely sure what the quality of this recording is going to be like,
+
+528
+00:53:45,110 --> 00:53:48,430
+because the first session in any new room is always a hassle.
+
+529
+00:53:48,990 --> 00:53:53,150
+It has been recording, but we had a session earlier where the recording just cut out halfway.
+
+530
+00:53:54,470 --> 00:53:58,470
+We're not going to sit and rerecord the lecture because it's not a substitute for being in the lecture.
+
+531
+00:53:58,870 --> 00:54:04,750
+It's supposed to support your learning. Um, we will do our best, but it's not a guarantee.
+
+532
+00:54:05,430 --> 00:54:09,030
+So it's worth keeping in mind. Any other thoughts?
+
+533
+00:54:10,150 --> 00:54:16,670
+Yeah. Just to point out about the two working days, I, um, on what's technically called a 0.8 FTE contract.
+
+534
+00:54:17,190 --> 00:54:21,790
+I work four days a week, not five. Um, and normally I don't work on Wednesdays.
+
+535
+00:54:22,310 --> 00:54:26,710
+So for me, Wednesday is not a working day. Occasionally I'll switch my not working day to a Thursday.
+
+536
+00:54:27,910 --> 00:54:33,990
+Um, you can find information on that on my web page at forward slash students.
+
+537
+00:54:34,870 --> 00:54:38,750
+Do you think I should put out an announcement every time I change it? No.
+
+538
+00:54:40,230 --> 00:54:44,430
+Okay. It's going to be, like, maybe once or twice this time.
+
+539
+00:54:46,510 --> 00:54:49,790
+Okay. If we just say it's 2 to 3 working days and people kind of happy with that.
+
+540
+00:54:51,300 --> 00:54:54,460
+Yeah, I usually do try to prioritise questions from students.
+
+541
+00:54:54,980 --> 00:54:56,780
+Emails from students. Me too.
+
+542
+00:54:57,540 --> 00:55:04,140
+The other thing we're saying is, just because I had no idea how to email people when I was a student, I would be super formal.
+
+543
+00:55:04,620 --> 00:55:07,740
+You don't need to call us doctor anything. Please don't call me Doctor Megan.
+
+544
+00:55:08,220 --> 00:55:12,860
+It weirds me out and makes me feel really old. And I'm already suffering with how old I feel.
+
+545
+00:55:13,980 --> 00:55:18,460
+Um, but also that I'm suffering with how old I feel.
+
+546
+00:55:18,780 --> 00:55:22,140
+I didn't know that you don't like being here. No, I don't like it. It's weird. Do you like being called Doctor Choi?
+
+547
+00:55:22,540 --> 00:55:27,980
+Yeah. Yeah, yeah. Oh, no. It's not for me being called Doctor Troy. It's what I tell my friends kids to call me.
+
+548
+00:55:28,580 --> 00:55:31,660
+Um, because I'm non-binary, so I don't like auntie or uncle or whatever.
+
+549
+00:55:32,100 --> 00:55:36,460
+So I was like, well, we want to give them something to call you. And I said, okay, well, you can call me Doctor Troy.
+
+550
+00:55:36,980 --> 00:55:39,900
+That's cute. Yeah, it's fun when it's seven year olds doing it, for sure.
+
+551
+00:55:40,860 --> 00:55:48,660
+Um, I was going to say, oh, if you email and we don't immediately get back to you, um, just know is in our inbox.
+
+552
+00:55:49,060 --> 00:55:54,810
+And if you send us another email, it actually might make us slower. So please do give us the grace of those couple of days.
+
+553
+00:55:55,410 --> 00:55:59,890
+I know it usually feels really stressful, and if you're emailing us is because you feel terrible.
+
+554
+00:56:00,850 --> 00:56:05,090
+Most of the time, hopefully not all the time. Um, we will get to it as soon as we can.
+
+555
+00:56:05,970 --> 00:56:11,690
+It just if you send us multiple ones, it's like, I've probably already been talking to somebody about an issue you might have.
+
+556
+00:56:12,130 --> 00:56:15,690
+And if you send me another one, it's like, ah, like I've got one email going off here and one email here.
+
+557
+00:56:17,610 --> 00:56:22,130
+We are pretty good, I would say, between us for answering emails. Um, so just worth knowing.
+
+558
+00:56:22,570 --> 00:56:26,850
+And again, kind of goes with your letters to I don't know if they'll say something similar. Right.
+
+559
+00:56:27,450 --> 00:56:34,890
+Have you got any more thoughts? Um, is it the final one?
+
+560
+00:56:35,410 --> 00:56:35,410
+Okay.
+
+561
+00:56:36,330 --> 00:56:48,480
+Um, whilst I'm also saying special things about me, um, I'm autistic, and, um, I therefore, if you come up on me unexpectedly, then I might be a bit.
+
+562
+00:56:48,720 --> 00:56:54,120
+I think flustered is what I've been saying. So like come to my drop in hours, I'm expecting it all well and good.
+
+563
+00:56:54,560 --> 00:56:57,800
+If you come to my office outside that I'll accommodate you if I can,
+
+564
+00:56:58,000 --> 00:57:03,600
+but it's possible that I might be a little bit surprised, but I usually do try to make time for students if I can.
+
+565
+00:57:04,440 --> 00:57:09,680
+Um, but I also have, um. Uh, yeah.
+
+566
+00:57:10,160 --> 00:57:15,440
+That's why the drop now is about, uh, also just a little request if you can accommodate it.
+
+567
+00:57:15,600 --> 00:57:20,800
+If you are coming to see me, try not to smell of artificially scented things if at all possible.
+
+568
+00:57:21,280 --> 00:57:27,000
+So, like if you wear perfume or Cologne or you have a particularly smelly shampoo or something that sometimes bothers me.
+
+569
+00:57:27,800 --> 00:57:32,320
+Um, one time last year I had to. I've heard this story so many times. Last year I had to go home.
+
+570
+00:57:32,560 --> 00:57:37,880
+I'd halfway through my day because I couldn't cope with the smell that had been left in my office by a student entirely meaningfully.
+
+571
+00:57:38,440 --> 00:57:43,480
+And when I told him about it, he said, thank you for letting me know I will work alone next time I come to visit you.
+
+572
+00:57:43,680 --> 00:57:48,720
+And he didn't. And we have loads of meetings after that and it was great. So, um, if that's possible.
+
+573
+00:57:49,320 --> 00:57:55,400
+Good. But if you have some reason that you need to or you feel you want to, then okay, I'll deal with it and go home if I have to, I guess.
+
+574
+00:57:57,040 --> 00:58:00,560
+Uh, yeah, I think that's probably everything.
+
+575
+00:58:01,240 --> 00:58:04,440
+Cool. I have no more thoughts left in me. Probably for the rest of the day.
+
+576
+00:58:05,200 --> 00:58:08,680
+Does anybody here have thoughts or questions? Hopes? Dreams, fears?
+
+577
+00:58:10,920 --> 00:58:13,920
+Talking at the end of lectures, by the way, is usually good.
+
+578
+00:58:14,600 --> 00:58:19,600
+Um, it depends how much time we have. But, like, if you want to come up and ask questions at the end of the lecture, that's also a time that you can.
+
+579
+00:58:19,840 --> 00:58:22,840
+Not that you have to talk from where you're sat. Like yell at us from the seat. No, no.
+
+580
+00:58:23,040 --> 00:58:26,240
+But like, it's a reliable time to get us and ask questions. Right.
+
+581
+00:58:26,640 --> 00:58:30,120
+You are free. Enjoy the rest of your afternoon slash day.
+
+582
+00:58:41,160 --> 00:58:50,590
+My CPU usage is high. Please lower your standards.
+
+583
+00:58:53,630 --> 00:58:56,790
+Yeah. I mean, the jacket. Yes. Wait.
+
+584
+00:58:58,230 --> 00:59:02,790
+Yeah. Oh, I don't even know if any of that recorded now.
+
+585
+00:59:03,430 --> 00:59:09,790
+Oh, good. Oh, well, I actually can't.
+
+586
+00:59:12,350 --> 00:59:17,630
+Oh, it does say that it's been running for 59 years, but I can't stop.
+
+587
+00:59:18,150 --> 00:59:24,150
+Can you unpause and then stop? No, I love computer.
+
+588
+00:59:32,270 --> 00:59:42,910
+You mean like the lecture slides? Yeah. So you'll have access to canvas. Where the canvas is, where you're going to get your information.
+
+589
+00:59:43,910 --> 00:59:47,740
+So it's worth just double checking that you have got that sorted.
+
+590
+00:59:50,940 --> 00:59:53,980
+If it's not like go and check it tonight and.
+
+591
+00:59:56,300 --> 00:59:59,740
+Then. Let us know.
+
+592
+01:00:00,100 --> 01:00:03,940
+Can you tell me about. That.
+
+593
+01:00:04,700 --> 01:00:10,180
+I was just wondering because you said about it. Is it both CW one and CW two?
+
+594
+01:00:10,380 --> 01:00:13,940
+One more. Oh, okay. Thank you.
+
+595
+01:00:14,380 --> 01:00:17,740
+No worries. I was like.
+
+596
+01:00:21,820 --> 01:00:29,900
+Yeah. I was like, okay, so I'm just going to say that I'm in here.
+
+597
+01:00:30,260 --> 01:00:33,500
+I'm also the correct face. Yeah.
+
+598
+01:00:33,860 --> 01:00:42,060
+Yeah. So everybody does the same thing. Oh, okay. I was wondering because I think for everybody the first you have the same thing.
+
+599
+01:00:42,220 --> 01:00:45,530
+So let's kind of switch out. Yeah. Oh, so that would be good for us.
+
+600
+01:00:45,810 --> 01:00:49,650
+Yeah. Everybody's together. So we come out of your computer science or whatever.
+
+601
+01:00:50,170 --> 01:00:53,490
+Okay. Thank you. How do you find the recordings?
+
+602
+01:00:54,290 --> 01:00:59,690
+Oh, okay. So I just want to be up.
+
+603
+01:01:00,210 --> 01:01:05,650
+So you have something called Canvas Collection, which isn't a download, though.
+
+604
+01:01:06,770 --> 01:01:11,410
+It's just on the internet. You should be able to get it through the apps, and it should look something like this.
+
+605
+01:01:12,890 --> 01:01:16,890
+It'll look very similar for you, and it'll have all of your modules.
+
+606
+01:01:17,330 --> 01:01:20,330
+I mean, I've obviously got some modules that are not your modules, but this is this module.
+
+607
+01:01:21,890 --> 01:01:28,410
+Lecturer means on its hands and it's also like a more general description.
+
+608
+01:01:28,890 --> 01:01:33,050
+So we canvas dot dot dot UK. You will be able to go through the my apps as well.
+
+609
+01:01:33,370 --> 01:01:35,290
+Definitely professor. Yeah.
+
+610
+01:01:35,810 --> 01:01:43,970
+Um but you could also you'll end up with basically like the recordings will go on here but it looks like the recording hasn't worked well today.
+
+611
+01:01:45,570 --> 01:01:53,570
+Um. You'll get things like this, and you'll be able to see, like, there's everything we'll do in week one.
+
+612
+01:01:53,770 --> 01:01:56,890
+So it's got the lecture slides, and it'll have the labs.
+
+613
+01:01:58,170 --> 01:02:02,850
+How would I know? How did. And so I will put them on here okay.
+
+614
+01:02:03,450 --> 01:02:08,690
+But they'll also be this Panopto video. So that would be any more feedback.
+
+615
+01:02:09,570 --> 01:02:14,530
+Let me see what's cancellations like. Write down one. I am a writer Dong Hangul.
+
+616
+01:02:15,290 --> 01:02:19,930
+Like I bring a notebook with me everywhere. I don't write anything digitally because it just doesn't work for me.
+
+617
+01:02:20,050 --> 01:02:27,450
+I don't need that. So just like you could print out the sides and annotate them, you could take a notebook totally up to you.
+
+618
+01:02:28,050 --> 01:02:31,530
+Because if you're saying that, it may sometimes, uh, yeah.
+
+619
+01:02:32,610 --> 01:02:38,810
+We can't guarantee it's supposed to be there to help you if maybe, you know, you need to revise things.
+
+620
+01:02:39,490 --> 01:02:44,920
+But very occasionally, especially the beginning of the year, which shouldn't be too worrisome because it's kind of just the initial stuff.
+
+621
+01:02:46,040 --> 01:02:50,680
+They sometimes just don't work, and sometimes we don't know until the end.
+
+622
+01:02:51,120 --> 01:02:55,080
+Sometimes we catch it halfway through and it's like, ah, it's not quite worth it. But sometimes, like, the audio doesn't work.
+
+623
+01:02:55,600 --> 01:02:57,800
+Yeah. How's it been working on today? I don't know.
+
+624
+01:02:59,880 --> 01:03:04,960
+Like there's at least a recording there, but it was doing some fun things about telling me that the,
+
+625
+01:03:05,760 --> 01:03:10,760
+um, the quality wasn't good enough, and now it won't stop what we can't do.
+
+626
+01:03:11,240 --> 01:03:15,120
+We don't know why. So we couldn't look at it and go, oh, this is work.
+
+627
+01:03:15,800 --> 01:03:22,640
+So that's fun. I love that for us. Uh, but I think most of the stuff is on the slides.
+
+628
+01:03:23,600 --> 01:03:31,040
+But, yeah, I would get a notebook and just make notes. I also, sometimes I find it really difficult to concentrate for a long amount of time.
+
+629
+01:03:31,200 --> 01:03:35,920
+So I doodle and actually doodling does help me concentrate. So I quite like having a.
+
+630
+01:03:36,440 --> 01:03:43,350
+Yeah beautiful opportunity for And in the course of the hours are not important
+
+631
+01:03:45,750 --> 01:03:50,510
+because of like I didn't have one of the subjects I always do in the computer,
+
+632
+01:03:51,030 --> 01:03:59,670
+but I'll be able to change next time if you want to. Yeah. So everybody does the same first year because sometimes people come in and be like,
+
+633
+01:03:59,870 --> 01:04:04,590
+oh, I've got to the end of this first year and I really want to do AI. And it's like, oh, look, you can hear that.
+
+634
+01:04:05,390 --> 01:04:12,070
+So the fact that everybody does the same way means you can get to the end of first year and be like, oh, actually, I want to swap onto a different.
+
+635
+01:04:12,670 --> 01:04:24,510
+So I decided, okay, I'm forced to do what they did because, um, with the course there, it was cyber and computer science, the same thing.
+
+636
+01:04:24,750 --> 01:04:31,110
+You could pick some and then change in action. And they didn't let me do computer science because I was like a grade of GCSE maths or something.
+
+637
+01:04:31,790 --> 01:04:34,790
+So they were like, yeah, yeah, yeah.
+
+638
+01:04:35,310 --> 01:04:41,820
+So I just wanted, I didn't do it for. the account is a good course.
+
+639
+01:04:42,580 --> 01:04:47,220
+I'm kind of saying that because I designed it. It's totally fine if you do want to swap it.
+
+640
+01:04:47,340 --> 01:04:51,060
+Like after. Yeah, I know.
+
+641
+01:04:51,780 --> 01:04:54,820
+It's good. It's good about difference.
+
+642
+01:04:55,540 --> 01:04:59,420
+I think people don't. Really. Which one should we look to?
+
+643
+01:04:59,620 --> 01:05:03,660
+It depends what you do and what you want to do in this way. Okay, so this is one.
+
+644
+01:05:04,020 --> 01:05:09,260
+But you've got until the end of first year. But like you'll get a little bit of taste like we'll do a lot of stuff next semester.
+
+645
+01:05:09,740 --> 01:05:13,700
+So you'd be like, oh I really like this. Or actually I do like it, but I don't do it.
+
+646
+01:05:14,300 --> 01:05:18,780
+Yes. So focus on getting good grades because the better grades you have, the easier it is.
+
+647
+01:05:18,980 --> 01:05:22,620
+Thank you. Thank you. How dare you have a question?
+
+648
+01:05:23,660 --> 01:05:27,180
+I'm doing a year in industry and you said I need a 55. Yes.
+
+649
+01:05:28,580 --> 01:05:31,620
+Can I see how I'm going to see if I am doing my. Can I?
+
+650
+01:05:32,380 --> 01:05:39,460
+So if say, for example, you've got 54% at the end of this year and you've passed all of your your courses,
+
+651
+01:05:40,260 --> 01:05:46,140
+you basically automatically get taken off the year in industry. And you obviously don't want to do that and you're going to smash it.
+
+652
+01:05:47,180 --> 01:05:50,340
+But it is important to get because some people go, oh, why should I try it?
+
+653
+01:05:50,500 --> 01:05:53,700
+You need to get 40% of it. It's worse to be trying.
+
+654
+01:05:56,020 --> 01:05:59,260
+I'm not under any illusions. First year of uni is kind of like, oh yeah, I'm free.
+
+655
+01:06:00,740 --> 01:06:04,060
+Trying to get a reasonable mark means if you go for a year in industry,
+
+656
+01:06:04,420 --> 01:06:09,900
+by the time you go for your year in industry, you'll be able to use your first year marks and say, like, I got 65%.
+
+657
+01:06:10,780 --> 01:06:17,460
+I'm on track for A21. Yeah, if you go, I've got 55% that can just go, right.
+
+658
+01:06:18,140 --> 01:06:21,140
+So particularly you're in industry doing well.
+
+659
+01:06:21,500 --> 01:06:25,620
+You can then use those grades for you also making applications okay.
+
+660
+01:06:26,380 --> 01:06:30,100
+So worth knowing both for progression and for getting a spot.
+
+661
+01:06:30,780 --> 01:06:37,010
+Okay. Thank you. You're more than welcome. I'm speaking for Is it not finishing?
+
+662
+01:06:41,130 --> 01:06:46,810
+Is it a case of closing and hoping for the best? Well, so I can see there is something in the Panopto folder.
+
+663
+01:06:47,450 --> 01:06:54,130
+Oh, I think it's probably fine, isn't it? I hate Panopto so much.
+
+664
+01:06:54,410 --> 01:06:58,330
+I hope that's recorded. Panopto, you are bad.
+
+665
+01:06:58,810 --> 01:07:03,650
+Yes, I think it's on snap. I think it's light out in a dark room.
+
+666
+01:07:03,930 --> 01:07:09,530
+Tone. Do you want to borrow my weighted blanket? Let's Panopto actually.
+
+667
+01:07:10,130 --> 01:07:15,170
+No, Panopto just straight up not closing. Did I tell you all I gave me here is that yoga mat?
+
+668
+01:07:15,690 --> 01:07:21,570
+No, I love that. Yeah. So that when I lie on the floor of my office, I could do so under a weighted blanket and on a yoga mat.
+
+669
+01:07:21,890 --> 01:07:27,330
+What did Cecilia do with. The sofa.
+
+670
+01:07:28,010 --> 01:07:31,610
+She gave it to you? Right.
+
+671
+01:07:31,890 --> 01:07:34,930
+Can we kill this? Sorry. Remind me of your name. Brandon. Brandon.
+
