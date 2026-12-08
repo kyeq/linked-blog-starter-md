@@ -1,0 +1,820 @@
+1
+00:00:00,000 --> 00:00:05,840
+ There is a very simple game you can play on a label transition system.
+
+2
+00:00:05,840 --> 00:00:12,000
+ It's called the copycat game. To play the game, we start by placing two tokens
+
+3
+00:00:12,960 --> 00:00:19,760
+ on two states, one token on each state, and then we proceed as follows. The first player chooses
+
+4
+00:00:19,760 --> 00:00:26,880
+ one of the two tokens and moves it forward along an arrow to another state. If this is impossible,
+
+5
+00:00:26,880 --> 00:00:33,760
+ if neither token can be moved along an arrow, then the second player is declared to be the winner.
+
+6
+00:00:36,240 --> 00:00:41,520
+ Now, once the first player has moved the token, the role of the second player is to
+
+7
+00:00:41,520 --> 00:00:48,000
+ copy that move with the other token. So it has to move the other token forward along an arrow that
+
+8
+00:00:48,000 --> 00:00:54,400
+ has the same label as the arrow used by the first player. If this is impossible, then the second
+
+9
+00:00:54,400 --> 00:01:03,200
+ player loses and the first player is declared to be the winner. Now this exchange of moves is repeated
+
+10
+00:01:03,200 --> 00:01:10,240
+ for as long as neither player gets stuck. If the second player ever gets stuck, then the first
+
+11
+00:01:10,240 --> 00:01:16,640
+ player is declared to be the winner. Otherwise, the second player is declared to be the winner. In
+
+12
+00:01:16,640 --> 00:01:22,720
+ particular, if the game goes on forever and the second player can keep copying the first player's moves
+
+13
+00:01:23,280 --> 00:01:24,720
+ forever and ever and ever.
+
+14
+00:01:28,720 --> 00:01:37,520
+ So here's an example game. Here's a board. It's a label transition system with six states. And we might
+
+15
+00:01:37,520 --> 00:01:46,000
+ start with the token start with the tokens on the states U and X. Now from U, you can do an A transition to V,
+
+16
+00:01:46,800 --> 00:01:52,640
+ or an A transition to W. And from X, you could do an A transition to Y.
+
+17
+00:01:53,600 --> 00:02:02,400
+ Okay, so if the token starts on the states U and X, then what might happen? Well, we're going to show that the
+
+18
+00:02:02,400 --> 00:02:11,840
+ first player has a winning strategy. Okay, so the first player, it might move the token that's on U
+
+19
+00:02:13,040 --> 00:02:21,040
+ along an A transition to the state V. So that means the second player has to copy that with the token on X.
+
+20
+00:02:22,880 --> 00:02:27,680
+ He can do that. He can do that. He can move that along an A transition, but there's, he has no choices.
+
+21
+00:02:28,320 --> 00:02:35,520
+ He's forced to move along the A transition to the state Y. Okay, now after that exchange of moves,
+
+22
+00:02:35,520 --> 00:02:46,080
+ the tokens are on the states V and Y. Now the first player can take the token that's on Y and move it
+
+23
+00:02:46,080 --> 00:02:52,640
+ along the C transition to the state Z. The second player has to copy that move. He has to
+
+24
+00:02:52,640 --> 00:03:01,360
+ move the token on the state V along a C transition to a new state. That's not possible. So the second
+
+25
+00:03:01,360 --> 00:03:08,720
+ player loses. Now, the second player didn't make any mistakes. He had no choices in his actions.
+
+26
+00:03:09,520 --> 00:03:17,760
+ So clearly, it was inevitable he was going to lose that first player has and has used a winning strategy.
+
+27
+00:03:22,400 --> 00:03:28,480
+ So here's another label transition system that we could play the copycat game on these six states.
+
+28
+00:03:29,280 --> 00:03:35,600
+ And we're going to say we'll start with the tokens on the states one and two and ask the question,
+
+29
+00:03:36,240 --> 00:03:44,400
+ who has a winning strategy? Is it the first player or the second player? Now we could play that game,
+
+30
+00:03:44,400 --> 00:03:54,960
+ the copycat game on this and try to see a pattern and try to work out if the second player will inevitably get
+
+31
+00:03:54,960 --> 00:04:03,040
+ stuck at some point or if the second player can copy every move of the first player forever and ever.
+
+32
+00:04:04,800 --> 00:04:12,480
+ Now I've colored some of these states different colors. I have three white states, two blue states and one red state.
+
+33
+00:04:15,040 --> 00:04:19,760
+ And I've done that in order to expose something.
+
+34
+00:04:21,600 --> 00:04:27,600
+ Namely, that if you start the tokens on two states with the same color,
+
+35
+00:04:28,160 --> 00:04:34,400
+ either they're both on white states or they both on blue states or they both on red states.
+
+36
+00:04:36,080 --> 00:04:39,920
+ Then the second player will have a winning strategy.
+
+37
+00:04:41,680 --> 00:04:42,320
+ Why is that?
+
+38
+00:04:44,080 --> 00:04:49,280
+ Well, suppose, for example, they're both on white states.
+
+39
+00:04:50,880 --> 00:04:58,480
+ Now what can the first player do? The first player can move one of the tokens along any transition
+
+40
+00:04:58,480 --> 00:05:05,520
+ to a white state or move along any transition to a blue state.
+
+41
+00:05:07,360 --> 00:05:16,480
+ Now that's true of any of the white states, no matter which token the first player chooses to move.
+
+42
+00:05:19,200 --> 00:05:26,800
+ Guaranteed they can either move along an A transition to a white state or an A transition to a blue state.
+
+43
+00:05:26,800 --> 00:05:32,560
+ So whatever the first player does, the second player can do exactly the same thing
+
+44
+00:05:33,760 --> 00:05:36,480
+ as the first player in that sense. If the first player moved
+
+45
+00:05:37,360 --> 00:05:42,000
+ along any transition to get to a white state, then the second player can move the other token
+
+46
+00:05:42,640 --> 00:05:47,920
+ along any transition to a white state. Or if the first player moved one of the tokens along any
+
+47
+00:05:47,920 --> 00:05:54,320
+ transition to get to a blue state. Then the second player can move the other token along any transition
+
+48
+00:05:54,320 --> 00:06:00,160
+ to get to a blue state. So then they will both be on the same color again.
+
+49
+00:06:01,680 --> 00:06:06,080
+ And that's true if the two states are on blue states.
+
+50
+00:06:09,360 --> 00:06:15,200
+ When the first player moves one of the tokens, chooses one of the tokens, they'll either move along
+
+51
+00:06:15,200 --> 00:06:21,840
+ any transition to a blue state or any transition to get to a red state. And the second player can copy
+
+52
+00:06:22,720 --> 00:06:28,960
+ that move with the other token. If the first player moved along any transition to get the blue state, the
+
+53
+00:06:28,960 --> 00:06:35,520
+ second player can move the token on the other blue state along any transition to get to a blue state.
+
+54
+00:06:36,320 --> 00:06:43,920
+ Or if the first player moved a token on a blue state along any transition to a red state, the second player
+
+55
+00:06:43,920 --> 00:06:50,720
+ can do exactly that. Can move the other token on the other blue state along any transition to get to a red state.
+
+56
+00:06:50,720 --> 00:06:59,040
+ And then the same with red state. And then the same with red if both tokens are on red states, then
+
+57
+00:07:00,880 --> 00:07:05,280
+ all that the first player can do is move one of them along and B transition to a white state.
+
+58
+00:07:06,080 --> 00:07:12,880
+ And that's exactly what the second player can do with the other token move along any transition to a white state.
+
+59
+00:07:15,760 --> 00:07:24,960
+ So if the two tokens are on the same color states, then whatever the first player does, the second can
+
+60
+00:07:24,960 --> 00:07:33,040
+ copy that and they'll have the tokens again on the same color states. And so the second player will be
+
+61
+00:07:33,040 --> 00:07:40,560
+ able to again copy that move in such a way that the two tokens stay on the same color. So that again, the
+
+62
+00:07:40,560 --> 00:07:49,440
+ second player can copy whatever the first move does, etc, etc, etc. It really is the case. But if the two
+
+63
+00:07:49,440 --> 00:07:56,160
+ tokens are on the same color, then the second player has a winning strategy, a strategy, which if they follow,
+
+64
+00:07:56,160 --> 00:08:02,480
+ they will be able to copy every single move that the first player moves over and over and over again.
+
+65
+00:08:03,040 --> 00:08:11,120
+ So we call this a colorful winning strategy. And it's a very special coloring. You can't just randomly
+
+66
+00:08:11,120 --> 00:08:17,440
+ color the grass. It has to be colored in a very special way so that this property holds. If any particular
+
+67
+00:08:17,440 --> 00:08:25,520
+ state, which is a green has a narrow label say A leading to a state which is purple, then every green state
+
+68
+00:08:26,320 --> 00:08:34,400
+ has an arrow labeled A leading to a purple state. Right. So as long as any two states that have the
+
+69
+00:08:34,400 --> 00:08:41,520
+ same color have the same capacities in this sense, one can do an action to get to a particular color,
+
+70
+00:08:41,520 --> 00:08:46,560
+ then the other can do that same action to get to that same color. Right. If that's the case,
+
+71
+00:08:48,080 --> 00:08:53,120
+ then the second player has a winning strategy for the copycat game whenever the tokens start on states
+
+72
+00:08:53,120 --> 00:08:59,120
+ with the same color. Just copy what the first does. The second player need only copy every move of the
+
+73
+00:08:59,120 --> 00:09:06,240
+ first according to this property. That is, whenever move the first player makes, the second player will
+
+74
+00:09:06,240 --> 00:09:11,600
+ be able to respond in such a way as to leave the two tokens again on states with the same color.
+
+75
+00:09:16,080 --> 00:09:24,320
+ So this special coloring has a special name. It's called a bi-simulation coloring. Right.
+
+76
+00:09:25,120 --> 00:09:31,200
+ Bi-simulation coloring is a coloring in the states which satisfies the probability that if any state
+
+77
+00:09:31,200 --> 00:09:37,360
+ with color C has a transition to a state with color C prime, then every state colored C has an identical
+
+78
+00:09:37,360 --> 00:09:45,440
+ transition to a state colored C prime. And two states that are are having the same coloring,
+
+79
+00:09:46,240 --> 00:09:53,360
+ in some bi-simulation coloring are said to be bi-simulation equivalent or bi-similar.
+
+80
+00:09:56,400 --> 00:10:03,200
+ So here's an example based on one of our copycat games. On the left,
+
+81
+00:10:03,840 --> 00:10:10,080
+ we have a state that can do an A followed by B, or it can do an A followed by C. On the right,
+
+82
+00:10:11,280 --> 00:10:18,880
+ we have a state that can do an A followed either by a B or a C. Now these two states cannot
+
+83
+00:10:19,920 --> 00:10:28,480
+ be bi-simulation equivalent or bi-simulation. They cannot be the same color in such a bi-simulation
+
+84
+00:10:28,480 --> 00:10:37,280
+ coloring. Why is that? Well, if we look at the two middle states on the left, one does a B transition
+
+85
+00:10:37,760 --> 00:10:46,880
+ and one does a C transition. Neither of those can have the same color as the middle state on the right.
+
+86
+00:10:47,920 --> 00:10:54,960
+ The middle state on the right can do a C transition, but the first state on the left can't even do a C
+
+87
+00:10:54,960 --> 00:11:01,200
+ transition. So it can't have the same color as that. And the middle state on the right can do a B
+
+88
+00:11:01,200 --> 00:11:10,000
+ transition, which the right hand state on the left can only do a C transition. So those states cannot
+
+89
+00:11:10,000 --> 00:11:17,120
+ have the same color. So if we imagine that the top states in both of these transition systems have the
+
+90
+00:11:17,120 --> 00:11:26,960
+ same coloring in such a bi-simulation coloring, then whatever the left-hand blue state does, say an A to
+
+91
+00:11:26,960 --> 00:11:35,200
+ get to the left-hand middle node, whatever color that left-hand middle node is, has to be a color that
+
+92
+00:11:35,200 --> 00:11:41,200
+ the right-hand blue state has to be able to do. But we know that all that the right-hand blue state can do
+
+93
+00:11:41,200 --> 00:11:51,120
+ is an A transition to get to the state which cannot be the same color. So we've started by trying to make
+
+94
+00:11:51,760 --> 00:11:57,520
+ these two states at the top the same color, but discovered that that's not going to work. We won't
+
+95
+00:11:57,520 --> 00:12:05,120
+ be able to finish off this coloring to have that special property. It is impossible to have a bi-simulation
+
+96
+00:12:05,120 --> 00:12:14,560
+ coloring which makes these two top states the same color. And that's clear already because we knew
+
+97
+00:12:15,200 --> 00:12:20,400
+ from the previous example that the first player has a winning strategy from these two
+
+98
+00:12:21,120 --> 00:12:24,880
+ top states. The second player doesn't have the winning strategy.
+
+99
+00:12:28,560 --> 00:12:38,320
+ So how is it that we might work out such a coloring so that we know how to play this game so that we can
+
+100
+00:12:38,320 --> 00:12:51,040
+ win as the second player, right? Well, we can do this via a partition refinement procedure, right?
+
+101
+00:12:52,080 --> 00:12:59,920
+ We start with all the states having the same coloring. So they're all white to begin with. So in this
+
+102
+00:12:59,920 --> 00:13:08,240
+ example, all six states are white and we might suggest that that is one of these special
+
+103
+00:13:08,240 --> 00:13:13,520
+ bi-simulation colorings. If it is, then no matter where the two tokens start, the second player would
+
+104
+00:13:13,520 --> 00:13:21,840
+ have a winning strategy. That would be good, right? But if we look closely, we can discover that
+
+105
+00:13:21,840 --> 00:13:29,520
+ no, that's not possible. This coloring does not satisfy the property that it has to satisfy in order to
+
+106
+00:13:29,520 --> 00:13:38,000
+ be one of these special bi-simulation colorings. Why? Because some white states can do a B transition to
+
+107
+00:13:38,000 --> 00:13:45,760
+ get to a white state, namely the state four, whereas other white states, one, two, three, five, and six,
+
+108
+00:13:46,560 --> 00:13:55,040
+ cannot do a B transition to get to a white state. So this is not one of these special bi-simulation
+
+109
+00:13:55,040 --> 00:14:05,680
+ colorings. Furthermore, in any such bi-simulation coloring, the state four has to have a different color
+
+110
+00:14:06,720 --> 00:14:15,280
+ from all of the other states, right? Four cannot be white. So we make or a different color.
+
+111
+00:14:17,440 --> 00:14:28,480
+ We make it red. And then we ask the same question. Having partitioned off state four from the other states,
+
+112
+00:14:29,280 --> 00:14:35,360
+ now we have two colors. And we ask, is this one of these special bi-simulation colorings?
+
+113
+00:14:37,840 --> 00:14:46,640
+ And we just go, no, it's not. Because there are some white states that can do an A transition to a red
+
+114
+00:14:46,640 --> 00:14:54,560
+ state, namely three and six. Those are white states that can do an A transition to a red state. But the
+
+115
+00:14:54,560 --> 00:15:04,240
+ other white states, one, two, and five, they cannot do an A transition to a red state. So this is not one of
+
+116
+00:15:04,240 --> 00:15:14,640
+ these special bi-simulation colorings. And furthermore, if we have any bi-simulation coloring, that bi-simulation
+
+117
+00:15:14,640 --> 00:15:21,360
+ coloring must make three and six a different color from the other white ones, one, two, and five. So we're
+
+118
+00:15:21,360 --> 00:15:30,720
+ refining the partition. We're introducing a new color, making three and six a different color, so that we have
+
+119
+00:15:31,360 --> 00:15:40,000
+ three groupings now. We'll make them blue. So we refine the partition, started with a partition with just one
+
+120
+00:15:40,000 --> 00:15:47,520
+ group. And we refined it to the partition into two groups. Now we've refined that into a partition with
+
+121
+00:15:48,080 --> 00:15:54,080
+ three groups, three groups, a white group, a blue group, and a red group. And again, we ask the question, is this
+
+122
+00:15:54,960 --> 00:15:57,280
+ one of these special bi-simulation colorings?
+
+123
+00:15:59,520 --> 00:16:01,680
+ And we discover, yes, it is.
+
+124
+00:16:03,520 --> 00:16:08,320
+ Every white state can do an A transition to a white state and an A transition to a blue state.
+
+125
+00:16:09,440 --> 00:16:15,440
+ Every blue state can do an A transition to a blue state and an A transition to a red state.
+
+126
+00:16:16,720 --> 00:16:21,920
+ And every red state can do a B transition to a white state.
+
+127
+00:16:23,840 --> 00:16:30,000
+ So there. This is one of these bi-simulation colorings.
+
+128
+00:16:32,480 --> 00:16:40,800
+ And it's the one with the fewest colors. So if we start the copycat gain with tokens on
+
+129
+00:16:41,520 --> 00:16:46,000
+ two states that have the same color, then the second player has a winning strategy.
+
+130
+00:16:50,560 --> 00:17:01,120
+ We can also take this coloring, which we've done very carefully, we've only introduced as many colors as
+
+131
+00:17:01,120 --> 00:17:09,040
+ necessary. So two states are a different color, only if it's absolutely necessary for them to be a
+
+132
+00:17:09,040 --> 00:17:16,640
+ different color. In the cases where the first player has a winning strategy in the copycat game.
+
+133
+00:17:18,720 --> 00:17:25,280
+ Then we really minimized the behavior of this process.
+
+134
+00:17:26,240 --> 00:17:34,160
+ This process is reflected in a three state labeled transition, a white state, blue state, and a red state.
+
+135
+00:17:34,160 --> 00:17:38,960
+ And if you're in a white state, you can do an A transition to a white state or an A transition to a blue state.
+
+136
+00:17:38,960 --> 00:17:43,200
+ If you're in a blue state, you can do an A transition to a blue state or an A transition to a red state.
+
+137
+00:17:43,760 --> 00:17:48,320
+ And if you're in a red state, you can do a B transition to a white state. And that's it.
+
+138
+00:17:48,320 --> 00:17:58,400
+ So the behavior of this six state system is exactly the same and the behavior of this minimized
+
+139
+00:17:59,200 --> 00:18:00,560
+ three state system.
+
+140
+00:18:05,680 --> 00:18:14,080
+ Now, what does this really have to do with processes and their behavior and their correctness?
+
+141
+00:18:15,920 --> 00:18:24,880
+ Well, consider these three vending machines. V1, V2 and V3. V1 is the machine that takes a 10p action.
+
+142
+00:18:26,320 --> 00:18:27,280
+ It takes a 10p coin.
+
+143
+00:18:28,880 --> 00:18:34,320
+ And then takes another 10p coin. It takes two 10p coins in a row and then gets to a state where you can
+
+144
+00:18:34,320 --> 00:18:41,840
+ either press a coffee button or press a T button, collect your drink and go back to original state.
+
+145
+00:18:44,320 --> 00:18:51,120
+ V2 is a very similar machine, except how it behaves is you can do a 10p action and get to a state where
+
+146
+00:18:52,640 --> 00:18:55,920
+ from there, you can either do a 10p action and press a coffee button,
+
+147
+00:18:56,880 --> 00:19:00,800
+ or you can insert a 10p coin and press a T button.
+
+148
+00:19:03,840 --> 00:19:09,280
+ Whichever you do, you'll then end up in a state where you can do a collect action and end up in
+
+149
+00:19:09,280 --> 00:19:15,040
+ your original state again. And V3 similarly, except the choice between drinks is made even earlier.
+
+150
+00:19:15,040 --> 00:19:19,600
+ Either you can insert two 10p coins and press a coffee,
+
+151
+00:19:21,120 --> 00:19:28,240
+ or you can insert two 10p coins and press a T and then collect your drink.
+
+152
+00:19:32,240 --> 00:19:36,960
+ Now, if I definitely want a coffee,
+
+153
+00:19:38,960 --> 00:19:46,640
+ I would much prefer that I'm using a machine V1. I insert my two 10p coins
+
+154
+00:19:48,720 --> 00:19:56,080
+ and both opportunities are offered to me. I can either press a coffee button or I press a T button.
+
+155
+00:19:56,640 --> 00:20:05,040
+ If I use V2 or V3, it will be the case that once I've inserted two 10p coins and I go to press the
+
+156
+00:20:05,040 --> 00:20:11,440
+ coffee button, that might not be available to me. The machine itself might have decided
+
+157
+00:20:12,480 --> 00:20:23,360
+ to take me to take me to the state where only a T is on offer. So these three machines behave differently.
+
+158
+00:20:26,560 --> 00:20:30,480
+ How can we express formally
+
+159
+00:20:32,320 --> 00:20:36,560
+ how they behave differently? Well, you can play the copycat game.
+
+160
+00:20:37,840 --> 00:20:42,800
+ If I play the copycat game with tokens on V1 and V2
+
+161
+00:20:45,600 --> 00:20:48,160
+ then the first player has a winning strategy.
+
+162
+00:20:50,240 --> 00:20:56,320
+ First player, all that the first player has to do is we can move V1 along 10p coin with 10p
+
+163
+00:20:59,760 --> 00:21:06,640
+ action. The second player moves the V2 token along 10p.
+
+164
+00:21:10,720 --> 00:21:17,200
+ Then the first player moves the 10p on the V1 along again. The second player moves the 10p.
+
+165
+00:21:19,200 --> 00:21:27,200
+ From that point, the V2 coin will either be in a state where it will only do a coffee
+
+166
+00:21:28,240 --> 00:21:35,040
+ or it will only do a tea. So the first player just has to move the first V1 token
+
+167
+00:21:36,000 --> 00:21:45,120
+ along a transition that the token on the V2 machine cannot do, cannot match. So the first player has a
+
+168
+00:21:45,120 --> 00:21:54,320
+ winning strategy and has a winning strategy that will guarantee them the win within three exchanges of moves.
+
+169
+00:21:55,840 --> 00:21:59,840
+ So the second player can copy the guaranteed the first two moves
+
+170
+00:22:03,120 --> 00:22:13,440
+ but will not be able necessarily to copy the third move so the first player has a winning strategy which
+
+171
+00:22:13,440 --> 00:22:16,800
+ guarantees that they will win the game within three moves.
+
+172
+00:22:22,160 --> 00:22:31,600
+ So that's what makes these vending machines different and the difference is exposed within three moves.
+
+173
+00:22:33,360 --> 00:22:40,880
+ Here's another example. The funny notion of a clock. I might have a clock which when I turn it on
+
+174
+00:22:42,160 --> 00:22:48,240
+ they will tick a finite number of times. I don't know how many times because it's running on a battery,
+
+175
+00:22:48,240 --> 00:22:58,720
+ say, and the battery has some fixed amount of power. Depends when I turn it on. The power might be leaking a
+
+176
+00:22:58,720 --> 00:23:05,520
+ little from the battery so that I never know how many times it's going to take until I turn it on and
+
+177
+00:23:05,520 --> 00:23:12,400
+ it regularly goes tick, tick, tick, tick. And when it starts ticking, there will be a precise amount of
+
+178
+00:23:12,400 --> 00:23:21,600
+ power in the battery. So maybe when I turn it on it goes tick and I'll know there are 9,976 ticks to go.
+
+179
+00:23:22,400 --> 00:23:31,920
+ And I'll get tick and I'll know there are 9,975 ticks to go. So once I turn it on go tick, tick, tick, tick, tick, tick, tick, tick.
+
+180
+00:23:32,720 --> 00:23:38,320
+ An exact finite number of times. But I don't know how many times until I turn it on. The clock,
+
+181
+00:23:39,760 --> 00:23:49,440
+ its first move is to go to tick and it goes to tick to any one of the finite clocks. CL3 is a clock that
+
+182
+00:23:49,440 --> 00:23:57,520
+ ticks three times and then stops. CL12 is a clock that ticks 12 times and then stops, etc. So there's
+
+183
+00:23:57,520 --> 00:24:07,120
+ infinitely many finite clocks depending on how many ticks it's going to make. Clock prime can do exactly the
+
+184
+00:24:07,120 --> 00:24:16,640
+ same but it also has another possibility. They can do a tick and get to a clock that will perpetually tick.
+
+185
+00:24:16,640 --> 00:24:18,400
+ It'll tick forever. CL.
+
+186
+00:24:21,440 --> 00:24:26,480
+ Now these two clocks, clock and clock prime, they are different.
+
+187
+00:24:28,640 --> 00:24:36,000
+ The first player has a winning strategy in the game, copycat game starting with the tokens on clock and clock
+
+188
+00:24:36,000 --> 00:24:43,760
+ prime. What does the first player do? Just makes a tick action with a clock prime token to get to CL.
+
+189
+00:24:46,480 --> 00:24:53,280
+ To copy that, the first player, the second player has to move the token on the top clock state
+
+190
+00:24:54,400 --> 00:25:05,120
+ along a tick arrow. And the token will end up on one of the finite clock states.
+
+191
+00:25:06,560 --> 00:25:09,040
+ So from there, the first player just has to
+
+192
+00:25:10,560 --> 00:25:18,960
+ keep doing this CL tick seal move, the perpetual clock to a tick to itself. The second player will
+
+193
+00:25:18,960 --> 00:25:26,880
+ just keep copying all of those moves, tick tick tick, along the finite clock path,
+
+194
+00:25:28,080 --> 00:25:35,920
+ eventually getting to CL3, tick CL2, tick CL1, tick CL0, eventually ending up with CL0, the deadlock state.
+
+195
+00:25:36,640 --> 00:25:44,080
+ From there, the first player does a CL tick, CL move, which the second player cannot copy and
+
+196
+00:25:44,080 --> 00:25:53,520
+ lose. So inevitably, the second player will lose the copycat game as long as the first player uses
+
+197
+00:25:53,520 --> 00:26:00,000
+ that strategy, starting by moving from CL, doing a tick clock prime to do a tick move to get to CL.
+
+198
+00:26:02,480 --> 00:26:11,200
+ However, you cannot say in advance how many exchanges of moves the second player can copy.
+
+199
+00:26:12,240 --> 00:26:16,240
+ The second player can copy the first hundred moves just by moving
+
+200
+00:26:17,280 --> 00:26:21,040
+ the token on clock along a tick to get to CL100.
+
+201
+00:26:22,960 --> 00:26:33,200
+ but we'll lose the game after 101. But the second player can win, it can copy the first thousand moves if
+
+202
+00:26:33,200 --> 00:26:41,520
+ they want, just by moving from clock along a tick to get to CL1000. Or it can win, you can copy the first
+
+203
+00:26:41,520 --> 00:26:51,280
+ million moves by doing a tick to get to CL1 million. But there is no bound on how many actions
+
+204
+00:26:52,160 --> 00:27:02,480
+ the second player can copy. But it is the case that the first player has a winning strategy. Ultimately,
+
+205
+00:27:03,600 --> 00:27:11,040
+ within a finite number of moves, the second player will get stuck.
+
