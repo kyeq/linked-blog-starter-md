@@ -1,0 +1,2556 @@
+1
+00:00:00,000 --> 00:00:29,480
+ So, okay, yesterday we left off with this little exercise on which of these sentences or statements in predicate logic are true, and I was kind of making the point that, well, these might be relatively easy to see, and the important thing about proving whether something is true is you have to ask yourself, okay, what are the quantifiers, and based on the quantifier, what is your obligation?
+
+2
+00:00:30,000 --> 00:00:55,380
+ I went over this yesterday, now, I only remember this morning, I was meant to tell you a little bit about last week's quiz yesterday, and I forgot yesterday, so I'll probably, before we delve further into predicate logic, tell you a little bit about last week's quiz, maybe, maybe I'll insert that here for now, why not?
+
+3
+00:01:00,000 --> 00:01:04,200
+ And then I'll put it in a more appropriate place in the slides, maybe later.
+
+4
+00:01:04,580 --> 00:01:19,780
+ So, yeah, last week's quiz, this was on relations and functions, and I think overall, most of you did really well on this quiz, so I don't have too much to say.
+
+5
+00:01:19,780 --> 00:01:36,980
+ Okay, there were just two, three questions, actually, I think, was it two questions, three questions, where many of you apparently lost marks, so I just want to go over those three questions, just so we're all on the same page on those.
+
+6
+00:01:39,120 --> 00:02:01,720
+ So, the first question was question 9, and here we were given a bunch of relations, you might remember the less than relation, the less than or equal to relation, the greater than relation, the greater than or equal to relation, and the equality relation.
+
+7
+00:02:02,120 --> 00:02:09,120
+ And in particular, we were given a relation, and in particular, we were given a relation called LT.
+
+8
+00:02:09,120 --> 00:02:11,120
+ This is a bit overkill.
+
+9
+00:02:11,120 --> 00:02:16,120
+ What is wrong with this?
+
+10
+00:02:16,120 --> 00:02:18,120
+ This is wrong with this.
+
+11
+00:02:18,120 --> 00:02:30,120
+ Okay, we're given the relation LT, and importantly, we were given this relation on the set of integers set.
+
+12
+00:02:30,120 --> 00:02:35,120
+ No, we were given some natural numbers, actually, not that it matters for this exercise.
+
+13
+00:02:35,120 --> 00:02:55,120
+ And the question was, what is LT after LT?
+
+14
+00:02:55,120 --> 00:03:09,120
+ And the previous question was, what is LE after LE, and most of you answered correctly, that's LE, LE being less than or equal to.
+
+15
+00:03:09,120 --> 00:03:12,120
+ So, less than is the less than relation.
+
+16
+00:03:12,120 --> 00:03:25,120
+ Maybe let me say this is equal to less than, strictly less than.
+
+17
+00:03:25,120 --> 00:03:38,120
+ And yes, if you combine and compose less than or equal to with less than or equal to, you're asking which elements are related to which elements, so which X is related to which Z via the relation.
+
+18
+00:03:38,120 --> 00:03:52,120
+ And in this relation, I can find a Y such that X is less than or equal to Y, and Y is less than or equal to Z, and that's just a less than or equal to relation.
+
+19
+00:03:52,120 --> 00:04:07,120
+ So, if X is less than or equal to Z, then of course, X is less than or equal to Z, so this relation is smaller or equal to the less than or equal to relation.
+
+20
+00:04:07,120 --> 00:04:24,120
+ And on the other hand, every element is less than or equal to itself, or if X is less than or equal to Y, then X is also less than or equal to X, which is less than or equal to Y, or X is less than or equal to Y, which is less than or equal to Y.
+
+21
+00:04:24,120 --> 00:04:39,120
+ So, this L_e after L_e is equal to L_e, and a similar argument you can apply to L_t after L_t, but here, many of you have incorrectly answered L_t after L_t is L_t, which is not true, over the natural numbers.
+
+22
+00:04:39,120 --> 00:04:54,120
+ So, if the domain was the real numbers or the rational numbers, it would be true that L_t after L_t is equal to L_t, but here, we are specifically asking about the natural numbers, and okay, so why is L_t after L_t not equal to L_t?
+
+23
+00:04:54,120 --> 00:05:01,120
+ Well, I just gave you the argument for why L_e after L_e is equal to L_e, and part of that argument survives, right?
+
+24
+00:05:01,120 --> 00:05:29,120
+ So, L_t after L_t formally is the set of all X and Z, let's say in the natural numbers, such that, and now that we have predicate logic, I can put this quantifier.
+
+25
+00:05:29,120 --> 00:05:41,120
+ There exists a Y such that, let's say X is strictly less than Y, and Y is strictly less than Z.
+
+26
+00:05:41,120 --> 00:05:48,120
+ Let me bracket this correctly.
+
+27
+00:05:48,120 --> 00:05:51,120
+ And as I said, half of my previous argument survives, right?
+
+28
+00:05:51,120 --> 00:05:57,120
+ If X is strictly less than Y and Y is strictly less than Z, then X must be strictly less than Z.
+
+29
+00:05:57,120 --> 00:06:09,120
+ So, if X is related to Z via L_t after L_t, then X is related to Z via L_t, so this is certainly a subset of L_t.
+
+30
+00:06:09,120 --> 00:06:21,120
+ And I just want to point this out because this is just expressing the fact that L_t after L_t being a subset of L_t is really just expressing the fact that L_t is transitive.
+
+31
+00:06:21,120 --> 00:06:35,120
+ The fact that L_t after L_t after L_t after L_t is also equal to L_t, you have to show that L_t is contained in L_t after L_t.
+
+32
+00:06:35,120 --> 00:06:53,120
+ So you'd have to say if X is strictly less than some number Y, can I find a number Y in between such that X is strictly less than Y and Y is strictly less than Z?
+
+33
+00:06:53,120 --> 00:07:01,120
+ And over say the real numbers or the rational numbers you could do it, but of course over the integers you couldn't.
+
+34
+00:07:01,120 --> 00:07:27,120
+ So that this inclusion is strict, you could say, because for example, X is strictly less than X plus 1 for all X, but there does not exist any Y with X is strictly less than Y and Y is strictly less than X plus 1.
+
+35
+00:07:27,120 --> 00:07:37,120
+ So you cannot relate X and X plus 1 via the L_t after L_t relation, but you can relate it by the L_t relation.
+
+36
+00:07:37,120 --> 00:07:52,120
+ So L_t after L_t, what this relation is ultimately, if you think about it, it means that X relates to Z with L_t after L_t if X plus 1 is strictly less than Z, and that's not the same as L_t.
+
+37
+00:07:52,120 --> 00:07:53,120
+ Okay.
+
+38
+00:07:53,120 --> 00:07:59,120
+ So that was the first question where some of you lost marks.
+
+39
+00:07:59,120 --> 00:08:00,120
+ It's a bit subtle.
+
+40
+00:08:00,120 --> 00:08:03,120
+ It depends on the domain a bit more than the other relations.
+
+41
+00:08:03,120 --> 00:08:04,120
+ Okay.
+
+42
+00:08:04,120 --> 00:08:06,120
+ Any questions on this?
+
+43
+00:08:06,120 --> 00:08:11,120
+ I hopefully won't know this very thoroughly.
+
+44
+00:08:11,120 --> 00:08:12,120
+ Sorry.
+
+45
+00:08:12,120 --> 00:08:13,120
+ Okay.
+
+46
+00:08:13,120 --> 00:08:22,120
+ The other question, maybe I'll do this a bit more quickly, where many of you lost marks with question 10.
+
+47
+00:08:22,120 --> 00:08:27,120
+ So I already mentioned the relation L_e.
+
+48
+00:08:27,120 --> 00:08:28,120
+ Okay.
+
+49
+00:08:28,120 --> 00:08:30,120
+ Let me write it this way.
+
+50
+00:08:30,120 --> 00:08:36,120
+ So L_e being the less than or equal to relation.
+
+51
+00:08:36,120 --> 00:08:37,120
+ You were asked, what is the complement of L_e.
+
+52
+00:08:37,120 --> 00:08:38,120
+ Okay.
+
+53
+00:08:38,120 --> 00:08:39,120
+ This looks horrible.
+
+54
+00:08:39,120 --> 00:08:40,120
+ Let's do it this way.
+
+55
+00:08:40,120 --> 00:08:41,120
+ Let's do it this way.
+
+56
+00:08:41,120 --> 00:08:43,120
+ This looks also horrible.
+
+57
+00:08:43,120 --> 00:08:44,120
+ Okay.
+
+58
+00:08:44,120 --> 00:08:45,120
+ Maybe like this.
+
+59
+00:08:45,120 --> 00:08:58,120
+ L_e being the less than or equal to relation.
+
+60
+00:08:58,120 --> 00:09:10,120
+ You were asked, what is the complement of L_e after L_e.
+
+61
+00:09:10,120 --> 00:09:27,120
+ you were given.
+
+62
+00:09:27,120 --> 00:09:39,120
+ And many of you said it's some weird relation that's not on the list of relations you were given.
+
+63
+00:09:39,120 --> 00:09:41,120
+ But, okay, let's see.
+
+64
+00:09:41,120 --> 00:09:47,120
+ We might not remember the list of relations you were given, but let's just compute what this is.
+
+65
+00:09:47,120 --> 00:09:59,120
+ So let's just, again, just write out the definition of L_e complement after L_e.
+
+66
+00:09:59,120 --> 00:10:04,120
+ So this is the set of all x and z.
+
+67
+00:10:04,120 --> 00:10:21,120
+ Let me also write in the pairs of natural numbers such that there exists a y such that x relates to y via L_e.
+
+68
+00:10:21,120 --> 00:10:26,120
+ So x is less than or equal to y.
+
+69
+00:10:26,120 --> 00:10:31,120
+ And y relates to z via the complement of L_e.
+
+70
+00:10:31,120 --> 00:10:36,120
+ So you could say, okay, y is not less than or equal to z.
+
+71
+00:10:36,120 --> 00:10:40,120
+ Of course, for the natural numbers, we know that this ordering is a total ordering.
+
+72
+00:10:40,120 --> 00:10:42,120
+ And I think that was also a question.
+
+73
+00:10:42,120 --> 00:10:47,120
+ So another way of phrasing not less than or equal to means strictly greater.
+
+74
+00:10:47,120 --> 00:10:50,120
+ So y is strictly greater than z.
+
+75
+00:10:50,120 --> 00:10:51,120
+ Okay.
+
+76
+00:10:51,120 --> 00:10:54,120
+ So this is what this relation is.
+
+77
+00:10:54,120 --> 00:10:58,120
+ And now you should ask yourself what is related to what.
+
+78
+00:10:58,120 --> 00:11:03,120
+ In particular, are there any elements that are not related?
+
+79
+00:11:03,120 --> 00:11:06,120
+ So, I mean, intuitively what it means, right?
+
+80
+00:11:06,120 --> 00:11:13,120
+ To go from x to z, you first go to a number that's at least as big as x.
+
+81
+00:11:13,120 --> 00:11:19,120
+ And then you go to a number that's strictly smaller than the number you went to.
+
+82
+00:11:19,120 --> 00:11:24,120
+ And everything you can reach in those two steps is related to x.
+
+83
+00:11:24,120 --> 00:11:29,120
+ And now after a little bit of thinking, of course, every number will be related to every number.
+
+84
+00:11:29,120 --> 00:11:35,120
+ If you have some number and some other number, you go from your first number to a number that's bigger than the second number.
+
+85
+00:11:35,120 --> 00:11:40,120
+ And then you can go back to the second number because that's smaller than the number you've picked.
+
+86
+00:11:40,120 --> 00:11:44,120
+ So in fact, this is just going to be everything.
+
+87
+00:11:44,120 --> 00:11:47,120
+ So n times n.
+
+88
+00:11:47,120 --> 00:11:48,120
+ Okay.
+
+89
+00:11:48,120 --> 00:11:51,120
+ Any questions about this?
+
+90
+00:11:51,120 --> 00:11:52,120
+ Hopefully that's clear after there's a bit of contemplation.
+
+91
+00:11:52,120 --> 00:11:53,120
+ Okay.
+
+92
+00:11:53,120 --> 00:12:12,120
+ Last thing I wanted to maybe quickly go over and I'd better show this in the actual quiz preview.
+
+93
+00:12:12,120 --> 00:12:17,120
+ Let me give you the last thing that maybe I make this a bit bigger.
+
+94
+00:12:17,120 --> 00:12:18,120
+ Is it possible?
+
+95
+00:12:18,120 --> 00:12:19,120
+ Yeah.
+
+96
+00:12:19,120 --> 00:12:24,120
+ The last thing that a few of you got wrong or many of you got wrong is which of these binary
+
+97
+00:12:24,120 --> 00:12:26,120
+ relations are equivalence relations.
+
+98
+00:12:26,120 --> 00:12:29,120
+ So just maybe a good reminder on what is an equivalence relation, right?
+
+99
+00:12:29,120 --> 00:12:33,120
+ It's a relation that's reflexive, transitive and symmetric.
+
+100
+00:12:33,120 --> 00:12:38,120
+ And so we're asking which of these relations is reflexive, transitive and symmetric.
+
+101
+00:12:38,120 --> 00:12:42,120
+ So relation one is X and Y share a common mother.
+
+102
+00:12:42,120 --> 00:12:46,120
+ So is this a reflexive relation?
+
+103
+00:12:46,120 --> 00:12:49,120
+ Do you share a common mother with yourself?
+
+104
+00:12:49,120 --> 00:12:50,120
+ Yes.
+
+105
+00:12:50,120 --> 00:12:54,120
+ Is this a symmetric relation?
+
+106
+00:12:54,120 --> 00:12:57,120
+ Yes, because this is a symmetric thing, right?
+
+107
+00:12:57,120 --> 00:13:01,120
+ If X and Y share a common mother, then Y and X share a common mother, right?
+
+108
+00:13:01,120 --> 00:13:04,120
+ And is this a transitive relation?
+
+109
+00:13:04,120 --> 00:13:11,120
+ Well, so if X shares a mother with Y and Y shares a mother with Z, do X and Z share a mother?
+
+110
+00:13:11,120 --> 00:13:12,120
+ Yes.
+
+111
+00:13:12,120 --> 00:13:18,120
+ So this is, you can only, there can only be one mother that you can share.
+
+112
+00:13:18,120 --> 00:13:19,120
+ Yeah.
+
+113
+00:13:19,120 --> 00:13:21,120
+ So this is also a transitive relation.
+
+114
+00:13:21,120 --> 00:13:25,120
+ So this is certainly an equivalence relation, right?
+
+115
+00:13:25,120 --> 00:13:27,120
+ Hopefully everyone agrees with this.
+
+116
+00:13:27,120 --> 00:13:29,120
+ Now, what about the second relation?
+
+117
+00:13:29,120 --> 00:13:31,120
+ X and Y share a common parent.
+
+118
+00:13:31,120 --> 00:13:33,120
+ Is this reflexive?
+
+119
+00:13:33,120 --> 00:13:35,120
+ Yes, you share a parent with yourself.
+
+120
+00:13:35,120 --> 00:13:37,120
+ Is this symmetric?
+
+121
+00:13:37,120 --> 00:13:39,120
+ Yes, for the same reason as before.
+
+122
+00:13:39,120 --> 00:13:43,120
+ If X and Y share a parent, then Y and X share a parent.
+
+123
+00:13:43,120 --> 00:13:45,120
+ Is this transitive?
+
+124
+00:13:45,120 --> 00:13:47,120
+ And now the answer is, well, okay.
+
+125
+00:13:47,120 --> 00:13:51,120
+ So if X and Y share a parent and Y and Z share a parent, do X and Z share a parent?
+
+126
+00:13:51,120 --> 00:13:53,120
+ And now the answer is no.
+
+127
+00:13:53,120 --> 00:13:58,120
+ With sharing a common mother, well, you know, there's only one mother that X and Y can share.
+
+128
+00:13:58,120 --> 00:14:00,120
+ Only one mother that Y and Z can share.
+
+129
+00:14:00,120 --> 00:14:01,120
+ It has to be the same person.
+
+130
+00:14:01,120 --> 00:14:03,120
+ So X and Z share the same mother.
+
+131
+00:14:03,120 --> 00:14:08,120
+ But if it's a common parent, then X and Y could be sharing a common mother and Y and Z share
+
+132
+00:14:08,120 --> 00:14:15,120
+ a common mother and Y and Z share a common father and X and Z share a common parent.
+
+133
+00:14:15,120 --> 00:14:19,120
+ So this relation is not transitive for that reason.
+
+134
+00:14:19,120 --> 00:14:23,120
+ So this is not an equivalence relation because it fails to be transitive.
+
+135
+00:14:23,120 --> 00:14:26,120
+ And X and Y share a common child.
+
+136
+00:14:26,120 --> 00:14:29,120
+ Okay, let's do this exercise again.
+
+137
+00:14:29,120 --> 00:14:38,120
+ Now, it might also depend a bit on the interpretation, but I would say, if you want to share a common
+
+138
+00:14:38,120 --> 00:14:43,120
+ child with someone, that also implies somehow that you have a child.
+
+139
+00:14:43,120 --> 00:14:47,120
+ So is this relation reflexive?
+
+140
+00:14:47,120 --> 00:14:56,120
+ No, because everyone who doesn't have a child does not share a common child with themselves because they do not have a child.
+
+141
+00:14:56,120 --> 00:15:02,120
+ So already at this point, we can stop thinking and say it's not an equivalence relation because it's not reflexive.
+
+142
+00:15:02,120 --> 00:15:05,120
+ We can still go through the exercise.
+
+143
+00:15:05,120 --> 00:15:06,120
+ It is symmetric, right?
+
+144
+00:15:06,120 --> 00:15:11,120
+ If X and Y do share a common child, then Y and X share a common child.
+
+145
+00:15:11,120 --> 00:15:17,120
+ And you could ask, is it transitive?
+
+146
+00:15:17,120 --> 00:15:23,120
+ And so you're asking if X and Y share a child and Y and Z share a child.
+
+147
+00:15:23,120 --> 00:15:27,120
+ Is it necessarily the case that X and Z share a child?
+
+148
+00:15:27,120 --> 00:15:31,120
+ And again, it's the same thing as with the parent.
+
+149
+00:15:31,120 --> 00:15:35,120
+ X and Y and Y and Z could be sharing different children.
+
+150
+00:15:35,120 --> 00:15:40,120
+ So that's why the argument that worked for mother doesn't go through and this relation is not necessarily transitive.
+
+151
+00:15:40,120 --> 00:15:44,120
+ So only R1 is an equivalence relation here.
+
+152
+00:15:44,120 --> 00:15:45,120
+ Okay.
+
+153
+00:15:45,120 --> 00:15:48,120
+ Any questions about this?
+
+154
+00:15:48,120 --> 00:15:55,120
+ Okay, so then I spent quite a bit of time on this quiz.
+
+155
+00:15:55,120 --> 00:15:59,120
+ I hope maybe this has clarified a few things that were a bit more difficult.
+
+156
+00:15:59,120 --> 00:16:06,120
+ So yeah, let's now, okay, again, go into predicate logic.
+
+157
+00:16:06,120 --> 00:16:09,120
+ So maybe again to recall.
+
+158
+00:16:09,120 --> 00:16:14,120
+ So yesterday we introduced the universal and existential quantifiers.
+
+159
+00:16:14,120 --> 00:16:20,120
+ I've given you the syntax and some kind of informal semantics of what these things mean.
+
+160
+00:16:20,120 --> 00:16:29,120
+ I should say for propositional logic, I essentially gave you the full formal semantics and we discussed this quite properly.
+
+161
+00:16:29,120 --> 00:16:32,120
+ We're not going to do the same thing for predicate logic.
+
+162
+00:16:32,120 --> 00:16:35,120
+ We're going to keep the semantics fairly informal.
+
+163
+00:16:35,120 --> 00:16:40,120
+ The reason for this is that propositional logic is very straightforward and easy semantics.
+
+164
+00:16:40,120 --> 00:16:46,120
+ If you really start to think more deeply about the semantics of predicate logic, it very quickly gets really wild.
+
+165
+00:16:46,120 --> 00:16:50,120
+ So that's unfortunately something we can't really get into too much.
+
+166
+00:16:50,120 --> 00:17:00,120
+ But a few things that I'd still like to do today.
+
+167
+00:17:00,120 --> 00:17:10,120
+ So one thing we've kind of sort of seen yesterday is arguing, providing logical arguments, providing proofs in predicate logic.
+
+168
+00:17:10,120 --> 00:17:19,120
+ We've already seen this kind of an example when we asked, okay, which of these statements are true, which of these statements are false, given proofs involving quantifiers.
+
+169
+00:17:19,120 --> 00:17:28,120
+ Now we're going to see two more examples involving pure logic without any further structure.
+
+170
+00:17:28,120 --> 00:17:43,120
+ And then, as I sort of announced yesterday, I want to spend the remaining time maybe discussing a little bit how the quantifiers interact with the propositional connectives and what can be said about that.
+
+171
+00:17:43,120 --> 00:17:55,120
+ Okay, so first thing is how we can verify that logical reductions are valid using predicate logic.
+
+172
+00:17:55,120 --> 00:17:59,120
+ We've seen an algorithm in propositional logic, in predicate logic.
+
+173
+00:17:59,120 --> 00:18:05,120
+ We might not quite have an algorithm always, but we can still give a proof that a deduction is valid.
+
+174
+00:18:05,120 --> 00:18:10,120
+ So here we've seen a deduction that we've, okay, we have a deduction that we've seen before.
+
+175
+00:18:10,120 --> 00:18:16,120
+ And we semi-formally convinced ourselves that this deduction is valid using Venn diagrams.
+
+176
+00:18:16,120 --> 00:18:20,120
+ Now we can do it a bit more formally using formal logic.
+
+177
+00:18:20,120 --> 00:18:25,120
+ So the deduction is that all babies are illogical.
+
+178
+00:18:25,120 --> 00:18:31,120
+ Nobody who is despised can manage a crocodile.
+
+179
+00:18:31,120 --> 00:18:34,120
+ And illogical persons are despised.
+
+180
+00:18:34,120 --> 00:18:41,120
+ From this we want to conclude that no baby can manage a crocodile.
+
+181
+00:18:41,120 --> 00:18:59,120
+ And the way you would do this in predicate logic is very similar to the algorithm for propositional logic.
+
+182
+00:18:59,120 --> 00:19:02,120
+ The first part is not algorithmic at all.
+
+183
+00:19:02,120 --> 00:19:11,120
+ It involves translating all of the premises into formulas or sentences in the language of predicate logic.
+
+184
+00:19:11,120 --> 00:19:13,120
+ And do the same with the conclusion.
+
+185
+00:19:13,120 --> 00:19:17,120
+ And then you need to argue that the premises indeed imply the conclusion.
+
+186
+00:19:17,120 --> 00:19:22,120
+ So here it is, okay, relatively straightforward.
+
+187
+00:19:22,120 --> 00:19:31,120
+ So we need to determine elementary predicates or atomic predicates that depend on variables.
+
+188
+00:19:31,120 --> 00:19:36,120
+ And so the ones that you would probably pick is if you want to say all babies are illogical,
+
+189
+00:19:36,120 --> 00:19:41,120
+ you need to be able to talk about babies and you need to be able to talk about illogical people.
+
+190
+00:19:41,120 --> 00:19:43,120
+ And you need to make references to these.
+
+191
+00:19:43,120 --> 00:19:48,120
+ So you probably need predicates like X is a baby or X is illogical.
+
+192
+00:19:48,120 --> 00:19:53,120
+ When you want to say something about despised people and people who can manage a crocodile,
+
+193
+00:19:53,120 --> 00:19:55,120
+ you need to introduce predicates for those.
+
+194
+00:19:55,120 --> 00:19:59,120
+ And again, since they are in the range of quantification.
+
+195
+00:19:59,120 --> 00:20:01,120
+ So here we say all babies are illogical.
+
+196
+00:20:01,120 --> 00:20:05,120
+ So that's why we want references to which baby we are referring to.
+
+197
+00:20:05,120 --> 00:20:07,120
+ Here also we say nobody who is despised.
+
+198
+00:20:07,120 --> 00:20:11,120
+ So that's also in the range of quantification, can manage a crocodile.
+
+199
+00:20:11,120 --> 00:20:14,120
+ Nobody is despised who can manage a crocodile.
+
+200
+00:20:14,120 --> 00:20:17,120
+ So that is in the range of this quantification.
+
+201
+00:20:17,120 --> 00:20:22,120
+ So that's why we probably want to model this with predicate logic and say we need to know
+
+202
+00:20:22,120 --> 00:20:26,120
+ which person we're talking about that's being quantified over.
+
+203
+00:20:26,120 --> 00:20:34,120
+ And then translating this into formulas of predicate logic is hopefully in this case reasonably straightforward.
+
+204
+00:20:34,120 --> 00:20:36,120
+ So we're saying all babies are illogical.
+
+205
+00:20:36,120 --> 00:20:37,120
+ We've seen this.
+
+206
+00:20:37,120 --> 00:20:39,120
+ We've seen very similar examples here.
+
+207
+00:20:39,120 --> 00:20:45,120
+ This is for all X, if X is a baby, then X is illogical.
+
+208
+00:20:45,120 --> 00:20:51,120
+ Or you could also write for all X in the set of babies when you define the set of babies as the truth set of the predicate baby.
+
+209
+00:20:51,120 --> 00:20:54,120
+ It is true that I of X holds true.
+
+210
+00:20:54,120 --> 00:21:04,120
+ The second sentence is a little bit convoluted maybe, maybe deliberately a little bit difficult to parse.
+
+211
+00:21:04,120 --> 00:21:07,120
+ Nobody is despised who can manage a crocodile.
+
+212
+00:21:07,120 --> 00:21:17,120
+ So if you think about this a little bit, you'll maybe end up with for all X, if they can manage a crocodile, then they're not despised.
+
+213
+00:21:17,120 --> 00:21:21,120
+ Or you might find the equivalent for all X.
+
+214
+00:21:21,120 --> 00:21:22,120
+ Let me write it maybe.
+
+215
+00:21:22,120 --> 00:21:34,120
+ You might find it more intuitive to immediately model this as the potentially more intuitive, but equivalent.
+
+216
+00:21:34,120 --> 00:21:47,120
+ If they are despised, then they cannot manage a crocodile.
+
+217
+00:21:47,120 --> 00:21:50,120
+ Which is just the contrapositive of the first one.
+
+218
+00:21:52,120 --> 00:21:54,120
+ Finally, illogical persons are despised.
+
+219
+00:21:54,120 --> 00:21:57,120
+ This is hopefully, again, very straightforward.
+
+220
+00:21:57,120 --> 00:22:00,120
+ For all X, if X is illogical, then X is despised.
+
+221
+00:22:00,120 --> 00:22:02,120
+ So these would be our three premises.
+
+222
+00:22:02,120 --> 00:22:14,120
+ And from this, we want to deduce our conclusion, which is that no baby can manage a crocodile, which, again, is hopefully fairly straightforward.
+
+223
+00:22:14,120 --> 00:22:22,120
+ Well, so there's two ways of formulating this, I guess, immediately translating this into predicate logic.
+
+224
+00:22:22,120 --> 00:22:24,120
+ Maybe no baby can manage a crocodile.
+
+225
+00:22:24,120 --> 00:22:42,120
+ More immediately, to me, it would read as there does not exist an X such that X is a baby.
+
+226
+00:22:42,120 --> 00:22:44,120
+ And X can manage a crocodile.
+
+227
+00:22:44,120 --> 00:22:59,120
+ And, of course, we've seen how you could form the negation of the sentence.
+
+228
+00:22:59,120 --> 00:23:06,120
+ You can pull the negation inside and replace the existential quantifier with a universal one.
+
+229
+00:23:06,120 --> 00:23:34,120
+ Then we could apply, I'm not going to write down every step on the slides now, but we can apply, again, the Morgan's rules to say we replace the and with an or and pull the negation to the two now disjuncts.
+
+230
+00:23:34,120 --> 00:23:40,120
+ And OK, maybe let me do this as one step.
+
+231
+00:23:40,120 --> 00:23:50,120
+ And then finally, we can use that P implies Q is the same as not P or Q to end up with what is written below.
+
+232
+00:23:50,120 --> 00:23:56,120
+ So this is, of course, also just logically equivalent.
+
+233
+00:23:56,120 --> 00:23:58,120
+ And we know this from propositional logic.
+
+234
+00:23:58,120 --> 00:24:10,120
+ B of X implies not M of X, which is what is written down here.
+
+235
+00:24:10,120 --> 00:24:16,120
+ So, or maybe you one shot this formulation of no baby can manage a crocodile.
+
+236
+00:24:16,120 --> 00:24:32,120
+ It's hopefully also intuitively relatively clear that this up here, the negation of there exists some baby that can manage a crocodile is for all X if they're a baby they can't manage a crocodile.
+
+237
+00:24:32,120 --> 00:24:33,120
+ OK.
+
+238
+00:24:33,120 --> 00:24:42,120
+ Now, how do we show that the premises imply the conclusion?
+
+239
+00:24:42,120 --> 00:24:44,120
+ This is not going to be difficult.
+
+240
+00:24:44,120 --> 00:24:50,120
+ But again, what's important here is we want to show a universal statement.
+
+241
+00:24:50,120 --> 00:25:02,120
+ So in order to show a universal statement, what we need to do is we need to say, OK, pick an arbitrary X in our universal discourse, which I haven't quite defined, but it's not so important.
+
+242
+00:25:02,120 --> 00:25:06,120
+ So we pick an arbitrary X.
+
+243
+00:25:06,120 --> 00:25:11,120
+ Then we need to prove an implication.
+
+244
+00:25:11,120 --> 00:25:15,120
+ So an implication, in order to prove it, we assume that the premise is true.
+
+245
+00:25:15,120 --> 00:25:18,120
+ And based on this, we want to derive the conclusion.
+
+246
+00:25:18,120 --> 00:25:23,120
+ So we also assume now that the premise holds true.
+
+247
+00:25:23,120 --> 00:25:27,120
+ And then we see what we can use, right?
+
+248
+00:25:27,120 --> 00:25:29,120
+ So here we can apply one.
+
+249
+00:25:29,120 --> 00:25:31,120
+ For all X, this implication holds true.
+
+250
+00:25:31,120 --> 00:25:36,120
+ So in particular, for our particular X that we have chosen, this implication holds true.
+
+251
+00:25:36,120 --> 00:25:42,120
+ So we have B of X and implies I of X, and we assume that B of X is true.
+
+252
+00:25:42,120 --> 00:25:48,120
+ So we are obtaining the truth of I of X.
+
+253
+00:25:48,120 --> 00:25:49,120
+ Then we can use three.
+
+254
+00:25:49,120 --> 00:25:53,120
+ Again, this whole implication holds true for all X.
+
+255
+00:25:53,120 --> 00:25:55,120
+ So it holds true for our particular X.
+
+256
+00:25:55,120 --> 00:25:58,120
+ So we can instantiate the three with our particular X.
+
+257
+00:25:58,120 --> 00:25:59,120
+ We have I of X.
+
+258
+00:25:59,120 --> 00:26:01,120
+ So we get D of X out of it.
+
+259
+00:26:01,120 --> 00:26:16,120
+ And then finally, the, so here it says by two, by three, this should be by two.
+
+260
+00:26:16,120 --> 00:26:19,120
+ That's a typo.
+
+261
+00:26:19,120 --> 00:26:23,120
+ Let me correct that first.
+
+262
+00:26:23,120 --> 00:26:24,120
+ So.
+
+263
+00:26:24,120 --> 00:26:33,120
+ And finally, by the instantiation of the second part written down here, when we have D of X,
+
+264
+00:26:33,120 --> 00:26:34,120
+ right?
+
+265
+00:26:34,120 --> 00:26:36,120
+ We instantiate this with the particular X.
+
+266
+00:26:36,120 --> 00:26:38,120
+ D of X implies not M of X.
+
+267
+00:26:38,120 --> 00:26:40,120
+ So we get not M of X.
+
+268
+00:26:40,120 --> 00:26:43,120
+ And not M of X was the thing that we wanted to show.
+
+269
+00:26:43,120 --> 00:26:45,120
+ So we've shown at this indication, right?
+
+270
+00:26:45,120 --> 00:26:47,120
+ So it's just following a chain of application.
+
+271
+00:26:47,120 --> 00:26:49,120
+ Everything is universally quantified.
+
+272
+00:26:49,120 --> 00:26:51,120
+ So this wasn't particularly difficult.
+
+273
+00:26:51,120 --> 00:26:56,120
+ But this is always the structure that such an argument will take.
+
+274
+00:26:56,120 --> 00:26:57,120
+ So, okay.
+
+275
+00:26:57,120 --> 00:26:58,120
+ Okay.
+
+276
+00:26:58,120 --> 00:26:59,120
+ Questions about this.
+
+277
+00:26:59,120 --> 00:27:01,120
+ So hopefully it's reasonably clear.
+
+278
+00:27:01,120 --> 00:27:02,120
+ Okay.
+
+279
+00:27:02,120 --> 00:27:03,120
+ We're doing reasonably well on time.
+
+280
+00:27:03,120 --> 00:27:17,120
+ So we can get into maybe just the modeling of the second argument.
+
+281
+00:27:17,120 --> 00:27:22,120
+ Maybe we don't have to go through the proof because it's equally straightforward.
+
+282
+00:27:22,120 --> 00:27:23,120
+ Okay.
+
+283
+00:27:23,120 --> 00:27:30,120
+ So at the very beginning, we said that here's a deduction that sounds valid, but we can't
+
+284
+00:27:30,120 --> 00:27:33,120
+ formulate it in propositional logic.
+
+285
+00:27:33,120 --> 00:27:35,120
+ All horses are animals.
+
+286
+00:27:35,120 --> 00:27:38,120
+ Therefore, all horse heads are animal heads.
+
+287
+00:27:38,120 --> 00:27:43,120
+ So the question is, how would you model such a statement?
+
+288
+00:27:43,120 --> 00:27:48,120
+ Well, probably the first thing here is relatively straightforward.
+
+289
+00:27:48,120 --> 00:27:54,120
+ You have horses and animals and they're being universally quantified.
+
+290
+00:27:54,120 --> 00:27:58,120
+ So again, we have references to objects that we want to quantify over.
+
+291
+00:27:58,120 --> 00:28:07,120
+ So we probably need to introduce predicates for each of them.
+
+292
+00:28:07,120 --> 00:28:10,120
+ Because we have this quantifier here.
+
+293
+00:28:10,120 --> 00:28:12,120
+ And then we have another quantifier here.
+
+294
+00:28:12,120 --> 00:28:13,120
+ All.
+
+295
+00:28:13,120 --> 00:28:14,120
+ Yeah.
+
+296
+00:28:14,120 --> 00:28:16,120
+ And now we're referring to horse heads.
+
+297
+00:28:16,120 --> 00:28:25,120
+ So we need to be able to somehow refer to heads, but we need to refer to heads that are
+
+298
+00:28:25,120 --> 00:28:30,120
+ heads of things where we know that the thing is a horse or an animal, respectively.
+
+299
+00:28:30,120 --> 00:28:37,120
+ So the way we probably have to model this is to say something is the head of something.
+
+300
+00:28:37,120 --> 00:28:41,120
+ So you would use a binary principle.
+
+301
+00:28:41,120 --> 00:28:47,120
+ With this, you could now formulate the premise and the conclusion in predicate logic.
+
+302
+00:28:47,120 --> 00:28:51,120
+ All horses are animals is straightforward.
+
+303
+00:28:51,120 --> 00:28:55,120
+ For all X, if X is a horse, then X is an animal.
+
+304
+00:28:55,120 --> 00:28:59,120
+ All horse heads are animal heads is more complicated.
+
+305
+00:28:59,120 --> 00:29:05,120
+ So first, you have to ask yourself, how do you express that something is the head of a horse or the head of an animal?
+
+306
+00:29:05,120 --> 00:29:13,120
+ Well, the way you would probably do it is, so X is the head of a horse, if and only if there is some Y.
+
+307
+00:29:13,120 --> 00:29:20,120
+ So that Y is a horse and X is the head of one.
+
+308
+00:29:20,120 --> 00:29:29,120
+ And say X is the head of an animal, if and only if there exists a Y, then Y is an animal and X is the head of one.
+
+309
+00:29:29,120 --> 00:29:38,120
+ And then, so this represents X is a horse head, this represents X is an animal head.
+
+310
+00:29:38,120 --> 00:29:46,120
+ The rest of the statement is then straightforward to, once you have this, it's straightforward to formalize.
+
+311
+00:29:46,120 --> 00:29:52,120
+ All horse heads are animal heads means if you're a horse head, then you're an animal head.
+
+312
+00:29:52,120 --> 00:29:55,120
+ So it's just this implication.
+
+313
+00:29:55,120 --> 00:29:59,120
+ And this implication should hold true for all X.
+
+314
+00:29:59,120 --> 00:30:00,120
+ Okay.
+
+315
+00:30:00,120 --> 00:30:03,120
+ And of course, this is proved equally straightforwardly as before.
+
+316
+00:30:03,120 --> 00:30:05,120
+ Maybe let me just mention it, right?
+
+317
+00:30:05,120 --> 00:30:08,120
+ So if you want to prove this, you pick some X.
+
+318
+00:30:08,120 --> 00:30:11,120
+ So you look at the conclusion, you pick some X.
+
+319
+00:30:11,120 --> 00:30:17,120
+ You assume that the premise holds true, so there exists a Y, such that Y is a horse and you are the head of Y.
+
+320
+00:30:17,120 --> 00:30:26,120
+ So since you have the existential quantifier here in the premise, you're given this, you get as a resource some Y.
+
+321
+00:30:26,120 --> 00:30:30,120
+ With the property that Y is a horse and X is the head of Y.
+
+322
+00:30:30,120 --> 00:30:35,120
+ Now you can use the first clause instantiated with your Y, right?
+
+323
+00:30:35,120 --> 00:30:38,120
+ This holds true for all X, so in particular holds true for Y.
+
+324
+00:30:38,120 --> 00:30:40,120
+ If Y is a horse, then Y is an animal.
+
+325
+00:30:40,120 --> 00:30:43,120
+ So you get additionally that the Y you've picked is an animal.
+
+326
+00:30:43,120 --> 00:30:49,120
+ And then you already have the, and then you need to prove that this existential statement is true.
+
+327
+00:30:49,120 --> 00:30:53,120
+ Here you pick as the witness for this existential statement.
+
+328
+00:30:53,120 --> 00:30:57,120
+ So the thing that makes an existential statement true is usually called the witness.
+
+329
+00:30:57,120 --> 00:31:02,120
+ The witness for the existential statement, you pick your Y that you've picked in the premise, right?
+
+330
+00:31:02,120 --> 00:31:07,120
+ Your horse that you are head of, that will be the animal you are head of, obviously.
+
+331
+00:31:07,120 --> 00:31:15,120
+ And you have deduced that animal if Y is true and you know that head XY is true, so you have shown the conclusion.
+
+332
+00:31:15,120 --> 00:31:16,120
+ Okay.
+
+333
+00:31:16,120 --> 00:31:36,120
+ Okay, questions about this modeling process or anything that I mentioned in the last slides.
+
+334
+00:31:36,120 --> 00:31:57,120
+ Okay, so then I'd like to, as announced, say a little bit more about the interactions between quantifiers and propositional connectives.
+
+335
+00:31:57,120 --> 00:32:03,120
+ So let me say quantifiers and propositional connectives.
+
+336
+00:32:03,120 --> 00:32:13,120
+ So I hope to be able to get to the point where I can introduce the notion of the pre-next normal form, which is pretty useful.
+
+337
+00:32:13,120 --> 00:32:20,120
+ So what I want to do is I want to show that if you have any formula in predicate logic, such as this one,
+
+338
+00:32:20,120 --> 00:32:38,120
+ you can always transform it into a formula where all of the quantifiers are in the front and the remaining formula is just a propositional formula with three variables.
+
+339
+00:32:38,120 --> 00:32:48,120
+ For example, in propositional logic and also in predicate logic, we've essentially seen this rule for quantifiers that you can push the negation inside and you have to swap the quantifiers.
+
+340
+00:32:48,120 --> 00:32:51,120
+ And for propositional connectives, and for propositional connectives, you've seen similar things.
+
+341
+00:32:51,120 --> 00:32:56,120
+ When you have an and that is negated, you can push the negation inside and you have to replace the and with the or.
+
+342
+00:32:56,120 --> 00:33:02,120
+ But when you have an or that is negated, you push the negation inside and you replace the or by an and, and so on.
+
+343
+00:33:02,120 --> 00:33:08,120
+ So you can turn any propositional formula into one where the negation happens only at the atomic propositions.
+
+344
+00:33:08,120 --> 00:33:14,120
+ And you can turn any predicate formula into one where the negation only happens at the atomic predicates.
+
+345
+00:33:14,120 --> 00:33:19,120
+ Now we want to do a similar thing where we push the quantifiers all to the outside.
+
+346
+00:33:19,120 --> 00:33:25,120
+ So you have a big alternation of quantifiers at the front and everything else is just propositional logic.
+
+347
+00:33:25,120 --> 00:33:29,120
+ So a few more rules about quantifiers.
+
+348
+00:33:29,120 --> 00:33:32,120
+ Now we've already seen two rules.
+
+349
+00:33:32,120 --> 00:33:51,120
+ Okay, before I do this, let me say, I will say, whenever I write p of x, I mean that p contains x as a free variable.
+
+350
+00:33:51,120 --> 00:34:04,120
+ It does not mean, or let's say, p is also allowed to contain further free variables.
+
+351
+00:34:04,120 --> 00:34:10,120
+ So when I write a predicate p of x, I'm just indicating x is a free variable, but p could have many variables.
+
+352
+00:34:10,120 --> 00:34:14,120
+ It's not a predicate that has only one free variable.
+
+353
+00:34:14,120 --> 00:34:18,120
+ That's probably useful.
+
+354
+00:34:18,120 --> 00:34:29,120
+ So the first, okay, the first rules that we've already seen are rules for negation.
+
+355
+00:34:29,120 --> 00:34:47,120
+ So when you have a statement not for all x, p of x that is equivalent to the existent x such that not p of x.
+
+356
+00:34:47,120 --> 00:35:05,120
+ And duly that does not existent x such that p of x is equivalent to for all x, not p of x.
+
+357
+00:35:05,120 --> 00:35:08,120
+ Now we could ask, what about the other connectives?
+
+358
+00:35:08,120 --> 00:35:14,120
+ So what are the rules for and?
+
+359
+00:35:14,120 --> 00:35:22,120
+ How do quantifiers interact with the and?
+
+360
+00:35:22,120 --> 00:35:27,120
+ And we have to make maybe a few case distinctions here.
+
+361
+00:35:27,120 --> 00:35:30,120
+ It's going to be all pretty obvious.
+
+362
+00:35:30,120 --> 00:35:37,120
+ So let's say we have two predicates, p and q, and we have p of x and q of x.
+
+363
+00:35:37,120 --> 00:35:40,120
+ And we have to universally quantify this.
+
+364
+00:35:40,120 --> 00:35:45,120
+ So they both have the free variable x, which is bound by a universal quantifier.
+
+365
+00:35:45,120 --> 00:35:56,120
+ And this is going to be the same as for all x, p of x and for all x, q of x.
+
+366
+00:35:56,120 --> 00:36:00,120
+ And I hope that is intuitively completely obvious.
+
+367
+00:36:00,120 --> 00:36:17,120
+ If for all x it is true that p of x is true and q of x is true, then for all x it is true that p of x is true and for all x it is true that q of x is true.
+
+368
+00:36:17,120 --> 00:36:24,120
+ So if we do the same thing with the existential quantifier.
+
+369
+00:36:24,120 --> 00:36:28,120
+ I'll just replace the quantifier with the quantifier here.
+
+370
+00:36:28,120 --> 00:36:34,120
+ And maybe, okay, we don't know the relation yet.
+
+371
+00:36:34,120 --> 00:36:44,120
+ And we have, let's say, let's say the same situation where we have one variable x.
+
+372
+00:36:44,120 --> 00:36:49,120
+ And we're looking at the statement that exists in x such as p of x and q of x.
+
+373
+00:36:49,120 --> 00:37:02,120
+ Then it's clear that, yes, if there exists in x such as p of x and q of x, then there exists in x such as p of x and there exists in x such as q of x.
+
+374
+00:37:02,120 --> 00:37:07,120
+ Because you can take that x that satisfies both p of x and q of x.
+
+375
+00:37:07,120 --> 00:37:10,120
+ But of course, in general, the converse is false.
+
+376
+00:37:10,120 --> 00:37:15,120
+ If there exists in x such as p of x holds true and there exists in x such as q of x holds true,
+
+377
+00:37:15,120 --> 00:37:21,120
+ there need not exist in x such as both p of x and q of x hold true for this particular x.
+
+378
+00:37:21,120 --> 00:37:27,120
+ Because the witness for the first thing here could be very different from the witness for the second thing here.
+
+379
+00:37:27,120 --> 00:37:32,120
+ For example, there exists an even integer.
+
+380
+00:37:32,120 --> 00:37:34,120
+ There exists an odd integer.
+
+381
+00:37:34,120 --> 00:37:36,120
+ So there exists an integer which is even.
+
+382
+00:37:36,120 --> 00:37:38,120
+ There exists an integer which is odd.
+
+383
+00:37:38,120 --> 00:37:42,120
+ But it's certainly not the case that there exists an integer which is both even and odd.
+
+384
+00:37:42,120 --> 00:37:45,120
+ If we say we look at positive integers only.
+
+385
+00:37:45,120 --> 00:38:03,120
+ So the converse here, so this implication is not reverse in general.
+
+386
+00:38:03,120 --> 00:38:12,120
+ However, in some sense, you know, the problem here is that we're asking for something relatively strong.
+
+387
+00:38:12,120 --> 00:38:17,120
+ We're asking, well, the existent x such as p of x holds true, the existent x such as q of x holds true.
+
+388
+00:38:17,120 --> 00:38:22,120
+ We shouldn't assume that there exists a single x such as p of x and q of x hold true simultaneously.
+
+389
+00:38:22,120 --> 00:38:29,120
+ What we can, of course, say is if we, let's say, rename the x here to a y.
+
+390
+00:38:29,120 --> 00:38:36,120
+ So there exists an x such as p of x and there exists a y such as q of y.
+
+391
+00:38:36,120 --> 00:38:52,120
+ Then this will be equivalent to, there exists an x and there exists a y such as p of x and q of y.
+
+392
+00:38:52,120 --> 00:39:12,120
+ Now let's duly look at the rules for all.
+
+393
+00:39:12,120 --> 00:39:19,120
+ I should say they essentially follow from the rules for and and negation because you can express all in terms of and and negation.
+
+394
+00:39:19,120 --> 00:39:23,120
+ You can express all in terms of and and negation.
+
+395
+00:39:23,120 --> 00:39:28,120
+ And here it's going to be the other way around.
+
+396
+00:39:28,120 --> 00:39:35,120
+ So, okay, let's maybe start with the universal quantifier.
+
+397
+00:39:35,120 --> 00:39:55,120
+ If you have for all x that p of x or q of x, let's say we are comparing it with the statement.
+
+398
+00:39:55,120 --> 00:39:58,120
+ For all x.
+
+399
+00:39:58,120 --> 00:40:02,120
+ For all x p of x or for all x q of x.
+
+400
+00:40:02,120 --> 00:40:07,120
+ So what can we say about the relation of these two statements?
+
+401
+00:40:07,120 --> 00:40:12,120
+ Well, if for all x p of x or for all x q of x.
+
+402
+00:40:12,120 --> 00:40:19,120
+ Then for all x p of x or q of x.
+
+403
+00:40:19,120 --> 00:40:24,120
+ Because either for all x p of x, in which case p of x is always true.
+
+404
+00:40:24,120 --> 00:40:27,120
+ So p of x or q of x is always true.
+
+405
+00:40:27,120 --> 00:40:28,120
+ Or for all x q of x.
+
+406
+00:40:28,120 --> 00:40:29,120
+ So q of x is always true.
+
+407
+00:40:29,120 --> 00:40:31,120
+ Or p of x or q of x is always true.
+
+408
+00:40:31,120 --> 00:40:34,120
+ So we have this implication in this direction.
+
+409
+00:40:34,120 --> 00:40:37,120
+ So you can pull the universal quantifier out.
+
+410
+00:40:37,120 --> 00:40:40,120
+ But in general, you can't go the other way.
+
+411
+00:40:40,120 --> 00:40:41,120
+ Right?
+
+412
+00:40:41,120 --> 00:40:48,120
+ For instance, for all positive natural numbers, the number is either even or odd.
+
+413
+00:40:48,120 --> 00:40:49,120
+ Right?
+
+414
+00:40:49,120 --> 00:40:50,120
+ It's true.
+
+415
+00:40:50,120 --> 00:40:55,120
+ But it's not true that every positive number is even or every positive number is odd.
+
+416
+00:40:55,120 --> 00:40:56,120
+ Both of these would be false.
+
+417
+00:40:56,120 --> 00:41:03,120
+ The point is that for different x, sometimes p could hold true and sometimes q could hold true.
+
+418
+00:41:03,120 --> 00:41:12,120
+ It doesn't have to be that always p holds true or always q holds true.
+
+419
+00:41:12,120 --> 00:41:25,120
+ So when we look at the situation for the existential quantifier, so we replace this with an or.
+
+420
+00:41:25,120 --> 00:41:26,120
+ Then it's a bit better.
+
+421
+00:41:26,120 --> 00:41:35,120
+ Then we get both relative directions.
+
+422
+00:41:35,120 --> 00:41:41,120
+ Because if there exists an x that satisfies p or q, yes, then there exists an x that satisfies
+
+423
+00:41:41,120 --> 00:41:44,120
+ p or there exists an x that satisfies q.
+
+424
+00:41:44,120 --> 00:41:47,120
+ Pick your x that satisfies one of the two things.
+
+425
+00:41:47,120 --> 00:41:48,120
+ Right?
+
+426
+00:41:48,120 --> 00:41:51,120
+ And then you know which one of these is true.
+
+427
+00:41:51,120 --> 00:41:56,120
+ If there exists an x that satisfies p or there exists an x that satisfies q.
+
+428
+00:41:56,120 --> 00:41:57,120
+ Well, one of these is true.
+
+429
+00:41:57,120 --> 00:41:58,120
+ Pick whichever one is true.
+
+430
+00:41:58,120 --> 00:42:01,120
+ Let's say there exists an x that satisfies p.
+
+431
+00:42:01,120 --> 00:42:04,120
+ This x will also satisfy p or q.
+
+432
+00:42:04,120 --> 00:42:09,120
+ So here both directions are fine.
+
+433
+00:42:09,120 --> 00:42:12,120
+ Now this was all probably relatively obvious.
+
+434
+00:42:12,120 --> 00:42:20,120
+ Now I want to get to the one potentially slightly tricky thing.
+
+435
+00:42:20,120 --> 00:42:30,120
+ The rules for implies.
+
+436
+00:42:30,120 --> 00:42:31,120
+ Yeah, okay.
+
+437
+00:42:31,120 --> 00:42:35,120
+ So there's one obvious thing that happens with implies.
+
+438
+00:42:35,120 --> 00:42:44,120
+ And here I'm only interested in implications where either the premise or the conclusion does
+
+439
+00:42:44,120 --> 00:42:50,120
+ not contain the variable we're quantifying over as a free variable.
+
+440
+00:42:50,120 --> 00:42:51,120
+ So let me write q of x.
+
+441
+00:42:51,120 --> 00:42:51,120
+ So one thing that's easy.
+
+442
+00:42:51,120 --> 00:42:51,120
+ Is q a good name?
+
+443
+00:42:51,120 --> 00:42:51,120
+ Yeah, I'll call it q anyway.
+
+444
+00:42:51,120 --> 00:42:52,120
+ Hmm.
+
+445
+00:42:52,120 --> 00:42:53,120
+ Okay.
+
+446
+00:42:53,120 --> 00:42:54,120
+ Let me say.
+
+447
+00:42:54,120 --> 00:42:55,120
+ Let me say for all that.
+
+448
+00:42:55,120 --> 00:42:56,120
+ It doesn't.
+
+449
+00:42:56,120 --> 00:42:57,120
+ For all x, p implies q of x.
+
+450
+00:42:57,120 --> 00:42:57,120
+ And here I really want that.
+
+451
+00:42:57,120 --> 00:42:57,120
+ Okay.
+
+452
+00:42:57,120 --> 00:42:58,120
+ Let me say.
+
+453
+00:42:58,120 --> 00:42:59,120
+ Okay.
+
+454
+00:42:59,120 --> 00:43:00,120
+ Let me say for all that.
+
+455
+00:43:00,120 --> 00:43:01,120
+ It doesn't.
+
+456
+00:43:01,120 --> 00:43:02,120
+ Okay.
+
+457
+00:43:02,120 --> 00:43:03,120
+ Okay.
+
+458
+00:43:03,120 --> 00:43:03,120
+ For all x, p implies q of x.
+
+459
+00:43:03,120 --> 00:43:04,120
+ And here I really want that.
+
+460
+00:43:04,120 --> 00:43:05,120
+ Okay.
+
+461
+00:43:05,120 --> 00:43:06,120
+ Let me say.
+
+462
+00:43:06,120 --> 00:43:07,120
+ Okay.
+
+463
+00:43:07,120 --> 00:43:08,120
+ Okay.
+
+464
+00:43:08,120 --> 00:43:09,120
+ Okay.
+
+465
+00:43:09,120 --> 00:43:10,120
+ Okay.
+
+466
+00:43:10,120 --> 00:43:14,120
+ This is equivalent to p implies for all x q of x.
+
+467
+00:43:14,120 --> 00:43:15,120
+ And the same thing.
+
+468
+00:43:15,120 --> 00:43:16,120
+ Okay.
+
+469
+00:43:16,120 --> 00:43:17,120
+ And here I really want that.
+
+470
+00:43:17,120 --> 00:43:18,120
+ Okay.
+
+471
+00:43:18,120 --> 00:43:19,120
+ Let me say.
+
+472
+00:43:19,120 --> 00:43:20,120
+ Okay.
+
+473
+00:43:20,120 --> 00:43:41,120
+ This is equivalent to p implies for all x q of x.
+
+474
+00:43:41,120 --> 00:43:46,120
+ And the same thing.
+
+475
+00:43:46,120 --> 00:44:02,120
+ For the existential quantifier.
+
+476
+00:44:02,120 --> 00:44:06,120
+ Here I want to say that.
+
+477
+00:44:06,120 --> 00:44:07,120
+ x does not appear.
+
+478
+00:44:07,120 --> 00:44:09,120
+ 3 and p.
+
+479
+00:44:09,120 --> 00:44:10,120
+ Just.
+
+480
+00:44:10,120 --> 00:44:11,120
+ Yeah.
+
+481
+00:44:11,120 --> 00:44:12,120
+ So we're clear about this.
+
+482
+00:44:12,120 --> 00:44:14,120
+ Now the one subtle thing is that.
+
+483
+00:44:14,120 --> 00:44:21,120
+ What happens if we have a situation where.
+
+484
+00:44:21,120 --> 00:44:31,120
+ The thing we are quantifying over is in the premise.
+
+485
+00:44:31,120 --> 00:44:32,120
+ So what if we are looking at.
+
+486
+00:44:32,120 --> 00:44:38,120
+ So what if we are looking at.
+
+487
+00:44:38,120 --> 00:44:43,120
+ There exists an x to the p of x.
+
+488
+00:44:43,120 --> 00:44:44,120
+ Implies q.
+
+489
+00:44:44,120 --> 00:44:45,120
+ So this is going to be equivalent.
+
+490
+00:44:45,120 --> 00:44:46,120
+ I claim.
+
+491
+00:44:46,120 --> 00:44:47,120
+ For all x.
+
+492
+00:44:47,120 --> 00:44:48,120
+ P of x.
+
+493
+00:44:48,120 --> 00:44:49,120
+ Implies q.
+
+494
+00:44:49,120 --> 00:44:50,120
+ So this is going to be equivalent.
+
+495
+00:44:50,120 --> 00:44:51,120
+ I claim.
+
+496
+00:44:51,120 --> 00:44:52,120
+ For all x.
+
+497
+00:44:52,120 --> 00:44:53,120
+ P of x.
+
+498
+00:44:53,120 --> 00:44:54,120
+ Implies q.
+
+499
+00:44:54,120 --> 00:44:57,120
+ So we have to swap the quantifier.
+
+500
+00:44:57,120 --> 00:44:58,120
+ And dually.
+
+501
+00:44:58,120 --> 00:44:58,120
+ If I claim.
+
+502
+00:44:58,120 --> 00:44:59,120
+ For all x.
+
+503
+00:44:59,120 --> 00:45:00,120
+ P of x.
+
+504
+00:45:00,120 --> 00:45:01,120
+ Implies q.
+
+505
+00:45:01,120 --> 00:45:02,120
+ So we have to swap the quantifier.
+
+506
+00:45:02,120 --> 00:45:03,120
+ And dually.
+
+507
+00:45:03,120 --> 00:45:04,120
+ For all x.
+
+508
+00:45:04,120 --> 00:45:05,120
+ P of x.
+
+509
+00:45:05,120 --> 00:45:06,120
+ Implies q.
+
+510
+00:45:06,120 --> 00:45:07,120
+ So we have to swap the quantifier.
+
+511
+00:45:07,120 --> 00:45:07,120
+ And dually.
+
+512
+00:45:07,120 --> 00:45:08,120
+ If I claim.
+
+513
+00:45:08,120 --> 00:45:09,120
+ For all x.
+
+514
+00:45:09,120 --> 00:45:10,120
+ P of x.
+
+515
+00:45:10,120 --> 00:45:11,120
+ Implies q.
+
+516
+00:45:11,120 --> 00:45:12,120
+ That is equivalent to.
+
+517
+00:45:12,120 --> 00:45:13,120
+ There exists an x.
+
+518
+00:45:13,120 --> 00:45:14,120
+ Such that.
+
+519
+00:45:14,120 --> 00:45:15,120
+ P of x.
+
+520
+00:45:15,120 --> 00:45:16,120
+ Implies q.
+
+521
+00:45:16,120 --> 00:45:17,120
+ And in all of these.
+
+522
+00:45:17,120 --> 00:45:18,120
+ x.
+
+523
+00:45:18,120 --> 00:45:19,120
+ Does not appear.
+
+524
+00:45:19,120 --> 00:45:20,120
+ Free.
+
+525
+00:45:20,120 --> 00:45:21,120
+ In.
+
+526
+00:45:21,120 --> 00:45:22,120
+ Q.
+
+527
+00:45:22,120 --> 00:45:23,120
+ Just so we are clear.
+
+528
+00:45:23,120 --> 00:45:24,120
+ So we are not somehow.
+
+529
+00:45:24,120 --> 00:45:25,120
+ Binding a value.
+
+530
+00:45:25,120 --> 00:45:26,120
+ That.
+
+531
+00:45:26,120 --> 00:45:27,120
+ Wasn't bound before.
+
+532
+00:45:27,120 --> 00:45:28,120
+ Okay.
+
+533
+00:45:28,120 --> 00:45:29,120
+ Now.
+
+534
+00:45:29,120 --> 00:45:30,120
+ Okay.
+
+535
+00:45:30,120 --> 00:45:31,120
+ I have.
+
+536
+00:45:31,120 --> 00:45:32,120
+ Given you.
+
+537
+00:45:32,120 --> 00:45:33,120
+ A lot of these.
+
+538
+00:45:33,120 --> 00:45:34,120
+ Rules.
+
+539
+00:45:34,120 --> 00:45:35,120
+ Um.
+
+540
+00:45:35,120 --> 00:45:36,120
+ I just want to point out.
+
+541
+00:45:36,120 --> 00:45:37,120
+ And I'll do this next time.
+
+542
+00:45:37,120 --> 00:45:38,120
+ Um.
+
+543
+00:45:38,120 --> 00:45:39,120
+ We don't have time now.
+
+544
+00:45:39,120 --> 00:45:40,120
+ Uh.
+
+545
+00:45:40,120 --> 00:45:41,120
+ Maybe all of these rules.
+
+546
+00:45:41,120 --> 00:45:42,120
+ Are kind of obvious.
+
+547
+00:45:42,120 --> 00:45:43,120
+ I didn't say much about this.
+
+548
+00:45:43,120 --> 00:45:44,120
+ Okay.
+
+549
+00:45:44,120 --> 00:45:45,120
+ I'll discuss this again next time.
+
+550
+00:45:45,120 --> 00:45:46,120
+ But.
+
+551
+00:45:46,120 --> 00:45:47,120
+ This rule.
+
+552
+00:45:47,120 --> 00:45:48,120
+ If you look at this.
+
+553
+00:45:48,120 --> 00:45:49,120
+ This.
+
+554
+00:45:49,120 --> 00:45:50,120
+ Is.
+
+555
+00:45:50,120 --> 00:45:51,120
+ If you look at this.
+
+556
+00:45:51,120 --> 00:45:52,120
+ Is.
+
+557
+00:45:52,120 --> 00:45:53,120
+ If you look at this.
+
+558
+00:45:53,120 --> 00:45:54,120
+ Is.
+
+559
+00:45:54,120 --> 00:45:55,120
+ Is.
+
+560
+00:45:55,120 --> 00:45:56,120
+ Um.
+
+561
+00:45:56,120 --> 00:45:57,120
+ Maybe all of these rules are kind of obvious.
+
+562
+00:45:57,120 --> 00:45:58,120
+ I didn't say much about this.
+
+563
+00:45:58,120 --> 00:45:59,120
+ Okay.
+
+564
+00:45:59,120 --> 00:46:00,120
+ I'll discuss this again next time.
+
+565
+00:46:00,120 --> 00:46:01,120
+ But.
+
+566
+00:46:01,120 --> 00:46:02,120
+ This rule.
+
+567
+00:46:02,120 --> 00:46:03,120
+ If you look at this.
+
+568
+00:46:03,120 --> 00:46:05,120
+ It seems kind of dangerous.
+
+569
+00:46:05,120 --> 00:46:07,120
+ After everything I've told you about.
+
+570
+00:46:07,120 --> 00:46:08,120
+ Um.
+
+571
+00:46:08,120 --> 00:46:09,120
+ How logic works.
+
+572
+00:46:09,120 --> 00:46:10,120
+ Yeah.
+
+573
+00:46:10,120 --> 00:46:12,120
+ Because if you want to show.
+
+574
+00:46:12,120 --> 00:46:13,120
+ That.
+
+575
+00:46:13,120 --> 00:46:14,120
+ An existential statement is true.
+
+576
+00:46:14,120 --> 00:46:15,120
+ You have to find a witness.
+
+577
+00:46:15,120 --> 00:46:17,120
+ For this existential statement.
+
+578
+00:46:17,120 --> 00:46:19,120
+ And here you have something like.
+
+579
+00:46:19,120 --> 00:46:21,120
+ You have only a universal thing.
+
+580
+00:46:21,120 --> 00:46:23,120
+ Can apply something.
+
+581
+00:46:23,120 --> 00:46:24,120
+ So how on earth.
+
+582
+00:46:24,120 --> 00:46:26,120
+ Could you possibly find a witness for this.
+
+583
+00:46:26,120 --> 00:46:28,120
+ This is something I'd like to discuss.
+
+584
+00:46:28,120 --> 00:46:29,120
+ Uh.
+
+585
+00:46:29,120 --> 00:46:30,120
+ Next time.
+
+586
+00:46:30,120 --> 00:46:31,120
+ Because it's pretty subtle.
+
+587
+00:46:31,120 --> 00:46:32,120
+ The one thing I want to point out.
+
+588
+00:46:32,120 --> 00:46:33,120
+ As the last thing now.
+
+589
+00:46:33,120 --> 00:46:34,120
+ Is that.
+
+590
+00:46:34,120 --> 00:46:35,120
+ If you look at these rules.
+
+591
+00:46:35,120 --> 00:46:36,120
+ Uh.
+
+592
+00:46:36,120 --> 00:46:37,120
+ You always have a rule.
+
+593
+00:46:37,120 --> 00:46:39,120
+ That allows you.
+
+594
+00:46:39,120 --> 00:46:40,120
+ To.
+
+595
+00:46:40,120 --> 00:46:41,120
+ Uh.
+
+596
+00:46:41,120 --> 00:46:42,120
+ Take a formula.
+
+597
+00:46:42,120 --> 00:46:43,120
+ That has.
+
+598
+00:46:43,120 --> 00:46:44,120
+ Propositional connectives.
+
+599
+00:46:44,120 --> 00:46:45,120
+ At the top level.
+
+600
+00:46:45,120 --> 00:46:46,120
+ And quantifiers.
+
+601
+00:46:46,120 --> 00:46:47,120
+ At a lower level.
+
+602
+00:46:47,120 --> 00:46:49,120
+ And push the quantifier.
+
+603
+00:46:49,120 --> 00:46:50,120
+ To the top level.
+
+604
+00:46:50,120 --> 00:46:51,120
+ So that will give us.
+
+605
+00:46:51,120 --> 00:46:52,120
+ Something.
+
+606
+00:46:52,120 --> 00:46:53,120
+ That will be called.
+
+607
+00:46:53,120 --> 00:46:54,120
+ The three next normal form.
+
+608
+00:46:54,120 --> 00:46:55,120
+ Of the formula.
+
+609
+00:46:55,120 --> 00:46:56,120
+ And yeah.
+
+610
+00:46:56,120 --> 00:46:57,120
+ So.
+
+611
+00:46:57,120 --> 00:46:58,120
+ Uh.
+
+612
+00:46:58,120 --> 00:46:59,120
+ We've run out of time.
+
+613
+00:46:59,120 --> 00:47:00,120
+ So we'll continue this next week.
+
+614
+00:47:00,120 --> 00:47:01,120
+ I do want to say.
+
+615
+00:47:01,120 --> 00:47:02,120
+ Um.
+
+616
+00:47:02,120 --> 00:47:03,120
+ As a final remark.
+
+617
+00:47:03,120 --> 00:47:04,120
+ Uh.
+
+618
+00:47:04,120 --> 00:47:05,120
+ After wrapping up the logic.
+
+619
+00:47:05,120 --> 00:47:06,120
+ For next week.
+
+620
+00:47:06,120 --> 00:47:07,120
+ We're going to do.
+
+621
+00:47:07,120 --> 00:47:08,120
+ Induction.
+
+622
+00:47:08,120 --> 00:47:09,120
+ Inductive data types.
+
+623
+00:47:09,120 --> 00:47:10,120
+ Inductive functions.
+
+624
+00:47:10,120 --> 00:47:12,120
+ So it's going to be.
+
+625
+00:47:12,120 --> 00:47:13,120
+ A bit more.
+
+626
+00:47:13,120 --> 00:47:14,120
+ Mathematical.
+
+627
+00:47:14,120 --> 00:47:15,120
+ So if you found.
+
+628
+00:47:15,120 --> 00:47:16,120
+ One of this was.
+
+629
+00:47:16,120 --> 00:47:17,120
+ Okay.
+
+630
+00:47:17,120 --> 00:47:18,120
+ Just the few.
+
+631
+00:47:18,120 --> 00:47:19,120
+ Simple definitions.
+
+632
+00:47:19,120 --> 00:47:20,120
+ It's getting.
+
+633
+00:47:20,120 --> 00:47:21,120
+ A lot more fun.
+
+634
+00:47:21,120 --> 00:47:22,120
+ We're going to do.
+
+635
+00:47:22,120 --> 00:47:23,120
+ Maths and games.
+
+636
+00:47:23,120 --> 00:47:24,120
+ And processes.
+
+637
+00:47:24,120 --> 00:47:25,120
+ Okay.
+
+638
+00:47:25,120 --> 00:47:26,120
+ That's all for now.
+
+639
+00:47:26,120 --> 00:47:26,520
+ Thanks.
+

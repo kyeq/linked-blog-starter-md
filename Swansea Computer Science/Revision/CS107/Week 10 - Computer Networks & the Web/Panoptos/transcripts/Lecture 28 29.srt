@@ -1,0 +1,4628 @@
+1
+00:00:00,000 --> 00:00:02,000
+ 8 and 20, we're going to start with 28.
+
+2
+00:00:04,000 --> 00:00:10,660
+ And we're going to be putting the final pieces on the module content.
+
+3
+00:00:11,780 --> 00:00:16,860
+ And the general trend of this module has gone from the very precise, the very low level,
+
+4
+00:00:17,480 --> 00:00:25,720
+ the electronics, the bits, the logic, the circuits, up through layers of abstraction.
+
+5
+00:00:26,720 --> 00:00:32,940
+ And we're going to cover a bit in the way of some kind of uses of this material,
+
+6
+00:00:33,240 --> 00:00:35,720
+ some stuff that kind of ties a number of these aspects together,
+
+7
+00:00:36,160 --> 00:00:42,320
+ as well as being a sort of utility set of knowledge.
+
+8
+00:00:42,480 --> 00:00:45,120
+ Can you have a set of an uncountable noun? Probably not.
+
+9
+00:00:46,660 --> 00:00:52,840
+ And these things, these last few things that we'll talk about,
+
+10
+00:00:52,840 --> 00:00:56,000
+ will bring in some of the topics that we've discussed previously,
+
+11
+00:00:56,260 --> 00:01:02,400
+ but we'll also provide you with a little bit of grounding in some of the basic aspects of computer networks and web.
+
+12
+00:01:02,860 --> 00:01:08,100
+ And then that will stand you in good stead in later modules that will build on that knowledge.
+
+13
+00:01:09,120 --> 00:01:12,140
+ Okay, so first of all, we're going to talk about computer networks.
+
+14
+00:01:12,640 --> 00:01:16,600
+ So the first lecture is going to talk about some of the fundamentals of networking,
+
+15
+00:01:16,880 --> 00:01:20,240
+ what it means to have a network, how networks get joined together,
+
+16
+00:01:21,240 --> 00:01:30,580
+ one of the major ways of moving information between networks and talk a bit about protocols being an important part of how networking is defined
+
+17
+00:01:30,580 --> 00:01:33,300
+ and then later implemented is using certain protocols.
+
+18
+00:01:35,380 --> 00:01:47,040
+ A brief personal aside, I left school after GCSEs because I wanted to do more computing and I didn't have a computing A-level option at my school.
+
+19
+00:01:47,720 --> 00:01:56,940
+ And so I went to a further education college instead where I took a BTEC national diploma in IT practitioners, it was called.
+
+20
+00:01:56,940 --> 00:02:01,840
+ But the particular sub-focus, nope, the particular sub-focus was a drum and bass DJ.
+
+21
+00:02:02,100 --> 00:02:02,680
+ No, never mind.
+
+22
+00:02:03,000 --> 00:02:05,480
+ The particular focus was on networking.
+
+23
+00:02:06,020 --> 00:02:16,860
+ So as part of that, we learned particularly about the way that networks are made and some of the protocols and there's a particular qualification that you can get,
+
+24
+00:02:17,300 --> 00:02:25,540
+ which is administered by Cisco, a leading provider of networking technology, called the Cisco Network Academy.
+
+25
+00:02:26,600 --> 00:02:34,920
+ And if you are very interested in networking, then it's worth looking up how to get Cisco Certified Network Accreditation, CCNA.
+
+26
+00:02:36,680 --> 00:02:46,240
+ And that can be useful in certain aspects of more kind of system administrator and infrastructural level jobs.
+
+27
+00:02:48,460 --> 00:02:54,980
+ And I happen to quite like networking, so I know a reasonable amount about this stuff and rather enjoy it.
+
+28
+00:02:55,760 --> 00:03:04,940
+ So, computer networks emerged in a context of wanting to be able to share resources.
+
+29
+00:03:05,580 --> 00:03:15,120
+ We talked quite a bit earlier when we were discussing operating systems about this problem of expensive equipment, whenever it's going unused, being a waste.
+
+30
+00:03:15,120 --> 00:03:21,500
+ You pay a lot of money for your computer equipment, you want to get as much value out of it as possible, and that means running it as much as possible.
+
+31
+00:03:21,860 --> 00:03:30,360
+ There's also other reasons why you might want to run as much, such as that boot up and boot down take a lot of extra time, so you get some overhead there.
+
+32
+00:03:32,820 --> 00:03:38,420
+ And you want to be able to make the best use of your various peripherals as well.
+
+33
+00:03:38,800 --> 00:03:43,500
+ So, we talked about time sharing and operating systems coming out of that model.
+
+34
+00:03:43,500 --> 00:03:51,820
+ What we didn't really talk about is the idea that this also generated in the sense of connecting things together and the forming of networks.
+
+35
+00:03:52,300 --> 00:04:09,320
+ So, very early networks were little more than, here's a central unit of a computer, and then a bunch of peripherals connected to it using various thick cables, which, by the way, computer rooms had false floors, and all of the cabling would be run under the floors.
+
+36
+00:04:09,680 --> 00:04:24,720
+ So, that it was for health and safety, but also, especially in the product shots, if you happen to look up photographs of, I don't know, IBM System 360, it all looks very neat and clean, and not like the kind of collections of wires you associate with server farms today.
+
+37
+00:04:25,120 --> 00:04:38,200
+ So, connecting computers together for the purpose of communication came a bit later than that.
+
+38
+00:04:38,200 --> 00:04:44,440
+ We're talking about, we're talking about the 1970s, and this is in that same context of wanting to be able to share resources.
+
+39
+00:04:45,060 --> 00:04:46,520
+ You want to be able to send messages.
+
+40
+00:04:48,180 --> 00:05:06,080
+ So, that's kind of a motivator in the development of networking, but you could already send messages very effectively using phone or telegram or fax, so communication between humans using computers was not an early reason for developing networks.
+
+41
+00:05:06,440 --> 00:05:17,860
+ Rather, it was about sharing resources, so you've got a particular peripheral in one of your office rooms, you want to be able to use that throughout the whole building, you need to find a way to connect those things up.
+
+42
+00:05:17,860 --> 00:05:29,140
+ You want to be able to send data between different parts, different departments in your business, you need to be able to move that data around effectively, that's where this kind of need for sharing comes up.
+
+43
+00:05:29,200 --> 00:05:35,100
+ So, it's about resources in the sense of data information, but also computational hardware resources.
+
+44
+00:05:37,880 --> 00:05:48,700
+ Okay, and then larger networks emerged towards the end of the 1970s as networks grew beyond a single location, a single room.
+
+45
+00:05:48,700 --> 00:05:56,880
+ So, typically in a business context, you might want to have your offices in one city connected to offices in another city.
+
+46
+00:05:57,500 --> 00:06:06,180
+ And ultimately, this grew into networks of networks, which is where the term internet comes from, because it's a network of networks.
+
+47
+00:06:06,380 --> 00:06:12,540
+ It's not what, it is a network, but the kind of technologies that join a network locally are different.
+
+48
+00:06:14,660 --> 00:06:24,840
+ Early, the early networks that were sort of, there was a sort of regional model, because the communications all went over the phone lines,
+
+49
+00:06:24,840 --> 00:06:29,180
+ because the phone infrastructure already existed, and it was a good way to send data around.
+
+50
+00:06:29,700 --> 00:06:39,180
+ So, you needed, first of all, you needed to solve the challenge of being able to send computer data through a line designed for phone conversations, human voice.
+
+51
+00:06:39,620 --> 00:06:42,640
+ And the other challenge is financial.
+
+52
+00:06:43,000 --> 00:06:46,460
+ It's expensive to have lots of phone calls, particularly long distance.
+
+53
+00:06:46,460 --> 00:06:56,060
+ So, systems and even individual small organizations grew up as a way to manage that.
+
+54
+00:06:57,260 --> 00:07:12,840
+ If you were doing some, sending some data from, let's say, one side of the USA to the other in the late 1970s, you would send it to a regional hub, which would be a short distance, a local telephone call, which would be cheap.
+
+55
+00:07:13,180 --> 00:07:15,320
+ So, you would do that when you had the need to send the data.
+
+56
+00:07:15,840 --> 00:07:25,000
+ And then it would be sent across the country at night, when the rates were lower, because there was less demand for audio in the telephone networks.
+
+57
+00:07:25,180 --> 00:07:34,960
+ As for the question, the problem of turning computer data into audio, or rather into the kind of data that's sent over phone lines, we'll cover that in a bit.
+
+58
+00:07:35,780 --> 00:07:38,800
+ So, some brief network definitions.
+
+59
+00:07:38,800 --> 00:07:43,880
+ A network is just a collection of computing devices connected together with a particular purpose.
+
+60
+00:07:44,620 --> 00:07:55,500
+ They can have physical connections, and physical connections form these days more kind of backbone infrastructural needs.
+
+61
+00:07:56,120 --> 00:08:05,100
+ And you can also communicate wirelessly using radio waves or certain other kinds of electromagnetic radiation.
+
+62
+00:08:05,780 --> 00:08:18,460
+ We call the different things on a network nodes, which can either be end devices, or they can be things for propagating a network, like routers.
+
+63
+00:08:19,600 --> 00:08:22,020
+ And we also talk about end devices as hosts.
+
+64
+00:08:22,160 --> 00:08:25,160
+ You don't typically talk about a router as a host, but you would call it a node.
+
+65
+00:08:25,420 --> 00:08:26,840
+ And then you have connections between them.
+
+66
+00:08:29,420 --> 00:08:35,140
+ A few other important bits of terminology that we'll cover a bunch of these things later, protocols particularly.
+
+67
+00:08:35,140 --> 00:08:38,660
+ A protocol is a set of rules that defines how something happens.
+
+68
+00:08:39,180 --> 00:08:47,160
+ In the context of networking, networking protocols define how data is formatted, when it's sent around the network, and also then how it's processed.
+
+69
+00:08:48,620 --> 00:08:55,780
+ You get particular kinds of hosts, and a common model for the connection between hosts.
+
+70
+00:08:55,780 --> 00:08:56,580
+ I'm going to jump to that one.
+
+71
+00:08:56,640 --> 00:09:04,720
+ It's a client-server model, where you have one node or one host that acts as the server, which has a kind of a specialized role in delivering some kind of resource.
+
+72
+00:09:06,440 --> 00:09:11,480
+ And it responds to requests from other nodes or hosts on the network, which are called clients.
+
+73
+00:09:13,260 --> 00:09:17,460
+ A server which provides files is referred to as a file server.
+
+74
+00:09:18,380 --> 00:09:22,960
+ And then the P2P model, or peer-to-peer model, is a decentralized approach.
+
+75
+00:09:23,040 --> 00:09:28,380
+ Instead of the client-server model, instead you share resources and responsibilities among peers.
+
+76
+00:09:28,820 --> 00:09:36,140
+ So rather than one particular file, and it's held by one server, and everybody who wants the file goes to that server and requests it,
+
+77
+00:09:36,800 --> 00:09:44,300
+ instead what you say is, the file gets split up into pieces, which are spread around the hosts that are on the network.
+
+78
+00:09:44,840 --> 00:09:48,500
+ And by joining the network, you agree to host a certain number of these pieces.
+
+79
+00:09:48,880 --> 00:09:56,680
+ And then when you want to get a file, you use a kind of a directory that tells you which hosts on your network have which bits of the file.
+
+80
+00:09:56,920 --> 00:10:00,220
+ You get them from the various different people, and you reassemble them on your computer.
+
+81
+00:10:02,920 --> 00:10:16,140
+ Peer-to-peer, at least when I first started learning computing, was associated almost entirely with illegal file sharing, music, video games, software, that kind of thing.
+
+82
+00:10:16,320 --> 00:10:22,920
+ I genuinely don't know how much that still goes on today, because I just can't be asked with the faff of it anymore, so I just pay.
+
+83
+00:10:23,640 --> 00:10:25,460
+ But maybe it still happens a lot, I don't know.
+
+84
+00:10:26,460 --> 00:10:32,840
+ But there are other reasons other than, like, illegally sharing software to use peer-to-peer models.
+
+85
+00:10:33,040 --> 00:10:41,700
+ You'll find it's quite popular in the open source community, because it sort of fits with the ethos of everybody contributes, rather than having one person who's in a privileged position.
+
+86
+00:10:41,960 --> 00:10:49,500
+ And there's also security reasons to prefer a peer-to-peer model, because it means that you can't take down a central server and disable everybody's access to that one thing.
+
+87
+00:10:51,540 --> 00:11:01,300
+ Okay, when we're talking about the shape of a network, this gets called a topology, which is just a fancy way of saying how the hosts are organized.
+
+88
+00:11:03,040 --> 00:11:20,840
+ And we have different kinds of network topologies, and these are the commonly heard LAN, local area network, slightly less commonly, wide area network, WAN, which is not to be mistaken with a wireless local area network, which is a WLAN, or an ULAN, if you're in Wales.
+
+89
+00:11:21,580 --> 00:11:31,340
+ And then there are the rarely encountered metropolitan area network, you typically hear about this only if you're working in the specialized field of infrastructure.
+
+90
+00:11:32,680 --> 00:11:38,700
+ Consumers don't typically hear about these MANs, but these are about the size of the network and where they're deployed, basically.
+
+91
+00:11:39,160 --> 00:11:49,880
+ Small machines, locally connected, LAN, broader, typically is a connection of LANs into a wide area network, or a WAN, and you need something to translate between the two.
+
+92
+00:11:49,880 --> 00:11:51,180
+ Maybe we'll cover that in a bit.
+
+93
+00:11:52,200 --> 00:11:59,240
+ And then a MAN is about managing that on a much larger scale, like a campus level or large city level infrastructure.
+
+94
+00:12:01,500 --> 00:12:05,560
+ And then as for the topology itself, you can organize them in various different ways.
+
+95
+00:12:05,680 --> 00:12:07,980
+ The hosts can be connected to each other in different ways.
+
+96
+00:12:08,340 --> 00:12:11,200
+ The common ones are ring, star, and bus.
+
+97
+00:12:13,620 --> 00:12:17,300
+ A ring topology connects every host in a circle, in a ring.
+
+98
+00:12:17,940 --> 00:12:25,320
+ And if this host wants to get something from this host, then the message, the request for it, gets passed either this way.
+
+99
+00:12:25,940 --> 00:12:28,100
+ Ooh, this is difficult to control.
+
+100
+00:12:28,200 --> 00:12:28,620
+ Oh, I see.
+
+101
+00:12:29,180 --> 00:12:30,980
+ Or this way.
+
+102
+00:12:31,760 --> 00:12:34,520
+ And then the request can go back one of those two ways.
+
+103
+00:12:35,260 --> 00:12:40,900
+ A star topology has a central host in the middle, which acts as a kind of a gateway almost.
+
+104
+00:12:41,520 --> 00:12:47,100
+ And a bus topology, messages are passed along, and they can sort of turn off to each host along the way.
+
+105
+00:12:47,660 --> 00:12:50,060
+ There are a few other topologies, but these are the common ones.
+
+106
+00:12:51,960 --> 00:12:52,320
+ Right.
+
+107
+00:12:52,920 --> 00:12:55,420
+ Now, suppose you have some kind of local topology.
+
+108
+00:12:55,980 --> 00:13:00,100
+ Oh, and I should say, by the way, these are kind of abstract shapes.
+
+109
+00:13:01,200 --> 00:13:08,040
+ The reality is that most actual networks don't look perfectly like this, because you discover,
+
+110
+00:13:08,240 --> 00:13:11,980
+ oh, actually, I need to add a couple new hosts to this particular network,
+
+111
+00:13:12,500 --> 00:13:16,860
+ and I don't necessarily want to break the ring and put things back in different places,
+
+112
+00:13:17,160 --> 00:13:21,120
+ so I'll just build a little bit extra coming out of this one host, for example,
+
+113
+00:13:21,300 --> 00:13:22,800
+ or some extra things will come out here.
+
+114
+00:13:23,080 --> 00:13:25,020
+ We're talking about overall shapes at this point.
+
+115
+00:13:26,960 --> 00:13:27,300
+ Right.
+
+116
+00:13:28,200 --> 00:13:32,320
+ And a gateway is a term that's given to some particular node.
+
+117
+00:13:32,840 --> 00:13:36,460
+ A router, typically, is what this will also be called.
+
+118
+00:13:36,760 --> 00:13:40,740
+ Something that manages communication between one network and another network,
+
+119
+00:13:40,740 --> 00:13:45,460
+ such as a LAN and a broader, say, campus-level network,
+
+120
+00:13:45,720 --> 00:13:51,820
+ or your home network, and the network that's in your local area.
+
+121
+00:13:53,340 --> 00:13:58,840
+ So, why is this beneficial is maybe not exactly the right phrasing of the question,
+
+122
+00:13:59,000 --> 00:14:05,020
+ but why would you want it to be the case that you have one gateway which helps manage that,
+
+123
+00:14:05,240 --> 00:14:10,600
+ rather than every host in the network being able to connect directly out into the broader networks?
+
+124
+00:14:11,960 --> 00:14:12,480
+ Yeah?
+
+125
+00:14:12,480 --> 00:14:20,100
+ Is there something in security, so you don't want this to be the one network to be able to access it,
+
+126
+00:14:20,100 --> 00:14:24,320
+ or whatever, and then the data to control that?
+
+127
+00:14:25,100 --> 00:14:26,040
+ Yeah, absolutely.
+
+128
+00:14:26,760 --> 00:14:29,580
+ Security is one of the major reasons.
+
+129
+00:14:31,160 --> 00:14:38,600
+ And you could have security like firewalls, which I'll talk about in just a moment,
+
+130
+00:14:38,780 --> 00:14:40,800
+ on every single one of these hosts.
+
+131
+00:14:40,840 --> 00:14:49,300
+ And often you do, but you have a more rigorous firewall on your gateway that's going to try to stop some of those threats
+
+132
+00:14:49,300 --> 00:14:51,100
+ before they get onto the local network.
+
+133
+00:14:51,100 --> 00:14:56,740
+ It means that you can then have communication within your local network with a lower level of security,
+
+134
+00:14:56,740 --> 00:15:01,500
+ because you're protected from the outside, and you kind of believe that you trust everything on your local network.
+
+135
+00:15:02,000 --> 00:15:06,460
+ And that means you can then have communication without such high security overheads.
+
+136
+00:15:06,460 --> 00:15:20,860
+ It's a goal for an attacker to try to get into a network and behave as though it's already part of the trusted network.
+
+137
+00:15:21,860 --> 00:15:22,800
+ So there's a balance there.
+
+138
+00:15:22,800 --> 00:15:24,440
+ But yes, security is one reason.
+
+139
+00:15:28,240 --> 00:15:29,820
+ There's one other major reason.
+
+140
+00:15:30,120 --> 00:15:31,460
+ I sort of hinted at it earlier.
+
+141
+00:15:31,700 --> 00:15:37,240
+ Does anybody know what else a network might be, a gateway might be doing?
+
+142
+00:15:40,860 --> 00:15:46,780
+ If you've ever had to configure your, the thing that gets called like a wireless access point or a router or a hub,
+
+143
+00:15:46,880 --> 00:15:49,220
+ the thing that your ISP sends you to get you online,
+
+144
+00:15:49,640 --> 00:15:53,420
+ if you've ever had to configure that to enable you to do online gaming, yeah?
+
+145
+00:15:53,420 --> 00:15:58,260
+ If you want to know why it doesn't mean translation, it's management.
+
+146
+00:15:59,340 --> 00:16:00,260
+ Exactly, yes.
+
+147
+00:16:00,640 --> 00:16:07,600
+ So you hand all of the kind of complicated processing power for managing the translation between local and wide
+
+148
+00:16:07,600 --> 00:16:12,160
+ to this one gateway, rather than having to do it on every single other computer.
+
+149
+00:16:13,280 --> 00:16:17,280
+ And it means that you can have more kind of control over how that's done.
+
+150
+00:16:17,940 --> 00:16:20,980
+ Typically, that's done using something called network address translation,
+
+151
+00:16:20,980 --> 00:16:26,780
+ and I'll talk about network addresses later and sort of briefly mention again why NAT is important
+
+152
+00:16:26,780 --> 00:16:29,580
+ and why, if it's misconfigured, you'll have difficulties.
+
+153
+00:16:31,160 --> 00:16:34,580
+ Okay, so a firewall, then, is one of the kind of security measures.
+
+154
+00:16:34,860 --> 00:16:37,280
+ There are other security measures that you get on routers,
+
+155
+00:16:37,380 --> 00:16:39,760
+ and I strongly advise, if you haven't done this,
+
+156
+00:16:40,180 --> 00:16:45,180
+ to go and at least look at the various different settings available in your home access point
+
+157
+00:16:45,180 --> 00:16:48,180
+ because you'll find that there's a bunch of interesting things,
+
+158
+00:16:48,180 --> 00:16:49,860
+ and you might want to configure some of them.
+
+159
+00:16:51,980 --> 00:16:56,780
+ But you'll discover more also about the kind of the practical network technologies
+
+160
+00:16:56,780 --> 00:16:58,660
+ that you're using all the time without even noticing.
+
+161
+00:16:59,360 --> 00:17:01,400
+ So what a firewall does is filters traffic.
+
+162
+00:17:01,860 --> 00:17:04,020
+ It will examine the incoming traffic and say,
+
+163
+00:17:04,520 --> 00:17:06,900
+ I've got a set of rules, and based on those rules,
+
+164
+00:17:06,980 --> 00:17:08,780
+ I will either allow this or disallow this.
+
+165
+00:17:09,080 --> 00:17:15,300
+ And that can be something like, you will only allow things that are of a known type.
+
+166
+00:17:17,180 --> 00:17:23,640
+ So traffic that comes into a network is identified by the kind of protocol it's using,
+
+167
+00:17:24,020 --> 00:17:26,260
+ as well as the port that it uses.
+
+168
+00:17:26,880 --> 00:17:31,540
+ And ports are really, they're kind of called ports for legacy reasons.
+
+169
+00:17:31,720 --> 00:17:37,220
+ They're essentially just a little number that identifies a certain kind of communication these days.
+
+170
+00:17:37,980 --> 00:17:41,740
+ And so you might say, well, I'm going to allow everything that's in these particular ports,
+
+171
+00:17:41,920 --> 00:17:43,840
+ and then block everything else.
+
+172
+00:17:44,640 --> 00:17:48,700
+ And typically what that means is that when you get your access point,
+
+173
+00:17:48,700 --> 00:17:56,040
+ all of the common ports for things like email, for example, and web traffic will be open.
+
+174
+00:17:56,980 --> 00:17:59,360
+ HTTP traffic, I guess I should say, will be open.
+
+175
+00:17:59,860 --> 00:18:01,840
+ But all of the things will be closed by default,
+
+176
+00:18:01,960 --> 00:18:04,120
+ and if you have a game that uses a different port,
+
+177
+00:18:04,480 --> 00:18:06,620
+ then you might need to open that port on your firewall.
+
+178
+00:18:08,620 --> 00:18:13,920
+ And this, plus a few other things like, you might have address filtering,
+
+179
+00:18:15,440 --> 00:18:17,620
+ and other kinds of filtering as well.
+
+180
+00:18:17,680 --> 00:18:19,700
+ You might have file size or packet size filtering.
+
+181
+00:18:20,180 --> 00:18:24,120
+ All of those are part of what gets called an access control policy.
+
+182
+00:18:24,800 --> 00:18:28,260
+ Some rules about network communication that that gateway is going to enforce.
+
+183
+00:18:31,320 --> 00:18:31,800
+ Okay.
+
+184
+00:18:32,480 --> 00:18:39,880
+ So, the internet is a network of networks.
+
+185
+00:18:41,140 --> 00:18:45,080
+ If we are being technical about definitions,
+
+186
+00:18:47,460 --> 00:18:51,760
+ then the internet is the network infrastructure
+
+187
+00:18:51,760 --> 00:18:59,940
+ that connects hosts all around the world,
+
+188
+00:19:00,160 --> 00:19:02,700
+ or provides the ability to connect hosts all around the world.
+
+189
+00:19:04,340 --> 00:19:05,920
+ Of course, in colloquial use,
+
+190
+00:19:05,980 --> 00:19:08,320
+ it tends to refer not just to the network,
+
+191
+00:19:08,480 --> 00:19:11,280
+ but also all of the various different services and programs
+
+192
+00:19:11,280 --> 00:19:12,300
+ that run on the internet,
+
+193
+00:19:13,400 --> 00:19:16,820
+ particularly the World Wide Web and HTTP.
+
+194
+00:19:18,700 --> 00:19:19,920
+ But technically speaking,
+
+195
+00:19:20,000 --> 00:19:21,540
+ it's just the network that is the internet.
+
+196
+00:19:22,460 --> 00:19:25,820
+ And it grew out of all of these
+
+197
+00:19:25,820 --> 00:19:29,240
+ sort of local networks being connected together
+
+198
+00:19:29,240 --> 00:19:33,200
+ at a more regional and national level that I mentioned earlier,
+
+199
+00:19:33,200 --> 00:19:41,760
+ as well as the efforts of the U.S. military funding body called ARPA,
+
+200
+00:19:42,020 --> 00:19:43,820
+ the Advanced Research Projects Agency,
+
+201
+00:19:44,680 --> 00:19:48,440
+ to provide the ability for computer researchers
+
+202
+00:19:48,440 --> 00:19:51,060
+ and military computing installations across the USA
+
+203
+00:19:51,060 --> 00:19:54,520
+ to send data and other forms of communication to each other.
+
+204
+00:19:56,520 --> 00:19:58,800
+ ARPANET was not the only early network,
+
+205
+00:19:58,800 --> 00:20:02,560
+ but it was one of the biggest ones and had a lot of money put into it.
+
+206
+00:20:02,620 --> 00:20:06,600
+ So, a lot of the technologies that the internet is based on came out of ARPANET.
+
+207
+00:20:10,600 --> 00:20:15,700
+ ARPANET was originally just for military installations and research organizations,
+
+208
+00:20:16,340 --> 00:20:22,300
+ and there was a lot of opposition to any kind of commercial use of ARPANET
+
+209
+00:20:22,300 --> 00:20:29,560
+ by its creators and particularly the U.S. military in the early days of this network
+
+210
+00:20:29,560 --> 00:20:35,280
+ because they saw this as critical national infrastructure,
+
+211
+00:20:35,640 --> 00:20:37,540
+ the kind of thing that would protect the USA,
+
+212
+00:20:38,040 --> 00:20:42,000
+ or at least allow the USA to manage in the case of some kind of nuclear attack.
+
+213
+00:20:43,820 --> 00:20:45,800
+ Resources could still be connected to each other,
+
+214
+00:20:46,460 --> 00:20:50,100
+ and so it was kind of almost seen as a weapon in a sense.
+
+215
+00:20:50,200 --> 00:20:55,540
+ It was a military thing and allowing commercial traffic on it,
+
+216
+00:20:56,060 --> 00:20:59,720
+ they believed would completely take over, completely flood it,
+
+217
+00:20:59,800 --> 00:21:05,540
+ and then it would no longer have the ability of research and military organizations
+
+218
+00:21:05,540 --> 00:21:08,240
+ to communicate effectively and at high speed would be diminished.
+
+219
+00:21:10,980 --> 00:21:15,560
+ I think we can all be very grateful that commercial interests never got onto the internet.
+
+220
+00:21:16,640 --> 00:21:21,280
+ So, the internet has this thing called a backbone,
+
+221
+00:21:21,460 --> 00:21:23,080
+ which I've kind of mentioned a couple of times.
+
+222
+00:21:23,460 --> 00:21:28,040
+ There are some very high speed networks that connect countries and regions
+
+223
+00:21:28,040 --> 00:21:32,860
+ provided by various different infrastructural organizations,
+
+224
+00:21:33,620 --> 00:21:40,180
+ and a company that sells you access to the internet is called an ISP,
+
+225
+00:21:40,180 --> 00:21:41,460
+ an internet service provider.
+
+226
+00:21:42,420 --> 00:21:47,540
+ A little map here shows some of the cables that carry data around the world.
+
+227
+00:21:47,980 --> 00:21:52,080
+ Big, thick, very high bandwidth fiber optic cables,
+
+228
+00:21:52,500 --> 00:21:55,380
+ typically are these things that carry the data around here.
+
+229
+00:21:57,900 --> 00:22:00,460
+ You see they are mostly undersea,
+
+230
+00:22:00,900 --> 00:22:03,820
+ because it's much easier to have really big thick cables undersea.
+
+231
+00:22:06,580 --> 00:22:09,640
+ Okay, so let's go back to that early problem.
+
+232
+00:22:09,780 --> 00:22:15,960
+ How are we going to turn, how are we going to use phone lines to send computer data around?
+
+233
+00:22:16,020 --> 00:22:22,100
+ Well, a device was developed called a modulator demodulator
+
+234
+00:22:22,100 --> 00:22:31,020
+ that would put bits down a phone line acoustically using something called an acoustic coupler.
+
+235
+00:22:31,580 --> 00:22:42,380
+ So, the very, very, very early modulator demodulator demodulators or modems for short were literally a box with a cradle in it that you put your phone handset into.
+
+236
+00:22:42,860 --> 00:22:44,400
+ Ah, I'm miming putting the phone down.
+
+237
+00:22:44,620 --> 00:22:48,760
+ When I say phone, I'm not talking about a flat slab of black glass.
+
+238
+00:22:48,820 --> 00:22:57,200
+ I'm talking about a plastic sort of dumbbell shaped object that you place down into this.
+
+239
+00:22:57,200 --> 00:22:58,660
+ Ideally, there'd be a photo of it here.
+
+240
+00:23:00,100 --> 00:23:09,740
+ And so, it would, there'd be a little speaker inside the modem that would then make sounds and they would go into the phone's handset and therefore, it went down the phone line.
+
+241
+00:23:09,980 --> 00:23:24,360
+ And over time, as more and more people started to use phone networks for data communications, then this process was improved, made more efficient, but it was still fundamentally the same idea.
+
+242
+00:23:27,160 --> 00:23:36,700
+ The early technology that moved away from phone lines was called the digital subscriber line, DSL, that used the same kind of line but a dedicated one.
+
+243
+00:23:36,700 --> 00:23:41,140
+ So, it'd be a dedicated data line rather than the telephone line that was used for actual phone calls.
+
+244
+00:23:41,780 --> 00:23:55,120
+ Nowadays, special purpose cables that are fibre, as to say optical fibres, get laid and those are used instead of the telephone infrastructure.
+
+245
+00:23:55,580 --> 00:23:58,160
+ Telephone infrastructure may occasionally still be used in some places.
+
+246
+00:24:00,020 --> 00:24:02,660
+ That is to say, I'm talking about in the UK here.
+
+247
+00:24:02,660 --> 00:24:25,100
+ In other parts of the world, there's very different kinds of infrastructure disparity, I guess, particularly in countries that were later in joining the internet connection age, there would be, and still is, a combination of what would be in the UK, very old television.
+
+248
+00:24:25,580 --> 00:24:34,720
+ So, you know, a combination of telephone-style connections, very, very state-of-the-art, high-tech, modern infrastructural setups, typically in urban hubs.
+
+249
+00:24:34,720 --> 00:24:45,220
+ And so, you get this real big disparity in developing countries between rural and urban network connectivity.
+
+250
+00:24:46,660 --> 00:24:57,780
+ So, other kinds of connectivity use different media and more bandwidth to achieve better transfer of data.
+
+251
+00:24:58,140 --> 00:25:05,980
+ It often gets referred to as speed, and that makes sense because you think of it in terms of the rate at which you can get hold of data.
+
+252
+00:25:06,940 --> 00:25:11,840
+ And so, like, you can get more stuff in less time, therefore it must be travelling to you faster.
+
+253
+00:25:12,160 --> 00:25:13,460
+ That's not really true.
+
+254
+00:25:13,900 --> 00:25:15,160
+ There may be some differences.
+
+255
+00:25:15,780 --> 00:25:22,960
+ Like, when you're using optical cables, then things are travelling at the speed of light rather than the speed of electrons through a medium like copper.
+
+256
+00:25:23,160 --> 00:25:24,340
+ That does make a difference.
+
+257
+00:25:24,860 --> 00:25:29,220
+ What makes the big difference is bandwidth, the amount of data that you can send at a given time.
+
+258
+00:25:29,660 --> 00:25:32,160
+ So, the analogy is to pipes carrying water.
+
+259
+00:25:32,880 --> 00:25:37,240
+ You can pump the water at higher speeds, and that will get you more water through in a given time.
+
+260
+00:25:37,580 --> 00:25:43,140
+ But it's much cheaper, typically, and you get better results to make the pipe fatter, and then you can get more water through it.
+
+261
+00:25:43,140 --> 00:25:44,860
+ So, that's bandwidth compared to speed.
+
+262
+00:25:46,640 --> 00:25:46,860
+ Okay.
+
+263
+00:25:48,020 --> 00:25:51,160
+ So, quick check time-wise.
+
+264
+00:25:51,240 --> 00:25:53,200
+ I should be roughly at the halfway point.
+
+265
+00:25:53,660 --> 00:25:55,360
+ Oh, dear, which I'm absolutely not.
+
+266
+00:25:55,800 --> 00:25:57,820
+ I've been talking too much about network stuff.
+
+267
+00:25:58,460 --> 00:25:58,700
+ Okay.
+
+268
+00:25:58,940 --> 00:26:02,460
+ So, we've got an infrastructure.
+
+269
+00:26:02,760 --> 00:26:04,060
+ We've got our network connection.
+
+270
+00:26:04,060 --> 00:26:06,220
+ How are we actually going to send the information about?
+
+271
+00:26:06,840 --> 00:26:12,060
+ We already talked about errors in communication, and we talked about some error handling things at a very low level.
+
+272
+00:26:13,140 --> 00:26:16,200
+ But there are other ways that errors get handled at a higher level.
+
+273
+00:26:18,240 --> 00:26:22,140
+ And the idea for this is breaking up data.
+
+274
+00:26:22,300 --> 00:26:26,520
+ Rather than sending one big chunk of data all in one go, all down the line, you send it.
+
+275
+00:26:27,060 --> 00:26:29,980
+ You say, I'm going to send, I don't know, 300 megabytes.
+
+276
+00:26:29,980 --> 00:26:34,260
+ Start sending it, and just send all that 300 megabytes down the medium, and then stop.
+
+277
+00:26:34,720 --> 00:26:37,300
+ I say medium, by the way, to mean the transmission medium.
+
+278
+00:26:37,540 --> 00:26:39,980
+ So, it could be a cable, or it could be a wireless communication.
+
+279
+00:26:40,380 --> 00:26:41,760
+ It doesn't really matter for this purpose.
+
+280
+00:26:43,140 --> 00:26:50,100
+ But instead, a better approach, and in fact the approach that's always used, is that you break the data up into little pieces.
+
+281
+00:26:50,580 --> 00:26:56,020
+ You send the pieces one at a time, and they get reconstructed at the other end.
+
+282
+00:26:58,100 --> 00:27:04,380
+ Each little bit of, no, bit is a, it's not a good name, because that means something else.
+
+283
+00:27:04,380 --> 00:27:18,900
+ Each chunk of data, each piece of data, contains along with it some metadata, like the size, maybe the encoding, sequence number, maybe it's encrypted as well, where it's coming from, where it's going.
+
+284
+00:27:19,220 --> 00:27:22,260
+ So, these are called headers, typically, or metadata.
+
+285
+00:27:22,260 --> 00:27:26,180
+ And this gets done at various different levels.
+
+286
+00:27:26,180 --> 00:27:32,580
+ At a network level that we're talking about here, they get broken up into things called packets.
+
+287
+00:27:32,660 --> 00:27:39,620
+ And it doesn't matter if we receive packets in a different order, or how they get to us.
+
+288
+00:27:39,620 --> 00:27:43,380
+ All that matters is that we get all of our packets, and then we can reassemble the data.
+
+289
+00:27:44,820 --> 00:27:53,300
+ And a particularly important method for this was developed by a man called Donald Davies from Treorghi in the Ronva Valley.
+
+290
+00:27:54,660 --> 00:28:06,260
+ And Davies worked out this idea for improving network communication by writing a little protocol for something that's called today packet switching.
+
+291
+00:28:06,660 --> 00:28:09,700
+ So, okay, we have our packets, good, they're broken up into these little pieces.
+
+292
+00:28:11,700 --> 00:28:20,020
+ And the switching idea is that we just send them out into the network and say, let the network decide what's the best way for the packets to reach their destination.
+
+293
+00:28:21,060 --> 00:28:29,620
+ And each host has some involvement in deciding what's, I know where this has got to go, which is my best connection to send it down.
+
+294
+00:28:32,180 --> 00:28:40,500
+ So, the message can be sent over a whole bunch of different routes, and it doesn't matter what route they've gone down,
+
+295
+00:28:40,500 --> 00:28:43,780
+ it doesn't matter what order they come in, we just reassemble them all when they arrive.
+
+296
+00:28:43,780 --> 00:28:45,780
+ This is the packet switching idea.
+
+297
+00:28:48,660 --> 00:28:50,260
+ Oh, have I skipped two slides?
+
+298
+00:28:50,740 --> 00:28:51,060
+ Yes.
+
+299
+00:28:52,500 --> 00:28:52,820
+ Okay.
+
+300
+00:28:53,220 --> 00:28:57,060
+ So, I mentioned protocols.
+
+301
+00:28:57,540 --> 00:29:01,220
+ The point of protocols is to agree on a way of communicating.
+
+302
+00:29:02,660 --> 00:29:13,460
+ So, it's no good saying we're going to use packets if I'm sending packets that have 32 bytes of data, and you're sending packets that have 54 bytes of data, 64 would be better, 64 bytes of data,
+
+303
+00:29:14,660 --> 00:29:22,980
+ because if I send two packets, then you're going to misinterpret it as one big packet, and therefore, you're not going to properly read the metadata.
+
+304
+00:29:22,980 --> 00:29:28,260
+ You'll read the metadata as payload, and then it's not going to make any sense.
+
+305
+00:29:28,260 --> 00:29:31,540
+ There's a movement on the way that these things are organized.
+
+306
+00:29:31,540 --> 00:29:43,540
+ So, as well as the network level organization, the way that the data is formatted has to be standardized, and these are part of the communication protocols.
+
+307
+00:29:43,540 --> 00:29:57,700
+ Originally, these were proprietary things that were owned by the companies that produced these networks, but particularly as more and more networks joined super networks, inter-networks, and the internet,
+
+308
+00:29:58,820 --> 00:30:08,420
+ it became increasingly important to have open standards so that networks of lots of different types could communicate with each other effectively, regardless of vendor.
+
+309
+00:30:09,300 --> 00:30:18,900
+ And so, the open systems interconnection reference model was set up, the OSI model, to settle on a standard method of communication.
+
+310
+00:30:19,780 --> 00:30:26,340
+ And this is a logical breakdown of network interaction for standards in communication.
+
+311
+00:30:27,620 --> 00:30:31,780
+ There's a different aspect of network communication which is dealt with in each of these.
+
+312
+00:30:33,220 --> 00:30:36,500
+ We still have to have protocols to address all of these different things.
+
+313
+00:30:38,180 --> 00:30:40,740
+ And I'm going to go through this in a bit more detail over the next slides.
+
+314
+00:30:42,340 --> 00:30:49,860
+ There's another approach to network protocols which is called TCP/IP, and this is a slightly more practical.
+
+315
+00:30:49,860 --> 00:31:03,140
+ So, you can think of the OSI model as a bit like an abstraction, or a specification, an ideal for network communication protocols, and the TCP/IP model is the actual implementation of that.
+
+316
+00:31:03,140 --> 00:31:07,620
+ And it only has four layers, but each of them does map to the OSI model.
+
+317
+00:31:07,620 --> 00:31:16,740
+ So, there's our OSI model, and the top three layers all map in the TCP/IP model to the so-called application layer.
+
+318
+00:31:17,460 --> 00:31:19,780
+ I'm going to go through each of these in a moment and see what they do.
+
+319
+00:31:22,740 --> 00:31:22,980
+ Yeah.
+
+320
+00:31:25,380 --> 00:31:26,820
+ Okay, so this is how they map.
+
+321
+00:31:26,820 --> 00:31:28,180
+ I'm going to take it from the bottom up.
+
+322
+00:31:28,740 --> 00:31:36,740
+ The physical layer is the actual medium, and we're thinking about bits at this level.
+
+323
+00:31:36,740 --> 00:31:41,300
+ Data link manages at the local area network level.
+
+324
+00:31:41,300 --> 00:31:43,700
+ Typically, we have frames at this level.
+
+325
+00:31:43,700 --> 00:31:52,340
+ So, if you're sending data around within a small LAN, then it will just be operating at that data link layer.
+
+326
+00:31:52,340 --> 00:31:57,140
+ Of course, that still needs to be there because you need to have, even if you're going further afield,
+
+327
+00:31:57,140 --> 00:32:00,580
+ because you need to get the data within your network to the gateway before it goes out.
+
+328
+00:32:01,300 --> 00:32:09,620
+ The network layer manages at an inter-network layer, which therefore maps to the internet layer of the TCP/IP model.
+
+329
+00:32:10,340 --> 00:32:14,100
+ Transport layer controls session, not sessioning, that's not the right word.
+
+330
+00:32:14,740 --> 00:32:24,740
+ Controls the methods of communication, essentially, and adds a bit extra in the way that packets are handled.
+
+331
+00:32:25,460 --> 00:32:32,100
+ So, you may remember I talked about the difference between transport control protocol and user datagram protocol, TCP and UDP.
+
+332
+00:32:32,660 --> 00:32:37,140
+ One way you want to make sure everything arrives, and the other one is just get the data and display it as quickly as possible.
+
+333
+00:32:37,620 --> 00:32:39,780
+ That kind of decision happens at the transport layer.
+
+334
+00:32:40,980 --> 00:32:44,660
+ Decision meaning you specify this all in the communication, I guess.
+
+335
+00:32:46,180 --> 00:32:50,900
+ And then the top layers, which are bundled into the application layer, session layer does things
+
+336
+00:32:50,900 --> 00:32:54,660
+ like establishes a connection between two hosts, handles some encryption maybe.
+
+337
+00:32:55,220 --> 00:32:58,980
+ Presentation would be about formatting the data ready to display it to a user.
+
+338
+00:32:58,980 --> 00:33:05,620
+ And the application layer is your application in the sense of maybe it's your, I don't know, your email client or something.
+
+339
+00:33:08,740 --> 00:33:15,300
+ And the protocols are layered in that model that I saw, and this sometimes gets referred to as a protocol stack.
+
+340
+00:33:15,300 --> 00:33:23,940
+ Because you can kind of think of a request coming from an application at one host, and then you have to figure out all of these different components.
+
+341
+00:33:24,900 --> 00:33:36,180
+ And then ultimately the data is transferred at the physical layer, and then it kind of gets unpeeled or repackaged at the other layer, at the other end of the network to be displayed to an application.
+
+342
+00:33:38,820 --> 00:33:56,580
+ Okay, so TCP is the protocol that handles breaking up of things into packaging, and IP is about the routing of packets through the interconnected networks to reach their final destination.
+
+343
+00:33:56,980 --> 00:33:59,460
+ TCP also manages the reassembly part.
+
+344
+00:33:59,460 --> 00:34:11,220
+ So TCP/IP is the set of programs or protocols that get implemented as programs that really make Internet work.
+
+345
+00:34:11,700 --> 00:34:24,660
+ And this is the part that was developed by Vint Cerf and Bob Kahn, who were awarded the Turing Award for work on creating the Internet, essentially.
+
+346
+00:34:27,060 --> 00:34:28,900
+ From a protocol perspective.
+
+347
+00:34:32,980 --> 00:34:48,180
+ So TCP helps manage the connection between a client and the server, and there's this idea of a handshake, which is like, before you actually exchange any data that you want to send to each other, you start by saying, I don't know, hello, how do you do, that sort of thing.
+
+348
+00:34:48,820 --> 00:34:56,660
+ But more like, what version of this protocol are you using, what can you support, what versions of encryption can you support, and so on.
+
+349
+00:34:57,060 --> 00:35:09,300
+ And there are various kinds of error detection and handling that take place within TCP, TCP is focused on reliability and making sure that all of the data is available.
+
+350
+00:35:10,420 --> 00:35:18,900
+ UDP is faster but less reliable because it doesn't require confirmations of receipt, and so this is used for time critical things like video streaming.
+
+351
+00:35:18,980 --> 00:35:33,980
+ A common facility in networking is called pinging, which is simply about sending the smallest amount of data that you can to another host just to see if you can reach it.
+
+352
+00:35:33,980 --> 00:35:44,820
+ So you send a ping, you say, that host all the way over there, can I find a way through to it, and it will respond just saying, yep, and then you'll get back a little bit of data about how long it took.
+
+353
+00:35:47,780 --> 00:35:55,320
+ And traceroute is like a slightly more advanced or sophisticated form of a ping that will also show you the route that a packet took.
+
+354
+00:35:55,900 --> 00:36:02,780
+ These are some little programs that you can use if you are managing a network to make sure that there are connections between your hosts.
+
+355
+00:36:04,460 --> 00:36:15,280
+ Okay, lots of other protocols then build on this, like the protocol that manages email called SMTP, a protocol for transferring files called FTP,
+
+356
+00:36:17,960 --> 00:36:23,320
+ Telnet, which is a way of logging on to one computer remotely from another computer,
+
+357
+00:36:24,600 --> 00:36:40,100
+ and HTTP, which is a protocol for exchanging web documents, and of course there's its secured version, HTTPS, but that's really a combination of HTTP with SSL, secure socket layer.
+
+358
+00:36:42,720 --> 00:36:55,720
+ So each of these different protocols is associated with a certain port, and ports, they're kind of, the name comes from the idea that you open little holes in your firewall to let these things in.
+
+359
+00:36:56,380 --> 00:37:00,460
+ Realistically, they're just unique identifiers, a number for each of these different protocols.
+
+360
+00:37:00,980 --> 00:37:02,860
+ You don't have to memorize all of these.
+
+361
+00:37:03,260 --> 00:37:10,120
+ It's worth knowing that HTTP is port 80, about, apart from the rest, I probably wouldn't bother memorizing them.
+
+362
+00:37:10,840 --> 00:37:20,840
+ Maybe it's worth remembering Telnet, because that's the one that SSH uses, and if you want to be able to remotely log in to a host on a network to do, I don't know, some diagnostics or something,
+
+363
+00:37:21,120 --> 00:37:27,680
+ you need to make sure that you actually have firewall, the firewall doesn't block your access, so you need to make sure port 23 is open.
+
+364
+00:37:30,720 --> 00:37:32,440
+ Right. Addressing.
+
+365
+00:37:33,660 --> 00:37:35,060
+ Is this my final topic?
+
+366
+00:37:35,920 --> 00:37:36,200
+ Almost.
+
+367
+00:37:38,280 --> 00:37:38,700
+ Right.
+
+368
+00:37:39,700 --> 00:37:44,320
+ So, how do we make sure that something reaches its destination?
+
+369
+00:37:45,880 --> 00:37:50,280
+ When you send a letter, okay, nobody sends letters.
+
+370
+00:37:51,840 --> 00:38:00,860
+ When you buy something from Amazon, it gets to your house because you give them an address, and the same thing applies to networking.
+
+371
+00:38:01,560 --> 00:38:12,140
+ You have an address for a particular host, which is made up of a, typically, a human-readable version called a host name and a machine-readable version called an IP address.
+
+372
+00:38:12,140 --> 00:38:21,440
+ There are other forms of addresses as well, like MAC addresses, which are at a lower level, but IP address is the most commonly used and useful one.
+
+373
+00:38:23,740 --> 00:38:34,820
+ So, an IP address is a collection of four one-byte numeric values for IPv4, separated by dots that uniquely identifies a device on a network.
+
+374
+00:38:37,180 --> 00:38:45,580
+ The first three bytes are the first three bytes, or first, yeah, the first three bytes are the network ID, and the last one is the device ID.
+
+375
+00:38:46,060 --> 00:38:51,520
+ Depending on the type of network that you are using, some of these may always be the same.
+
+376
+00:38:52,200 --> 00:38:58,120
+ So, oh, I wish I had the time to go into subnets and subnet masks.
+
+377
+00:38:58,340 --> 00:38:58,720
+ Never mind.
+
+378
+00:38:59,820 --> 00:39:02,120
+ Maybe not everybody finds that as interesting as I do.
+
+379
+00:39:06,120 --> 00:39:16,460
+ If you have a simple local area network, such as the one set up at your home, then the first three bytes will always be 192.168.1,
+
+380
+00:39:17,000 --> 00:39:20,400
+ sometimes .0, but usually 192.168.1.
+
+381
+00:39:20,960 --> 00:39:24,200
+ And then the last one will identify each device in your house.
+
+382
+00:39:24,500 --> 00:39:28,720
+ So, if you do that, what I suggested, and look at your router's configuration,
+
+383
+00:39:29,240 --> 00:39:38,760
+ typically you will get there by entering 192.168.1.1 or .255 into your URL bar of your browser,
+
+384
+00:39:39,060 --> 00:39:41,780
+ and then you will get a way to configure your router.
+
+385
+00:39:41,940 --> 00:39:42,980
+ But look at the sticker on the back.
+
+386
+00:39:43,420 --> 00:39:48,460
+ Anyway, in that, you should be able to find a list of all of the devices that have connected to your router recently,
+
+387
+00:39:48,900 --> 00:39:50,940
+ and which IP address has been assigned to them.
+
+388
+00:39:50,940 --> 00:39:54,060
+ That is a local IP address for use within your network,
+
+389
+00:39:54,260 --> 00:39:59,200
+ and it works as long as you don't have more than 255 devices.
+
+390
+00:40:00,460 --> 00:40:05,720
+ That's been fine for home networks since the beginning of networking.
+
+391
+00:40:06,660 --> 00:40:13,460
+ We might start to push that for maybe slightly larger homes with loads of IoT devices and stuff.
+
+392
+00:40:13,780 --> 00:40:15,060
+ We'll have to find a way to solve that.
+
+393
+00:40:16,160 --> 00:40:23,720
+ Bigger networks like the local area network that runs here on campus is going to have far more than 255 devices,
+
+394
+00:40:24,280 --> 00:40:25,940
+ so they're going to have to use a different scheme.
+
+395
+00:40:25,940 --> 00:40:29,280
+ But still, these will be local addresses.
+
+396
+00:40:33,000 --> 00:40:33,560
+ Yes.
+
+397
+00:40:35,220 --> 00:40:36,480
+ IPv6, by the way.
+
+398
+00:40:36,840 --> 00:40:49,660
+ So this number, the number of potential hosts here with IPv4 is no longer enough for all of the devices on the Internet.
+
+399
+00:40:50,600 --> 00:40:58,100
+ So one way of addressing that is the local versus external address feature,
+
+400
+00:40:58,500 --> 00:41:05,720
+ whereby rather than every single computer or device, I guess, in your home having an IP address
+
+401
+00:41:05,720 --> 00:41:07,800
+ that can be reached directly on the Internet,
+
+402
+00:41:08,340 --> 00:41:11,480
+ instead it has a unique ID internally,
+
+403
+00:41:12,060 --> 00:41:16,060
+ and then your home just has one IP address visible externally.
+
+404
+00:41:16,640 --> 00:41:18,060
+ The same for, like, the university.
+
+405
+00:41:18,300 --> 00:41:25,760
+ Swansea University probably has, I don't know, maybe 10 to 20 IP addresses, something like that.
+
+406
+00:41:25,820 --> 00:41:28,800
+ Maybe a few more, because there may be some statically assigned ones.
+
+407
+00:41:28,800 --> 00:41:33,360
+ But a relatively small number, given the number of hosts on the network.
+
+408
+00:41:33,720 --> 00:41:38,460
+ We've probably got over 100 devices in this single room.
+
+409
+00:41:39,340 --> 00:41:43,400
+ So you can see how you would really quickly run out of space with IPv4.
+
+410
+00:41:43,580 --> 00:41:46,460
+ So one way to address that is that you have network address translation.
+
+411
+00:41:47,100 --> 00:41:50,720
+ Another way is that you use more data to capture the addresses.
+
+412
+00:41:51,260 --> 00:41:55,140
+ And IPv6 uses far, far, far more.
+
+413
+00:41:56,440 --> 00:42:00,120
+ But still, the general switch over to IPv6 hasn't really happened.
+
+414
+00:42:00,120 --> 00:42:02,820
+ It will probably happen in, certainly, in your lifetime.
+
+415
+00:42:05,460 --> 00:42:07,580
+ Oh, and they both work in parallel together.
+
+416
+00:42:09,520 --> 00:42:10,000
+ Right.
+
+417
+00:42:11,760 --> 00:42:13,220
+ I think I've said that.
+
+418
+00:42:14,560 --> 00:42:16,880
+ Ah, I didn't say about dynamic and static addresses.
+
+419
+00:42:18,160 --> 00:42:21,060
+ Typically, most systems will use dynamic by default.
+
+420
+00:42:21,220 --> 00:42:23,120
+ So if you haven't used a host for a while,
+
+421
+00:42:23,240 --> 00:42:25,700
+ then that address becomes available for reallocation.
+
+422
+00:42:26,560 --> 00:42:32,860
+ So you might find that while your laptop at home has a .8,
+
+423
+00:42:33,140 --> 00:42:35,760
+ and then you look a few months later, it has a different number.
+
+424
+00:42:37,220 --> 00:42:39,860
+ That's because the addresses are being assigned dynamically.
+
+425
+00:42:40,180 --> 00:42:43,340
+ You can also set up static or a mixture of the two and say that,
+
+426
+00:42:43,720 --> 00:42:45,380
+ I always want my laptop to be .8.
+
+427
+00:42:45,900 --> 00:42:52,360
+ I set that up at my house because I wanted to give the nice, low, single-digit numbers to all of my devices.
+
+428
+00:42:52,360 --> 00:43:10,700
+ So, IPv4 addresses are allocated by a few authorities,
+
+429
+00:43:11,700 --> 00:43:15,280
+ and certain blocks of the, they're allocated in blocks.
+
+430
+00:43:15,280 --> 00:43:26,660
+ So you get certain blocks of IPv4 addresses which are allocated to different organizations or areas or spaces,
+
+431
+00:43:27,660 --> 00:43:36,260
+ and I believe the coloring shows how densely packed they are,
+
+432
+00:43:36,420 --> 00:43:38,320
+ with green being more densely packed.
+
+433
+00:43:40,960 --> 00:43:46,860
+ So, I mentioned host names.
+
+434
+00:43:47,500 --> 00:43:50,880
+ It's very difficult for humans to remember lots and lots and lots of numbers.
+
+435
+00:43:52,340 --> 00:43:57,660
+ So, it may have worked when people were able to memorize a small number of phone numbers,
+
+436
+00:43:57,660 --> 00:44:01,440
+ but if you had to memorize a number for every single website that you wanted to visit,
+
+437
+00:44:01,980 --> 00:44:03,100
+ it would be very difficult.
+
+438
+00:44:04,640 --> 00:44:09,760
+ It's much easier for humans to remember words, and so we have these things called host names instead.
+
+439
+00:44:10,480 --> 00:44:16,100
+ But, because the system actually works on numbers, on IP addresses,
+
+440
+00:44:16,500 --> 00:44:19,340
+ you need something to do that translation.
+
+441
+00:44:20,120 --> 00:44:23,680
+ And that is a protocol called DNS, domain name system,
+
+442
+00:44:24,140 --> 00:44:27,720
+ and you get servers that provide a translation.
+
+443
+00:44:28,100 --> 00:44:32,960
+ So, when I say that I want to visit a certain website, swansea.ac.uk,
+
+444
+00:44:33,680 --> 00:44:41,020
+ then I type that into my browser, or I click on a link that requests that.
+
+445
+00:44:42,340 --> 00:44:46,880
+ But, what my computer does is send a request to a server, a DNS server,
+
+446
+00:44:47,080 --> 00:44:50,600
+ and says, Troy wants to get hold of this particular URL,
+
+447
+00:44:50,840 --> 00:44:53,780
+ this particular host name, I should say, sorry, this particular host name.
+
+448
+00:44:55,220 --> 00:44:59,240
+ Give them the IP address for it, and then my computer gets the IP address,
+
+449
+00:44:59,320 --> 00:45:01,240
+ and then makes the request to that IP address.
+
+450
+00:45:01,700 --> 00:45:06,720
+ So, even before you start reaching out to your actual host name that you want,
+
+451
+00:45:07,360 --> 00:45:08,880
+ you have to connect to the DNS server.
+
+452
+00:45:09,460 --> 00:45:14,460
+ And there are a relatively small number of DNS servers out there in the world,
+
+453
+00:45:15,060 --> 00:45:17,120
+ compared to the number of other servers.
+
+454
+00:45:17,900 --> 00:45:21,760
+ And it's really important that they are kept highly secured,
+
+455
+00:45:22,480 --> 00:45:28,520
+ because otherwise, you could think that you're going to, I don't know, HSBC's website,
+
+456
+00:45:29,120 --> 00:45:37,060
+ but if somebody has gained access to the DNS server that you're using,
+
+457
+00:45:37,580 --> 00:45:39,780
+ then they could have changed all of the banking websites
+
+458
+00:45:39,780 --> 00:45:42,740
+ to instead point to IP addresses of servers controlled by them,
+
+459
+00:45:42,980 --> 00:45:44,200
+ and then they can gather your data.
+
+460
+00:45:44,760 --> 00:45:47,080
+ So, DNS servers need to be very carefully protected.
+
+461
+00:45:51,420 --> 00:45:55,980
+ Oh, domain squatting, this is a process by...
+
+462
+00:45:56,680 --> 00:46:00,240
+ So, in order to be able to have an entry in a DNS server,
+
+463
+00:46:00,380 --> 00:46:01,560
+ you need to register it,
+
+464
+00:46:02,060 --> 00:46:05,120
+ and so there are certain companies that provide registration for you.
+
+465
+00:46:07,220 --> 00:46:08,260
+ Which one did I use?
+
+466
+00:46:08,260 --> 00:46:11,700
+ I used Mythic Beasts when I wanted to register the domain,
+
+467
+00:46:11,840 --> 00:46:13,040
+ Troyastarte.com.
+
+468
+00:46:13,680 --> 00:46:18,760
+ So, Mythic Beasts managed the process of getting an IP address
+
+469
+00:46:18,760 --> 00:46:21,880
+ associated with that particular domain name,
+
+470
+00:46:22,380 --> 00:46:26,740
+ and getting it inserted in DNS servers.
+
+471
+00:46:28,000 --> 00:46:33,540
+ Domain squatting is the practice of trying to guess potentially valuable domain names,
+
+472
+00:46:33,640 --> 00:46:35,040
+ or potentially useful domain names,
+
+473
+00:46:35,200 --> 00:46:36,040
+ buying them up cheap,
+
+474
+00:46:36,360 --> 00:46:37,820
+ and then saying to people,
+
+475
+00:46:38,360 --> 00:46:41,440
+ oh, you want to have a website that's called,
+
+476
+00:46:42,120 --> 00:46:43,280
+ I don't know,
+
+477
+00:46:44,980 --> 00:46:45,780
+ Shark AI.
+
+478
+00:46:45,780 --> 00:46:47,220
+ Well, I bought that,
+
+479
+00:46:47,480 --> 00:46:49,380
+ and I'm going to sell it to you for $10,000.
+
+480
+00:46:53,440 --> 00:46:54,520
+ Host name we covered.
+
+481
+00:46:56,680 --> 00:47:00,600
+ Okay, a domain name is the part of a host name
+
+482
+00:47:00,600 --> 00:47:03,760
+ that specifies sort of a higher level part, I guess.
+
+483
+00:47:04,600 --> 00:47:06,480
+ And then there is a top level domain.
+
+484
+00:47:06,660 --> 00:47:07,840
+ So, we'll look at an example here.
+
+485
+00:47:09,800 --> 00:47:11,500
+ Here is an example domain name.
+
+486
+00:47:13,720 --> 00:47:17,600
+ This is the host name of a device connected to the network named Swansea.
+
+487
+00:47:18,540 --> 00:47:22,720
+ And then Swansea is a subdomain in the UK academic domain,
+
+488
+00:47:22,720 --> 00:47:25,040
+ which is a .ac.uk.
+
+489
+00:47:25,580 --> 00:47:27,520
+ So, the top level domain comes at the end.
+
+490
+00:47:27,520 --> 00:47:30,800
+ So, you read these from the order of most precise to least precise.
+
+491
+00:47:32,140 --> 00:47:34,900
+ And UK is the top level domain here.
+
+492
+00:47:35,540 --> 00:47:37,900
+ And when you're doing some domain name registration,
+
+493
+00:47:38,100 --> 00:47:40,200
+ like I said, I bought troiostarte.com,
+
+494
+00:47:40,520 --> 00:47:42,500
+ there are certain domain names that are kind of protected.
+
+495
+00:47:42,980 --> 00:47:46,040
+ Not just anybody can buy a .ac.uk, for example.
+
+496
+00:47:46,920 --> 00:47:52,400
+ You have to demonstrate that you are an academic organization in the UK
+
+497
+00:47:52,400 --> 00:47:54,720
+ in order to be able to buy that domain name and register it.
+
+498
+00:47:56,780 --> 00:47:57,080
+ Right.
+
+499
+00:47:59,740 --> 00:48:04,460
+ So, top level domains, historically, were all country-related.
+
+500
+00:48:05,800 --> 00:48:09,060
+ Some examples there, .au, .br, .ca.
+
+501
+00:48:09,600 --> 00:48:12,680
+ Typically, these are in the...
+
+502
+00:48:14,680 --> 00:48:18,860
+ Is that true?
+
+503
+00:48:21,940 --> 00:48:25,900
+ I was going to say that they are in the language of the country,
+
+504
+00:48:26,060 --> 00:48:27,220
+ but I don't think that is true.
+
+505
+00:48:28,580 --> 00:48:29,000
+ No.
+
+506
+00:48:29,000 --> 00:48:32,500
+ Those are the one name of the language of the country.
+
+507
+00:48:32,620 --> 00:48:34,700
+ Right, okay, okay, interesting.
+
+508
+00:48:36,100 --> 00:48:36,760
+ Hmm, okay.
+
+509
+00:48:38,200 --> 00:48:41,620
+ And then there are top level domains that are not associated with countries.
+
+510
+00:48:42,720 --> 00:48:47,440
+ And a number of these were originally all US-based.
+
+511
+00:48:47,640 --> 00:48:52,580
+ So, .edu, .gov, .com, .mil, .net, and .org
+
+512
+00:48:52,580 --> 00:48:55,160
+ were originally all for US-based things.
+
+513
+00:48:56,820 --> 00:48:59,720
+ But some of those are now available more broadly.
+
+514
+00:49:00,500 --> 00:49:05,380
+ Although .gov, for example, is still accessible only to US government registration.
+
+515
+00:49:07,640 --> 00:49:17,500
+ And more recently, you get more exotic top level domain names like these ones here,
+
+516
+00:49:18,220 --> 00:49:23,280
+ which are generally less attractive and therefore cheaper.
+
+517
+00:49:24,040 --> 00:49:25,660
+ And maybe you don't care.
+
+518
+00:49:26,200 --> 00:49:29,960
+ Maybe you actively want your website to be, I don't know,
+
+519
+00:49:30,380 --> 00:49:31,460
+ sophie.ninja.
+
+520
+00:49:36,060 --> 00:49:41,560
+ They don't have to fall into the same sort of typical .co.uk or .com or whatever.
+
+521
+00:49:43,200 --> 00:49:47,920
+ It's just a string that identifies a particular IP address.
+
+522
+00:49:49,320 --> 00:49:53,220
+ But people are used to a certain number of domain, top level domain names.
+
+523
+00:49:53,300 --> 00:49:55,020
+ So, typically, those are the ones that people want.
+
+524
+00:49:56,060 --> 00:50:00,720
+ For reference, I think I pay about £12 a year for troiostarte.com.
+
+525
+00:50:01,660 --> 00:50:05,280
+ You can get .wales, by the way, and maybe also .cumry.
+
+526
+00:50:06,120 --> 00:50:07,420
+ I think you can get .cumry.
+
+527
+00:50:08,560 --> 00:50:08,980
+ Right.
+
+528
+00:50:08,980 --> 00:50:15,980
+ Well, it's 14.50, and I have run out of time to do the last portion of this lecture.
+
+529
+00:50:16,120 --> 00:50:18,160
+ So, I guess I'll do that at the top of the hour.
+
+530
+00:50:18,620 --> 00:50:22,900
+ So, we will have a 10-minute break, and we will resume at 3 o'clock.
+
+531
+00:50:23,400 --> 00:50:27,000
+ And I will tell you some more about the World Wide Web before we start building a little website.
+
+532
+00:50:28,300 --> 00:50:29,040
+ Well, web page.
+
+533
+00:50:33,040 --> 00:50:34,320
+ I am too hot.
+
+534
+00:50:34,320 --> 00:50:34,320
+ I am too hot.
+
+535
+00:51:03,040 --> 00:51:33,020
+ I am too hot.
+
+536
+00:51:33,040 --> 00:51:33,900
+ Exciting as I hoped.
+
+537
+00:51:53,320 --> 00:51:53,860
+ Oh, yeah.
+
+538
+00:51:53,940 --> 00:51:54,860
+ I should pause this for a while.
+
+539
+00:51:54,900 --> 00:51:55,220
+ One.
+
+540
+00:51:55,720 --> 00:51:56,840
+ Welcome back, everybody.
+
+541
+00:51:56,840 --> 00:52:03,080
+ We resume CS 107, and this is the last bit of Lecture 28.
+
+542
+00:52:03,960 --> 00:52:04,940
+ So, the World Wide Web.
+
+543
+00:52:05,060 --> 00:52:05,780
+ I've gone loud again.
+
+544
+00:52:06,000 --> 00:52:06,940
+ Move my mic back down.
+
+545
+00:52:08,340 --> 00:52:08,660
+ Okay.
+
+546
+00:52:09,000 --> 00:52:11,100
+ So, three Ws, the World Wide Web.
+
+547
+00:52:11,360 --> 00:52:12,000
+ What is it?
+
+548
+00:52:13,400 --> 00:52:18,860
+ It is an infrastructure of information, as well as the network software used to access it.
+
+549
+00:52:19,800 --> 00:52:24,960
+ Some important concepts include a web page, which is a document containing or referencing data,
+
+550
+00:52:25,460 --> 00:52:30,740
+ links that connect web pages, and a website is a collection of related web pages joined by links.
+
+551
+00:52:34,220 --> 00:52:45,380
+ And typically, whilst accessing the World Wide Web, we do this through some kind of internet browser, although you can get stuff from the web other ways.
+
+552
+00:52:46,580 --> 00:52:57,260
+ And typically, the direct way to get to a particular web page or web resource is with a uniform resource locator, or URL.
+
+553
+00:52:57,460 --> 00:53:11,120
+ So, this is the host name, followed by a slash, and then a path to a file, such as this particular example, or I'm going to be building a little web page throughout the next.
+
+554
+00:53:13,880 --> 00:53:21,740
+ And on my, let's see, TroyState.com.
+
+555
+00:53:21,800 --> 00:53:22,220
+ There we go.
+
+556
+00:53:22,360 --> 00:53:24,840
+ So, that's my personal website.
+
+557
+00:53:24,840 --> 00:53:26,300
+ Maybe some of you have seen this already.
+
+558
+00:53:26,440 --> 00:53:29,200
+ You can see that the host name is TroyState.com.
+
+559
+00:53:29,580 --> 00:53:33,480
+ Then there's a forward slash, and there's a file name here, which is students.html.
+
+560
+00:53:33,800 --> 00:53:40,440
+ You can also just omit the .html part, and then it's just treated as automatically completed.
+
+561
+00:53:41,120 --> 00:53:43,460
+ I also have this same thing open locally.
+
+562
+00:53:43,600 --> 00:53:50,460
+ You can open local web pages on your, through your browser.
+
+563
+00:53:50,460 --> 00:53:53,720
+ So, I also have this in some local storage place.
+
+564
+00:53:54,720 --> 00:53:58,600
+ Actually, it also happens to be on a cloud storage place, but that's neither here nor there.
+
+565
+00:53:59,120 --> 00:54:00,800
+ It's just mirrored to a cloud storage place.
+
+566
+00:54:01,580 --> 00:54:01,780
+ Okay.
+
+567
+00:54:04,480 --> 00:54:13,180
+ You can also have considerably more complicated URLs that involve multiple different forward slashes navigating through some kind of file path.
+
+568
+00:54:16,460 --> 00:54:38,260
+ Increasingly these days, more complicated websites use different approaches to managing URLs, such as the RESTful approach, where things after a forward slash are treated as input, and some kind of program running on the server will take that input and then serve some kind of resource based on some sort of processing.
+
+569
+00:54:38,260 --> 00:54:45,080
+ And I can briefly show you an example of this, and I can briefly show you an example of this.
+
+570
+00:54:45,080 --> 00:55:03,680
+ This is the tool that I've SSH-ed into this server at one point, but like this forward slash subjects, for example, and forward slash subjects slash one slash resources, I don't actually have.
+
+571
+00:55:04,960 --> 00:55:26,800
+ If I show you the repository of the files and then show you the file structure, there isn't actually a forward slash subjects folder here at all.
+
+572
+00:55:26,900 --> 00:55:36,280
+ So these are the top-level folders, and instead there's a program running here which is going to work out what to serve based on the bits of the URL.
+
+573
+00:55:39,360 --> 00:55:39,620
+ Okay.
+
+574
+00:55:41,000 --> 00:55:50,720
+ So, a web browser is a tool that retrieves and displays web pages, and a server is a computer that responds to requests for web pages.
+
+575
+00:55:52,400 --> 00:55:55,980
+ Oh, why is the expression visiting a website confusing?
+
+576
+00:55:56,620 --> 00:55:58,180
+ Well, because you don't really visit it.
+
+577
+00:55:58,480 --> 00:55:59,980
+ It comes and visits you, really.
+
+578
+00:56:00,140 --> 00:56:02,020
+ You request it, and the data comes to you.
+
+579
+00:56:03,740 --> 00:56:10,580
+ Search engines are particular kinds of websites that help you find other websites using various different ranking algorithms.
+
+580
+00:56:12,180 --> 00:56:17,020
+ One of the more popular ones is Google, which you might have heard of,
+
+581
+00:56:17,460 --> 00:56:23,680
+ and it uses a proprietary algorithm called PageRank, which, I say ostensibly,
+
+582
+00:56:24,120 --> 00:56:30,160
+ they claim evaluates quality and quantity of links pointing to a page to determine the page's ranking in search results.
+
+583
+00:56:30,600 --> 00:56:34,600
+ So, if a lot of websites are linking to this particular website,
+
+584
+00:56:34,760 --> 00:56:40,920
+ and they are regarded as high quality somehow, then it should appear higher in Google search results.
+
+585
+00:56:42,000 --> 00:56:47,720
+ Of course, the fact that people pay Google to appear higher in search results,
+
+586
+00:56:48,260 --> 00:56:56,240
+ and Google does lots of other things involving people's data in order to work out what search results do serve them,
+
+587
+00:56:56,540 --> 00:56:57,760
+ rather complicates that.
+
+588
+00:57:00,380 --> 00:57:00,900
+ Okay.
+
+589
+00:57:01,360 --> 00:57:04,900
+ Another thing that you might have heard about from a web browser perspective is a cookie.
+
+590
+00:57:05,340 --> 00:57:11,100
+ This is a small text file stored on your local computer, which contains information about your visit to a website.
+
+591
+00:57:12,060 --> 00:57:13,980
+ And then, when you visit that website...
+
+592
+00:57:13,980 --> 00:57:14,700
+ Oh, I've dropped my mind.
+
+593
+00:57:15,060 --> 00:57:19,420
+ When you visit the website, the cookie kind of comes along with your request.
+
+594
+00:57:22,620 --> 00:57:29,220
+ And what that means is that the website can tell some things about you based on, like,
+
+595
+00:57:29,660 --> 00:57:34,480
+ how many times you visited the website before, what kinds of things you've looked at on the website.
+
+596
+00:57:34,800 --> 00:57:37,020
+ Lots of different kinds of data can be stored in cookies.
+
+597
+00:57:37,600 --> 00:57:45,020
+ Cookies can also apply across different websites, which are referred to as tracking cookies.
+
+598
+00:57:46,440 --> 00:57:51,960
+ And they are not inherently dangerous things, nor are they only used for malicious purposes,
+
+599
+00:57:52,700 --> 00:57:59,340
+ but they are very commonly used for purposes resulting for...
+
+600
+00:57:59,340 --> 00:58:00,420
+ What should I say this?
+
+601
+00:58:00,480 --> 00:58:06,860
+ They are commonly used to improve the amount of revenue that can be extracted from visitors to websites,
+
+602
+00:58:07,540 --> 00:58:10,680
+ and that's why they typically tend to get attention.
+
+603
+00:58:11,180 --> 00:58:16,120
+ But cookies can be extremely useful for doing things, functional things with webpapers as well.
+
+604
+00:58:16,440 --> 00:58:26,840
+ In fact, typically speaking, in many ways, websites were easier to use before the current cookie explosion,
+
+605
+00:58:27,020 --> 00:58:29,560
+ before it was realised they could be used for advertising purposes.
+
+606
+00:58:30,020 --> 00:58:32,920
+ Cookies genuinely did helpful things for people visiting websites.
+
+607
+00:58:33,400 --> 00:58:35,840
+ And now you get a worse experience if you say you don't want cookies.
+
+608
+00:58:36,500 --> 00:58:36,780
+ Anyway.
+
+609
+00:58:38,440 --> 00:58:41,700
+ Try to avoid too much of my thoughts about the modern state of the web.
+
+610
+00:58:42,540 --> 00:58:52,520
+ So, web analytics is a kind of critical practice in working with web technologies and websites,
+
+611
+00:58:53,040 --> 00:58:58,720
+ which is trying to work out some information about the people that are visiting a website,
+
+612
+00:58:59,420 --> 00:59:03,720
+ such as where they're located, how they got to the website, so how they were referred to it.
+
+613
+00:59:03,780 --> 00:59:05,000
+ Did they come from a search engine?
+
+614
+00:59:05,220 --> 00:59:07,820
+ Did they open a link from an instant messenger, for example?
+
+615
+00:59:08,400 --> 00:59:09,480
+ Was it through social media?
+
+616
+00:59:09,940 --> 00:59:12,660
+ That can be useful for determining marketing strategies and the like.
+
+617
+00:59:13,180 --> 00:59:14,620
+ How often they spend on a website?
+
+618
+00:59:14,900 --> 00:59:17,700
+ What page they leave a site from and which pages they visit?
+
+619
+00:59:18,040 --> 00:59:21,580
+ Various other things are tracked, but those are some things that Google Analytics can track.
+
+620
+00:59:22,100 --> 00:59:23,520
+ And it uses cookies to do that.
+
+621
+00:59:24,880 --> 00:59:26,960
+ So, it can be very useful for website owners.
+
+622
+00:59:28,260 --> 00:59:34,620
+ And typically, it's all about doing things for marketing.
+
+623
+00:59:36,040 --> 00:59:38,140
+ So, things like reach and revenue and the like.
+
+624
+00:59:40,180 --> 00:59:40,420
+ Okay.
+
+625
+00:59:41,560 --> 00:59:51,160
+ So, typically, the basic way that websites are put together is using HTML, hypertext markup language.
+
+626
+00:59:51,720 --> 01:00:01,680
+ This is one of the three things that was invented at CERN in the early 1990s by Tim Berners-Lee and colleagues,
+
+627
+01:00:02,220 --> 01:00:11,000
+ along with HTTP and a browser, a program for viewing these things, and which won him the Turing Award,
+
+628
+01:00:12,880 --> 01:00:18,300
+ and why people will erroneously refer to Tim Berners-Lee as the creator of the internet.
+
+629
+01:00:18,900 --> 01:00:24,000
+ Rather, he was part of a group of people at CERN that developed some of the technologies that now make up the World Wide Web.
+
+630
+01:00:24,820 --> 01:00:26,900
+ And HTML is a presentation language.
+
+631
+01:00:27,340 --> 01:00:35,200
+ You can tell that because the ML stands for markup language, which is just a way for indicating how to present bits of text.
+
+632
+01:00:36,800 --> 01:00:39,660
+ And it describes content and structure.
+
+633
+01:00:40,000 --> 01:00:45,500
+ And even though there are loads more web design technologies that form a big old stack,
+
+634
+01:00:46,120 --> 01:00:51,340
+ ultimately, pages still are rendered via HTML.
+
+635
+01:00:52,980 --> 01:00:55,240
+ And some other stuff as well, but largely HTML.
+
+636
+01:00:55,900 --> 01:01:02,060
+ So, in the lecture which I'm now about to start, we will look at some of the basics of HTML
+
+637
+01:01:02,060 --> 01:01:05,380
+ and a little bit about cascading style sheets as well.
+
+638
+01:01:06,400 --> 01:01:06,660
+ Okay.
+
+639
+01:01:06,960 --> 01:01:10,100
+ So, we're going to build a very basic little website that's something a bit like this.
+
+640
+01:01:12,160 --> 01:01:12,520
+ Okay.
+
+641
+01:01:13,340 --> 01:01:16,900
+ So, we're going to talk about HTML, specifically HTML5,
+
+642
+01:01:17,560 --> 01:01:19,920
+ talk about the separation of content and style,
+
+643
+01:01:21,920 --> 01:01:25,120
+ and build some stuff up as well.
+
+644
+01:01:25,120 --> 01:01:29,960
+ We'll talk a little bit about client-side and server-side dynamic behavior,
+
+645
+01:01:29,960 --> 01:01:34,840
+ and then finish briefly with a talk about XML, another kind of markup language.
+
+646
+01:01:36,800 --> 01:01:37,000
+ Okay.
+
+647
+01:01:38,000 --> 01:01:45,000
+ So, HTML is a simple markup language which uses tags to annotate information in a document.
+
+648
+01:01:45,000 --> 01:01:53,040
+ And these tags are little things which are syntactically marked that provide meta information.
+
+649
+01:01:53,040 --> 01:01:58,200
+ The current-ish version is HTML5, released in about 2008.
+
+650
+01:01:58,200 --> 01:02:03,080
+ And really, it's just been sort of continually updated now since 2019.
+
+651
+01:02:03,080 --> 01:02:07,360
+ But basically speaking, there aren't any major changes that you have to worry about.
+
+652
+01:02:09,280 --> 01:02:19,600
+ And what HTML does or can provide you with is a basic-looking website that allows you to separate out different parts of the website and say what they should do.
+
+653
+01:02:19,600 --> 01:02:21,860
+ I should say web page rather than website, actually.
+
+654
+01:02:23,480 --> 01:02:36,680
+ Although the web pages that you can create using basic HTML are very basic-looking, you can still make a perfectly functional website just in HTML, which I've done with my personal website,
+
+655
+01:02:36,680 --> 01:02:45,480
+ because I think it's perfectly fine, and I don't want to spend loads of time making it look fancy.
+
+656
+01:02:45,480 --> 01:02:53,880
+ There are also other reasons to prefer having simpler websites with less fancy stuff, primarily accessibility reasons.
+
+657
+01:02:53,880 --> 01:02:59,880
+ The less kind of structuring and styling information you have, the easier it is for things like screen readers to provide that.
+
+658
+01:02:59,880 --> 01:03:03,880
+ But maybe I'm just excusing my own lack of desire to spend ages fiddling with a website.
+
+659
+01:03:03,880 --> 01:03:17,560
+ Okay, I think it's also, or we, the module coordinators, think it's worthwhile you knowing the basics of HTML, even if you are unlikely ever to write something in pure HTML,
+
+660
+01:03:17,560 --> 01:03:23,000
+ because if you do any kind of web design at any point, you will at some point have to fiddle with some HTML.
+
+661
+01:03:23,000 --> 01:03:25,720
+ So you will need to know at least a little bit about how it works.
+
+662
+01:03:28,160 --> 01:03:37,840
+ Okay, so, documents are described with elements, and the elements are specified using tags, and all HTML tags are included in angle brackets.
+
+663
+01:03:37,840 --> 01:03:43,840
+ It's case-insensitive, so you can write head in lowercase or uppercase, or some combination of whatever.
+
+664
+01:03:43,840 --> 01:03:51,840
+ And typically these elements have an opening tag and a closing tag, and the closing tag matches the opening tag with a forward slash.
+
+665
+01:03:51,840 --> 01:03:55,520
+ And then you put the content within that element.
+
+666
+01:03:55,520 --> 01:03:59,520
+ So you can see some of those there, opening and closing bits.
+
+667
+01:03:59,520 --> 01:04:11,200
+ Right, so an HTML document starts with a doc type declaration, which tells the browser that the document that follows is an HTML standard, an HTML document.
+
+668
+01:04:11,200 --> 01:04:16,000
+ Browsers are very good at doing their best to interpret something that isn't formatted perfectly.
+
+669
+01:04:16,000 --> 01:04:18,960
+ But if you do specify a doc type, it's going to make it easier.
+
+670
+01:04:20,800 --> 01:04:22,560
+ Ah, that's the doc type alarm, thank you.
+
+671
+01:04:23,600 --> 01:04:24,960
+ Good to make sure that I remember that.
+
+672
+01:04:25,520 --> 01:04:31,040
+ So we need to make sure that our entire document is enclosed between the opening and closing HTML tags as well.
+
+673
+01:04:31,200 --> 01:04:34,640
+ So I'm going to start building this up.
+
+674
+01:04:36,640 --> 01:04:44,480
+ So what I'm going to do is just make a new page here within my local personal web pages.
+
+675
+01:04:45,840 --> 01:04:46,880
+ Where did I do it?
+
+676
+01:04:46,880 --> 01:04:48,720
+ I created a new file already.
+
+677
+01:04:48,720 --> 01:04:50,160
+ Here we go, this one.
+
+678
+01:04:50,160 --> 01:04:58,640
+ Okay, so I'm going to start with a doc type, HTML, and then open with an HTML tag.
+
+679
+01:05:00,480 --> 01:05:03,920
+ Some content will go there, and then I will close the HTML tag there.
+
+680
+01:05:04,720 --> 01:05:09,920
+ And this, as long as I save this, am I in the right place?
+
+681
+01:05:11,040 --> 01:05:13,760
+ Yep, I'll call this lecture.html.
+
+682
+01:05:15,120 --> 01:05:16,960
+ Okay, I'd already started that, but whatever.
+
+683
+01:05:16,960 --> 01:05:18,720
+ Here we go, this is our lecture.html.
+
+684
+01:05:19,360 --> 01:05:21,920
+ So if I, where's my local one?
+
+685
+01:05:21,920 --> 01:05:23,120
+ Ah, that was the local one.
+
+686
+01:05:25,040 --> 01:05:32,720
+ Instead of forward slash index, I go to lecture.html.
+
+687
+01:05:34,720 --> 01:05:36,240
+ There we go.
+
+688
+01:05:36,800 --> 01:05:37,760
+ The page is loaded.
+
+689
+01:05:37,760 --> 01:05:41,760
+ We don't have the page not loading error anymore, but it doesn't have anything in it.
+
+690
+01:05:42,160 --> 01:05:43,840
+ Now, HTML is forgiving.
+
+691
+01:05:43,840 --> 01:05:45,440
+ I can write anything here.
+
+692
+01:05:49,200 --> 01:05:50,400
+ And it will do something.
+
+693
+01:05:50,400 --> 01:05:51,760
+ But I can make this much better.
+
+694
+01:05:53,440 --> 01:05:59,600
+ Right, so the head section contains meta information, such as the document's title,
+
+695
+01:06:00,160 --> 01:06:02,560
+ the web page's title, and some other metadata as well.
+
+696
+01:06:02,560 --> 01:06:05,520
+ And then the body section is the main document body.
+
+697
+01:06:06,720 --> 01:06:10,960
+ So are we going to do head elements?
+
+698
+01:06:12,000 --> 01:06:12,720
+ I thought we were.
+
+699
+01:06:16,480 --> 01:06:17,360
+ No, I guess we're not.
+
+700
+01:06:17,360 --> 01:06:21,200
+ So I'll do a quick head element here myself, and one of them is title.
+
+701
+01:06:21,200 --> 01:06:22,560
+ So that goes inside here.
+
+702
+01:06:24,560 --> 01:06:28,560
+ Now, Visual Studio Code is going to be very helpful to me and auto-close all of my tags.
+
+703
+01:06:33,840 --> 01:06:39,040
+ So I put that in head, and now if I go back to the browser, oh, I should expand the sidebar.
+
+704
+01:06:40,240 --> 01:06:41,920
+ What keyboard shortcut did I do for that?
+
+705
+01:06:41,920 --> 01:06:42,400
+ There we go.
+
+706
+01:06:43,200 --> 01:06:43,520
+ Okay.
+
+707
+01:06:44,080 --> 01:06:46,320
+ So at the moment, there's no title on this tab.
+
+708
+01:06:49,520 --> 01:06:51,040
+ There's no title here.
+
+709
+01:06:51,040 --> 01:06:53,760
+ You can just see the file.
+
+710
+01:06:57,200 --> 01:06:58,240
+ Oh, I've done something wrong.
+
+711
+01:06:58,240 --> 01:06:58,960
+ What have I done wrong?
+
+712
+01:07:01,040 --> 01:07:03,440
+ Ah, I've just put CS107 page in the head.
+
+713
+01:07:03,440 --> 01:07:05,040
+ I haven't put it in the title tag.
+
+714
+01:07:07,600 --> 01:07:12,480
+ Now, this is when it's not very helpful to me that Visual Studio Code auto-closes every tag.
+
+715
+01:07:12,960 --> 01:07:13,840
+ But let's do that.
+
+716
+01:07:14,560 --> 01:07:15,360
+ There we go.
+
+717
+01:07:15,360 --> 01:07:19,120
+ Now, you can see that this is typically where you see titles of web pages these days.
+
+718
+01:07:19,120 --> 01:07:19,920
+ You see it in the tab.
+
+719
+01:07:20,480 --> 01:07:24,000
+ If, like me, you hide all of the tabs, you're not going to see it unless you mouse over it.
+
+720
+01:07:24,000 --> 01:07:24,640
+ But whatever.
+
+721
+01:07:24,640 --> 01:07:25,440
+ It's there anyway.
+
+722
+01:07:27,520 --> 01:07:27,840
+ Good.
+
+723
+01:07:29,680 --> 01:07:30,000
+ Right.
+
+724
+01:07:30,000 --> 01:07:31,520
+ Now, let's look at some body elements.
+
+725
+01:07:33,200 --> 01:07:36,720
+ You can have paragraphs of text, and you can have links to other documents.
+
+726
+01:07:39,920 --> 01:07:40,720
+ Let's do some of that.
+
+727
+01:07:44,000 --> 01:07:46,800
+ So, I can link to another page here.
+
+728
+01:07:47,920 --> 01:07:48,720
+ Oh, I should have the body.
+
+729
+01:07:53,680 --> 01:07:54,080
+ Nope.
+
+730
+01:07:54,080 --> 01:07:54,480
+ Okay.
+
+731
+01:07:54,480 --> 01:07:54,960
+ There we go.
+
+732
+01:07:56,000 --> 01:08:01,840
+ Let's get rid of that now, and let's say hello to all the students.
+
+733
+01:08:02,880 --> 01:08:04,960
+ I said I was going to put this in a paragraph tag.
+
+734
+01:08:15,120 --> 01:08:22,400
+ The indentation structure doesn't matter for the purposes of rendering, but it's just easier to read if it's rendered, if it's indented nicely.
+
+735
+01:08:24,720 --> 01:08:26,400
+ So, I'll do another paragraph here.
+
+736
+01:08:31,440 --> 01:08:31,760
+ Okay.
+
+737
+01:08:33,280 --> 01:08:37,840
+ So, let's go back to our web page, and you can see that I have now a couple of paragraphs here.
+
+738
+01:08:38,960 --> 01:08:44,160
+ Is it too jarring going from the dark mode Visual Studio Code to the light mode web page?
+
+739
+01:08:46,160 --> 01:08:46,720
+ No?
+
+740
+01:08:46,720 --> 01:08:46,720
+ No?
+
+741
+01:08:46,720 --> 01:08:51,200
+ Just you all seem to close your eyes a bit, and I'll put dark reader on anyway.
+
+742
+01:08:51,200 --> 01:08:51,680
+ Why not?
+
+743
+01:08:54,560 --> 01:08:55,600
+ Is that actually going to work?
+
+744
+01:08:56,160 --> 01:08:57,760
+ Oh, it doesn't work for local documents.
+
+745
+01:08:58,480 --> 01:08:59,440
+ That's surprising.
+
+746
+01:08:59,440 --> 01:09:01,200
+ This page is protected by browser.
+
+747
+01:09:02,800 --> 01:09:03,920
+ Can I unprotect it?
+
+748
+01:09:06,560 --> 01:09:07,200
+ Probably not.
+
+749
+01:09:09,520 --> 01:09:09,920
+ Okay.
+
+750
+01:09:09,920 --> 01:09:10,400
+ Never mind.
+
+751
+01:09:11,440 --> 01:09:12,640
+ I guess you'll just have to cope.
+
+752
+01:09:15,280 --> 01:09:15,520
+ Right.
+
+753
+01:09:18,800 --> 01:09:19,760
+ So, links.
+
+754
+01:09:19,760 --> 01:09:20,480
+ Yes.
+
+755
+01:09:20,480 --> 01:09:21,920
+ I can also do links.
+
+756
+01:09:21,920 --> 01:09:29,920
+ So, I happen to have a page here which is for students, so I will make a link to that.
+
+757
+01:09:29,920 --> 01:09:37,040
+ So, the A tag is for links, and the A stands for anchor.
+
+758
+01:09:37,040 --> 01:09:40,240
+ And this is because links also work internally.
+
+759
+01:09:40,240 --> 01:09:46,880
+ So, you can have an anchor where you're going to jump to, and then you can also have an anchor
+
+760
+01:09:46,880 --> 01:09:48,720
+ remotely that you want to reach.
+
+761
+01:09:48,720 --> 01:09:55,440
+ And I'm going to want to reach one remotely and use an href, which I don't know what it stands for.
+
+762
+01:09:55,440 --> 01:09:56,640
+ Ref is presumably reference.
+
+763
+01:09:56,640 --> 01:09:57,920
+ Is it host reference, maybe?
+
+764
+01:09:57,920 --> 01:09:58,640
+ Something like that.
+
+765
+01:09:59,680 --> 01:10:07,200
+ And here I can say students.html, which is the name of something in this file structure.
+
+766
+01:10:08,080 --> 01:10:08,800
+ It is there.
+
+767
+01:10:12,320 --> 01:10:18,880
+ And I close this after the body of the link.
+
+768
+01:10:21,120 --> 01:10:22,560
+ And hopefully, I've done that right.
+
+769
+01:10:23,680 --> 01:10:26,720
+ And I can click on this, and it takes me to the students page.
+
+770
+01:10:28,160 --> 01:10:28,400
+ Good.
+
+771
+01:10:32,000 --> 01:10:32,320
+ Okay.
+
+772
+01:10:34,960 --> 01:10:49,520
+ And we can do some basic text manipulation.
+
+773
+01:10:49,520 --> 01:10:54,800
+ If it makes it look easier for you when you're writing a website, feel free to add as many white spaces as you want.
+
+774
+01:10:54,800 --> 01:10:56,720
+ White space lines in your code as you want.
+
+775
+01:10:58,640 --> 01:10:58,880
+ Okay.
+
+776
+01:10:58,880 --> 01:11:00,000
+ What else?
+
+777
+01:11:00,000 --> 01:11:03,520
+ We can do some basic text manipulation.
+
+778
+01:11:03,520 --> 01:11:05,440
+ And we're moving towards styling here.
+
+779
+01:11:05,440 --> 01:11:10,720
+ But really, what we're doing is we're marking certain text as something that we want to apply styling to.
+
+780
+01:11:10,720 --> 01:11:13,440
+ And then the browser is going to apply some default styling.
+
+781
+01:11:13,920 --> 01:11:20,000
+ So we can use B for boldface, I for italicized, U for underlined, and S for struck through.
+
+782
+01:11:21,280 --> 01:11:27,680
+ We can also use BR, which is the first time we've seen one of these, a self-closing tag.
+
+783
+01:11:27,680 --> 01:11:29,040
+ So you don't have an opening and a closing.
+
+784
+01:11:29,040 --> 01:11:30,800
+ You instead have a self-closing tag.
+
+785
+01:11:30,800 --> 01:11:33,520
+ And this just gives us a line break, a new line in the text.
+
+786
+01:11:34,240 --> 01:11:36,320
+ So let me show you some of that.
+
+787
+01:11:38,800 --> 01:11:44,320
+ And let's say we want this to be all the students.
+
+788
+01:11:45,200 --> 01:11:46,880
+ Greet all the students.
+
+789
+01:11:48,880 --> 01:11:52,480
+ I really, really hate the autocomplete on Visual Studio Code.
+
+790
+01:11:52,480 --> 01:11:53,360
+ And then I turn it off.
+
+791
+01:11:53,360 --> 01:11:54,720
+ And then I hate not having it on.
+
+792
+01:11:55,440 --> 01:11:58,400
+ So there's no ideal solution here.
+
+793
+01:12:00,480 --> 01:12:00,880
+ Okay.
+
+794
+01:12:02,080 --> 01:12:03,120
+ Class, let's make that.
+
+795
+01:12:06,000 --> 01:12:06,880
+ I'll tell you what.
+
+796
+01:12:06,880 --> 01:12:08,400
+ This is going to make it a bit easier.
+
+797
+01:12:09,600 --> 01:12:10,320
+ If I do that.
+
+798
+01:12:13,040 --> 01:12:14,720
+ I'm really writing this in class.
+
+799
+01:12:17,120 --> 01:12:18,560
+ Let's strike through something.
+
+800
+01:12:23,600 --> 01:12:25,360
+ Oh, I should add a line break, shouldn't I?
+
+801
+01:12:27,360 --> 01:12:28,640
+ I'll put a line break in here.
+
+802
+01:12:29,120 --> 01:12:29,600
+ Why not?
+
+803
+01:12:31,280 --> 01:12:32,720
+ We'll put in a little line break.
+
+804
+01:12:34,800 --> 01:12:35,440
+ And there you go.
+
+805
+01:12:35,440 --> 01:12:36,560
+ You can see the italics.
+
+806
+01:12:36,880 --> 01:12:38,160
+ You can see the line break.
+
+807
+01:12:38,320 --> 01:12:39,920
+ You can see the bold.
+
+808
+01:12:40,960 --> 01:12:43,440
+ And you can see the struck through text.
+
+809
+01:12:46,240 --> 01:12:48,160
+ What other kinds of elements can we have?
+
+810
+01:12:48,400 --> 01:12:49,520
+ We can have headings.
+
+811
+01:12:49,520 --> 01:12:50,640
+ And these are useful ones.
+
+812
+01:12:52,640 --> 01:12:53,840
+ Well, they're all useful, I guess.
+
+813
+01:12:53,840 --> 01:12:57,840
+ But these are useful for, again, providing structure.
+
+814
+01:12:58,400 --> 01:13:02,320
+ The numbered and larger number headings give smaller heading sizes.
+
+815
+01:13:03,680 --> 01:13:10,880
+ So we will have inter-reduction.
+
+816
+01:13:11,360 --> 01:13:12,240
+ Sure, why not?
+
+817
+01:13:17,040 --> 01:13:18,160
+ More stuff down here.
+
+818
+01:13:23,600 --> 01:13:25,440
+ Here is more content.
+
+819
+01:13:30,640 --> 01:13:31,840
+ More content content.
+
+820
+01:13:34,640 --> 01:13:36,000
+ And we'll do images in a moment.
+
+821
+01:13:36,000 --> 01:13:37,920
+ So I'm going to get a placeholder there ready.
+
+822
+01:13:37,920 --> 01:13:39,360
+ Well, not a placeholder, just a heading.
+
+823
+01:13:40,800 --> 01:13:43,040
+ And we can see that, okay, I've zoomed in a lot.
+
+824
+01:13:43,040 --> 01:13:44,240
+ So this looks really big.
+
+825
+01:13:44,240 --> 01:13:45,920
+ But h1 gives us something big.
+
+826
+01:13:45,920 --> 01:13:47,520
+ And h2 gives us something smaller.
+
+827
+01:13:48,000 --> 01:13:50,160
+ Let me show you something else that can be very useful
+
+828
+01:13:50,960 --> 01:13:53,200
+ when you're learning the basics of HTML,
+
+829
+01:13:53,200 --> 01:13:55,360
+ which is the ability to inspect web pages.
+
+830
+01:13:56,000 --> 01:13:59,040
+ So if you right click on a web page and click inspect,
+
+831
+01:13:59,600 --> 01:14:03,360
+ or there will be something similarly titled in other web browsers.
+
+832
+01:14:04,400 --> 01:14:07,680
+ There's also a keyboard shortcut for it, which varies across browsers.
+
+833
+01:14:07,680 --> 01:14:09,760
+ I think for me it's command option I.
+
+834
+01:14:09,760 --> 01:14:11,840
+ But you can find this out in various different ways.
+
+835
+01:14:12,400 --> 01:14:15,840
+ This will show you the source of the website that you're looking at.
+
+836
+01:14:16,880 --> 01:14:18,560
+ And you can even edit it here.
+
+837
+01:14:18,560 --> 01:14:20,000
+ So this is just going to edit.
+
+838
+01:14:20,800 --> 01:14:24,240
+ Remember when we talked about fetching stuff from a server?
+
+839
+01:14:24,240 --> 01:14:26,400
+ When we fetch a web page from a web server,
+
+840
+01:14:26,400 --> 01:14:28,720
+ we get that page and it's sitting on our computer.
+
+841
+01:14:28,720 --> 01:14:31,120
+ So even if I look at...
+
+842
+01:14:36,560 --> 01:14:38,000
+ Can't spell my own damn name.
+
+843
+01:14:38,880 --> 01:14:42,080
+ Even if we look at this, I've got a local copy of this website
+
+844
+01:14:42,080 --> 01:14:42,880
+ on my computer.
+
+845
+01:14:42,880 --> 01:14:43,680
+ What I'm looking at...
+
+846
+01:14:44,240 --> 01:14:47,600
+ This text that I'm looking at here is on my computer.
+
+847
+01:14:47,600 --> 01:14:48,720
+ That's how I can look at it.
+
+848
+01:14:49,280 --> 01:14:51,440
+ So I can do inspect.
+
+849
+01:14:52,240 --> 01:14:54,880
+ And the thing that I can see here is the local version.
+
+850
+01:14:54,880 --> 01:14:57,440
+ I can edit it, but what I'm editing is the local version.
+
+851
+01:14:57,920 --> 01:15:01,200
+ So if I edit it to say...
+
+852
+01:15:06,720 --> 01:15:11,360
+ Write something rude, then I can see that here on this local one.
+
+853
+01:15:11,360 --> 01:15:15,600
+ But if I were to open a new web page, it isn't like that.
+
+854
+01:15:16,640 --> 01:15:16,960
+ There.
+
+855
+01:15:19,120 --> 01:15:24,000
+ I remember when I first discovered this source code editing at school,
+
+856
+01:15:24,000 --> 01:15:27,280
+ I got very excited that we thought that I could edit the school's website
+
+857
+01:15:27,280 --> 01:15:28,800
+ and say rude things about the teachers.
+
+858
+01:15:28,800 --> 01:15:30,400
+ But that was not the case.
+
+859
+01:15:30,400 --> 01:15:34,960
+ But we definitely all did download a copy of the school's website
+
+860
+01:15:34,960 --> 01:15:37,920
+ and then edit it locally and pass it around between the pupils
+
+861
+01:15:37,920 --> 01:15:40,080
+ and say, read things about the teachers.
+
+862
+01:15:40,960 --> 01:15:41,200
+ Right.
+
+863
+01:15:42,480 --> 01:15:42,880
+ Okay.
+
+864
+01:15:42,880 --> 01:15:43,760
+ So what else can we do?
+
+865
+01:15:43,760 --> 01:15:45,120
+ I've just noticed the broken image.
+
+866
+01:15:46,160 --> 01:15:47,280
+ Why is that not working?
+
+867
+01:15:50,560 --> 01:15:51,120
+ Never mind.
+
+868
+01:15:51,840 --> 01:15:52,560
+ What else can we do?
+
+869
+01:15:52,560 --> 01:15:53,360
+ We can have lists.
+
+870
+01:15:54,480 --> 01:16:01,040
+ We can have ordered lists or unordered lists and nest things in them.
+
+871
+01:16:02,160 --> 01:16:03,760
+ And I will add that.
+
+872
+01:16:05,680 --> 01:16:08,000
+ So before the images, let's have some lists.
+
+873
+01:16:11,440 --> 01:16:15,360
+ Now, you can put lists inside paragraphs or you can not put them inside paragraphs.
+
+874
+01:16:15,360 --> 01:16:17,200
+ It kind of depends on how you want them to look.
+
+875
+01:16:17,200 --> 01:16:18,560
+ They will each look slightly different.
+
+876
+01:16:18,560 --> 01:16:30,960
+ So let's say this is a list in a paragraph URL for unordered list item.
+
+877
+01:16:32,400 --> 01:16:33,600
+ Just do a couple of items.
+
+878
+01:16:34,400 --> 01:16:36,160
+ And then I'll do one outside of a paragraph.
+
+879
+01:16:36,160 --> 01:16:36,560
+ Why not?
+
+880
+01:16:38,000 --> 01:16:39,280
+ We'll do an ordered list here.
+
+881
+01:16:44,720 --> 01:16:45,600
+ Item, item, item, item.
+
+882
+01:16:47,600 --> 01:16:51,600
+ Return here to this.
+
+883
+01:16:51,600 --> 01:16:53,360
+ Oh, and I should close the inspector.
+
+884
+01:16:55,680 --> 01:16:56,560
+ This will refresh.
+
+885
+01:16:56,560 --> 01:16:57,120
+ Come on.
+
+886
+01:16:57,760 --> 01:16:58,240
+ There we go.
+
+887
+01:17:01,680 --> 01:17:02,160
+ Okay.
+
+888
+01:17:02,160 --> 01:17:04,080
+ So they've ended up looking basically the same.
+
+889
+01:17:04,080 --> 01:17:07,280
+ But depending on how the formatting of your website is being handled,
+
+890
+01:17:07,280 --> 01:17:08,960
+ they might look a bit differently.
+
+891
+01:17:08,960 --> 01:17:11,840
+ If you've set up paragraphs to have a bit of indentation, for example,
+
+892
+01:17:11,840 --> 01:17:12,720
+ they might look different.
+
+893
+01:17:13,760 --> 01:17:20,960
+ A very common use for lists, far more than simply putting items in a bullet pointed or numbered list
+
+894
+01:17:20,960 --> 01:17:22,800
+ on a website, is to build menus.
+
+895
+01:17:22,800 --> 01:17:29,360
+ So typically all website menus are built using lists that are then styled in lots of various ways.
+
+896
+01:17:29,360 --> 01:17:30,880
+ But that's how you build a web menu.
+
+897
+01:17:32,880 --> 01:17:33,360
+ Okay.
+
+898
+01:17:35,840 --> 01:17:36,320
+ Images.
+
+899
+01:17:37,360 --> 01:17:41,440
+ Images use this image tag with an attribute source.
+
+900
+01:17:41,680 --> 01:17:42,800
+ Oh, I didn't say attributes.
+
+901
+01:17:42,800 --> 01:17:44,480
+ I'll say a bit more about attributes in a moment.
+
+902
+01:17:44,960 --> 01:17:46,480
+ No closing tag for this element.
+
+903
+01:17:47,680 --> 01:17:51,840
+ And the source attribute contains a value, which is the path to an image you wish to show.
+
+904
+01:17:52,160 --> 01:17:55,360
+ It can be a local file or a URL on another machine.
+
+905
+01:17:57,360 --> 01:17:58,640
+ So, let's do that.
+
+906
+01:17:58,640 --> 01:18:00,320
+ I prepared something earlier.
+
+907
+01:18:04,960 --> 01:18:07,040
+ Oh, I already said the thing about content content.
+
+908
+01:18:07,520 --> 01:18:08,480
+ Content content.
+
+909
+01:18:09,040 --> 01:18:10,240
+ So, let's have some content.
+
+910
+01:18:11,280 --> 01:18:12,480
+ Some content content.
+
+911
+01:18:19,280 --> 01:18:21,200
+ I'm going to put an image in here.
+
+912
+01:18:24,240 --> 01:18:26,320
+ But I prepared an image earlier.
+
+913
+01:18:27,360 --> 01:18:31,760
+ It is a picture of my coffee haul from a recent online purchase.
+
+914
+01:18:32,480 --> 01:18:35,200
+ So, Black Friday deal, 20% off.
+
+915
+01:18:35,680 --> 01:18:37,440
+ So, I bought a bunch of things.
+
+916
+01:18:37,440 --> 01:18:39,760
+ So, I'm going to put this into my folder.
+
+917
+01:18:40,880 --> 01:18:42,720
+ And I've just dropped it into the root here.
+
+918
+01:18:44,160 --> 01:18:54,080
+ So, I do image source equals coffee.jpg.
+
+919
+01:18:55,360 --> 01:18:55,680
+ Okay.
+
+920
+01:18:57,840 --> 01:18:59,600
+ And now we should be able to see this image.
+
+921
+01:19:00,480 --> 01:19:01,120
+ And there we go.
+
+922
+01:19:02,160 --> 01:19:03,440
+ All of the coffee that I bought.
+
+923
+01:19:04,880 --> 01:19:08,640
+ And, of course, as soon as the box was empty, it became refilled by a cat.
+
+924
+01:19:12,960 --> 01:19:15,600
+ It looks low resolution because I'd zoomed in.
+
+925
+01:19:15,600 --> 01:19:21,280
+ I also made it low resolution because you didn't need a massive high resolution photo of coffee beans.
+
+926
+01:19:23,360 --> 01:19:23,760
+ Okay.
+
+927
+01:19:23,760 --> 01:19:26,400
+ Maybe it would look better if I included a line break there.
+
+928
+01:19:27,360 --> 01:19:27,600
+ Yeah.
+
+929
+01:19:29,440 --> 01:19:30,080
+ Okay.
+
+930
+01:19:30,080 --> 01:19:33,040
+ So, we saw a key point here.
+
+931
+01:19:33,040 --> 01:19:34,720
+ Attribute value pairs.
+
+932
+01:19:34,720 --> 01:19:36,480
+ You get a lot of these in the tags.
+
+933
+01:19:37,280 --> 01:19:41,920
+ And the attribute is the part of a tag that tells you some additional information about an element.
+
+934
+01:19:41,920 --> 01:19:45,440
+ And then it has a name and a value.
+
+935
+01:19:46,480 --> 01:19:48,560
+ So, examples.
+
+936
+01:19:48,560 --> 01:19:52,720
+ You can put some CSS into them if you really need to, although it's not recommended.
+
+937
+01:19:52,720 --> 01:19:55,360
+ You can include the source for an image.
+
+938
+01:19:55,360 --> 01:19:58,000
+ You can include the hyperlink for a URL.
+
+939
+01:19:58,560 --> 01:20:01,200
+ What else is it going to say?
+
+940
+01:20:01,200 --> 01:20:01,600
+ Yeah.
+
+941
+01:20:02,480 --> 01:20:02,800
+ Okay.
+
+942
+01:20:04,800 --> 01:20:11,680
+ Attributes can change lots of different things, such as the alignment of the text, the things that you get to, alt text, size of images.
+
+943
+01:20:13,760 --> 01:20:18,240
+ And we can also use the style attribute, which I'm going to explain in a moment.
+
+944
+01:20:18,240 --> 01:20:21,840
+ But let me add a couple of examples here for some things that are quite useful.
+
+945
+01:20:22,800 --> 01:20:27,040
+ Two important things to include are alt and title.
+
+946
+01:20:27,120 --> 01:20:35,440
+ So, alt is, let me see, I always mix these up.
+
+947
+01:20:35,440 --> 01:20:38,320
+ I think it's the case that alt, this makes sense.
+
+948
+01:20:38,320 --> 01:20:40,320
+ The alt is the alternative text.
+
+949
+01:20:40,320 --> 01:20:45,600
+ So, if a screen reader is looking at this, instead of simply saying there is an image here,
+
+950
+01:20:45,600 --> 01:20:48,080
+ it will read out whatever is in the alt text.
+
+951
+01:20:50,080 --> 01:20:53,120
+ And the title text is what you get when you mouse over it.
+
+952
+01:20:53,120 --> 01:20:55,360
+ It might be the other way around, but I think it's that way around.
+
+953
+01:20:55,360 --> 01:20:56,000
+ We'll find out.
+
+954
+01:20:57,280 --> 01:21:04,800
+ Alt is photograph of some bags of coffee beans.
+
+955
+01:21:04,800 --> 01:21:07,680
+ And also there is a tab in a box.
+
+956
+01:21:10,240 --> 01:21:11,200
+ And turn on wrap.
+
+957
+01:21:12,160 --> 01:21:12,400
+ Nope.
+
+958
+01:21:13,040 --> 01:21:13,440
+ That's it.
+
+959
+01:21:15,200 --> 01:21:16,480
+ And then title.
+
+960
+01:21:25,120 --> 01:21:27,200
+ So, let's see if I've got that the right way around.
+
+961
+01:21:29,600 --> 01:21:30,000
+ Yes.
+
+962
+01:21:30,000 --> 01:21:32,480
+ The title is what you get when you mouse over something.
+
+963
+01:21:32,480 --> 01:21:35,600
+ And the alt, we can't see it here.
+
+964
+01:21:35,600 --> 01:21:40,080
+ But if for whatever reason the image didn't render properly, we might see that instead,
+
+965
+01:21:40,080 --> 01:21:42,240
+ depending on the way that the rendering engine was working.
+
+966
+01:21:42,240 --> 01:21:46,960
+ Or if we had something read out the contents of the page, it would say,
+
+967
+01:21:46,960 --> 01:21:49,440
+ here is an example bit of content content.
+
+968
+01:21:50,480 --> 01:21:52,720
+ And then photograph of some bags of coffee beans.
+
+969
+01:21:52,720 --> 01:21:54,000
+ And also there is a cat in a box.
+
+970
+01:21:54,880 --> 01:22:00,160
+ So for accessibility reasons, it's a good idea to add alt text to all of the images on your website.
+
+971
+01:22:02,480 --> 01:22:06,400
+ Or at least all of the images that carry some meaning.
+
+972
+01:22:07,040 --> 01:22:08,720
+ Maybe not for little decorative images.
+
+973
+01:22:10,480 --> 01:22:10,880
+ Okay.
+
+974
+01:22:10,880 --> 01:22:16,080
+ So, HTML tags, the purpose of these is to describe what the content is.
+
+975
+01:22:16,080 --> 01:22:20,480
+ What is the function of this particular bit of text within the page?
+
+976
+01:22:23,360 --> 01:22:31,280
+ To apply some style to a website, you can do it within the HTML, but instead you should use cascading style sheets.
+
+977
+01:22:31,840 --> 01:22:34,880
+ Or, well, you use the CSS approach and you can do it in different places.
+
+978
+01:22:34,880 --> 01:22:43,440
+ But what CSS does is define how this information should be displayed.
+
+979
+01:22:43,440 --> 01:22:47,440
+ Like changing the size, the position, the typeface, the color, borders, background colors.
+
+980
+01:22:47,440 --> 01:22:49,440
+ What happens when you hover over something.
+
+981
+01:22:49,440 --> 01:22:56,000
+ There's a heck of a lot you can do with CSS to turn one website into another completely different in appearance.
+
+982
+01:22:56,000 --> 01:23:02,960
+ And we're not going to have time to do CSS in a lot of detail, but I will describe some of the basics of it.
+
+983
+01:23:03,920 --> 01:23:12,880
+ It is up to your web browser to put together the structuring information from HTML plus the CSS style information to work out how to display this.
+
+984
+01:23:15,600 --> 01:23:15,920
+ Okay.
+
+985
+01:23:16,560 --> 01:23:23,680
+ So, there are different ways that you can specify your CSS.
+
+986
+01:23:24,240 --> 01:23:29,200
+ You can override it at lower levels down this list if desired.
+
+987
+01:23:29,680 --> 01:23:37,120
+ The most common way to do it is to use an external file linked in the HTML document with the link element.
+
+988
+01:23:37,600 --> 01:23:40,080
+ So, I will show that briefly here.
+
+989
+01:23:43,520 --> 01:23:44,880
+ Nope, that's not what I want to do.
+
+990
+01:23:46,560 --> 01:23:49,760
+ If I just save it in the root, I must remember to delete this.
+
+991
+01:23:53,280 --> 01:23:53,600
+ Okay.
+
+992
+01:23:54,400 --> 01:24:01,200
+ So, in my style sheet, I will say that I want all things with the P tag to have this applied to them.
+
+993
+01:24:02,720 --> 01:24:03,120
+ Color.
+
+994
+01:24:05,360 --> 01:24:11,520
+ And we will use the RGB hex notation preceded by a hash symbol.
+
+995
+01:24:12,560 --> 01:24:14,320
+ How colors are specified here.
+
+996
+01:24:14,320 --> 01:24:26,880
+ And we will go with no red, lots of green, and half blue.
+
+997
+01:24:29,040 --> 01:24:30,000
+ Oh, that looks horrible.
+
+998
+01:24:31,360 --> 01:24:32,240
+ It's so bright.
+
+999
+01:24:32,240 --> 01:24:33,760
+ Okay, let's do less red.
+
+1000
+01:24:34,320 --> 01:24:35,120
+ Less green, sorry.
+
+1001
+01:24:36,640 --> 01:24:37,920
+ Is that any better?
+
+1002
+01:24:37,920 --> 01:24:39,280
+ Yeah, that's a bit nicer.
+
+1003
+01:24:40,240 --> 01:24:40,560
+ Okay.
+
+1004
+01:24:41,840 --> 01:24:54,080
+ So, then if I link this from here, link rel equals style sheet.
+
+1005
+01:24:54,080 --> 01:24:56,960
+ So, this is telling me what type of link I've got.
+
+1006
+01:24:58,000 --> 01:25:01,200
+ And then where I'm going to find it with the href.
+
+1007
+01:25:02,240 --> 01:25:04,160
+ Maybe it's like HTTP ref.
+
+1008
+01:25:04,160 --> 01:25:05,440
+ Maybe that's what it stands for.
+
+1009
+01:25:05,760 --> 01:25:06,640
+ I didn't look into it.
+
+1010
+01:25:07,840 --> 01:25:11,120
+ Style.css, that's the thing that's in the local folder.
+
+1011
+01:25:11,120 --> 01:25:12,160
+ Save that.
+
+1012
+01:25:12,160 --> 01:25:14,720
+ And if I refresh this, there we go.
+
+1013
+01:25:16,000 --> 01:25:18,960
+ So, our stuff that's in a P is in green.
+
+1014
+01:25:18,960 --> 01:25:20,080
+ But not the other stuff.
+
+1015
+01:25:20,080 --> 01:25:20,720
+ Not the heading.
+
+1016
+01:25:20,720 --> 01:25:21,440
+ They're not in P.
+
+1017
+01:25:22,880 --> 01:25:25,440
+ If I wanted to, I could say...
+
+1018
+01:25:27,120 --> 01:25:28,480
+ I'm confusing myself now.
+
+1019
+01:25:32,400 --> 01:25:39,040
+ Body, anything that's in body, I want to have the colour no red.
+
+1020
+01:25:39,040 --> 01:25:40,400
+ And let's swap them the other way around.
+
+1021
+01:25:40,400 --> 01:25:41,840
+ Let's do A, T, A, O.
+
+1022
+01:25:42,640 --> 01:25:44,240
+ A, T, and then A, T.
+
+1023
+01:25:47,440 --> 01:25:49,760
+ And some of the other stuff that isn't in a P tag,
+
+1024
+01:25:49,760 --> 01:25:52,560
+ that is in the body of the document, isn't in a P tag,
+
+1025
+01:25:52,560 --> 01:25:55,440
+ now has this hellish teal colour.
+
+1026
+01:25:57,600 --> 01:25:58,240
+ Okay.
+
+1027
+01:25:58,240 --> 01:26:02,720
+ You can also put some styles in the head section of an HTML document.
+
+1028
+01:26:04,160 --> 01:26:06,400
+ Maybe I'll move that over from here.
+
+1029
+01:26:10,400 --> 01:26:18,720
+ So, the style type is text/css.
+
+1030
+01:26:21,600 --> 01:26:22,480
+ Paste that in there.
+
+1031
+01:26:24,400 --> 01:26:25,600
+ And we have the same thing.
+
+1032
+01:26:25,600 --> 01:26:27,760
+ I maybe should have changed it so that you can see it's changed.
+
+1033
+01:26:31,360 --> 01:26:32,560
+ It's a sort of dusky pink.
+
+1034
+01:26:33,200 --> 01:26:33,440
+ Yeah.
+
+1035
+01:26:34,080 --> 01:26:35,040
+ Sort of dusky pink.
+
+1036
+01:26:36,800 --> 01:26:38,720
+ I actually don't hate that as a colour scheme.
+
+1037
+01:26:38,720 --> 01:26:41,280
+ Dusky pink and sort of bluish green.
+
+1038
+01:26:44,560 --> 01:26:44,960
+ Okay.
+
+1039
+01:26:44,960 --> 01:26:46,160
+ And they are overridden.
+
+1040
+01:26:46,160 --> 01:26:47,520
+ So, if you over...
+
+1041
+01:26:48,720 --> 01:26:53,120
+ If you specify something in an external stylesheet and then override that,
+
+1042
+01:26:53,120 --> 01:26:55,920
+ redefine it in the head of an HTML document,
+
+1043
+01:26:55,920 --> 01:26:58,160
+ it will override what's in the external document.
+
+1044
+01:27:00,560 --> 01:27:07,680
+ You can even make it specifically defined locally within a particular HTML element.
+
+1045
+01:27:07,680 --> 01:27:12,640
+ So, let's make the more stuff heading
+
+1046
+01:27:16,560 --> 01:27:19,120
+ style equals...
+
+1047
+01:27:19,120 --> 01:27:21,680
+ And now I can put some CSS in here.
+
+1048
+01:27:21,680 --> 01:27:22,000
+ Colour.
+
+1049
+01:27:24,960 --> 01:27:27,680
+ You can even specify it with just three values.
+
+1050
+01:27:29,360 --> 01:27:35,600
+ And then that should create an unpleasant red for the more stuff.
+
+1051
+01:27:36,240 --> 01:27:37,120
+ Very saturated.
+
+1052
+01:27:39,920 --> 01:27:40,240
+ Okay.
+
+1053
+01:27:43,600 --> 01:27:45,280
+ And you can see this...
+
+1054
+01:27:45,280 --> 01:27:45,760
+ Yeah.
+
+1055
+01:27:45,760 --> 01:27:47,600
+ So, they're added in the cascading manner.
+
+1056
+01:27:47,600 --> 01:27:50,240
+ That's why it's called cascading stylesheets.
+
+1057
+01:27:50,800 --> 01:27:54,640
+ External first, then the head level style, then local elements last.
+
+1058
+01:27:55,440 --> 01:27:57,040
+ And there's an order of precedents to it.
+
+1059
+01:27:59,040 --> 01:27:59,280
+ Okay.
+
+1060
+01:28:00,160 --> 01:28:00,560
+ Right.
+
+1061
+01:28:00,560 --> 01:28:06,720
+ So, one thing that can be useful is to look at a live website.
+
+1062
+01:28:10,000 --> 01:28:16,960
+ And maybe you think something like, oh, I don't know, I find this image really irritating.
+
+1063
+01:28:17,920 --> 01:28:22,560
+ Then you could inspect it and you can find out what styles are applying to it.
+
+1064
+01:28:22,560 --> 01:28:29,840
+ So, you can see here all of the different styles that apply to this based on where they come from.
+
+1065
+01:28:29,840 --> 01:28:37,520
+ So, you can see that they come from these SCSS files, which are linked in locally.
+
+1066
+01:28:37,520 --> 01:28:40,640
+ And there's a few different ones that are being linked in as well.
+
+1067
+01:28:41,760 --> 01:28:43,440
+ Oh, no, they're not actually linked in locally.
+
+1068
+01:28:43,440 --> 01:28:47,440
+ They're coming from an external website called imagekit.io.
+
+1069
+01:28:47,440 --> 01:28:53,440
+ So, examining some of the style of particular websites...
+
+1070
+01:28:53,440 --> 01:28:53,760
+ Oops.
+
+1071
+01:28:56,320 --> 01:28:57,840
+ There we go, like this one here.
+
+1072
+01:28:57,840 --> 01:29:02,080
+ Can be a really useful way to get a sense of how the CSS is being calculated and what they do.
+
+1073
+01:29:02,960 --> 01:29:07,920
+ You can then also, if you want, apply your own stuff locally just to see what it looks like.
+
+1074
+01:29:07,920 --> 01:29:14,880
+ So, I could here, for example, apply color, 0, 0, 0, and it goes black.
+
+1075
+01:29:15,840 --> 01:29:19,520
+ Or, a useful one that you might want to do sometimes is...
+
+1076
+01:29:21,280 --> 01:29:22,640
+ Is it visible none?
+
+1077
+01:29:24,480 --> 01:29:25,520
+ Is it view none?
+
+1078
+01:29:26,560 --> 01:29:27,520
+ I've forgotten what it is.
+
+1079
+01:29:28,960 --> 01:29:30,080
+ Oh, it's display none.
+
+1080
+01:29:31,680 --> 01:29:34,000
+ If you just want to make an element disappear temporarily.
+
+1081
+01:29:35,280 --> 01:29:39,360
+ You can get extensions for your web browser that will enable you to quickly and easily
+
+1082
+01:29:39,360 --> 01:29:41,680
+ add rules like this with a simple right click.
+
+1083
+01:29:42,400 --> 01:29:45,120
+ Typically, for the purposes of ad blocking or ad hiding.
+
+1084
+01:29:46,640 --> 01:29:48,400
+ I think I've got one of them installed.
+
+1085
+01:29:48,400 --> 01:29:49,280
+ So, I could say...
+
+1086
+01:29:49,280 --> 01:29:49,920
+ Yeah, there we go.
+
+1087
+01:29:54,000 --> 01:29:59,120
+ So, this uses HTML to work out what particular element that I'm choosing is.
+
+1088
+01:29:59,120 --> 01:30:01,200
+ And I can just say that I'm going to create a rule.
+
+1089
+01:30:02,080 --> 01:30:05,360
+ And basically, what that's done is just said, added a little bit of CSS.
+
+1090
+01:30:05,600 --> 01:30:11,920
+ Every time I visit this website now, a bit of CSS will be applied to that element to change its display to be none.
+
+1091
+01:30:12,160 --> 01:30:17,040
+ And now, I no longer have to look at that image of this delightful, helpful student ambassador.
+
+1092
+01:30:18,320 --> 01:30:27,600
+ So, static documents are great, but often we want dynamic behaviors on our websites these days, for personalization and interactivity.
+
+1093
+01:30:28,160 --> 01:30:39,040
+ And we can do that either client side, which is to say, when you download the web page to your computer, or fetch it to your computer, there's some scripts associated with it, and they run on your computer.
+
+1094
+01:30:39,040 --> 01:30:40,560
+ And this modifies the content of the document.
+
+1095
+01:30:40,560 --> 01:30:56,640
+ There's also dynamic control that can be applied at the server side, which is to say that you send a request to the server, and before it sends you back its response with its data, it does follow some program to determine what to send you.
+
+1096
+01:30:56,640 --> 01:31:23,040
+ So, you can define some dynamic client side behavior using JavaScript locally, and I really am not going to have the time to go into this in much detail, but you typically can use this to change the content of HTML elements by getting hold of elements with their IDs within the so-called document object model DOM.
+
+1097
+01:31:23,040 --> 01:31:28,720
+ So, there are other ways to do that, and there are other ways to do it.
+
+1098
+01:31:28,720 --> 01:31:29,720
+ Okay.
+
+1099
+01:31:29,720 --> 01:31:32,280
+ So, I'm not going to go through that in detail.
+
+1100
+01:31:32,280 --> 01:31:40,080
+ Server side, JSP is one example for Java that runs on a server side.
+
+1101
+01:31:40,080 --> 01:31:52,640
+ PHP is another very common server side language, probably the most common one, and these things are executed on the server side, and then it produces, with this dynamic program, some static resource
+
+1102
+01:31:52,640 --> 01:31:58,320
+ for you to receive and display, although it may also contain some further JavaScript or some other client side scripting.
+
+1103
+01:31:58,320 --> 01:32:09,320
+ And particularly useful server side scripting is for, let me reorder that, server side scripting is particularly useful for interacting with some kind of database.
+
+1104
+01:32:09,320 --> 01:32:30,000
+ That is what's going on in the website I showed you earlier, the maths for EDI website here, we have, in these resources, we have a bunch of things which are in a database, and they're being pulled out of the database and served.
+
+1105
+01:32:30,000 --> 01:32:40,680
+ So, there's, there's like some stuff here that's been uploaded by this particular author, that's been pulled out of a database by, do I still have it open?
+
+1106
+01:32:44,680 --> 01:32:59,360
+ So, a whole bunch of these PHP things, this is a PHP, this is about showing some things in the, in the resource, and ultimately, it is going to produce some HTML, that's a whole bunch of stuff here.
+
+1107
+01:32:59,360 --> 01:33:04,040
+ So, this mixes a whole bunch of different programming languages, but that's an RFL for you.
+
+1108
+01:33:04,040 --> 01:33:14,040
+ But, there you go, there's a bit of HTML, you can see some stuff there, p class equals, and then some stuff, some stuff in a p element, HTML.
+
+1109
+01:33:14,040 --> 01:33:28,120
+ Okay, an alternative form of markup language is XML, and this is also used on the web, although less commonly for user, for pages that are designed to be read by users.
+
+1110
+01:33:29,560 --> 01:33:39,160
+ XML is a meta language for talking about other languages, it's a way of describing the meaning of a particular set of data.
+
+1111
+01:33:40,840 --> 01:33:57,900
+ And XML uses tags to describe documents, and this is an example of something that's structured using XML, a series of tags that defines the various bits of information about a series of books.
+
+1112
+01:33:57,900 --> 01:34:10,800
+ You can see that there is a tag books, which is then going to have some individual items opened and closed with book in them, and then some additional information within each of those.
+
+1113
+01:34:10,840 --> 01:34:15,240
+ Each book has a book has a title, some authors, some publisher, and so on.
+
+1114
+01:34:15,240 --> 01:34:21,520
+ These tags can be more varied, and they can be dedicated to representing the specific kind of document that's being represented here.
+
+1115
+01:34:21,520 --> 01:34:27,080
+ HTML has a sort of a fixed series of tags, XML is going to let you specify your own tags.
+
+1116
+01:34:30,600 --> 01:34:34,880
+ So you could instead have XML for structuring students, for example.
+
+1117
+01:34:38,480 --> 01:34:49,840
+ Having a set of tags with a specified structure allows you to create this tree, this hierarchy, showing you the way that you can structure things within this XML document.
+
+1118
+01:34:50,320 --> 01:34:57,200
+ So you may have an XML file that contains all of your data, but you can also get out an XML document showing you how the data is structured.
+
+1119
+01:34:58,720 --> 01:35:04,440
+ XML is typically one of the ways that you might get hold of data dumps from a web resource.
+
+1120
+01:35:06,200 --> 01:35:08,600
+ Other ones include JSON and CSV.
+
+1121
+01:35:12,040 --> 01:35:17,560
+ CSV is much less structured, but useful for importing into spreadsheets.
+
+1122
+01:35:18,920 --> 01:35:23,520
+ JSON and XML serve similar purposes, but JSON is just a slightly different notation.
+
+1123
+01:35:24,600 --> 01:35:25,800
+ It's a bit more scripty focused.
+
+1124
+01:35:29,800 --> 01:35:35,920
+ The way that you can get that information about the structuring of a particular XML document is through the document type definition.
+
+1125
+01:35:38,480 --> 01:35:49,560
+ And it has a DTD document, and there is one of those for HTML, because HTML is an XML language.
+
+1126
+01:35:50,280 --> 01:35:55,200
+ So you can find the definition of HTML, which will have a document type definition.
+
+1127
+01:35:56,200 --> 01:36:05,240
+ You may remember, in fact, when I began writing this web page, I declared a doctype.
+
+1128
+01:36:05,240 --> 01:36:07,560
+ That is this document type definition thing.
+
+1129
+01:36:08,840 --> 01:36:15,600
+ So by calling in the HTML doctype, it's telling the browser that it can render according to the definition of HTML tagging.
+
+1130
+01:36:18,640 --> 01:36:21,720
+ This would be how you would write your own document type definition.
+
+1131
+01:36:24,240 --> 01:36:32,900
+ And you are specifying a bunch of different elements, and giving for each element its name, as well as the things that you expect to be associated with it.
+
+1132
+01:36:35,800 --> 01:36:37,860
+ You'll see more about this in later modules.
+
+1133
+01:36:38,340 --> 01:36:45,060
+ But just to introduce you to the idea that you can have a specified structuring system for data, and write it yourself.
+
+1134
+01:36:47,700 --> 01:36:54,180
+ There is also a particular kind of language for defining transformations.
+
+1135
+01:36:55,020 --> 01:37:04,460
+ So you may want to have an XML document that you can then display in a variety of different forms, depending on whether you're looking at it on a phone or on a laptop, for example.
+
+1136
+01:37:04,840 --> 01:37:08,060
+ Or you may be able to, you may want to get it out into a Word document.
+
+1137
+01:37:08,440 --> 01:37:13,820
+ So you could have an extensible style sheet language, which defines how you perform that translation.
+
+1138
+01:37:16,120 --> 01:37:21,120
+ And that is the end of this particular lecture.
+
+1139
+01:37:21,120 --> 01:37:28,740
+ We've talked about HTML structuring, built a very basic-looking web page using some of that HTML stuff.
+
+1140
+01:37:28,900 --> 01:37:34,040
+ And I briefly went through some of the styling and dynamic content as well.
+
+1141
+01:37:34,680 --> 01:37:42,520
+ And finally, we touched on XML as a way for structuring data, and a reminder that HTML is itself a form of XML.
+
+1142
+01:37:43,720 --> 01:37:52,020
+ Now, I said at the beginning, but I'll mention it again now, this was the last content lecture for the module.
+
+1143
+01:37:52,720 --> 01:38:02,220
+ The remaining sessions, this Friday, there is a module wrap-up lecture, plus some information about the exam.
+
+1144
+01:38:02,720 --> 01:38:06,400
+ There will be a lab on Friday, which will be about computer networks and the web.
+
+1145
+01:38:07,120 --> 01:38:15,400
+ And then next Monday, a week today, we will have the very final session, back in here, where we will do exam preparation stuff.
+
+1146
+01:38:16,220 --> 01:38:22,160
+ And the final Friday, there will be no lecture and no lab.
+
+1147
+01:38:23,320 --> 01:38:24,160
+ I hope that's clear.
+
+1148
+01:38:24,160 --> 01:38:26,680
+ I think I put it in an announcement next week.
+
+1149
+01:38:27,700 --> 01:38:35,160
+ But I suspect on Friday, I'm going to be very pushed for time and won't have the time to say.
+
+1150
+01:38:35,240 --> 01:38:37,800
+ It seems I have four minutes before the end of the lecture now.
+
+1151
+01:38:37,880 --> 01:38:42,240
+ I will say thank you to all of you for coming along to CS107.
+
+1152
+01:38:42,720 --> 01:38:44,740
+ It's been fun teaching this module.
+
+1153
+01:38:45,540 --> 01:38:50,360
+ I will show it will continue to be fun when I'm doing all of the exam marking and everything else.
+
+1154
+01:38:50,920 --> 01:38:55,460
+ But your presence and participation has made it, has been what's made it fun.
+
+1155
+01:38:55,640 --> 01:38:56,660
+ So, thank you all.
+
+1156
+01:38:57,140 --> 01:39:02,020
+ And I look forward to the sort of wrapping up sessions over the next few times.
+
+1157
+01:39:03,640 --> 01:39:06,370
+ And that is it for the content.
+

@@ -1,0 +1,140 @@
+1
+00:00:00,000 --> 00:00:07,560
+ Not all valid deductions can be formalized in propositional logic. For example, I might argue
+
+2
+00:00:07,560 --> 00:00:14,580
+ that all horses are animals, therefore all horses heads are animal heads. But in order to make that
+
+3
+00:00:14,580 --> 00:00:21,840
+ deduction, I would have to say something like, if x is a horse, then x is an animal. In order to do
+
+4
+00:00:21,840 --> 00:00:28,680
+ this, we will extend propositional logic to include predicates, properties that are true or false of
+
+5
+00:00:28,680 --> 00:00:34,800
+ elements of the universe of discourse. We've actually been using predicates already with set
+
+6
+00:00:34,800 --> 00:00:43,960
+ building notation. When we say a set consisting of the x such that x has property P, the part x has
+
+7
+00:00:43,960 --> 00:00:56,360
+ property P is a predicate. For example, prime x might stand for x is a prime number. The x in prime x is
+
+8
+00:00:56,360 --> 00:01:04,480
+ called a free variable as it stands for an unspecified value. If we instantiate x, we would get a
+
+9
+00:01:04,480 --> 00:01:13,480
+ proposition. So for example, prime five is true and prime six is false. As another example, given the
+
+10
+00:01:13,480 --> 00:01:25,720
+ predicate female x is true and female x is true. And female hortense is true. And female Della is true. But
+
+11
+00:01:25,720 --> 00:01:37,900
+ female x is false of all other ducks x. The truth set of a predicate is the set of objects which satisfy it.
+
+12
+00:01:37,900 --> 00:01:50,620
+ Predicates may range over more than one element. For example, equality and set inclusion are binary
+
+13
+00:01:50,620 --> 00:02:01,420
+ predicates. For binary predicates, we typically use infix notation. The truth set of a predicate ranging over
+
+14
+00:02:01,420 --> 00:02:09,540
+ more than one element consists of a tuple of values. So for example, divides x, y is a two place predicate
+
+15
+00:02:09,540 --> 00:02:17,660
+ and its truth set is a set of pairs.
+
+16
+00:02:17,660 --> 00:02:27,660
+ We can form a proposition from a unary predicate either by saying that it is true of every element or by saying that it is true of some element.
+
+17
+00:02:27,660 --> 00:02:37,780
+ For example, you might say that every prime number greater than two is odd. Or you might say that some prime numbers are square.
+
+18
+00:02:37,780 --> 00:02:48,780
+ In each case, we formed a proposition from the predicate primates. But we have had to use ellipses to represent either an
+
+19
+00:02:48,780 --> 00:02:56,900
+ infinite conjunction or an infinite conjunction or an infinite disjunction. Predicate logic gets around this by providing
+
+20
+00:02:56,900 --> 00:03:09,900
+ two forms of quantification, which allow us to succinctly express that a predicate always holds or sometimes holds.
+
+21
+00:03:09,900 --> 00:03:20,020
+ The statement for all x, px is true if p is true of all possible values of x. For example, everyone did the
+
+22
+00:03:20,020 --> 00:03:28,940
+ homework can be expressed as for all x, h of x, where h of x says x did the homework. The variable x in the
+
+23
+00:03:28,940 --> 00:03:37,900
+ formula is called a bound variable. It is bound by the quantifier for all x. As another example,
+
+24
+00:03:37,900 --> 00:03:49,020
+ every prime number greater than 2 is odd, can be expressed as for all x, if x is prime and x is greater than 2, then x is odd.
+
+25
+00:03:49,020 --> 00:03:59,020
+ Note that the outer parentheses are needed as universal quantification binds more strongly than all propositional connectives.
+
+26
+00:03:59,020 --> 00:04:10,140
+ The statement there exists x such that px is true if p is true of some value of x.
+
+27
+00:04:10,140 --> 00:04:20,140
+ For example, some prime numbers are square and be expressed as there exists x such that x is prime and x is square.
+
+28
+00:04:20,140 --> 00:04:31,260
+ As another example, someone did not do the homework can be expressed as there exists x such that x did not do the
+
+29
+00:04:31,260 --> 00:04:35,260
+ homework. Again, existential quantification binds more tightly than all propositional connectives.
+
+30
+00:04:35,260 --> 00:04:50,380
+ There are useful restricted forms of quantification. We can write that a property p is true of all elements of a set a
+
+31
+00:04:50,380 --> 00:04:55,580
+ instead of a set a instead of saying that for all x if x is in a then p is true of x.
+
+32
+00:04:57,660 --> 00:05:03,500
+ And we can write that a property p is true of some element of a set a instead of saying there
+
+33
+00:05:03,500 --> 00:05:15,820
+ exists x such that x is in a and p is true of x. Finally, we can write that there is exactly one x for which a property holds.
+
+34
+00:05:20,220 --> 00:05:28,060
+ If it is not the case that px is true of every x, then there must be an x for which px is not true.
+
+35
+00:05:29,420 --> 00:05:38,860
+ On the other hand, if it is not the case that px is true for some x, then px must be false for every x.
+
