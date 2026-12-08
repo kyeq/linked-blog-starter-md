@@ -1,2 +1,9 @@
 .obsidian
 **/**.DS_Store
+# Panopto lecture videos (kept locally, not pushed)
+*.mp4
+*.m4a
+*.mkv
+*.webm
+*.mov
+*.wav
