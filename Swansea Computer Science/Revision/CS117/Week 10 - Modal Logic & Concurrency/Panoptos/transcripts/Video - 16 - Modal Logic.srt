@@ -1,0 +1,644 @@
+1
+00:00:00,000 --> 00:00:09,980
+ The three vending machines that we considered earlier, V1, V2, and V3, differed in at what
+
+2
+00:00:09,980 --> 00:00:16,040
+ point the decision between having a coffee and a tea was being made.
+
+3
+00:00:16,040 --> 00:00:21,940
+ So for example, the following property is true of the vending machines 2 and 3, but not
+
+4
+00:00:21,940 --> 00:00:23,880
+ true of the first V1.
+
+5
+00:00:23,880 --> 00:00:29,520
+ We may do a 10P action and end up in a state in which we may do a further 10P action and
+
+6
+00:00:29,520 --> 00:00:34,980
+ end up in a state in which we cannot do a coffee action, right?
+
+7
+00:00:34,980 --> 00:00:42,300
+ In the V2 and V3, we found that after inserting two 10P coins, we'll either be in the state
+
+8
+00:00:42,300 --> 00:00:48,820
+ where we can only do a coffee action or we'll be in a state where we can only do a tea action.
+
+9
+00:00:48,820 --> 00:00:55,400
+ We may very well be in a state where we cannot do a coffee action, but for V1, we could always
+
+10
+00:00:55,400 --> 00:00:59,040
+ press the coffee button after inserting two 10P coins.
+
+11
+00:00:59,040 --> 00:01:03,340
+ No matter how we do a 10P action, we must end up in a state in which no matter how we
+
+12
+00:01:03,340 --> 00:01:10,560
+ do a further 10P action, we must end up in a state in which we may do a coffee action.
+
+13
+00:01:10,560 --> 00:01:17,380
+ This is the sort of language that we use to explain the difference between the possibilities of
+
+14
+00:01:17,380 --> 00:01:18,500
+ these vending machines.
+
+15
+00:01:18,500 --> 00:01:22,800
+ these vending machines and it's the sort of language that we use to explain why one person
+
+16
+00:01:22,800 --> 00:01:27,100
+ or the other adds a winning strategy in the two player copycat game.
+
+17
+00:01:27,100 --> 00:01:38,100
+ So to make extensive use of modal verbs, the modal verbs may and must to discuss the capabilities
+
+18
+00:01:38,100 --> 00:01:39,100
+ of a process.
+
+19
+00:01:39,100 --> 00:01:48,400
+ So we'll be using this sort of language extensively in reasoning about processes.
+
+20
+00:01:48,400 --> 00:01:53,620
+ We're going to introduce a bit of shorthand notation for them.
+
+21
+00:01:53,620 --> 00:02:02,220
+ So to save ourselves writing up the same modal clue losses over and over again, we'll introduce
+
+22
+00:02:02,220 --> 00:02:03,140
+ this sort of notation.
+
+23
+00:02:03,140 --> 00:02:12,740
+ So we'll say diamond AP to stand for we may do an A action and end up in a state in which
+
+24
+00:02:12,740 --> 00:02:13,740
+ P is true.
+
+25
+00:02:13,740 --> 00:02:34,280
+ So for example, diamond 10P, diamond 10P, not diamond coffee true says it's possible to put a 10P
+
+26
+00:02:34,280 --> 00:02:41,420
+ in followed by another 10P and get to a state where it's not possible to do a coffee action.
+
+27
+00:02:41,420 --> 00:02:44,040
+ Why do we put the true there?
+
+28
+00:02:44,040 --> 00:02:52,180
+ Because diamond coffee says we may do a coffee action and end up in a state in which we have
+
+29
+00:02:52,180 --> 00:02:59,300
+ to write some property after the diamond property, but we don't care what is true, we write true
+
+30
+00:02:59,300 --> 00:03:00,460
+ because true is always true.
+
+31
+00:03:00,460 --> 00:03:08,360
+ Then we can say no matter how we do a 10P action, we get into a state in which no matter how we
+
+32
+00:03:08,360 --> 00:03:15,520
+ do a 10P action, we must end up in a state in which you can do a coffee action and end up in a state
+
+33
+00:03:15,520 --> 00:03:17,120
+ where true is true.
+
+34
+00:03:17,120 --> 00:03:22,980
+ So that says no matter how you do two 10P actions in a row, you must end up in a state where you
+
+35
+00:03:22,980 --> 00:03:29,480
+ can do a 10P action and do a copy action.
+
+36
+00:03:29,480 --> 00:03:36,740
+ So what we are doing is writing properties which are true or false of a given state of a label
+
+37
+00:03:36,740 --> 00:03:38,140
+ transition system.
+
+38
+00:03:38,140 --> 00:03:45,300
+ And these properties are going to be built on propositional logic and we're going to add these
+
+39
+00:03:45,300 --> 00:03:46,300
+ modalities.
+
+40
+00:03:46,300 --> 00:04:00,020
+ So it's propositional logic with these modal operators, which we will refer then this as a modal logic and we'll call it HML.
+
+41
+00:04:00,020 --> 00:04:09,180
+ So here is the BNF equation for properties expressed in HML.
+
+42
+00:04:09,180 --> 00:04:15,900
+ True is a property, it's always true of every state, false is a property, it's always false of any state.
+
+43
+00:04:15,900 --> 00:04:24,980
+ P or Q, P or Q, P and Q, not P, diamond AP and box AP.
+
+44
+00:04:24,980 --> 00:04:33,180
+ And we can define when it is that such a property is true or satisfied in any given state E.
+
+45
+00:04:33,180 --> 00:04:43,020
+ So E satisfies the property true, true is always true in any state E, and E does not satisfy the property false.
+
+46
+00:04:43,020 --> 00:04:46,740
+ False is not true in any state E.
+
+47
+00:04:48,180 --> 00:04:51,820
+ When is it that E satisfies P or Q?
+
+48
+00:04:51,820 --> 00:04:54,780
+ When is P or Q true of a state E?
+
+49
+00:04:55,140 --> 00:05:02,820
+ Well, that's going to be the case if either P is true in state E or Q is true in state E.
+
+50
+00:05:02,820 --> 00:05:06,500
+ Either E satisfies P or E satisfies Q.
+
+51
+00:05:07,740 --> 00:05:13,220
+ Similarly, when is P and Q true of a state E?
+
+52
+00:05:13,220 --> 00:05:15,220
+ When does E satisfy P and Q?
+
+53
+00:05:15,220 --> 00:05:19,740
+ Well, that's true if E satisfies P and E satisfies Q.
+
+54
+00:05:19,740 --> 00:05:23,420
+ So P and Q are both separately true in the state E.
+
+55
+00:05:24,940 --> 00:05:27,100
+ Then we get to the modal operators, which we discussed.
+
+56
+00:05:27,100 --> 00:05:32,340
+ Diamond AP says you can do an A action and get to a state satisfying P.
+
+57
+00:05:32,340 --> 00:05:34,300
+ So that's going to be true of E.
+
+58
+00:05:34,300 --> 00:05:40,780
+ E satisfies diamond AP if E can do an A action and get to some state E prime,
+
+59
+00:05:41,100 --> 00:05:43,580
+ such that E prime satisfies P.
+
+60
+00:05:43,580 --> 00:05:44,980
+ So P will be true in E prime.
+
+61
+00:05:45,820 --> 00:05:49,740
+ There might be different ways of doing an A action from the state E
+
+62
+00:05:49,740 --> 00:05:51,980
+ getting to states which don't satisfy P.
+
+63
+00:05:51,980 --> 00:05:55,220
+ But as long as there's at least one way
+
+64
+00:05:55,940 --> 00:05:59,620
+ to do an A transition from the state E to get to some state E prime
+
+65
+00:06:00,180 --> 00:06:04,260
+ where E prime does satisfy P.
+
+66
+00:06:04,260 --> 00:06:07,020
+ On the other hand, box AP says
+
+67
+00:06:07,900 --> 00:06:10,100
+ P must always be true if you do an A action.
+
+68
+00:06:10,100 --> 00:06:13,860
+ No matter how you do an A action, you must end up in a state in which P is true.
+
+69
+00:06:14,340 --> 00:06:18,700
+ So that's true of a state E satisfies box AP exactly.
+
+70
+00:06:18,700 --> 00:06:22,980
+ If it's ever the case that you can do an A transition
+
+71
+00:06:22,980 --> 00:06:26,900
+ from E to get to some state E prime, then necessarily
+
+72
+00:06:27,740 --> 00:06:30,340
+ E prime must satisfy P.
+
+73
+00:06:32,260 --> 00:06:35,020
+ So here are the essentially the examples
+
+74
+00:06:36,700 --> 00:06:40,340
+ of properties that are true of separately B1, B2 and B3,
+
+75
+00:06:40,340 --> 00:06:44,540
+ but not true of the other vending machines.
+
+76
+00:06:44,700 --> 00:06:48,380
+ B1 says no matter how you do two 10p actions in a row,
+
+77
+00:06:48,380 --> 00:06:51,500
+ you must end up in a state where you can do a T action.
+
+78
+00:06:53,500 --> 00:06:54,420
+ We jump to B3.
+
+79
+00:06:54,780 --> 00:06:57,820
+ It's possible to do a 10p action and get to a state where
+
+80
+00:06:58,340 --> 00:07:00,140
+ ultimately you won't be able to do a T action.
+
+81
+00:07:00,140 --> 00:07:03,980
+ No matter how you do a 10p action, you won't be able to do a T action.
+
+82
+00:07:08,980 --> 00:07:11,380
+ And here's some more simple examples.
+
+83
+00:07:12,100 --> 00:07:12,900
+ The state E
+
+84
+00:07:13,820 --> 00:07:16,340
+ is just defined to be A dot A dot zero nil.
+
+85
+00:07:17,100 --> 00:07:18,780
+ So it does an A followed by an A.
+
+86
+00:07:18,780 --> 00:07:19,500
+ That's all it does.
+
+87
+00:07:19,500 --> 00:07:21,780
+ E can do an A followed by an A
+
+88
+00:07:22,540 --> 00:07:24,140
+ or it can do a different path.
+
+89
+00:07:24,140 --> 00:07:26,140
+ Just do an A and stop.
+
+90
+00:07:26,140 --> 00:07:27,220
+ So either does one A
+
+91
+00:07:28,540 --> 00:07:29,780
+ or does two A's.
+
+92
+00:07:32,220 --> 00:07:39,020
+ Now, the state F satisfies diamond A, not diamond A true.
+
+93
+00:07:39,260 --> 00:07:44,420
+ So you may do an A action and get to a state where you cannot do a second A action.
+
+94
+00:07:44,420 --> 00:07:45,220
+ That's true of F.
+
+95
+00:07:46,580 --> 00:07:47,820
+ But that's not true of A.
+
+96
+00:07:48,540 --> 00:07:49,540
+ What is true of E is
+
+97
+00:07:52,980 --> 00:07:55,620
+ you no matter how you do an A action,
+
+98
+00:07:56,660 --> 00:07:59,700
+ you must end up in a state where you can do a second A.
+
+99
+00:08:01,220 --> 00:08:02,260
+ That's not true of F.
+
+100
+00:08:08,260 --> 00:08:09,140
+ We have negation.
+
+101
+00:08:09,140 --> 00:08:13,060
+ We have negation, but negation is actually definable.
+
+102
+00:08:13,060 --> 00:08:16,900
+ We didn't necessarily have to introduce it as an operator.
+
+103
+00:08:18,820 --> 00:08:23,860
+ If we say not diamond AP, we're saying it's not the case that you may do an A action
+
+104
+00:08:23,860 --> 00:08:25,780
+ and get to a state where P is true.
+
+105
+00:08:25,780 --> 00:08:26,740
+ That's just saying that
+
+106
+00:08:28,660 --> 00:08:33,380
+ no matter how you do an A action, you must end up in a state in which P is not true.
+
+107
+00:08:33,380 --> 00:08:38,420
+ So not diamond AP is the same as box A, not P.
+
+108
+00:08:39,620 --> 00:08:42,740
+ Similarly, there was a not box AP.
+
+109
+00:08:42,740 --> 00:08:47,540
+ That's saying it's not the case that no matter how I do an A action,
+
+110
+00:08:47,540 --> 00:08:49,540
+ I must end up in a state in which P is true.
+
+111
+00:08:49,540 --> 00:08:55,460
+ That's saying that I can do an A in such a way that P is not true.
+
+112
+00:08:57,700 --> 00:08:59,380
+ Diamond A, not P.
+
+113
+00:09:01,300 --> 00:09:06,020
+ So negation pushes through modalities just like they do
+
+114
+00:09:06,020 --> 00:09:10,420
+ through the other operators of propositional logic by De Morgan laws.
+
+115
+00:09:11,060 --> 00:09:12,980
+ Not true is the same as false.
+
+116
+00:09:12,980 --> 00:09:14,820
+ Not false is the same as true.
+
+117
+00:09:15,700 --> 00:09:18,980
+ Not P and Q is the same as not P or not Q.
+
+118
+00:09:20,500 --> 00:09:23,940
+ Not P or Q is the same as not P and not Q.
+
+119
+00:09:23,940 --> 00:09:26,500
+ So these are the standard De Morgan laws.
+
+120
+00:09:27,300 --> 00:09:31,300
+ And then not diamond AP is the same as box A, not P.
+
+121
+00:09:32,820 --> 00:09:36,740
+ And not box AP is the same as diamond A, not P.
+
+122
+00:09:42,020 --> 00:09:48,900
+ Now, suppose E represents the specification of a system and F represents an implementation.
+
+123
+00:09:49,620 --> 00:09:56,900
+ And you want to check using a tool that your implementation matches its specification.
+
+124
+00:09:56,900 --> 00:10:04,100
+ And if the tool reports that the specification and implementation E and F are equivalent,
+
+125
+00:10:05,060 --> 00:10:05,940
+ then you'd be happy.
+
+126
+00:10:07,380 --> 00:10:09,700
+ Your implementation satisfies its specification.
+
+127
+00:10:10,180 --> 00:10:15,220
+ But what if the tool that you're using reports to you that they are not equivalent?
+
+128
+00:10:16,020 --> 00:10:18,660
+ Your implementation does not match the specification.
+
+129
+00:10:19,700 --> 00:10:23,540
+ Well, how are you going to debug your implementation?
+
+130
+00:10:23,540 --> 00:10:26,100
+ How do you find out what is wrong?
+
+131
+00:10:26,100 --> 00:10:33,620
+ How can the tool explain why E and F, the specification and implementation are not equivalent?
+
+132
+00:10:35,540 --> 00:10:42,580
+ Well, the first idea saying that they are not equivalent says that the first player has a winning
+
+133
+00:10:42,580 --> 00:10:46,980
+ strategy in a copycat game. So the tool can play the game with the user.
+
+134
+00:10:46,980 --> 00:10:50,020
+ So the user might think that they are equivalent.
+
+135
+00:10:51,300 --> 00:10:55,220
+ That means they think that the second player has a winning strategy.
+
+136
+00:10:56,580 --> 00:10:59,540
+ So the tool can play the game with the user.
+
+137
+00:11:00,580 --> 00:11:06,100
+ Always winning as the first player because it knows what the first player's winning strategy is.
+
+138
+00:11:06,740 --> 00:11:12,740
+ So when the second player is playing the game and discovers that they're losing the game,
+
+139
+00:11:15,060 --> 00:11:18,740
+ they should be able to work out why it is that they're losing.
+
+140
+00:11:18,740 --> 00:11:22,660
+ That will give them an idea as to what is wrong with their implementation.
+
+141
+00:11:23,380 --> 00:11:28,820
+ The tool should allow them to backtrack in case they want to know actually earlier on to match.
+
+142
+00:11:28,820 --> 00:11:30,180
+ That previous move should have done that.
+
+143
+00:11:30,180 --> 00:11:31,540
+ The tool will say okay.
+
+144
+00:11:31,540 --> 00:11:37,300
+ Because no matter what you do as a second player, inevitably you will get stuck.
+
+145
+00:11:40,100 --> 00:11:45,540
+ This could be used even if the user believes that two equivalent states are different.
+
+146
+00:11:45,540 --> 00:11:46,580
+ Well, I thought they were different.
+
+147
+00:11:46,580 --> 00:11:51,060
+ Well, then the tool can play the game and play it in the role of the second player
+
+148
+00:11:52,260 --> 00:11:57,700
+ to convince you that there's no way that as first player you can get the second player stuck.
+
+149
+00:12:00,180 --> 00:12:07,620
+ But here's a more direct idea for explaining why your specification
+
+150
+00:12:08,580 --> 00:12:10,900
+ and implementation are not equivalent.
+
+151
+00:12:11,940 --> 00:12:14,020
+ If they're not equal, it is not equivalent to f.
+
+152
+00:12:14,740 --> 00:12:18,740
+ Then we can distinguish between a and f with a distinguishing formula.
+
+153
+00:12:18,740 --> 00:12:27,620
+ We can find a property in HML, a moral property, which is true of e, but not true of f.
+
+154
+00:12:27,620 --> 00:12:29,540
+ The tool can produce this property.
+
+155
+00:12:29,540 --> 00:12:35,540
+ Such as if you're considering v1 and v2 and the tool says they are not equivalent.
+
+156
+00:12:36,500 --> 00:12:43,620
+ The tool can produce the distinguishing formula box 10p, box 10p, dive in t true.
+
+157
+00:12:43,620 --> 00:12:50,020
+ It can tell you for v1, no matter how you input two 10p coins,
+
+158
+00:12:50,820 --> 00:12:55,620
+ you must end up in a state which is possible to do a t action.
+
+159
+00:12:58,020 --> 00:13:01,300
+ And that's a formula that you can look at and wonder why
+
+160
+00:13:02,340 --> 00:13:06,580
+ that's true of the specification, but not true of your implementation.
+
+161
+00:13:07,780 --> 00:13:13,020
+ And use that to work out where it is you're going wrong.
+

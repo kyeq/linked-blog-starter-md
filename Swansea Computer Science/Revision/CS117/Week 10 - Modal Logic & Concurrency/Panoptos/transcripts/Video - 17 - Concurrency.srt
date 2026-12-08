@@ -1,0 +1,812 @@
+1
+00:00:00,000 --> 00:00:06,620
+ Suppose we have two co-workers P and Q working on an assembly line. P is just
+
+2
+00:00:06,620 --> 00:00:13,520
+ standing there and takes in a job one at a time and having worked on that job
+
+3
+00:00:13,520 --> 00:00:20,040
+ passes it along and having passed it along P takes in another job and
+
+4
+00:00:20,040 --> 00:00:26,900
+ eventually passes it along and keeps repeating that all day long. So P is a
+
+5
+00:00:26,900 --> 00:00:32,600
+ very simple process. It does an in action followed by a pass action and keeps
+
+6
+00:00:32,600 --> 00:00:39,320
+ repeating that loop. Q similarly is standing there in the assembly line waiting
+
+7
+00:00:39,320 --> 00:00:47,280
+ until you get passed the job. Having passed the job you will eventually output the
+
+8
+00:00:47,280 --> 00:00:54,660
+ job at the end at which point you can be passed another job and having finished
+
+9
+00:00:54,660 --> 00:00:59,100
+ working on it pass it out and keep repeating that. So Q equally is a simple
+
+10
+00:00:59,100 --> 00:01:04,680
+ process. That's a pass action. It gets to a state where it does an out action and just
+
+11
+00:01:04,680 --> 00:01:12,060
+ repeats that cycle. But P and Q are working together on this assembly line. P is
+
+12
+00:01:12,060 --> 00:01:17,280
+ taking in a job and eventually passing it on to Q which takes that job and
+
+13
+00:01:17,280 --> 00:01:28,980
+ eventually passes it out whilst P takes in another job. So working in parallel. We have the system on the
+
+14
+00:01:28,980 --> 00:01:37,340
+ right with the two vertical lines representing P and Q working in parallel. So P parallel Q. That's a system
+
+15
+00:01:37,340 --> 00:01:47,780
+ which does an in action which does an in action. P takes the job in. So P has made an action and P itself gets to the state
+
+16
+00:01:47,780 --> 00:02:07,320
+ pass dot P and is still the process running in parallel with Q itself. What can happen then? Well Q is waiting to be passed the job. Eventually P will pass that. So a pass action can occur. Now when this pass action occurs that is an action that
+
+17
+00:02:07,340 --> 00:02:14,340
+ both P and P and Q are participating in both P and Q are participating in. So they synchronize on the pass action. So in pass
+
+18
+00:02:14,340 --> 00:02:32,280
+ action. So when pass occurs the first process P has evolved gotten back to its original state and the second process Q is now in the state out dot Q. So it's done the pass and is going to do an out before getting back to its original state. But in this state P parallel out dot Q is now in the state out dot Q. So it's done the pass and is going to do an out before getting back to its original state. But in this state P parallel out dot Q.
+
+19
+00:02:32,280 --> 00:02:48,280
+ where Q is working on the job. Perhaps Q is quick and finishes the job and does the out action. And we get back to the state P parallel Q. Or maybe Q is working away and whilst Q is working away on the job.
+
+20
+00:02:48,280 --> 00:03:07,280
+ P takes in another job. So an in action occurs. So an in action occurs. That's the process P doing an in action and getting to the state pass dot P. So now we're in the state pass dot P parallel out dot P.
+
+21
+00:03:07,280 --> 00:03:22,280
+ And they're both working on their job. Perhaps P is finished working and wants to do a pass action but can't do a pass action because Q is holding a job. Q isn't ready to be passed a job.
+
+22
+00:03:22,280 --> 00:03:36,280
+ So nothing can happen with process P, the first process, until Q is finished and outputs the job that they have. So we get to state pass dot P parallel Q.
+
+23
+00:03:36,280 --> 00:03:46,280
+ Then that second job can be passed along. A pass action can occur and get to the state P parallel out dot Q.
+
+24
+00:03:46,280 --> 00:03:59,280
+ So these two simple processes P and Q running in parallel. So these two simple processes P and Q running in parallel gives rise to a forest state process when they get put in parallel.
+
+25
+00:03:59,280 --> 00:04:00,280
+ These factory workers.
+
+26
+00:04:00,280 --> 00:04:09,280
+ These factory workers had to synchronize on the event pass, but otherwise carried out their actions independently.
+
+27
+00:04:09,280 --> 00:04:21,280
+ Whenever processes are combined in parallel, each process will have a so-called synchronization sort, which indicates which events it synchronizes with all other processes.
+
+28
+00:04:21,280 --> 00:04:41,280
+ So for example, if the sort of the process P or the actions A and B sort of the process Q or the actions A, B, C, and the synchronization sort of the process R or B and C, then the three processes P, Q and R would be interconnected.
+
+29
+00:04:41,280 --> 00:04:53,280
+ So for example, if you want to have a common to be connected by having A common to B and Q, C common to Q and R, and B common to P, Q and R.
+
+30
+00:04:53,280 --> 00:04:58,280
+ So if they are connected, they are connected by these ports.
+
+31
+00:04:58,280 --> 00:05:12,280
+ And if you want to envisage these ports holding a particular voltage, high voltage or low voltage, whenever say P witnesses a change in the voltage of B, that would be witnessed by Q and R.
+
+32
+00:05:12,280 --> 00:05:20,280
+ These events, these actions A, B, and C would be common to the processes which share them.
+
+33
+00:05:20,280 --> 00:05:32,280
+ And this would give a composite system P parallel cube parallel R with a sort consisting of all three actions A, B, and C.
+
+34
+00:05:32,280 --> 00:05:36,280
+ So we have a new operator in our process language.
+
+35
+00:05:36,280 --> 00:05:43,280
+ E parallel F represents the processes E and F running concurrently.
+
+36
+00:05:43,280 --> 00:05:49,280
+ Each process E and F individually will have their own synchronization sort.
+
+37
+00:05:49,280 --> 00:05:52,280
+ And every state of a process has the same sort.
+
+38
+00:05:52,280 --> 00:05:59,280
+ Processes running concurrently must synchronize on actions which are common to the respective sorts.
+
+39
+00:05:59,280 --> 00:06:10,280
+ And when we form the process E parallel F, the sort of that parallel process will be the union of the sorts of the individual processes themselves.
+
+40
+00:06:10,280 --> 00:06:16,280
+ So how do we determine what actions E parallel F can do?
+
+41
+00:06:16,280 --> 00:06:28,280
+ Well, as you said, if E wants to do a particular action A, and A is of no interest to F, if A is not in the synchronization sort of F, then E can do that.
+
+42
+00:06:28,280 --> 00:06:35,280
+ So E parallel F will do that A transition and get to the state E prime parallel F.
+
+43
+00:06:35,280 --> 00:06:38,280
+ So E does that A to get to E prime, F does nothing.
+
+44
+00:06:38,280 --> 00:06:39,280
+ And F does nothing.
+
+45
+00:06:39,280 --> 00:06:51,280
+ Similarly, if F wants to do a particular action A, and A is of no interest to the process E, so A is not in the synchronization sort of V, then F can do it.
+
+46
+00:06:51,280 --> 00:06:57,280
+ So E parallel F will do that A action to get to E parallel F prime.
+
+47
+00:06:57,280 --> 00:07:00,280
+ E does nothing, but F does the A to get to F prime.
+
+48
+00:07:00,280 --> 00:07:07,280
+ Finally, an action which they can synchronize on might happen.
+
+49
+00:07:07,280 --> 00:07:15,280
+ So if E wants to do an action A, and F wants to do that action A, and that action is in at least one of their sorts.
+
+50
+00:07:15,280 --> 00:07:20,280
+ So at least one of them is saying, I have to synchronize on this action.
+
+51
+00:07:20,280 --> 00:07:26,280
+ Then that synchronous action can occur, E parallel F, and do that A action.
+
+52
+00:07:26,280 --> 00:07:35,280
+ And you'd end up in the state A prime parallel F prime, reflecting the fact that they both participate in this action.
+
+53
+00:07:35,280 --> 00:07:41,280
+ E does the A to get to A prime, F does the A to get to F prime.
+
+54
+00:07:41,280 --> 00:07:45,280
+ Here's an example.
+
+55
+00:07:45,280 --> 00:07:48,280
+ The railway level crossing.
+
+56
+00:07:48,280 --> 00:07:59,280
+ So we have a railway track which crosses a road on a highway on at the same level.
+
+57
+00:07:59,280 --> 00:08:04,280
+ So you might imagine being in a car, approaching this train track, and there's a barrier.
+
+58
+00:08:04,280 --> 00:08:12,280
+ It might be down preventing you from crossing the railway track because there's a train approaching, right?
+
+59
+00:08:12,280 --> 00:08:18,280
+ So we could view this as a system with three processes.
+
+60
+00:08:18,280 --> 00:08:30,280
+ One, there's a rail process which represents the arrival of trains, assuring that they only cross if the signal for trains is green.
+
+61
+00:08:30,280 --> 00:08:39,280
+ Secondly, there's a road process which represents the arrival of cars, assuring that they only cross if the barrier is up.
+
+62
+00:08:39,280 --> 00:08:57,280
+ And finally, the third component is a controller which regulates the signal and the barrier, assuring that the barrier is never up at the same time that the signal is green.
+
+63
+00:08:57,280 --> 00:09:02,280
+ So how might we define these three processes?
+
+64
+00:09:02,280 --> 00:09:06,280
+ Well, we can make them all very simple.
+
+65
+00:09:06,280 --> 00:09:09,280
+ So the road, what happens with the road?
+
+66
+00:09:09,280 --> 00:09:23,280
+ If you're just looking at the road process, all that it's interested in is the fact that a car arrives, the barrier goes up, the barrier goes up, the car crosses, and the barrier comes down.
+
+67
+00:09:23,280 --> 00:09:42,280
+ So it's a little process that keeps the barrier down until and unless it senses that a car arrives, so a car action takes place representing the arrival of a car.
+
+68
+00:09:42,280 --> 00:09:51,280
+ Perhaps there's a sensor on the road that senses when a car has arrived, and when a car arrives, it can raise the barrier.
+
+69
+00:09:51,280 --> 00:09:58,280
+ With the barrier up, the car can cross, it senses when the car crosses, and then the barrier comes down.
+
+70
+00:09:58,280 --> 00:10:04,280
+ And you just keep repeating that for another car comes, and another, and another.
+
+71
+00:10:04,280 --> 00:10:06,280
+ Similarly with trains.
+
+72
+00:10:06,280 --> 00:10:13,280
+ Perhaps we keep the terrain rail system light red unless a train arrives.
+
+73
+00:10:13,280 --> 00:10:16,280
+ So you might have a train arrive, train action.
+
+74
+00:10:16,280 --> 00:10:31,280
+ In which case, you see a green action, the light goes green, at which point you have a T cross, the train crosses, at which point the light goes red, and you repeat that cycle.
+
+75
+00:10:31,280 --> 00:10:37,280
+ Another train arrives, the light goes green, the train crosses, the light goes red, all in a circle.
+
+76
+00:10:37,280 --> 00:10:42,280
+ And finally, the control system, the controller.
+
+77
+00:10:42,280 --> 00:10:53,280
+ It's in its normal state where it has a light red and the barrier down, but at any given time, it could turn the light green, and then turn it red again.
+
+78
+00:10:53,280 --> 00:10:59,280
+ Or it could raise the barrier, and then bring the barrier down again.
+
+79
+00:10:59,280 --> 00:11:03,280
+ So three very simple systems.
+
+80
+00:11:03,280 --> 00:11:21,280
+ They all can operate independently, on their own, three things running in parallel, but the road has a sort, a synchronization sort, consisting of the absence up and down.
+
+81
+00:11:21,280 --> 00:11:26,280
+ Up and down, up and down are things which are common to the controller.
+
+82
+00:11:26,280 --> 00:11:28,280
+ In fact, that's what the controller does.
+
+83
+00:11:28,280 --> 00:11:32,280
+ It affects the raising and lowering of the barrier.
+
+84
+00:11:32,280 --> 00:11:39,280
+ It does the up and down actions, which has to be synchronized with the road.
+
+85
+00:11:39,280 --> 00:11:44,280
+ The road process needs to know when up and down happens.
+
+86
+00:11:44,280 --> 00:11:57,280
+ Similarly, the rail has in its synchronization sort green and red, because it has to synchronize on these actions with the controller.
+
+87
+00:11:57,280 --> 00:12:01,280
+ So these actions are in the synchronization sort of the controller as well.
+
+88
+00:12:01,280 --> 00:12:12,280
+ So the green and red actions are things which the rail and the controller synchronize on.
+
+89
+00:12:12,280 --> 00:12:26,280
+ Okay, so we can run these three things in parallel, bearing in mind that if an up occurs or down occurs, that must be done by both the road system and the controller.
+
+90
+00:12:26,280 --> 00:12:35,280
+ And if a green action or red action occurs, that must be done synchronously between the rail and the controller.
+
+91
+00:12:35,280 --> 00:12:41,280
+ And here it is a crossing is defined to be road in parallel with controller in parallel with rail.
+
+92
+00:12:41,280 --> 00:12:43,280
+ So it's these three processes.
+
+93
+00:12:43,280 --> 00:12:50,280
+ Again, you can imagine that the road and the controller are connected through two ports up and down.
+
+94
+00:12:50,280 --> 00:12:53,280
+ So they synchronize on these two actions.
+
+95
+00:12:53,280 --> 00:12:59,280
+ The controller and rail processes are connected through two ports, green and red.
+
+96
+00:12:59,280 --> 00:13:02,280
+ They synchronize on these actions.
+
+97
+00:13:02,280 --> 00:13:05,280
+ And in the initial state, they're crossing.
+
+98
+00:13:05,280 --> 00:13:06,280
+ What might happen?
+
+99
+00:13:06,280 --> 00:13:10,280
+ Well, a car might arrive or a train might arrive.
+
+100
+00:13:10,280 --> 00:13:12,280
+ It's just sitting there, nothing happening.
+
+101
+00:13:12,280 --> 00:13:15,280
+ You're looking at the city and then you might see a car arrive or you might see a train arrive.
+
+102
+00:13:15,280 --> 00:13:18,280
+ Suppose you see a car arrive.
+
+103
+00:13:18,280 --> 00:13:22,280
+ Then with the car arrive, an up connector.
+
+104
+00:13:22,280 --> 00:13:27,280
+ And that would be a synchronization between the road and the controller.
+
+105
+00:13:27,280 --> 00:13:34,280
+ Having done an up, then a car cross connector and a down connector.
+
+106
+00:13:34,280 --> 00:13:39,280
+ So there's that car up, car cross down cycle you have there.
+
+107
+00:13:39,280 --> 00:13:45,280
+ Similarly on the right, you have a train green, train cross red cycle happening.
+
+108
+00:13:45,280 --> 00:13:51,280
+ So if all that you ever have is cars arriving or all that you ever have trains arriving, those are the cycles you see.
+
+109
+00:13:51,280 --> 00:13:58,280
+ But typically, for example, you might have a car arrive, the barrier goes up and then maybe a train arrives.
+
+110
+00:13:58,280 --> 00:14:06,280
+ Then we get to that pink state, which all it can do is a car cross.
+
+111
+00:14:06,280 --> 00:14:19,280
+ A train arrives, so the rail system would like the signal to go to red, but it can't because the controller isn't in a state where it can parse and dissipate in a red signal.
+
+112
+00:14:19,280 --> 00:14:25,280
+ The controller has done an up action and all it can do now is a down action.
+
+113
+00:14:25,280 --> 00:14:32,280
+ So from that particular state that we get to by a car arrives, the barrier goes up and then a train arrives.
+
+114
+00:14:32,280 --> 00:14:44,280
+ So from that point, all that can happen is the car crosses, to which point the down action can occur synchronously between the road and the controller.
+
+115
+00:14:44,280 --> 00:14:53,280
+ And then we get to the state where the light can go green and then the train can cross and the light goes red again.
+
+116
+00:14:53,280 --> 00:15:11,280
+ So you can explore this very simple 12 state label transition system, which consists of these three simpler processes running in parallel.
+
+117
+00:15:11,280 --> 00:15:21,280
+ And then you can analyze it for very important properties, such as safety properties, no crashes should occur, right?
+
+118
+00:15:21,280 --> 00:15:32,280
+ So you should be able to explore all the states of the system and ascertain that it is safe, i.e. that a car may not cross at the same time as a train.
+
+119
+00:15:32,280 --> 00:15:38,280
+ There is no state where you can do a car cross action as well as a train cross action.
+
+120
+00:15:38,280 --> 00:15:44,280
+ If both were possible, you could envision them both trying to happen at the same time.
+
+121
+00:15:44,280 --> 00:15:51,280
+ But it's very easy to build a safe system where crashes can't occur.
+
+122
+00:15:51,280 --> 00:15:55,280
+ You just have a controller that never turns like green, never raises the barrier.
+
+123
+00:15:55,280 --> 00:15:58,280
+ So a crash would never be able to occur.
+
+124
+00:15:58,280 --> 00:16:06,280
+ So you have to balance your safety properties with liveness properties or eventuality surfaces.
+
+125
+00:16:06,280 --> 00:16:11,280
+ You want to make sure that things that you want to happen can eventually happen.
+
+126
+00:16:11,280 --> 00:16:17,280
+ So for example, if a car arrives, eventually the barrier may go up.
+
+127
+00:16:17,280 --> 00:16:22,280
+ And if a train arrives, eventually the signal may turn green.
+
+128
+00:16:22,280 --> 00:16:29,280
+ So if a car arrives, it might be the case that the barrier cannot go up because the light is green because it's allowing the train to cross.
+
+129
+00:16:29,280 --> 00:16:35,280
+ But once that train crosses, then the next thing that happens is that the light goes red.
+
+130
+00:16:35,280 --> 00:16:41,280
+ The controller will immediately turn the light red, at which point it could raise the barrier, right?
+
+131
+00:16:41,280 --> 00:16:48,280
+ So these liveness properties do hold true.
+
+132
+00:16:48,280 --> 00:16:56,280
+ The tiny philosopher's problem was designed to demonstrate problems that can easily arise when dealing with concurrent systems.
+
+133
+00:16:56,280 --> 00:17:00,280
+ So in this problem, we have five philosophers.
+
+134
+00:17:00,280 --> 00:17:02,280
+ They're sitting around the table doing what philosophers do.
+
+135
+00:17:02,280 --> 00:17:04,280
+ They just sit in contemplation.
+
+136
+00:17:04,280 --> 00:17:07,280
+ But of course, they have to eat.
+
+137
+00:17:07,280 --> 00:17:09,280
+ Without eating, they die.
+
+138
+00:17:09,280 --> 00:17:22,280
+ So occasionally, when hunger strikes, they pick up two forks, one on each side of their plate, and they use those two forks to eat some spaghetti.
+
+139
+00:17:22,280 --> 00:17:31,280
+ Now the plate in front of them is always having spaghetti on it, always reloaded whenever it goes empty.
+
+140
+00:17:31,280 --> 00:17:35,280
+ But they have to use both forks.
+
+141
+00:17:35,280 --> 00:17:37,280
+ They cannot eat the spaghetti with just one fork.
+
+142
+00:17:37,280 --> 00:17:41,280
+ They have to pick up both forks and use both forks to eat.
+
+143
+00:17:41,280 --> 00:17:49,280
+ And then they put both forks down and go back to thinking until it's time to eat some more.
+
+144
+00:17:49,280 --> 00:17:54,280
+ And they pick up both forks, do some eating, put both forks down, and go back to thinking.
+
+145
+00:17:54,280 --> 00:17:57,280
+ And they keep repeating this behavior.
+
+146
+00:17:57,280 --> 00:18:01,280
+ So what are the actions that can happen?
+
+147
+00:18:01,280 --> 00:18:07,280
+ Well, eat I is philosopher I takes a bite to eat.
+
+148
+00:18:07,280 --> 00:18:16,280
+ Okay, so eat one, eat two, eat three, eat four, eat five is philosopher one eating, philosopher two eating, etc.
+
+149
+00:18:16,280 --> 00:18:21,280
+ Another action is that philosopher I picks up fork J.
+
+150
+00:18:21,280 --> 00:18:25,280
+ So maybe philosopher three picks up fork four.
+
+151
+00:18:25,280 --> 00:18:26,280
+ Right?
+
+152
+00:18:26,280 --> 00:18:33,280
+ The action of one philosopher picking up one of the two forks that they have access to.
+
+153
+00:18:33,280 --> 00:18:38,280
+ And finally, drop I J.
+
+154
+00:18:38,280 --> 00:18:41,280
+ Philosopher I puts fork J down.
+
+155
+00:18:41,280 --> 00:18:46,280
+ So if a philosopher has a fork in their hand at some point, they can put it down again.
+
+156
+00:18:46,280 --> 00:18:49,280
+ So lift and drop of forks and eat.
+
+157
+00:18:49,280 --> 00:18:52,280
+ These are the actions that are possible.
+
+158
+00:18:54,280 --> 00:18:55,280
+ So there are five philosophers.
+
+159
+00:18:55,280 --> 00:19:00,280
+ Each philosopher represents a process and each fork.
+
+160
+00:19:00,280 --> 00:19:02,280
+ There are five forks, each of those.
+
+161
+00:19:02,280 --> 00:19:06,280
+ Each fork gets lifted and then put down.
+
+162
+00:19:06,280 --> 00:19:11,280
+ So for example, fork three might have a lift two, three, drop two, three, go back to F3.
+
+163
+00:19:11,280 --> 00:19:14,280
+ Or lift three, three, drop three, three, go back to F3.
+
+164
+00:19:14,280 --> 00:19:19,280
+ Or lift three, three, drop three, three, and go back to F3.
+
+165
+00:19:19,280 --> 00:19:27,280
+ So for example, fork three, three might have a lift two, three, drop two, three, go back to F3.
+
+166
+00:19:27,280 --> 00:19:31,280
+ Or lift three, three, drop three, three, and go back to F3.
+
+167
+00:19:31,280 --> 00:19:32,280
+ And go back to F3.
+
+168
+00:19:32,280 --> 00:19:34,280
+ What does that mean?
+
+169
+00:19:34,280 --> 00:19:48,280
+ Fork three, either philosopher two picks up fork three, and then puts down for three, or a philosopher three picks up for three, and then puts down for three.
+
+170
+00:19:48,280 --> 00:20:03,280
+ So each fork goes through a very simple cycle of being lifted and being put down by one of the two adjoining philosophers.
+
+171
+00:20:03,280 --> 00:20:15,280
+ Now the synchronization sort of each fork is the lift and the drop actions which involve that particular fork.
+
+172
+00:20:15,280 --> 00:20:20,280
+ So the sort has J is lift IJ and drop IJ.
+
+173
+00:20:20,280 --> 00:20:28,280
+ So any philosopher picking up fork J or any philosopher putting down fork J.
+
+174
+00:20:28,280 --> 00:20:31,280
+ AJ.
+
+175
+00:20:31,280 --> 00:20:34,280
+ The philosopher processes are equally simple.
+
+176
+00:20:34,280 --> 00:20:55,280
+ A philosopher at some point will lift the fork with his right hand, lift the other fork with his left hand, eat, put down the fork in his right hand, put down the fork in his left hand, and go back to the original state.
+
+177
+00:20:55,280 --> 00:21:08,280
+ When eventually they will pick up the two forks, eat, put down the two forks, pick up the two forks, eat, put down the two forks, but as it's defined,
+
+178
+00:21:08,280 --> 00:21:09,280
+ every philosopher picks up the four forks.
+
+179
+00:21:09,280 --> 00:21:21,280
+ Every philosopher picks up the fork in their right hand, then picks up their fork in their left hand, eats, puts down the fork in their right hand, puts down the fork in their left hand.
+
+180
+00:21:21,280 --> 00:21:28,280
+ Now the sort of the philosopher process, again, are all the lift and drop actions of the forks.
+
+181
+00:21:28,280 --> 00:21:33,280
+ The lifts and drops have to synchronize with the fork processes themselves.
+
+182
+00:21:33,280 --> 00:21:38,280
+ The heat actions are of no interest to the forks, of course.
+
+183
+00:21:38,280 --> 00:21:46,280
+ Now, if we run these 10 processes in parallel, the system could deadlock.
+
+184
+00:21:46,280 --> 00:21:58,280
+ It could run on for a goodly amount of time without any problems, but there is a possibility that it will deadlock.
+
+185
+00:21:58,280 --> 00:22:08,280
+ Imagine if each philosopher wants to eat at the same time, and they each get to the point where they each pick up a fork in their right hand.
+
+186
+00:22:08,280 --> 00:22:15,280
+ So now they are all holding a fork in their right hand, and they are each wanting to pick up a fork with their left hand.
+
+187
+00:22:15,280 --> 00:22:19,280
+ But of course, there is no fork there to be picked up.
+
+188
+00:22:19,280 --> 00:22:23,280
+ It's already being held by the neighboring philosopher.
+
+189
+00:22:23,280 --> 00:22:30,280
+ So they have to wait till that philosopher puts down the fork so they can pick it up.
+
+190
+00:22:30,280 --> 00:22:35,280
+ But that philosopher is waiting to pick up the other fork.
+
+191
+00:22:35,280 --> 00:22:43,280
+ So they are all holding one fork and waiting to be able to pick up the next fork before they do anything else.
+
+192
+00:22:43,280 --> 00:22:46,280
+ So they will all wait forever.
+
+193
+00:22:46,280 --> 00:22:48,280
+ The system is deadlocked.
+
+194
+00:22:48,280 --> 00:22:51,280
+ Nothing can happen then.
+
+195
+00:22:51,280 --> 00:23:06,280
+ Now, this is very common problem with concurrent systems referred to as the mutual exclusion problem when a resource such as a fork or a printer can only be used exclusively by one client at a time.
+
+196
+00:23:06,280 --> 00:23:14,280
+ It's a major problem which causes major problems in actual systems.
+
+197
+00:23:14,280 --> 00:23:23,280
+ The dining philosopher's problem can be made deadlock free by simply changing the behavior of one and only one philosopher.
+
+198
+00:23:23,280 --> 00:23:27,280
+ Every philosopher picks up the right fork first.
+
+199
+00:23:27,280 --> 00:23:30,280
+ Except one philosopher.
+
+200
+00:23:30,280 --> 00:23:32,280
+ So philosopher one.
+
+201
+00:23:32,280 --> 00:23:38,280
+ Get philosopher one always to pick up their left fork first.
+
+202
+00:23:38,280 --> 00:23:44,280
+ And then their right fork and then put down the left foot and put down the right fork.
+
+203
+00:23:44,280 --> 00:23:51,180
+ If you make that one simple change, the system will be deadlock free.
+
