@@ -6,6 +6,11 @@ released: 2026-11-13
 due: 2026-11-27
 group-work: true
 ---
+> [!warning] Marks released Wed 9 Dec (spotted 11 Dec)
+> Canvas shows **0 / 100** for you, with the comment *"Late submission."* and no submission under your name → [Canvas](https://canvas.swansea.ac.uk/courses/68208/assignments/695633)
+> Eike's announcement: if you submitted **as part of a group** but your mark looks wrong/missing, **message him** – some marks may not have been entered. Also check with whoever submitted for your group (feedback went to the submitter). [Announcement](https://canvas.swansea.ac.uk/courses/68208/discussion_topics/662575)
+> - [ ] Check with group / contact Eike about the mark
+
 >[!info] Task
 >Fix a set $\mathbb{V}$ of propositional variables. Recall that propositional formulas can be defined inductively as follows:
 >
