@@ -34,13 +34,13 @@ If p and q are formulas, so are:
 ## 2. Brackets and precedence
 `P ∨ Q ⇒ R` could mean `(P ∨ Q) ⇒ R` or `P ∨ (Q ⇒ R)`. Precedence rules fix this.
 
-| Binds | Operator |
-|---|---|
-| tightest | ¬ |
-| | ∧ |
-| | ∨ |
-| | ⇒ |
-| loosest | ⇔ |
+| Binds    | Operator |
+| -------- | -------- |
+| tightest | ¬        |
+|          | ∧        |
+|          | ∨        |
+|          | ⇒        |
+| loosest  | ⇔        |
 
 Otherwise operators group **right‑to‑left**.
 
